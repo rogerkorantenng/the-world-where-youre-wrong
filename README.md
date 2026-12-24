@@ -22,7 +22,7 @@ On 22 open-access papers, checked against an answer key written beforehand by an
 
 ## Against later trials
 
-We took 23 early studies that a fair trial later tested. Our answer, "could tell" or "couldn't tell", matched what the trial found in 14 of 23. We had aimed for 70%. So don't use this to guess which results will hold up. The cases, the marks set beforehand and the results are in [eval/trials](eval/trials).
+We took 23 early studies that a fair trial later tested. Our answer, "could tell" or "couldn't tell", matched what the trial found in 14 of 23. We had aimed for 70%. So don't use this to guess which results will hold up. That was before the app also ran the explanations together. The cases, the marks set beforehand and the results are in [eval/trials](eval/trials).
 
 ## Run it
 
@@ -39,7 +39,7 @@ Without a key you can use the true stories, the six listed papers and the form y
 ## Who does what
 
 - **Claude Haiku 5.5** (`claude-haiku-5-5`) reads the study and fills in a form of 15 facts, with a quote beside each one it found. It turns away studies whose shape the form can't hold.
-- **Code** checks that every quote is really in the text, then does all the simulating and counting. `public/app/engine.js` simulates studies, `lineup.js` tries nine other explanations, and `verdict.js` holds every cut-off behind a headline.
+- **Code** checks that every quote is really in the text, then does all the simulating and counting. `public/app/engine.js` simulates studies, `lineup.js` tries nine other explanations, one at a time and then together, and `verdict.js` holds every cut-off behind a headline.
 - **You** answer what the text leaves open. Questions come in a fixed order, starting with how many people.
 
 The form runs studies with one group before and after, or two groups, with 4 to 5,000 people in each.
@@ -48,7 +48,7 @@ If chance decided who got the treatment, a head start and a hidden difference ar
 
 There is no build step and no framework. The page is plain modules in `public/`, and the simulation runs in background workers. Very big studies are shared between workers in ten seeded blocks, so the answer doesn't depend on the machine. The site is set up for Vercel: static files from `public/` and two small functions in `api/`, configured in `vercel.json`. The same handler runs locally in Node (`server/node.js`). `server/worker.js` and `wrangler.toml` are there as an alternative for Cloudflare.
 
-The true stories come with their runs already worked out. After changing a story or the simulator, rebuild them with `node scripts/ready.js`.
+The true stories come with their runs already worked out. After changing a story or the simulator, rebuild them with `node scripts/ready.js` and `node scripts/smallest.js`.
 
 ## Where the numbers come from
 
