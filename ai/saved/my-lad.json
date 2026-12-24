@@ -1,0 +1,61 @@
+{
+ "text": "My son is 7 and wouldn't sleep. We tried a weighted blanket and within a fortnight he was sleeping right through, five nights out of seven at least. Before that it was maybe one. Cannot recommend them enough.",
+ "model": "claude-haiku-5-5",
+ "how": "helper agent, no API key",
+ "date": "2026-12-24",
+ "tries": 1,
+ "reading": {
+  "can_run": false,
+  "turn_away": "one_person",
+  "words": {
+   "runners": "parent",
+   "people": "children",
+   "thing": "the weighted blanket",
+   "outcome": "nights sleeping through"
+  },
+  "claims": [
+   "a weighted blanket helped a seven-year-old sleep through the night"
+  ],
+  "retelling": "Your seven-year-old now sleeps through five nights out of seven, after a weighted blanket.",
+  "health": true,
+  "study": {
+   "n_per_group": 20,
+   "groups": "one",
+   "assignment": "none",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": true,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "judged_not_blind",
+   "weeks": 2,
+   "population": "age5_7",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "from": {
+   "n_per_group": "",
+   "groups": "",
+   "assignment": "",
+   "entry": "",
+   "entry_percent": "",
+   "baseline": "",
+   "outcome": "",
+   "yes_percent": "",
+   "marking": "",
+   "weeks": "",
+   "population": "",
+   "dropout_percent": "",
+   "outcomes_tested": "",
+   "looks": "",
+   "classes_per_group": "",
+   "seen": ""
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "text": "We got standing desks in for whoever wanted one, a dozen people went for it out of the thirty or so in the office. After three months I asked about back pain and the standing lot said they had way less than the ones who stayed sitting. Sickness went down as well I think.",
+ "claim": "standing desks reduced sickness",
+ "model": "claude-haiku-5-5",
+ "how": "helper agent, no API key",
+ "date": "2026-12-24",
+ "tries": 1,
+ "reading": {
+  "can_run": true,
+  "turn_away": "none",
+  "words": {
+   "runners": "office team",
+   "people": "office workers",
+   "thing": "the standing desks",
+   "outcome": "sickness levels"
+  },
+  "claims": [
+   "standing desks reduced sickness"
+  ],
+  "retelling": "You offered standing desks to whoever wanted one; after three months, sickness went down, you think.",
+  "health": true,
+  "study": {
+   "n_per_group": 15,
+   "groups": "similar_people",
+   "assignment": "chosen",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": false,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "judged_not_blind",
+   "weeks": 13,
+   "population": "adult",
+   "dropout_percent": 0,
+   "outcomes_tested": 2,
+   "looks": 1,
+   "classes_per_group": 0
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "from": {
+   "n_per_group": "a dozen people went for it out of the thirty or so",
+   "groups": "the ones who stayed sitting",
+   "assignment": "for whoever wanted one",
+   "entry": "",
+   "entry_percent": "",
+   "baseline": "",
+   "outcome": "Sickness went down as well I think",
+   "yes_percent": "",
+   "marking": "the standing lot said they had way less",
+   "weeks": "After three months",
+   "population": "in the office",
+   "dropout_percent": "",
+   "outcomes_tested": "I asked about back pain",
+   "looks": "",
+   "classes_per_group": "",
+   "seen": ""
+  }
+ }
+}

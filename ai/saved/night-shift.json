@@ -1,0 +1,62 @@
+{
+ "text": "On our ward we started doing a two minute huddle at the start of nights because handover was a mess. Before that I'd asked everyone to score how handover felt out of 10, and asked again in about two months. 31 filled in the first one and I think 20 the second, some had moved on, some couldn't be bothered. It went from 5 and a bit to nearly 8. Staff are happier and it feels calmer.",
+ "model": "claude-haiku-5-5",
+ "how": "helper agent, no API key",
+ "date": "2026-12-24",
+ "tries": 1,
+ "reading": {
+  "can_run": true,
+  "turn_away": "none",
+  "words": {
+   "runners": "ward staff",
+   "people": "ward staff",
+   "thing": "the two-minute huddle",
+   "outcome": "handover scores"
+  },
+  "claims": [
+   "a two-minute huddle at nights lifted handover scores",
+   "staff feel happier and calmer"
+  ],
+  "retelling": "You ran a two-minute huddle at nights; handover scores rose from about 5 to nearly 8.",
+  "health": false,
+  "study": {
+   "n_per_group": 31,
+   "groups": "one",
+   "assignment": "none",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": true,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "judged_not_blind",
+   "weeks": 8,
+   "population": "adult",
+   "dropout_percent": 35,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "from": {
+   "n_per_group": "31 filled in the first one",
+   "groups": "",
+   "assignment": "",
+   "entry": "",
+   "entry_percent": "",
+   "baseline": "Before that I'd asked everyone to score",
+   "outcome": "score how handover felt out of 10",
+   "yes_percent": "",
+   "marking": "asked everyone to score how handover felt out of 10",
+   "weeks": "asked again in about two months",
+   "population": "",
+   "dropout_percent": "31 filled in the first one and I think 20 the second",
+   "outcomes_tested": "",
+   "looks": "",
+   "classes_per_group": "",
+   "seen": ""
+  }
+ }
+}

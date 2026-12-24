@@ -1,0 +1,61 @@
+{
+ "text": "I run a small physio clinic. New patients with bad necks, we've been giving them a breathing exercise to do at home since about September, so what, three or four a week, call it 40 people by now. We take a pain score on day one and again at six weeks. About a third dropped off and never came back for the second one. For the ones who did, pain was way down, 7 out of 10 to 3.",
+ "model": "claude-haiku-5-5",
+ "how": "helper agent, no API key",
+ "date": "2026-12-24",
+ "tries": 1,
+ "reading": {
+  "can_run": true,
+  "turn_away": "none",
+  "words": {
+   "runners": "physiotherapist",
+   "people": "patients with neck pain",
+   "thing": "the home breathing exercise",
+   "outcome": "neck pain scores"
+  },
+  "claims": [
+   "the home breathing exercise cut neck pain scores"
+  ],
+  "retelling": "You gave neck patients a home breathing exercise. Those who came back had pain fall from 7 to 3.",
+  "health": true,
+  "study": {
+   "n_per_group": 40,
+   "groups": "one",
+   "assignment": "none",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": true,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "judged_not_blind",
+   "weeks": 6,
+   "population": "recovering",
+   "dropout_percent": 33,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "from": {
+   "n_per_group": "call it 40 people by now",
+   "groups": "We take a pain score on day one and again at six weeks",
+   "assignment": "",
+   "entry": "New patients with bad necks",
+   "entry_percent": "",
+   "baseline": "We take a pain score on day one and again at six weeks",
+   "outcome": "pain was way down, 7 out of 10 to 3",
+   "yes_percent": "",
+   "marking": "",
+   "weeks": "again at six weeks",
+   "population": "New patients with bad necks",
+   "dropout_percent": "About a third dropped off",
+   "outcomes_tested": "",
+   "looks": "",
+   "classes_per_group": "",
+   "seen": ""
+  }
+ }
+}

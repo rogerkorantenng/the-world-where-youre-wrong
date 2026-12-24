@@ -1,0 +1,61 @@
+{
+ "text": "We sent a questionnaire round all the sixth formers, 212 replied. The ones who said they were on their phone after midnight had lower predicted grades than the ones who weren't. So phones at night are clearly wrecking their results and I want to tell the parents.",
+ "model": "claude-haiku-5-5",
+ "how": "helper agent, no API key",
+ "date": "2026-12-24",
+ "tries": 1,
+ "reading": {
+  "can_run": false,
+  "turn_away": "link_only",
+  "words": {
+   "runners": "questionnaire senders",
+   "people": "sixth formers",
+   "thing": "phone use after midnight",
+   "outcome": "predicted grades"
+  },
+  "claims": [
+   "phones at night wreck sixth formers' results"
+  ],
+  "retelling": "You surveyed 212 sixth formers: those on their phones after midnight had lower predicted grades.",
+  "health": false,
+  "study": {
+   "n_per_group": 20,
+   "groups": "similar_people",
+   "assignment": "none",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": false,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 0,
+   "population": "age12_17",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "from": {
+   "n_per_group": "",
+   "groups": "",
+   "assignment": "",
+   "entry": "",
+   "entry_percent": "",
+   "baseline": "",
+   "outcome": "",
+   "yes_percent": "",
+   "marking": "",
+   "weeks": "",
+   "population": "",
+   "dropout_percent": "",
+   "outcomes_tested": "",
+   "looks": "",
+   "classes_per_group": "",
+   "seen": ""
+  }
+ }
+}

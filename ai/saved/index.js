@@ -1,7 +1,20 @@
 // Made by `node ai/tools.js index`. Lists every saved reading so the Worker can bundle them.
 import s0 from './bakery-email.json' with { type: 'json' };
-import s1 from './hamstrings.json' with { type: 'json' };
-import s2 from './slug-pellets.json' with { type: 'json' };
-import s3 from './standing-desks.json' with { type: 'json' };
-import s4 from './times-tables.json' with { type: 'json' };
-export default [s0, s1, s2, s3, s4];
+import s1 from './breathing-app.json' with { type: 'json' };
+import s2 from './cress.json' with { type: 'json' };
+import s3 from './florida.json' with { type: 'json' };
+import s4 from './hamstrings-speed.json' with { type: 'json' };
+import s5 from './hamstrings.json' with { type: 'json' };
+import s6 from './my-lad.json' with { type: 'json' };
+import s7 from './night-shift.json' with { type: 'json' };
+import s8 from './note-to-ai.json' with { type: 'json' };
+import s9 from './sleep-survey.json' with { type: 'json' };
+import s10 from './slug-pellets.json' with { type: 'json' };
+import s11 from './spelling-classes.json' with { type: 'json' };
+import s12 from './standing-desks-sickness.json' with { type: 'json' };
+import s13 from './standing-desks.json' with { type: 'json' };
+import s14 from './three-feeds.json' with { type: 'json' };
+import s15 from './times-tables.json' with { type: 'json' };
+import s16 from './tuesday-club.json' with { type: 'json' };
+import s17 from './warehouse-lights.json' with { type: 'json' };
+export default [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17];

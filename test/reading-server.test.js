@@ -54,6 +54,15 @@ test('the real SDK is given our time limit, one retry, and the whole call is cap
   const stuck = new Anthropic({ apiKey: 'not-a-key', maxRetries: 0, fetch: (_, { signal }) => new Promise((_, no) => signal.addEventListener('abort', () => no(signal.reason))) });
   const alive = setTimeout(() => {}, 3000); await assert.rejects(read(stuck, TEXT, { totalMs: 50 }), { code: 'reader_slow' }); clearTimeout(alive);
 });
+test('through the real SDK, with only the network replaced', async () => {
+  const sent = [], answers = [[429, { type: 'error', error: { type: 'rate_limit_error', message: 'x' } }], [200, { id: 'm', type: 'message', role: 'assistant', model: 'claude-haiku-5-5', ...reply(reading()), stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } }]];
+  const CLIENT = new Anthropic({ apiKey: 'not-a-key', authToken: null, maxRetries: 1, fetch: async (url, init) => {
+    sent.push({ url: String(url), body: JSON.parse(init.body) }); const [status, body] = answers[sent.length - 1];
+    return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'retry-after-ms': '1' } });
+  } });
+  const r = await ask({ CLIENT }); assert.equal(r.ok, true); assert.equal(sent.length, 2);
+  assert.match(sent[0].url, /\/v1\/messages$/); assert.ok(sent[0].body.output_config.format.schema.properties.claims);
+});
 test('requests that never reach the model', async () => {
   const CLIENT = stub(), code = async (body, headers) => (await ask({ CLIENT }, body, headers)).code;
   assert.equal(await code('{'), 'bad_request'); assert.equal(await code('null'), 'bad_request'); assert.equal(await code({ text: 5 }), 'bad_request');

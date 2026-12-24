@@ -1,0 +1,62 @@
+{
+ "text": "Not sure this counts but at our depot we swapped the lights in one aisle to the bright white ones, that was me and Karen pushing for it. Pickers on that aisle, there's about 14 of them, used to make maybe 6 mistakes in every 100 picks, the computer logs it. Month later it was more like 4. We also moved the labels to eye level round then, actually no, that was the week after. Karen reckons they're faster too.",
+ "model": "claude-haiku-5-5",
+ "how": "helper agent, no API key",
+ "date": "2026-12-24",
+ "tries": 1,
+ "reading": {
+  "can_run": true,
+  "turn_away": "none",
+  "words": {
+   "runners": "depot team",
+   "people": "pickers on that aisle",
+   "thing": "the bright white aisle lights",
+   "outcome": "picking mistakes"
+  },
+  "claims": [
+   "bright white aisle lights cut picking mistakes",
+   "bright white aisle lights sped up picking"
+  ],
+  "retelling": "You swapped one aisle's lights to bright white, and picking mistakes fell from about 6 to 4 per 100 picks.",
+  "health": false,
+  "study": {
+   "n_per_group": 14,
+   "groups": "one",
+   "assignment": "none",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": true,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 4,
+   "population": "adult",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "from": {
+   "n_per_group": "about 14 of them",
+   "groups": "Month later it was more like 4",
+   "assignment": "",
+   "entry": "",
+   "entry_percent": "",
+   "baseline": "used to make maybe 6 mistakes in every 100 picks",
+   "outcome": "6 mistakes in every 100 picks",
+   "yes_percent": "",
+   "marking": "the computer logs it",
+   "weeks": "Month later",
+   "population": "Pickers on that aisle",
+   "dropout_percent": "",
+   "outcomes_tested": "",
+   "looks": "",
+   "classes_per_group": "",
+   "seen": ""
+  }
+ }
+}

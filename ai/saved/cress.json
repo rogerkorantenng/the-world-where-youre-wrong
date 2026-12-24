@@ -1,0 +1,61 @@
+{
+ "text": "For my science project I wanted to know if music helps cress. I had 60 pots and rolled a die for each one, odd numbers went in the cupboard with a speaker and even numbers went in the same sort of cupboard with the speaker switched off. My dad measured them after 2 weeks with a ruler and he didn't know which tray was which. All 60 got measured. The music ones were 5.1 cm on average and the quiet ones were 4.8.",
+ "model": "claude-haiku-5-5",
+ "how": "helper agent, no API key",
+ "date": "2026-12-24",
+ "tries": 1,
+ "reading": {
+  "can_run": true,
+  "turn_away": "none",
+  "words": {
+   "runners": "student",
+   "people": "cress plants",
+   "thing": "the music from a speaker",
+   "outcome": "cress length in cm"
+  },
+  "claims": [
+   "music helps cress grow taller"
+  ],
+  "retelling": "You tested music on cress: the music pots averaged 5.1 cm, the quiet ones 4.8 cm.",
+  "health": false,
+  "study": {
+   "n_per_group": 30,
+   "groups": "similar_people",
+   "assignment": "random_people",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": false,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 2,
+   "population": "adult",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "from": {
+   "n_per_group": "I had 60 pots and rolled a die for each one",
+   "groups": "went in the same sort of cupboard with the speaker switched off",
+   "assignment": "rolled a die for each one",
+   "entry": "",
+   "entry_percent": "",
+   "baseline": "",
+   "outcome": "The music ones were 5.1 cm on average",
+   "yes_percent": "",
+   "marking": "measured them after 2 weeks with a ruler",
+   "weeks": "measured them after 2 weeks",
+   "population": "",
+   "dropout_percent": "All 60 got measured",
+   "outcomes_tested": "",
+   "looks": "",
+   "classes_per_group": "",
+   "seen": ""
+  }
+ }
+}

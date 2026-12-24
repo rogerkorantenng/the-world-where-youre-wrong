@@ -1,0 +1,59 @@
+{
+ "text": "Started a Tuesday homework club in September with about 25 of the year 9s, mostly the ones whose form tutors nagged them. Biscuits help. We're going to look at their maths marks in the summer and see if it has made a difference, fingers crossed.",
+ "model": "claude-haiku-5-5",
+ "how": "helper agent, no API key",
+ "date": "2026-12-24",
+ "tries": 1,
+ "reading": {
+  "can_run": false,
+  "turn_away": "no_result",
+  "words": {
+   "runners": "club organisers",
+   "people": "year 9 pupils",
+   "thing": "the Tuesday homework club",
+   "outcome": "maths marks"
+  },
+  "claims": [],
+  "retelling": "You started a Tuesday homework club for year 9s. You'll check their summer maths marks.",
+  "health": false,
+  "study": {
+   "n_per_group": 25,
+   "groups": "one",
+   "assignment": "none",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": true,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 12,
+   "population": "age12_17",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "from": {
+   "n_per_group": "",
+   "groups": "",
+   "assignment": "",
+   "entry": "",
+   "entry_percent": "",
+   "baseline": "",
+   "outcome": "",
+   "yes_percent": "",
+   "marking": "",
+   "weeks": "",
+   "population": "",
+   "dropout_percent": "",
+   "outcomes_tested": "",
+   "looks": "",
+   "classes_per_group": "",
+   "seen": ""
+  }
+ }
+}
