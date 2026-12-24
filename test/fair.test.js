@@ -28,7 +28,7 @@ test('people chosen one by one need no classes, and whole classes need more than
 test('more classes of the same size take the place of more people in the one class', () => {
   const s = CASES[1][1]; assert.deepEqual(classOptions(s), [1, 5, 10]); assert.deepEqual(sizeOptions(s), [28]); assert.deepEqual(classOptions(CASES[0][1]), []);
   const t = applyChange(s, { classes: 5 }); assert.deepEqual([t.n_per_group, t.classes_per_group], [140, 5]); assert.deepEqual(classOptions({ ...s, n_per_group: 900 }), [1, 5]);
-  assert.equal(doing(['by_class', 'classes5'], 'pupils'), 'compare group with group, and have five classes or teams this size on each side');
+  assert.equal(doing(['by_class', 'classes5'], 'pupils'), 'compare group with group, and have five classes or teams a side');
 });
 test('the page names what is missing, and uses the line it already had for one class', () => {
   assert.equal(unfair('one_class').title, changeHeadline('no_test')); assert.match(unfair('nobody', 'pupils').why, /nobody to compare the pupils with/); assert.match(unfair('chose').why, /Chance didn’t decide/);

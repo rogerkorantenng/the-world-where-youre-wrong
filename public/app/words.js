@@ -103,7 +103,7 @@ export const DO = {
   one_outcome: () => 'name one result in advance', fixed_end: () => 'set the end date before starting', blind: () => 'hide who got it from the person judging',
   by_class: () => 'compare group with group', measure_twice: () => 'measure twice before starting, and count from the second', before_too: () => 'measure before as well as after',
   trace: () => 'track down everyone who left', n2: p => `have twice as many ${p}`, n4: p => `have four times as many ${p}`, n10: p => `have ten times as many ${p}`,
-  classes5: () => 'have five classes or teams this size on each side', classes10: () => 'have ten classes or teams this size on each side',
+  classes5: () => 'have five classes or teams a side', classes10: () => 'have ten classes or teams a side',
   similar: () => 'add a similar group that doesn’t get it', random: () => 'toss a coin for who gets it',
 };
 const BIG_FIRST = ['random', 'similar'];                                      // the main change is said first, the number of people after it

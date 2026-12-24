@@ -186,7 +186,7 @@ const STEPS = {
     h('div.side.wide',
       h('p.big', 'We tried all nine explanations our simulator knows. Each one this design allows was run from its weakest believable setting to its strongest.'),
       !L.live.length && !mix && L.missing ? h('p', T.unfair(L.missing, st.words.people).why) : null,
-      mix ? h('section', h('h2', 'All of them at once'), h('ul.bars', bar({ ...L.together, rival: TOGETHER }))) : null,
+      mix ? h('section', h('h2', `${cap(T.allOf(L.together.names.length))} at once`), h('ul.bars', bar({ ...L.together, rival: TOGETHER }))) : null,
       L.live.length > 1 && !L.sure ? h('p', 'Their ranges overlap, so we can’t say which is strongest. That depends on things nobody measured.') : null,
       group('Could do it at any believable strength', by(['can', 'no_test'])), group('Could do it, if strong enough', by(['might'])), group('Too weak, even at its strongest', by(['cannot'])),
       off.length ? h('details.why', h('summary', `Not in play for this study (${off.length})`), h('ul.off', off.map(r => h('li', h('b', T.RIVALS[r.rival].name), ' ', r.why ?? T.blockedWhy(r.rival, st.study))))) : null));
