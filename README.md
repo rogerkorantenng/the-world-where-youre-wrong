@@ -6,7 +6,7 @@ Pick a true story, open a published paper or describe your own study, then press
 
 The opening story shows the point. Florida gave its 100 weakest schools an extra hour of reading, and scores rose. Count any clear improvement as a success, and the study Florida ran sees one in all 1,000 runs where the hour does nothing. Toss a coin for which schools get the hour and that falls to 26, while 992 still see one where the hour works.
 
-It only gives an all-clear after a fair comparison: two groups, chance deciding who gets it, and more than one class or team on each side if people came in classes or teams.
+It only gives an all-clear after a fair comparison: two groups, chance deciding who gets it, and at least four classes or teams on each side if people came in them. It also holds back when whoever judged the result knew who had it, when more than 20 in 100 dropped out, when more than five results were checked, and when too few would see a real effect. The cut-offs and the reasons are in [eval/gaps](eval/gaps/PASSMARKS.md).
 
 It tells you whether a result could tell, not whether the treatment worked. The counts are not the chance that you're wrong.
 

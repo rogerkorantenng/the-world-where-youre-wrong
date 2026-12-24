@@ -19,9 +19,10 @@ for (const [name, s, lacks] of CASES) test(`${name}: nothing simulated reaches i
   assert.equal(verdict(L, { n: r.mid, w: r.works, lo: r.lo, hi: r.hi }, 900), 'unfair');
   const q = await smallest(s, o, run); assert.notDeepEqual(q.answer, []); assert.equal(missing(q.best.study), null, 'the change it offers is a fair comparison');
 });
-test('people chosen one by one need no classes, and whole classes need more than one a side', () => {
+test('people chosen one by one need no classes, and whole classes need at least four a side', () => {
   const two = { groups: 'similar_people' };
-  assert.equal(missing(study({ ...two, assignment: 'random_people' })), null); assert.equal(missing(study({ ...two, assignment: 'random_classes', classes_per_group: 2 })), null);
+  assert.equal(missing(study({ ...two, assignment: 'random_people' })), null); assert.equal(missing(study({ ...two, assignment: 'random_classes', classes_per_group: 4 })), null);
+  for (const k of [2, 3]) assert.equal(missing(study({ ...two, assignment: 'random_classes', classes_per_group: k })), 'few_classes');
   assert.equal(missing(study({ ...two, assignment: 'random_people', classes_per_group: 1 })), 'one_class'); assert.equal(missing(study({ groups: 'everyone_else', assignment: 'chosen' })), 'chose');
 });
 test('more classes of the same size take the place of more people in the one class', () => {

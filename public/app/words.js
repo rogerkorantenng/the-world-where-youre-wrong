@@ -173,6 +173,7 @@ export const times = r => r >= 20 ? 'more than 20 times' : r >= 9.5 ? `about ${M
 export const unfair = (missing, people = 'people', s = {}) => ({
   title: {
     one_class: changeHeadline('no_test'),
+    few_classes: `With only ${s.classes_per_group === 2 ? 'two' : 'three'} classes or teams on each side, nobody can tell.`,
     knew: 'When the result is judged by someone who knew who had it, nobody can tell.',
     left: `With ${s.dropout_percent} in 100 gone before the end, nobody can tell.`,
     many: `With ${s.outcomes_tested} results checked, nobody can tell a real one from a lucky one.`,
@@ -182,6 +183,7 @@ export const unfair = (missing, people = 'people', s = {}) => ({
     nobody: `There was nobody to compare the ${people} with. Anything else that happened in that time would look just the same.`,
     chose: 'Chance didn’t decide who got it, so the two groups may have been different in ways nobody measured.',
     one_class: 'Anything special about one class or team would look just like a result.',
+    few_classes: 'There are so few ways to share them out that luck alone could easily put the better ones on one side.',
     knew: 'That includes people rating themselves. In trials that tested this, knowing made the result look better than it was, sometimes by more than we simulate.',
     left: 'If the ones doing badly were more likely to go, the rest would look better whether it worked or not.',
     many: 'Check enough things and luck alone makes one of them look good.',
@@ -190,8 +192,9 @@ export const unfair = (missing, people = 'people', s = {}) => ({
 });
 // What the search for the smallest change asks for as well, when the study has one of these.
 const same = ', but the same weakness is still there';
-export const STILL = { knew: same, left: same, many: same, looks: same };
+export const STILL = { few_classes: same, knew: same, left: same, many: same, looks: same };
 export const ALSO = {
+  few_classes: `It also needs at least ${CUT.classes} classes or teams on each side. `,
   knew: 'It also needs the result judged by someone who doesn’t know who had it. ', left: `It also can’t lose more than ${CUT.left} in 100 before the end. `,
   many: `It also can’t check more than ${CUT.tries} results. `, looks: `It also can’t look at the results more than ${CUT.tries} times. `,
 };

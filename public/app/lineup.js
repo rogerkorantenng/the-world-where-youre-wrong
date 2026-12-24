@@ -57,6 +57,7 @@ export function missing(s) {
   if (s.groups === 'one') return 'nobody';
   if (!s.assignment.startsWith('random')) return 'chose';
   if (s.classes_per_group === 1) return 'one_class';                          // people chosen one by one, in no classes, need none
+  if (s.classes_per_group > 0 && s.classes_per_group < CUT.classes) return 'few_classes';
   if (s.marking === 'judged_not_blind') return 'knew';
   if (s.dropout_percent > CUT.left) return 'left';
   return s.outcomes_tested > CUT.tries ? 'many' : s.looks > CUT.tries ? 'looks' : null;
@@ -83,5 +84,5 @@ export async function allClear(study, opt, run = stand) {
   const works = await seeing(study, opt, run); if (works < CUT.sees) return null;
   const j = jobsFor(study, L.first, opt), luck = { ...study, rival: 'confounding' }, o = { min: opt.min, rel: opt.rel, seed: 1, strength: 0 }, [s, off, on] = j ? [j.study, j.mid, j.works] : [luck, o, { ...o, effect: opt.effect }];
   const [a, b, any] = await Promise.all([run(s, off), run(s, on), run(s, { ...on, min: undefined })]), row = j ? L.rows[0] : { lo: a.count, hi: a.count };
-  return verdict({ ...L, works }, { n: a.count, w: b.count, lo: row.lo, hi: row.hi, noTest: a.noTest }, any.count) === 'survives' ? { nothing: a.count, works: b.count, stands: [a, b] } : null;
+  return verdict({ ...L, works }, { n: a.count, w: b.count, lo: row.lo, hi: row.hi, noTest: a.noTest }, any.count) === 'survives' ? { nothing: a.count, works: b.count, sees: works, stands: [a, b] } : null;
 }

@@ -15,6 +15,7 @@ const WEAK = [
   ['people rated themselves and knew who had it', { marking: 'judged_not_blind' }, 'large', 'knew', ['blind'], /judged by someone who knew/],
   ['60 in 100 dropped out', { dropout_percent: 60 }, 'large', 'left', ['trace'], /60 in 100 gone/],
   ['20 different results checked', { n_per_group: 15, outcomes_tested: 20 }, 'large', 'many', ['one_outcome'], /20 results checked/],
+  ['two classes a side', { n_per_group: 28, assignment: 'random_classes', classes_per_group: 2 }, 'large', 'few_classes', ['by_class', 'classes5'], /only two classes/],
   ['the results were looked at ten times', { looks: 10 }, 'large', 'looks', ['fixed_end'], /10 looks/],
 ];
 for (const [name, change, size, lacks, next, title] of WEAK) test(`${name}: chance decided and nothing gets this far, but there is no all-clear`, async () => {
