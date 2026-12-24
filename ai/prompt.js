@@ -44,7 +44,7 @@ claims: every separate "we did this and that changed" claim in the text, one to 
 - words.thing: what was tried, with "the" or "a" if it needs one ("the new warm-up").
 - words.outcome: what was measured ("sprint times", "orders arriving on time").
 Each at most 40 characters.
-- retelling: the story told back to the visitor as "you", in one or two short sentences, at most 120 characters. Only what they said, in their spirit, with no judgement and no doubt added.
+- retelling: the story told back to the visitor as "you", in one or two short sentences of about fifteen words in all, never more than 120 characters. Leave details out to keep it short. Only what they said, in their spirit, with no judgement and no doubt added.
 - health: true if it concerns illness, injury, medicine, treatment, mental health or personal safety.
 
 When turning away, still fill in the words you can and use "" for the rest. The retelling says what they told you. The program ignores the study then: fill it with ordinary values and leave every quote empty.
@@ -64,7 +64,7 @@ Turn rough amounts into one sensible whole number and quote the rough words:
 - assignment: who decided who got it. Always "none" when groups is "one", even if someone picked who was in that group. With two groups: "chosen" if people chose, or someone picked, or it was simply whichever class or team was handy. "random_people" only if the text says chance decided person by person. "random_classes" only if chance decided whole classes, teams or sites.
 - entry: "extreme_scores" if people were picked because they were doing unusually badly or unusually well at the time (the weakest, the worst month, the most in pain). Otherwise "everyone". entry_percent: with extreme_scores, roughly what share of everyone would have been picked, 5 to 100. With everyone, 100.
 - baseline: true if the same people were also measured before. It must be true with one group. "They got better" or "scores rose" means there was a before.
-- outcome: "yes_no" if each person either did or did not (passed, turned up, stayed well, bought). "score" for anything measured on a scale. yes_percent: only for yes_no, 2 to 98.
+- outcome: "yes_no" if each person either did or did not (passed, turned up, stayed well, bought). "score" for anything that can be more or less (marks, pain, speed, weight). Use yes_no only when the text counts, or gives a share of, people who did or did not; "less back pain" is a score. yes_percent: only for yes_no, 2 to 98.
   For yes_no, "yes" is always the result they hoped for. If they hoped to prevent something, yes means it did not happen: with 30 in 100 falling ill, yes_percent is 70. yes_percent is how common yes is WITHOUT the treatment: the other group's share, or the share before. Word words.outcome to match yes. For score, write 50.
 - marking: "objective" if a clock, scale, count, machine, fixed-answer test or record gives the result. "judged_blind" if someone judged it without knowing who got the treatment. "judged_not_blind" if someone who knew judged it, and also if people rated themselves.
 - weeks: from start to last measurement, 0 to 260. A school term is about 12, a school year about 38. Same day is 0.
