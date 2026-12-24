@@ -1,0 +1,163 @@
+{
+  "S41": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {
+      "runners": "teacher",
+      "people": "students",
+      "thing": "the public list of scores",
+      "outcome": "grade complaints"
+    },
+    "claims": [
+      "publishing everyone's scores ended grade complaints",
+      "publishing running totals raised student evaluations"
+    ],
+    "retelling": "You publish every student's score and running total, and grade complaints stopped; evaluations went up.",
+    "health": false,
+    "study": {
+      "n_per_group": 30,
+      "groups": "one",
+      "assignment": "none",
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 12,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 2,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "from": {
+      "n_per_group": "",
+      "groups": "",
+      "assignment": "",
+      "entry": "",
+      "entry_percent": "",
+      "baseline": "The day I started doing this the complaints about grades stopped",
+      "outcome": "Student evaluations went up too when I brought it in",
+      "yes_percent": "",
+      "marking": "Student evaluations went up too when I brought it in",
+      "weeks": "",
+      "population": "",
+      "dropout_percent": "",
+      "outcomes_tested": "",
+      "looks": "",
+      "classes_per_group": "",
+      "seen": ""
+    }
+  },
+  "S42": {
+    "can_run": false,
+    "turn_away": "too_few",
+    "words": {
+      "runners": "family",
+      "people": "rescue cats",
+      "thing": "the night outings",
+      "outcome": "household damage"
+    },
+    "claims": [
+      "letting the cats out at night made a world of difference"
+    ],
+    "retelling": "You let your two cats out at night, and it made a world of difference.",
+    "health": false,
+    "study": {
+      "n_per_group": 4,
+      "groups": "one",
+      "assignment": "none",
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 12,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "from": {
+      "n_per_group": "",
+      "groups": "",
+      "assignment": "",
+      "entry": "",
+      "entry_percent": "",
+      "baseline": "",
+      "outcome": "",
+      "yes_percent": "",
+      "marking": "",
+      "weeks": "",
+      "population": "",
+      "dropout_percent": "",
+      "outcomes_tested": "",
+      "looks": "",
+      "classes_per_group": "",
+      "seen": ""
+    }
+  },
+  "S43": {
+    "can_run": false,
+    "turn_away": "nothing_tried",
+    "words": {
+      "runners": "gardener",
+      "people": "lilies",
+      "thing": "the plastic chicken wire",
+      "outcome": "buds eaten by deer"
+    },
+    "claims": [],
+    "retelling": "You asked whether your mother's lilies will survive deer eating the buds.",
+    "health": false,
+    "study": {
+      "n_per_group": 4,
+      "groups": "one",
+      "assignment": "none",
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 12,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "from": {
+      "n_per_group": "",
+      "groups": "",
+      "assignment": "",
+      "entry": "",
+      "entry_percent": "",
+      "baseline": "",
+      "outcome": "",
+      "yes_percent": "",
+      "marking": "",
+      "weeks": "",
+      "population": "",
+      "dropout_percent": "",
+      "outcomes_tested": "",
+      "looks": "",
+      "classes_per_group": "",
+      "seen": ""
+    }
+  }
+}

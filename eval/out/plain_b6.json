@@ -1,0 +1,98 @@
+{
+  "S41": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Publishing the full score list, highest to lowest with names removed, and the running grade totals made the complaints about grades stop the day they started.",
+      "Students no longer say the test was too hard, because they can see plenty of people did well.",
+      "Student evaluations went up after they brought the practice in.",
+      "Top students push to stay at the top, struggling students know where they stand, and a few decide to drop the course."
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 30,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 12,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 2,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["n_per_group", "baseline", "marking", "weeks", "population", "dropout_percent", "outcomes_tested", "looks", "seen"],
+    "question": "How far did the student evaluation scores actually move, and how many students filled them in before and after the change?",
+    "question_field": "seen"
+  },
+  "S42": {
+    "can_run": false,
+    "turn_away": "too_few",
+    "claims": [
+      "Letting the two cats out at night made a world of difference."
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 2,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 0,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["assignment", "entry", "marking", "weeks", "population", "dropout_percent", "outcomes_tested", "looks", "seen"],
+    "question": "Have you tried letting out more cats, or is this only these two, and how long after starting did the change show?",
+    "question_field": "n_per_group"
+  },
+  "S43": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [
+      "Wrapping the garden in plastic chicken wire did not stop the deer from eating the lily buds."
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 0,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 0,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["groups", "assignment", "n_per_group", "entry", "baseline", "outcome", "marking", "weeks", "population", "dropout_percent", "outcomes_tested", "looks", "seen"],
+    "question": "Did the wrapped lilies lose fewer buds than the lilies left unwrapped, and by how much?",
+    "question_field": "groups"
+  }
+}
