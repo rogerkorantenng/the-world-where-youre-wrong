@@ -1,0 +1,53 @@
+[
+  {
+    "id": "florida",
+    "tag": "Florida",
+    "title": "An extra hour of reading in Florida",
+    "text": "Florida told its 100 lowest-scoring elementary schools, out of about 1,700, to add an extra hour of reading every day. A year later their reading scores were up by 7.7 points. For scale, school scores usually spread about 22 points either side of the average. We are looking at those schools only, before and after, on the state reading test.",
+    "reading": null,
+    "study_by_hand": {
+      "n_per_group": 100, "groups": "one", "assignment": "none",
+      "entry": "extreme_scores", "entry_percent": 6, "baseline": true,
+      "outcome": "score", "yes_percent": 50, "marking": "objective",
+      "weeks": 52, "population": "age8_11", "dropout_percent": 0,
+      "outcomes_tested": 1, "looks": 1, "classes_per_group": 0,
+      "rival": "regression_to_mean"
+    },
+    "study_notes": {
+      "n_per_group": "The units are schools, not pupils. The law named 100 schools a year. After closures, 93 ran the extra hour in 2012/13 and 91 in 2013/14.",
+      "entry_percent": "100 of the 1,737 schools studied is 5.8%, rounded to 6. The report says '5th percentile or below'.",
+      "yes_percent": "Not used, because the outcome is a score.",
+      "weeks": "One school year to the next.",
+      "population": "The test covers grades 3 to 5. Each year's score comes from that year's pupils, so children growing older is not a rival here.",
+      "dropout_percent": "Schools that closed are left out of the report. We set this to 0 because closing is not modelled in this story."
+    },
+    "strength": {
+      "low": 0.9, "mid": 0.84, "high": 0.77,
+      "why": "This is how closely a school's score one year matches its score the next. The report measured 0.84 across Florida's schools. The two ends are our own allowance: 0.90 if schools are steadier than that, and 0.77 if the lowest-scoring schools wobble more because they are smaller.",
+      "source": "Folsom and others 2016, tables A1 and A2 and page C-7. https://files.eric.ed.gov/fulltext/ED566657.pdf"
+    },
+    "seen": {
+      "sd": 0.345,
+      "why": "The rise was 7.7 points. The spread of school scores (one standard deviation) was 22.31 points. 7.7 / 22.31 = 0.345."
+    },
+    "happened": [
+      "The people who studied it worked out that schools picked for very low scores would be expected to rise by about 7.1 points anyway. The rise was 7.7, so they said it was no more than you would expect without the extra hour.",
+      "Two years later, other researchers compared schools that had just missed the list with schools that had just made it. This time the extra hour did seem to help a little in its first year. How long that lasted was hard to say."
+    ],
+    "fairness": "The rise on its own could not tell you whether the extra hour helped, and better evidence later suggested that it did, by a small amount.",
+    "sources": [
+      {
+        "label": "Folsom and others 2016, School reading performance and the extended school day policy in Florida (REL 2016-141)",
+        "url": "https://files.eric.ed.gov/fulltext/ED566657.pdf",
+        "quote": "The expected change in school reading performance among the lowest performing schools was 7.1 points, with a plausible range of 6.4–7.7 points",
+        "read": "full"
+      },
+      {
+        "label": "Figlio, Holden and Ozek 2018, Do students benefit from longer school days? (CALDER Working Paper 201-0818-1)",
+        "url": "https://files.eric.ed.gov/fulltext/ED591819.pdf",
+        "quote": "we find effects of 0.05 standard deviations of improvement in reading test scores for program assignment in the first year, though long-run effects are difficult to assess.",
+        "read": "full"
+      }
+    ]
+  }
+]
