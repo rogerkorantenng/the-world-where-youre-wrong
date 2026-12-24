@@ -1,0 +1,10 @@
+# Credits
+
+| What | Author | Licence | Source |
+|---|---|---|---|
+| Big Shoulders Display (font) | The Big Shoulders Project Authors | SIL Open Font Licence 1.1 (`public/fonts/OFL-BigShoulders.txt`) | https://fonts.google.com/specimen/Big+Shoulders+Display |
+| Archivo (font) | The Archivo Project Authors | SIL Open Font Licence 1.1 (`public/fonts/OFL-Archivo.txt`) | https://fonts.google.com/specimen/Archivo |
+| Anybody (font) | The Anybody Project Authors | SIL Open Font Licence 1.1 (`public/fonts/OFL-Anybody.txt`) | https://fonts.google.com/specimen/Anybody |
+| Schibsted Grotesk (font) | The Schibsted Grotesk Project Authors | SIL Open Font Licence 1.1 (`public/fonts/OFL-Schibsted.txt`) | https://fonts.google.com/specimen/Schibsted+Grotesk |
+
+The stadium, the crowd, the scoreboards and the coin are drawn by our own code. No photographs or bought textures are used.
