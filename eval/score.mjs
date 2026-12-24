@@ -67,13 +67,13 @@ for (const { id, text } of only) {
   row.best = ranks[0][0]; row.ranks = ranks.map(r => r.map(q => [q.id, q.cards]));
   const share = id => ranks.map(r => r[0]?.cards > 0 ? (r.find(q => q.id === id)?.cards ?? 0) / r[0].cards : null);
   for (const [k, a] of Object.entries(arms)) {
-    const o = row.arms[k] = { away: a.can_run === false, why: a.why, failed: a.failed, a: [0, 0], value: [0, 0], b: [0, 0], wrong: [], invented: [] };
+    const o = row.arms[k] = { away: a.can_run === false, why: a.why, failed: a.failed, a: [0, 0], value: [0, 0], said: [0, 0], b: [0, 0], wrong: [], invented: [] };
     for (const f of FIELDS) {
       const v = g.fields[f]; if (v === 'skip') continue;
       const said = a.can_run && !a.unsaid.includes(f);
       if (v === 'unstated') { o.b[1]++; if (a.can_run && !said) o.b[0]++; else if (a.can_run) o.invented.push(f); continue; }
       const got = !a.can_run ? undefined : f === 'seen' ? (typeof v[0] === 'number' ? a.seen?.yes_percent : a.seen?.size) : a.study?.[f], ok = a.can_run && accepts(f, v, got);
-      o.a[1]++; o.value[1]++; if (ok) o.value[0]++; if (ok && said) o.a[0]++; else if (a.can_run) o.wrong.push(`${f}=${got}${said ? '' : ' (marked unstated)'}`);
+      o.a[1]++; o.value[1]++; o.said[1]++; if (said) o.said[0]++; if (ok) o.value[0]++; if (ok && said) o.a[0]++; else if (a.can_run) o.wrong.push(`${f}=${got}${said ? '' : ' (marked unstated)'}`);
     }
     if (a.can_run) {
       o.claims = a.claims.length;
@@ -107,7 +107,7 @@ function diff(f, g) { // paired bootstrap over stories
   d.sort((a, b) => a - b); return { diff: f(run) - g(run), low: d[249], high: d[9749] };
 }
 const pts = x => (100 * x).toFixed(1), show = d => `${pts(d.diff)} (${pts(d.low)} to ${pts(d.high)})`, out = {}, table = [];
-for (const [m, name] of [['a', '(a) stated fields read correctly'], ['value', '    value alone, mark ignored'], ['b', '(b) unstated fields left unstated']]) {
+for (const [m, name] of [['a', '(a) stated fields read correctly'], ['value', '    value right, mark ignored'], ['said', '    marked as said (added later)'], ['b', '(b) unstated fields left unstated']]) {
   const d = diff(pooled('OURS', m), pooled('PLAIN', m)); out[m] = { ours: pooled('OURS', m)(run), plain: pooled('PLAIN', m)(run), ...d };
   table.push([name, pts(out[m].ours), pts(out[m].plain), show(d)]);
 }
