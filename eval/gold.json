@@ -1,0 +1,1183 @@
+[
+ {
+  "id": "S01",
+  "can_run": true,
+  "claims": [
+   "review|feedback|code|improv"
+  ],
+  "fields": {
+   "groups": "skip",
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": [
+    34,
+    44
+   ],
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S02",
+  "can_run": true,
+  "claims": [
+   "group|example",
+   "sheet|print|start"
+  ],
+  "fields": {
+   "groups": "skip",
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "skip",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    "large",
+    "huge"
+   ]
+  }
+ },
+ {
+  "id": "S03",
+  "can_run": true,
+  "claims": [
+   "detail|thorough|software",
+   "estimat"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": [
+    2,
+    3
+   ],
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    "large",
+    "huge",
+    "medium"
+   ]
+  }
+ },
+ {
+  "id": "S04",
+  "can_run": true,
+  "claims": [
+   "homework|check|quiz|serious|work"
+  ],
+  "fields": {
+   "groups": "unstated",
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "skip",
+   "population": "skip",
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S05",
+  "can_run": false,
+  "turn_away": "no_result"
+ },
+ {
+  "id": "S06",
+  "can_run": true,
+  "claims": [
+   "celebrit|role|billionaire|success",
+   "local"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "skip",
+   "population": [
+    "age12_17",
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S07",
+  "can_run": true,
+  "claims": [
+   "scratch|coding|play|focus|better|first day|distract"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "unstated",
+   "population": "skip",
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    "small",
+    "medium"
+   ]
+  }
+ },
+ {
+  "id": "S08",
+  "can_run": true,
+  "claims": [
+   "turn|perform|motivat|half|meeting"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "extreme_scores"
+   ],
+   "entry_percent": "unstated",
+   "baseline": "skip",
+   "outcome": [
+    "yes_no"
+   ],
+   "yes_percent": [
+    0,
+    10
+   ],
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": [
+    45,
+    55
+   ],
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    45,
+    55
+   ]
+  }
+ },
+ {
+  "id": "S09",
+  "can_run": true,
+  "claims": [
+   "action|complet|done|progress"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": "skip",
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S10",
+  "can_run": true,
+  "claims": [
+   "structur|code|method"
+  ],
+  "fields": {
+   "groups": [
+    "everyone_else"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "unstated",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "skip",
+   "population": "skip",
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    "large",
+    "huge"
+   ]
+  }
+ },
+ {
+  "id": "S11",
+  "can_run": true,
+  "claims": [
+   "easier|build|implement",
+   "deep|understand|insight"
+  ],
+  "fields": {
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "skip",
+   "population": "skip",
+   "dropout_percent": "unstated",
+   "outcomes_tested": [
+    2,
+    3
+   ],
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    "large",
+    "huge",
+    "medium"
+   ]
+  }
+ },
+ {
+  "id": "S12",
+  "can_run": true,
+  "claims": [
+   "grade|work|master"
+  ],
+  "fields": {
+   "groups": "unstated",
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": "unstated",
+   "weeks": "unstated",
+   "population": "skip",
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "skip",
+   "classes_per_group": "skip",
+   "seen": "unstated"
+  }
+ },
+ {
+  "id": "S13",
+  "can_run": false,
+  "turn_away": "too_many_groups"
+ },
+ {
+  "id": "S14",
+  "can_run": true,
+  "claims": [
+   "program|miner|abilit|person|learn|cod"
+  ],
+  "fields": {
+   "groups": "skip",
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": "skip",
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S15",
+  "can_run": true,
+  "claims": [
+   "notebook|particip|work|shared|remote"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S16",
+  "can_run": true,
+  "claims": [
+   "plan|sprint|kanban"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "skip",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "skip",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "skip",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S17",
+  "can_run": true,
+  "claims": [
+   "mak|pay|money|earn|salar",
+   "closer|boss|pleased"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": "skip",
+   "weeks": [
+    30,
+    39
+   ],
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    "large",
+    "huge"
+   ]
+  }
+ },
+ {
+  "id": "S18",
+  "can_run": true,
+  "claims": [
+   "note|like|help|concentrat"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "skip",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S19",
+  "can_run": true,
+  "claims": [
+   "attenuat",
+   "fast|quick",
+   "bad|spoil"
+  ],
+  "fields": {
+   "groups": "skip",
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": "skip",
+   "weeks": [
+    90,
+    115
+   ],
+   "population": "skip",
+   "dropout_percent": "unstated",
+   "outcomes_tested": [
+    2,
+    3
+   ],
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    "large",
+    "huge"
+   ]
+  }
+ },
+ {
+  "id": "S20",
+  "can_run": false,
+  "turn_away": "too_many_groups"
+ },
+ {
+  "id": "S21",
+  "can_run": false,
+  "turn_away": "nothing_tried"
+ },
+ {
+  "id": "S22",
+  "can_run": true,
+  "claims": [
+   "estimat|better|work"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    "large",
+    "huge",
+    "medium"
+   ]
+  }
+ },
+ {
+  "id": "S23",
+  "can_run": true,
+  "claims": [
+   "conver|lead|60|second"
+  ],
+  "fields": {
+   "groups": "skip",
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": [
+    "yes_no"
+   ],
+   "yes_percent": "unstated",
+   "marking": [
+    "objective"
+   ],
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S24",
+  "can_run": false,
+  "turn_away": "too_few"
+ },
+ {
+  "id": "S25",
+  "can_run": false,
+  "turn_away": "one_person"
+ },
+ {
+  "id": "S26",
+  "can_run": true,
+  "claims": [
+   "learn|same",
+   "part|engag"
+  ],
+  "fields": {
+   "groups": [
+    "similar_people",
+    "everyone_else"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "unstated",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": "skip",
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S27",
+  "can_run": false,
+  "turn_away": "one_person"
+ },
+ {
+  "id": "S28",
+  "can_run": true,
+  "claims": [
+   "board|value|visual|work"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": [
+    4,
+    4
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": [
+    5,
+    8
+   ],
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S29",
+  "can_run": true,
+  "claims": [
+   "productiv"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "unstated"
+  }
+ },
+ {
+  "id": "S30",
+  "can_run": false,
+  "turn_away": "no_result"
+ },
+ {
+  "id": "S31",
+  "can_run": true,
+  "claims": [
+   "critiqu|scept|skept|proof|spot",
+   "own work|better work|submit|writ"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": [
+    6,
+    15
+   ],
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "skip",
+   "classes_per_group": "skip",
+   "seen": [
+    "large",
+    "huge",
+    "medium"
+   ]
+  }
+ },
+ {
+  "id": "S32",
+  "can_run": false,
+  "turn_away": "one_person"
+ },
+ {
+  "id": "S33",
+  "can_run": true,
+  "claims": [
+   "writ|paper",
+   "present|talk"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": [
+    2,
+    2
+   ],
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "unstated"
+  }
+ },
+ {
+  "id": "S34",
+  "can_run": true,
+  "claims": [
+   "meeting|stand|online|work"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "skip",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S35",
+  "can_run": true,
+  "claims": [
+   "quiz|attend",
+   "stand|theme|cheer"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": [
+    40,
+    60
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": "skip",
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "skip",
+   "outcomes_tested": "skip",
+   "looks": "skip",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S36",
+  "can_run": true,
+  "claims": [
+   "95|learn|result|language|fast|comprehen"
+  ],
+  "fields": {
+   "groups": "unstated",
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": "skip",
+   "weeks": "unstated",
+   "population": "skip",
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    "large",
+    "huge"
+   ]
+  }
+ },
+ {
+  "id": "S37",
+  "can_run": true,
+  "claims": [
+   "sigma|notation|sum|loop"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "unstated",
+   "population": "skip",
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S38",
+  "can_run": true,
+  "claims": [
+   "confiden",
+   "fight|popular|want|demand|get into"
+  ],
+  "fields": {
+   "groups": "skip",
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": [
+    36,
+    104
+   ],
+   "population": [
+    "age12_17"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S39",
+  "can_run": true,
+  "claims": [
+   "paper|online|match|same"
+  ],
+  "fields": {
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "unstated",
+   "outcome": [
+    "score"
+   ],
+   "yes_percent": "skip",
+   "marking": "skip",
+   "weeks": "skip",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": [
+    1,
+    3
+   ],
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S40",
+  "can_run": true,
+  "claims": [
+   "able|more|do",
+   "enjoy"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": "unstated",
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": "unstated",
+   "outcomes_tested": "skip",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ },
+ {
+  "id": "S41",
+  "can_run": true,
+  "claims": [
+   "complain|grub",
+   "evaluation|rating"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": "skip",
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": "skip",
+   "weeks": "unstated",
+   "population": "skip",
+   "dropout_percent": "unstated",
+   "outcomes_tested": [
+    2,
+    3
+   ],
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": [
+    "large",
+    "huge"
+   ]
+  }
+ },
+ {
+  "id": "S42",
+  "can_run": false,
+  "turn_away": "too_few"
+ },
+ {
+  "id": "S43",
+  "can_run": true,
+  "claims": [
+   "wire|deer|bud|work|wrap"
+  ],
+  "fields": {
+   "groups": [
+    "one"
+   ],
+   "assignment": "skip",
+   "n_per_group": "unstated",
+   "entry": [
+    "everyone"
+   ],
+   "entry_percent": "skip",
+   "baseline": "skip",
+   "outcome": "skip",
+   "yes_percent": "skip",
+   "marking": "skip",
+   "weeks": "unstated",
+   "population": "skip",
+   "dropout_percent": "unstated",
+   "outcomes_tested": "unstated",
+   "looks": "unstated",
+   "classes_per_group": "skip",
+   "seen": "skip"
+  }
+ }
+]

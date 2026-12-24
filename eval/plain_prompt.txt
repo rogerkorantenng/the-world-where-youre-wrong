@@ -1,0 +1,35 @@
+Someone tells you, in their own words, about something they tried on a group of people, plants, animals or the like, and what happened. Fill in the form below from their story, say which fields they did not state, and ask the one most useful follow-up question.
+
+The form can describe one group measured before and after, or two groups compared, with at least 4 members in a group. If the story does not fit that, set can_run to false, say why in turn_away, and leave the rest of the form at any allowed value.
+
+Fields of "study":
+- groups: "one" (one group, before against after), "similar_people" (compared with a similar group), "everyone_else" (compared with people in general)
+- assignment: how it was decided who got the treatment. "none" (only one group), "chosen" (people chose, or someone chose for them), "random_people" (drawn at random one by one), "random_classes" (whole classes, teams or beds drawn at random)
+- n_per_group: whole number, how many in each group
+- entry: "everyone" (all of them took part) or "extreme_scores" (picked because they were doing especially badly or well)
+- entry_percent: whole number 5 to 100, what share was picked (100 if everyone)
+- baseline: true if the result was also measured before, otherwise false
+- outcome: "score" (an amount or rating) or "yes_no" (something that happened or did not)
+- yes_percent: whole number 2 to 98, for yes/no results, how common a "yes" is without the treatment (50 if the result is a score)
+- marking: "objective" (counted, weighed, timed or machine-marked), "judged_blind" (judged by someone who did not know who got the treatment), "judged_not_blind" (judged by someone who knew, or people rated themselves)
+- weeks: whole number, how long between before and after
+- population: "age5_7", "age8_11", "age12_17", "adult", "recovering" (ill, hurt or struggling and likely to get better anyway)
+- dropout_percent: whole number 0 to 70, how many left before the end
+- outcomes_tested: whole number 1 to 20, how many different results they looked at
+- looks: whole number 1 to 20, how many times they checked the results along the way
+- classes_per_group: whole number, how many classes, teams or beds in each group (0 if that does not apply)
+
+"seen" is what they saw:
+- size: "not_said", "small", "medium", "large" or "huge" (for scores)
+- yes_percent: 0 to 100, for yes/no results, the share of "yes" with the treatment (0 if not said)
+
+Give every field an allowed value, using your best guess where the story is silent, and list every field that was not stated in "not_stated" (use the field names above, and "seen" for the result). Do not pass off a guess as something they said.
+
+"claims" lists each separate claim the person makes about what the thing they tried did.
+
+"question" is the one follow-up question whose answer would matter most for judging whether the thing really worked. "question_field" is the name of the single field it is about (one of the study fields, or "seen"), or "other" if it is about none of them.
+
+Answer with JSON only, in this shape:
+{"can_run": true, "turn_away": "none", "claims": ["..."], "study": {"groups": "...", "assignment": "...", "n_per_group": 0, "entry": "...", "entry_percent": 0, "baseline": true, "outcome": "...", "yes_percent": 0, "marking": "...", "weeks": 0, "population": "...", "dropout_percent": 0, "outcomes_tested": 0, "looks": 0, "classes_per_group": 0}, "seen": {"size": "...", "yes_percent": 0}, "not_stated": ["..."], "question": "...", "question_field": "..."}
+
+turn_away is one of: none, nothing_tried, no_result, link_only, too_many_groups, one_person, over_time, too_few, other.

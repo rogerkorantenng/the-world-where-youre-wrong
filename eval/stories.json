@@ -1,0 +1,260 @@
+[
+ {
+  "id": "S01",
+  "site": "Hacker News",
+  "date": "2018-01",
+  "text": "One thing he doesn't mention, that we started doing about 9 months ago where I work, is reviewing code live, the one who wrote it on the phone or in the room with the reviewer. It's great. Not for every change, but anything medium sized or up, or small ones if it's critical. The writer walks through it and often spots their own improvements on the way, and the reviewer gives better feedback because they know the background. Half the team is remote so it didn't just happen by itself, we make it happen, but I think it's worth it."
+ },
+ {
+  "id": "S02",
+  "site": "matheducators.stackexchange",
+  "date": "2026-10",
+  "text": "Because I can't trust that they do the work honestly outside class any more, with AI around, I cut right back on my own examples and have the students do them, in groups, nearly every class this semester. It's been successful, they find out where they're weak and I can clear things up. One thing to watch: if the problem is on your slides they may just sit and wait for you to do it. That's what happened to me last fall. So I went over to printed sheets and that has been wildly successful, they start straight away because they know the answer isn't coming from me. A few years ago I also began doing little lead-in exercises, and students have picked those out in the end of course evaluations as something they enjoyed."
+ },
+ {
+  "id": "S03",
+  "site": "workplace.stackexchange",
+  "date": "2020-04",
+  "text": "Curiosity I think you're born with, but being thorough can be learned, to a degree. As a manager I make my people do it: I want a \"plan of attack\" with the steps and how we'll know it's finished, and often the test cases written before they start the code. I go through it with them and send it back if there are holes. I've definitely noticed that after a few projects of this my developers do a much better job of catching the details at the start, and the software is better and their time estimates are a lot more accurate."
+ },
+ {
+  "id": "S04",
+  "site": "matheducators.stackexchange",
+  "date": "2014-05",
+  "text": "Something we tried that worked nicely, though not for every student. At the start of the course we told them there'd be a quiz at some point in the semester and that its questions would come out of their homework. So they had to go and check their homework answers. Downside, which we noticed marking the quizzes, is that some of them had just learned the answers by heart and didn't get even the basic ideas."
+ },
+ {
+  "id": "S05",
+  "site": "pm.stackexchange",
+  "date": "2021-05",
+  "text": "I'm running an experiment with my team to see whether we're more efficient with Kanban or with Scrum. No special reason, we just want to do better, and if there's no benefit from Kanban we'll go back to Scrum. So far I'm planning to look at the team health survey I do every 10 weeks, average lead time and average cycle time, and to interview the product people. Is there anything else I should be measuring?"
+ },
+ {
+  "id": "S06",
+  "site": "Hacker News",
+  "date": "2023-10",
+  "text": "I worked with high school and college kids for a while and saw this far too often. They loved picking success stories apart, it was always the loan from the parents or the family mine. We tried to steer them away from using celebrity billionaires as role models, but they kept being drawn back because they enjoyed taking them to pieces. It's a comforting way to think. Getting them to drop the celebrities was half the battle, and they couldn't have cared less when we brought in local people who ran successful businesses they'd never heard of. Social media makes it all harder."
+ },
+ {
+  "id": "S07",
+  "site": "cseducators.stackexchange",
+  "date": "2017-07",
+  "text": "I wish I had a proper answer but I know the problem with Scratch. What I started doing was simply giving up on the first day. I'd show the drawing tools before any coding, five minutes or so on making sprites and backgrounds, and then they had the rest of the period to mess about, on the understanding that it was the only day for that. Day two we start coding. Worked fairly well. At any rate it was better after I started doing it than before, I think the novelty had worn off. I haven't taught Scratch for a few years, but the same thing happens with another program where the kids love painting an island with flowers."
+ },
+ {
+  "id": "S08",
+  "site": "workplace.stackexchange",
+  "date": "2020-07",
+  "text": "More pressure isn't the answer. I've been on both ends of this, I've had jobs where my motivation was on the floor and the boss told me to my face he didn't know how to fix it. I've also taken over people who did basically nothing under the manager before me. I had a whole bunch of one-on-one meetings with them, and what came of it was that half of them turned around and performed, some really well, and the other half left. It isn't about money at that point, he's well paid already. Find out where he lost it."
+ },
+ {
+  "id": "S09",
+  "site": "pm.stackexchange",
+  "date": "2014-03",
+  "text": "We've run retrospectives for ages and had the same question. For many sprints we checked at each one how the action points from last time were going. Most of them took far too long or never got done, and checking on them added very little. So what we did was put the action points into the sprint backlog as tasks of their own, under one story, so that the team sees them every day. If it's a job for the scrum master give it zero points or leave it off. We had good progress like that. The teams started writing more concrete ones and getting them done one after another."
+ },
+ {
+  "id": "S10",
+  "site": "Hacker News",
+  "date": "2015-03",
+  "text": "I've just finished teaching an intro to programming course. I tried getting my students to write structured code from the start, splitting things into small methods as far as was sensible, so they never have to hold too much in their heads. First day they only called built-in ones, then variables and types, then writing their own methods, and only after that ifs and loops and arrays. It seems to have worked well for getting them to structure their code from the beginning, a bit like chapters and headings in an essay. I know it isn't the best way to program, but it's loads better than the ball of spaghetti you usually see from people starting out."
+ },
+ {
+  "id": "S11",
+  "site": "Hacker News",
+  "date": "2024-09",
+  "text": "I'm probably in the minority but I think that newer algorithm is overrated. I taught it one year in place of the old one and ended up going back. It was much easier for them to see how to build it, yes. But I think my students got a deeper understanding with the old one, there's a moment when the light goes on and they see that agreement happens first and the machines only find out later. Going through all the ways it can fail works better with it as well. It was a great thing for engineers, I just don't think it's really easier to understand."
+ },
+ {
+  "id": "S12",
+  "site": "Hacker News",
+  "date": "2024-04",
+  "text": "We tried a lot of things. What worked in the end was doing away with grades. Either you'd mastered the material or you hadn't, and maybe a couple of students got it with high marks. Obviously you need an administration that'll put up with it and most won't."
+ },
+ {
+  "id": "S13",
+  "site": "pm.stackexchange",
+  "date": "2011-08",
+  "text": "We've struggled with where design goes as well. To begin with it was done inside the sprint, fine when sprints were 4 weeks, less so when the look was really new and people wanted time to think. As the sprints got shorter and more stories got stuck waiting for sign-off, we made design separate stories. That was OK but it messed with our velocity and I never liked having stories that depend on each other. Now it's part of what makes a story ready, it can't move over until the designs are signed off, and we can still see what's coming."
+ },
+ {
+  "id": "S14",
+  "site": "Hacker News",
+  "date": "2024-03",
+  "text": "People say if you don't know what to get good at, get good at programming. We tried that with out of work coal miners in Appalachia. Turns out the real trick is to be the kind of person who can get good at programming. I agree with that writer who says we have to accept not everybody has the same abilities, and then think about a world that works for the lower half too. The other thing I'd say about that essay is that it leaves out half the story of how a certain social network got its first users."
+ },
+ {
+  "id": "S15",
+  "site": "pm.stackexchange",
+  "date": "2016-02",
+  "text": "Most of us are in one state and a few are in another, and we lose people in sprint planning because it's all on somebody's shared screen. Best I ever saw was at older jobs, printed stories taped along the wall and people pulling them down, everyone could see it and take their time. We tried a shared notebook file, each story its own page you could drag between two marker pages, and that actually worked pretty well for a spread out group. But getting stories out to it was slow and laborious, and getting them back into the company system was a pain. I'm after something that sits on top of the system we have to use."
+ },
+ {
+  "id": "S16",
+  "site": "Hacker News",
+  "date": "2022-10",
+  "text": "We have loads of separate projects, more than one each, so mostly it's one person to a project. What we found with sprints was that we couldn't plan a thing with them. You might get your full two weeks or a fire somewhere else would eat three quarters of it, and sprint planning turned into a bad joke. So we've gone over to a much more Kanban sort of planning and can deal with things without wrecking the plan. We've tried at least twice to go back to something more like sprints, to fit in with the rest of the organisation, and it failed both times. For the other teams, 3 to 7 people on one system, sprints seem to work much better. I've been working like this most of the last 10 years."
+ },
+ {
+  "id": "S17",
+  "site": "workplace.stackexchange",
+  "date": "2019-11",
+  "text": "There's another way round this. You and the others get together, everybody uses what they know about everyone's pay to negotiate, and then behind the boss's back you add it all up and split it evenly. He can't know, he just thinks it's healthy competition. My coworkers and I started this about 8 months ago and honestly it's the best of all worlds. I haven't had to work any harder and I'm making a great deal more than before. The boss seems pleased with how \"hard\" we all work and it's brought me closer to the others."
+ },
+ {
+  "id": "S18",
+  "site": "matheducators.stackexchange",
+  "date": "2016-05",
+  "text": "When I taught calculus I used to post my notes after the lecture. Mid-quarter I had them fill in an evaluation and a lot of them wanted the notes before class. So what I started doing was printing them and handing them out with the examples left blank for them to fill in. Many told me they liked it, they could concentrate on the problem and not on writing it all down. But I've just read my course evaluations and it's mixed: some said the notes helped, about as many said they didn't like it and learned better taking their own. I did say they needn't use them. Should I change this?"
+ },
+ {
+  "id": "S19",
+  "site": "homebrew.stackexchange",
+  "date": "2016-04",
+  "text": "I leave the fermenter lid on loose for the first 24 hours, enough that nothing falls in but the air can move, and once there's a good foamy head I seal it. Used to shut it tight from day 0 because I was scared of the air, then I read a book on yeast and changed my mind completely. I get far better attenuation now, much faster brews, and I haven't had a single one go bad since I started, about 2 years back... famous last words. With a stronger wort the extra oxygen matters more I believe."
+ },
+ {
+  "id": "S20",
+  "site": "pm.stackexchange",
+  "date": "2018-06",
+  "text": "Don't have one team on two projects. We tried it every way. First everyone worked from both lists, constant switching and fights with the product owner over what to drop. Then we put some people mostly on one project, some mostly on the other and a few shared, and within weeks that had split the team in two. Then one sprint for one project and the next for the other, and that worked somewhat, fewer of the problems, but you can't move when something urgent comes in. Do one and then the other."
+ },
+ {
+  "id": "S21",
+  "site": "Hacker News",
+  "date": "2024-08",
+  "text": "I did something like this with my sister a few years ago. Neither of us believes in astrology, but she thought star signs might stand for the season you were born in, and that could affect what you're like. And she reckoned she could match people to their signs better than chance. We listed about 10 people she knew well, I looked up their signs and gave her three descriptions for each, the real one and two picked at random. She thought she'd get around 7 of 10. She got exactly 3."
+ },
+ {
+  "id": "S22",
+  "site": "pm.stackexchange",
+  "date": "2017-02",
+  "text": "On our team tasks sit under stories, and estimates belong to the whole team, not to one person. What to do with a story that's 90% finished when the sprint ends? We've tried it both ways. First we kept the old estimate, so that \"what we know about the effort\" wasn't lost. Turned out over time that nobody cared about that, and having 10 point stories lying around with half an hour of work left was confusing. So in the end we changed over to re-estimating and it worked much better."
+ },
+ {
+  "id": "S23",
+  "site": "Hacker News",
+  "date": "2025-04",
+  "text": "Companies spend a fortune on getting leads and then take days to ring them back. Somebody fills in the form and gets \"our team will reach out soon\", and by then they've gone cold. We ran an experiment recently where we tried talking to leads within 60 seconds of the form going in, and conversions improved radically. No automatic emails, no booking links, just a person talking to them there and then. Anyone else trying this? I'd love some benchmarks for right away against later."
+ },
+ {
+  "id": "S24",
+  "site": "gardening.stackexchange",
+  "date": "2014-08",
+  "text": "We planted blueberries last year and went 0 for 3. Three bushes, three varieties, about ten feet apart, half mulch and half organic soil, one heavy watering a week unless it rained. Two were small, a foot or so, never did anything, and no leaves this year so I suppose they're dead. The third was older and did make a few baby berries, but came back so weak that a relative pulled it up by accident weeding. We've bought two more. What should we do differently? Our soil is dense and it's been lawn for years."
+ },
+ {
+  "id": "S25",
+  "site": "parenting.stackexchange",
+  "date": "2020-10",
+  "text": "Our 14 month old sleeps 11 to 13 hours but lately she's been waking earlier and earlier, 5.45 now, it was 7. We tried moving bedtime later, five minutes a day until 7pm, no effect, she just slept less. Cutting snacks after 4 and having dinner nearer bedtime seemed to help, a few days of 6.30 or 6.50, and then she was up before 6 again. We also tried putting her back down and cuddling her, that works less and less. The clocks change in a few weeks. Any ideas?"
+ },
+ {
+  "id": "S26",
+  "site": "Hacker News",
+  "date": "2025-04",
+  "text": "I went to community college at night with a job, before you could do it online, so I don't really buy that people need the online version. Later I worked at a big technical university, and part of my job was building the physics part of an online master's. We put in everything cognitive science had to offer, wrote the best exercises we could, were on the course forums all the time. Did everything right. And still, from the teaching side, something was missing, and we didn't find that the online students took part in the same way, or learned the same, as the ones on campus. I've heard many good things about it since I left, mind."
+ },
+ {
+  "id": "S27",
+  "site": "matheducators.stackexchange",
+  "date": "2016-03",
+  "text": "My daughter kept mixing up quarter past and quarter to, and I wondered if she really knew what a clock shows. So I drew time as a long line on paper until I ran out of paper, and told her that since time doesn't stop we'd need more. She soon saw no paper would be long enough. We tried a few other things. In the end we used a bit of string with 12 colours marked on it and bent it round into a circle and stuck it on her clock. That cut down her mistakes, and with practice I'm sure she'd have got it."
+ },
+ {
+  "id": "S28",
+  "site": "pm.stackexchange",
+  "date": "2021-05",
+  "text": "I'm helping a group, not really a team, they each manage bits of a waterfall process, and we put up a board so their work is visible. Not proper Kanban, no limits. After about a month and a half they don't see the value in it. They like the overall picture, and that it stops them forgetting things, but they say it's just more upkeep (they hardly ever update it before the meeting) and there are too many tickets, which then sit in progress for weeks. There's a team lead who's also product manager, a communications person, a technical project manager and somebody who does client training. Their meetings are an hour, all over the place, long silences, that was why we wanted the board. Any ideas?"
+ },
+ {
+  "id": "S29",
+  "site": "Hacker News",
+  "date": "2013-03",
+  "text": "I'd call it a waste to have everyone watching every card when you could all stand in one place for 10 or 15 minutes, then maybe another 15 in small groups. If the tool has to show who's stuck at any time you just spend longer typing updates. At our stand-ups people often change their plans to help with something that came up, or find a way round it until the scrum master (who's also our VP) has time, or offer to pair for the morning. Since we started doing them in the mornings I've seen our team get more productive."
+ },
+ {
+  "id": "S30",
+  "site": "pm.stackexchange",
+  "date": "2016-10",
+  "text": "I've just become scrum master for a good team that never had one. Everyone's remote, same time zone, and the retrospective is the only trouble, long silences after I ask anything, I think they're half working through it. The tool won't let us all be on camera at once. The main thing I've just started doing is talking to people one at a time and asking why it goes quiet. I've also toyed with a few other ideas. Has anyone tried this sort of thing and did it help?"
+ },
+ {
+  "id": "S31",
+  "site": "matheducators.stackexchange",
+  "date": "2015-06",
+  "text": "There are a few books with sample proofs to pick apart. This past year I used one in my intro to proofs course, and something like 80% of class was us critiquing proofs, which came from the students themselves, handed in and then taken apart anonymously in front of everybody. One day of it isn't enough. Day one was nearly funny, they accepted anything, they're so used to being fed perfect proofs. After maybe 8 to 10 classes the bright ones had caught on and got very good at it (and their own work got better too). The middle ones took about double that and some never really got it. So about half of a 15 week semester before they were properly sceptical. After that we tried voice and phrasing and so on, which was a lot harder."
+ },
+ {
+  "id": "S32",
+  "site": "fitness.stackexchange",
+  "date": "2024-09",
+  "text": "I'm in my 50s, a bit overweight, never bothered about strength, and I can't do one push up. Somebody told me you can do them at an angle on the stairs, so I found the step where I could just manage 6 or 7. Three sets, every other day, slow, a couple of minutes between. I eat well and sleep well. I've only done it about 12 times, so 30 days or so with rest days, and since about a week ago I can suddenly do quite a few more. Is that really getting stronger or is it something else?"
+ },
+ {
+  "id": "S33",
+  "site": "academia.stackexchange",
+  "date": "2018-04",
+  "text": "I doubt students can pick up all those skills in a single course, so with some colleagues we tried spreading them over a number of courses, from the introductory ones on. We have exercise classes where they solve problems and present them, and it used to be that only the solution was graded. We brought in a grading scheme that also counts how well it's presented, was the problem explained, was the background there, that sort of thing, and then a similar one for the written solutions they hand in. In the more advanced courses there was a bit of peer grading on top. In our experience both got better, their writing and their presentations. Even just having an \"official\" list of what makes a good one seems to have helped."
+ },
+ {
+  "id": "S34",
+  "site": "pm.stackexchange",
+  "date": "2020-12",
+  "text": "We'd been doing scrum, with the daily stand-up. Then lockdown, so face to face was out and we moved it to one of those online meeting tools. Great on paper, didn't work at all in practice. One of us lives far out and his line keeps dropping. My neighbour shouts all day and the microphone decides his voice is the real one. And the ones with small kids get interrupted (cute, but it adds up) and can't promise to be there at a set time. So daily meetings are close to impossible, and even one every few days is more a chore than any use. Every time we fix one thing the next one turns up. A year on, still no end in sight."
+ },
+ {
+  "id": "S35",
+  "site": "Hacker News",
+  "date": "2020-10",
+  "text": "I'm in a small team inside a bigger one, 40 plus, and there are things I'd say in the small one that I wouldn't in the other. We tried a quiz every two months or so across the wide team, but attendance tailed off and it was a lot of work for whoever had to put it together. We also had themed stand-ups for a while, which cheered us up now and then, also a lot of work. Everybody's situation is different, some have kids, one is single, half are from other countries and have had trips home cancelled. The simplest thing I've found is silly video backgrounds, gets a smile."
+ },
+ {
+  "id": "S36",
+  "site": "Hacker News",
+  "date": "2019-02",
+  "text": "You're right, sorry, I get carried away with efficiency. I learned the same way you did. But I've since found that you go faster if you keep to material where you understand 95% of it, that's how much you need to guess the rest. I had a list of papers on this once and lost it, along with a book on teaching English I'd written, no backups, unbelievable. Anyway, I've tried the 95% thing on my students and the results were pretty fantastic. Highly recommend it."
+ },
+ {
+  "id": "S37",
+  "site": "matheducators.stackexchange",
+  "date": "2023-09",
+  "text": "I tried introducing the big sigma sign for sums to my students. They'd never seen it before. I went through lots of examples with them, but for most of them it's still hard going, it's so abstract. I also tried explaining it as a for loop, and that didn't seem to help either. How do you teach it to someone who knows very little maths?"
+ },
+ {
+  "id": "S38",
+  "site": "Hacker News",
+  "date": "2015-08",
+  "text": "It made me a bit sad that those kids preferred copying off the board. I tried a flipped classroom when I taught chemistry at a poor public high school in the South: 15 minutes of talk, 25 of group practice, 15 on their own, then a 5 minute quiz. At first they were really thrown and wanted their notes to copy, lots of them complained. The good news is that by my second year, the first lot were telling their friends that it saves you studying at home. My students were more confident when they'd practised in class and had a low pressure quiz at the end. And in that second year I had students, and parents, fighting to get into my class and not the one down the hall with the 30 year veteran who lectured for 55 minutes."
+ },
+ {
+  "id": "S39",
+  "site": "academia.stackexchange",
+  "date": "2017-12",
+  "text": "I ran the online course evaluations at a university and did my master's project on them. Some faculty were sure students would go home, get drunk and leave nasty ones, one wanted the thing open only from 8am to 7pm, so I checked by time of day and the late ones were if anything slightly kinder, not significantly. Anyway the project itself: one professor, same course, three semesters, two sections each semester. First semester both sections did paper evaluations, second semester one did paper and one did online, third semester both online. She didn't change her teaching. The paper and online scores matched, effectively exactly. I also compared the public rating site with our official numbers and they agreed closely once there were ten or so ratings."
+ },
+ {
+  "id": "S40",
+  "site": "pm.stackexchange",
+  "date": "2015-04",
+  "text": "Aim for getting things finished, not for keeping everyone 100% busy. Get testers and developers working at the same time and not one after the other. And push people to be a bit cross-functional: they'll be strong in one area, but once the sprint is on they pitch in with whatever a story needs. When we tried that, people struggled at first but in the end they were able to do more of it. And they enjoyed it."
+ },
+ {
+  "id": "S41",
+  "site": "matheducators.stackexchange",
+  "date": "2014-05",
+  "text": "When I hand back exams I give out the whole list of scores, highest to lowest, names off. Same for the running totals, so everybody can see what letter grade they're on at any moment. The day I started doing this the complaints about grades stopped, just like that. Nobody says the test was too hard now because they can see plenty of people did well. Student evaluations went up too when I brought it in. The good ones push to stay at the top, the ones who struggle know where they are, and a few see they're so far behind they should drop the course, and mostly I agree with them. I'll never keep it secret again."
+ },
+ {
+  "id": "S42",
+  "site": "pets.stackexchange",
+  "date": "2018-12",
+  "text": "We've had two rescue cats, both male, for about 4 years. They wreck the furniture, open cupboards, tip the bin over, scatter food all over the floor, jump on my elderly parents. We gave up on having a Christmas tree. Everything the vet suggested we tried, treats, scratching posts, play, a squirt bottle, and nothing really helped. Then we started letting them out at night, that's when they were worst. It's made a world of difference."
+ },
+ {
+  "id": "S43",
+  "site": "gardening.stackexchange",
+  "date": "2012-03",
+  "text": "My mother's been growing lilies for 15 years, an ever bigger family of them, all colours. At the old house they got to nearly six foot, at the new one, more sun, they stay at three or four, and she's fine with that. What bothers her is deer. Last summer she came out one morning and a lot of them were slashed, she blamed a neighbour until she found the hoof prints, a grown one and a fawn. They eat nearly all the buds before anything opens. We tried wrapping the garden in plastic chicken wire but that didn't work. I looked for some spray but found nothing I'd trust. What she wants to know is whether the bulbs will survive."
+ }
+]
