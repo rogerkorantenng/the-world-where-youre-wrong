@@ -119,6 +119,13 @@ for (const [i, b, key, name] of [[0, false, 'c', '(c) question: share of best ca
 const away = rows.filter(r => !r.can_run), two = run.filter(r => gold[r.id].claims.length > 1), one = run.filter(r => gold[r.id].claims.length === 1);
 const n = (rs, f) => k => `${rs.filter(r => f(r.arms[k])).length}/${rs.length}`;
 for (const [name, f] of [['(d) turned away, as it should be', n(away, a => a.away)], ['    with the same reason as the gold', n(away, a => a.right)], ['    wrongly turned away', n(run, a => a.away)], ['    answer unusable', n(rows, a => a.failed)], ['(e) both claims listed (stories with 2+)', n(two, a => a.both)], ['    2+ claims given to a one-claim story', n(one, a => a.claims > 1)]]) { out[name.trim()] = { ours: f('OURS'), plain: f('PLAIN') }; table.push([name, f('OURS'), f('PLAIN'), '']); }
+// Added after batch 1 was seen, so not a pass mark: only the stories that neither arm turned away.
+const kept = run.filter(r => !['OURS', 'PLAIN'].some(k => r.arms[k].away || r.arms[k].failed));
+out.kept_by_both = { stories: kept.length };
+for (const [m, f] of [['a', k => pooled(k, 'a')], ['b', k => pooled(k, 'b')], ['c', k => mean(k, 0)]]) {
+  out.kept_by_both[m] = { ours: f('OURS')(kept), plain: f('PLAIN')(kept) };
+  table.push([`(${m}) on the ${kept.length} stories both arms kept`, pts(f('OURS')(kept)), pts(f('PLAIN')(kept)), 'added later']);
+}
 console.log(`${rows.length} of ${stories.length} stories scored: ${run.length} runnable, ${away.length} to turn away\n`);
 console.log(['', 'OURS', 'PLAIN / other', 'OURS minus it, 95%'].map((x, i) => x.padEnd(i ? 15 : 46)).join('')); for (const t of table) console.log(t.map((x, i) => x.padEnd(i ? 15 : 46)).join(''));
 fs.writeFileSync(at('scores.json'), JSON.stringify({ summary: out, rows }, null, 1));
