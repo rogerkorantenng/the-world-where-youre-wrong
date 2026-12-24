@@ -1,0 +1,45 @@
+@font-face{font-family:"Big Shoulders";src:url(fonts/BigShoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/Archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--night:#070b14;--white:#f4f1e6;--soft:#b6c4d6;--dark:#10151e;--ring:#7fd4ff}
+/* The scene fills the window. Words and buttons stand on the grass. */
+body:has(.scene){background:var(--night);color:var(--white);height:100dvh;min-height:0;overflow:hidden;font-family:Archivo,sans-serif}
+body:has(.scene) #ground{position:fixed;inset:0;height:auto;max-height:none;margin:0;z-index:0}
+body:has(.scene) .top{position:relative;z-index:2;padding:0 56px;height:64px}
+body:has(.scene) .name{font:800 21px/1 "Big Shoulders",sans-serif;letter-spacing:.02em;padding:14px 0}
+body:has(.scene) nav{gap:4px;margin-right:-14px;transition:opacity .4s}
+body:has(.scene):not(.ran) nav{opacity:0;visibility:hidden}
+body:has(.scene) nav :is(a,button){font:600 15px/1 Archivo,sans-serif;text-decoration:none;padding:17px 14px;border-radius:6px}
+body:has(.scene) nav :is(a,button):hover{background:#ffffff1a}
+body:has(.scene) main{display:block}
+body:has(.scene) :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+body:has(.scene) h1:focus{outline:0}
+#words.scene{position:fixed;inset:auto 0 0;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 56px 44px;pointer-events:none}
+#words.scene button{pointer-events:auto}
+#words.scene .lead{max-width:min(540px,40vw);animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+#words.scene h1{font:800 clamp(44px,3.7vw,68px)/.98 "Big Shoulders",sans-serif;letter-spacing:-.003em;text-wrap:balance;text-shadow:0 2px 18px #03120acc}
+#words.scene .sub{font:500 17px/1.45 Archivo,sans-serif;margin-top:12px;max-width:44ch;text-shadow:0 1px 8px #03120a}
+#words.scene .acts{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;margin:0!important;width:310px;flex:none;animation:rise .5s .08s cubic-bezier(.2,.8,.2,1) both}
+#words.scene [hidden]{display:none}
+#words.scene .acts button{font:650 18px/1 Archivo,sans-serif;min-height:58px;padding:0 24px;border-radius:6px;text-align:center;cursor:pointer;color:var(--dark);background:linear-gradient(#fffdf4,#e9e5d6);border:0;box-shadow:0 4px 0 #a39e8b,0 10px 26px #0009,0 0 34px #f4f1e62e;transition:transform .1s,box-shadow .1s,background .15s}
+#words.scene .acts button:hover{background:#fff;transform:translateY(-2px);box-shadow:0 6px 0 #a39e8b,0 14px 30px #0009,0 0 44px #f4f1e659}
+#words.scene .acts button:active{background:#dad6c6;transform:translateY(4px);box-shadow:0 0 0 #a39e8b,0 3px 8px #0009}
+#words.scene .acts button:disabled{background:#3a4658;color:#c3cedb;box-shadow:none;transform:none;cursor:wait}
+#words.scene .acts .second{color:var(--white);background:#0a1a16d9;box-shadow:inset 0 0 0 1.5px #b6c4d6;text-decoration:none}
+#words.scene .acts .second:hover{background:#1b332c;box-shadow:inset 0 0 0 2px var(--white)}
+#words.scene .acts .second:active{background:#29473e;transform:translateY(1px)}
+body:has(.scene) #seat{bottom:auto;top:calc(76.5vh - 20px);background:var(--dark);color:var(--white);border:1px solid #4d6078;font:500 15px/1.3 Archivo,sans-serif}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:700px),(max-aspect-ratio:17/20){
+  body:has(.scene) .top{padding:0 16px;height:50px}
+  body:has(.scene) .name{font-size:19px;white-space:nowrap}
+  body:has(.scene) nav{display:none}
+  #words.scene{flex-direction:column;align-items:stretch;gap:14px;padding:0 16px 18px}
+  #words.scene .lead{max-width:none}
+  #words.scene h1{font-size:clamp(27px,7.6vw,44px);line-height:1}
+  #words.scene .sub{font-size:15px;line-height:1.35;margin-top:7px}
+  #words.scene .acts{width:auto;gap:8px}
+  #words.scene .acts button{min-height:54px}
+  #words.scene .acts .second{min-height:48px;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:5px;font-size:16px}
+  .run.scene .lead,.toss.scene .lead{padding-right:96px}
+}
+@media (prefers-reduced-motion:reduce){#words.scene *{animation:none!important;transition:none!important}}

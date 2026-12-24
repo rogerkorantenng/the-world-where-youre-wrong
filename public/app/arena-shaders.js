@@ -18,7 +18,7 @@ export const SKY = [`layout(location=0) in vec2 a; out vec2 q; ${''}void main(){
   c+=(hash(gl_FragCoord.xy)-.5)*.012; o=vec4(c,1.); }`];
 
 export const MESH = [PROJ + `layout(location=0) in vec3 a; layout(location=1) in vec2 b; layout(location=2) in float k; layout(location=3) in float l; out vec3 w; out vec2 uv; flat out float kind; out float li; void main(){ w=a; uv=b; kind=k; li=l; gl_Position=proj(a); }`,
-  HEAD + NOISE + `in vec3 w; in vec2 uv; flat in float kind; in float li; out vec4 o; uniform vec4 uLight, uCoin; uniform float uTall;
+  HEAD + NOISE + `in vec3 w; in vec2 uv; flat in float kind; in float li; out vec4 o; uniform vec4 uLight, uCoin; uniform float uTall, uIn;
   float line(float d,float t){ float a=fwidth(d); return smoothstep(t+a,t-a,abs(d)); }
   void main(){ vec3 c; float P=uLight.x;
     if(kind<.5){ // grass: mown bands, blades, painted lines, pools of light
@@ -27,7 +27,7 @@ export const MESH = [PROJ + `layout(location=0) in vec3 a; layout(location=1) in
       float pool=.34+.95*exp(-dot(q,q)/170.)+.5*exp(-pow(length(vec2(g.x*.5,g.y+31.))/9.,2.)); c=grass*pool*mix(P,1.,.25*uLight.w)*1.35;
       c+=vec3(.05,.08,.1)*P*smoothstep(-16.,-36.,g.y)*.5;
       float r=length(q), wear=.6+.5*noise(g*6.); float ln=max(line(r-uCoin.w*2.35,.075),line(g.y+33.4,.1)); c=mix(c,vec3(.72,.8,.8)*pool*P,ln*.62*wear);
-      float sh=mix(1.08,2.2,uLight.z), d=length(q*vec2(1.,1.)-vec2(.25,.15)*uCoin.w*(1.+uLight.z*3.))/(uCoin.w*sh); c*=1.-(.78-.5*uLight.z)*smoothstep(1.1,mix(.82,.1,uLight.z),d);
+      float sh=mix(1.08,2.2,uLight.z), d=length(q*vec2(1.,1.)-vec2(.25,.15)*uCoin.w*(1.+uLight.z*3.))/(uCoin.w*sh); c*=1.-uIn*(.78-.5*uLight.z)*smoothstep(1.1,mix(.82,.1,uLight.z),d);
     } else if(kind<1.5){ // concrete steps, with stairways
       float s=fract(uv.y); vec3 b=vec3(.115,.165,.2); c=b*li*P*(s>.85?1.5:mix(.38,.7,s)); c*=.8+.4*noise(w.xy*2.);
     } else if(kind<2.5){ c=vec3(.07,.11,.145)*li*P*3.*(1.-uv.y*.5); float m=abs(fract(uv.x*36.)-.5); c*=.75+.5*smoothstep(.44,.4,m);
@@ -59,7 +59,7 @@ export const CROWD = [PROJ + `layout(location=0) in vec2 a; layout(location=1) i
   vec3 hair(float s){ float i=floor(s*6.); return i<2.?vec3(.10,.075,.065):i<3.?vec3(.25,.155,.09):i<4.?vec3(.5,.36,.2):i<5.?vec3(.55,.56,.57):vec3(.16,.22,.36); }
   void main(){ float P=uTime.z, li=max(L.x,S.y*1.15+S.z*1.2)*P; vec3 haze=vec3(.05,.095,.13)*P; vec3 c; float a;
     if(S.x<.5){ vec4 t=texture(uTex,uv); a=t.a; vec3 co=S.y>.5?vec3(.62,.10,.22):coat(seed.y); c=(t.r*co+t.g*skin(seed.z)+t.b*hair(seed.w))*li*vec3(1.12,1.2,1.26)*1.18; c=mix(c,haze*a,L.y*.24); }
-    else { a=1.; vec2 e=min(uv,1.-uv); vec3 y=vec3(1.,.765,.03); float sh=.80+.26*uv.y+.10*smoothstep(.25,0.,abs(uv.x-uv.y*.5-.25-.2*sin(S.w*.7+seed.x*30.)));
+    else { a=1.; vec2 e=min(uv,1.-uv); vec3 y=vec3(1.,.73,.09); float sh=.80+.26*uv.y+.10*smoothstep(.25,0.,abs(uv.x-uv.y*.5-.25-.2*sin(S.w*.7+seed.x*30.)));
       if(L.z<0.) y=vec3(.17,.23,.28); c=y*sh*mix(.5,1.12,clamp(li,0.,1.))*mix(.55,1.,abs(L.z)); c*=mix(.72,1.,smoothstep(0.,.09,min(e.x*1.4,e.y))); c=mix(c,haze,L.y*.10); c+=vec3(1.,.95,.7)*pow(abs(L.z),6.)*step(.001,1.-abs(L.z))*.25*P; }
     o=vec4(c*al,a*al); }`];
 

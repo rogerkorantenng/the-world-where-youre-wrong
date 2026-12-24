@@ -1,6 +1,6 @@
 // Pictures drawn once in code and handed to the graphics card: the people, the scoreboards, the coin's faces, the name tag.
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
-const anybody = (px, wide = 'semi-expanded') => `900 ${wide} ${px}px Anybody, Impact, sans-serif`;
+const face = px => `900 ${px}px "Big Shoulders", Impact, sans-serif`;
 
 // 8 body shapes across; bottom row arms down, top row arms up. Red holds the coat's shading, green the skin's, blue the hair or hat's.
 export function peopleAtlas() {
@@ -45,7 +45,7 @@ export function boardPainter() {
     const pad = tall ? 4 : 9, title = tall ? 0 : h * .25, lx = tall ? w * .56 : pad, ly = tall ? pad : title + 2, lw = w - lx - pad, lh = h - ly - pad;
     c.fillStyle = '#04080b'; c.fillRect(lx, ly, lw, lh); if (tall) c.fillRect(pad, pad, lx - pad * 1.6, h - pad * 2);
     // the name
-    const text = name.toUpperCase(), max = tall ? lx - pad * 5 : w * .8; let px = tall ? h * .42 : title * .62; c.font = anybody(px); const tw = c.measureText(text).width; if (tw > max) { px *= max / tw; c.font = anybody(px); }
+    const text = name.toUpperCase(), max = tall ? lx - pad * 5 : w * .8; let px = tall ? h * .42 : title * .62; c.font = face(px); const tw = c.measureText(text).width; if (tw > max) { px *= max / tw; c.font = face(px); }
     c.textBaseline = 'middle'; c.textAlign = tall ? 'left' : 'center'; c.shadowColor = 'rgba(190,225,255,.75)'; c.shadowBlur = 9 * res; c.fillStyle = '#f4faff'; c.fillText(text, tall ? pad * 2.6 : w / 2, tall ? h / 2 + 1 : title * .55); c.shadowBlur = 0;
     // the bulbs
     const pitch = tall ? 2.3 : Math.max(2.6, h / 48), cols = Math.floor(lw / pitch), rows = Math.floor(lh / pitch), P = Math.max(2, Math.round(pitch * res)), LW = cols * P, LH = rows * P;
@@ -54,7 +54,7 @@ export function boardPainter() {
       const dot = canvas(P, P), d = dot.getContext('2d'); d.fillStyle = '#fff'; d.beginPath(); d.arc(P / 2, P / 2, P * .45, 0, 7); d.fill(); mask = canvas(LW, LH); const m = mask.getContext('2d'); m.fillStyle = m.createPattern(dot, 'repeat'); m.fillRect(0, 0, LW, LH);
     }
     s.clearRect(0, 0, cols, rows); s.fillStyle = '#fff'; s.textAlign = 'center'; s.textBaseline = 'alphabetic';
-    const num = n == null ? '– – –' : n.toLocaleString('en-GB'); let fp = rows * 1.16; s.font = anybody(fp, 'expanded'); const nw = s.measureText('1,000').width; if (nw > cols * .93) fp *= cols * .93 / nw; s.font = anybody(fp, 'expanded'); s.fillText(num, cols / 2, rows / 2 + fp * .355);
+    const num = n == null ? '' : n.toLocaleString('en-GB'); let fp = rows * 1.2; s.font = face(fp); const nw = s.measureText('1,000').width; if (nw > cols * .93) fp *= cols * .93 / nw; s.font = face(fp); s.fillText(num, cols / 2, rows / 2 + fp * .4);
     const im = s.getImageData(0, 0, cols, rows); for (let i = 3; i < im.data.length; i += 4) { const on = im.data[i] > 105; im.data[i] = 255; im.data[i - 3] = on ? 250 : 22; im.data[i - 2] = on ? 253 : 33; im.data[i - 1] = on ? 255 : 42; } s.putImageData(im, 0, 0);
     l.globalCompositeOperation = 'source-over'; l.imageSmoothingEnabled = false; l.clearRect(0, 0, LW, LH); l.drawImage(small, 0, 0, LW, LH); l.globalCompositeOperation = 'destination-in'; l.drawImage(mask, 0, 0);
     const ox = lx + (lw - LW / res) / 2, oy = ly + (lh - LH / res) / 2; c.drawImage(lit, ox, oy, LW / res, LH / res);
@@ -64,9 +64,9 @@ export function boardPainter() {
 }
 
 export function tagPicture(text) {
-  const px = 44, m = canvas(4, 4).getContext('2d'); m.font = `800 ${px}px Schibsted, sans-serif`; const w = m.measureText(text).width + 40, h = 84, k = canvas(w + 12, h), c = k.getContext('2d');
+  const px = 44, m = canvas(4, 4).getContext('2d'); m.font = `800 ${px}px Archivo, sans-serif`; const w = m.measureText(text).width + 40, h = 84, k = canvas(w + 12, h), c = k.getContext('2d');
   c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 8; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(6, 5, w, 58, 5); c.moveTo(w / 2 - 9, 62); c.lineTo(w / 2 + 21, 62); c.lineTo(w / 2 + 6, 80); c.fill();
-  c.shadowBlur = 0; c.fillStyle = '#0c1c28'; c.font = `800 ${px}px Schibsted, sans-serif`; c.textAlign = 'center'; c.fillText(text, w / 2 + 6, 49); return k;
+  c.shadowBlur = 0; c.fillStyle = '#0c1c28'; c.font = `800 ${px}px Archivo, sans-serif`; c.textAlign = 'center'; c.fillText(text, w / 2 + 6, 49); return k;
 }
 
 // Height map of the coin's two faces, side by side. Lighter stands higher.
@@ -75,7 +75,7 @@ export function coinPicture() {
   [['GETS', 'IT'], ['GOES', 'WITHOUT']].forEach((t, i) => {
     c.save(); c.translate(S * i + S / 2, S / 2); c.strokeStyle = '#e8e8e8'; c.lineWidth = 20; c.beginPath(); c.arc(0, 0, S * .455, 0, 7); c.stroke();
     c.fillStyle = '#d8d8d8'; for (let a = 0; a < 60; a++) { c.save(); c.rotate(a / 60 * Math.PI * 2); c.beginPath(); c.arc(0, -S * .405, 4.6, 0, 7); c.fill(); c.restore(); }
-    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; t.forEach((x, j) => { let px = 150; c.font = anybody(px, 'normal'); const w = c.measureText(x).width; px = Math.min(150, px * 340 / w); c.font = anybody(px, 'normal'); c.fillText(x, 0, j ? 70 : -58); }); c.restore();
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; t.forEach((x, j) => { let px = 150; c.font = face(px); const w = c.measureText(x).width; px = Math.min(150, px * 340 / w); c.font = face(px); c.fillText(x, 0, j ? 70 : -58); }); c.restore();
   });
   const o = canvas(S * 2, S), d = o.getContext('2d'); d.filter = 'blur(2.2px)'; d.drawImage(k, 0, 0); return o;
 }

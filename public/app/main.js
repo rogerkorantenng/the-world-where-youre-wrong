@@ -1,6 +1,6 @@
 // The page: one state object, one render function per step, and the two stands underneath.
 import { h } from './dom.js';
-import { createStadium } from './stadium.js';
+import { createStadium } from './arena.js';
 import { createPool } from './pool.js';
 import { applies } from './engine.js';
 import * as S from './sim.js';
@@ -48,7 +48,7 @@ const fromStory = x => openCase({
   study: strip(x.study_by_hand), seen: x.seen, strengths: x.strengths, ruledOut: x.ruled_out ?? {}, health: x.reading?.health,
 });
 const strip = ({ rival, ...s }) => s;
-const changed = () => st.step === 'change';
+const changed = () => st.step === 'change' || st.step === 'toss';
 const touched = () => changed() && JSON.stringify(S.applyChange(st.study, st.change)) !== JSON.stringify(st.study);
 const now = () => changed() ? S.applyChange(st.study, st.change) : st.study;
 const minNow = () => touched() ? undefined : st.size?.min;                 // a changed study is a plan for the next one: any clear improvement counts
@@ -82,7 +82,7 @@ function stands([a, b], how, was) {
   seats = [a, b]; $('seat').hidden = true;
   const who = T.cap(st.words.runners);
   $('stands').setAttribute('aria-label', `Two stands of 1,000. Where it does nothing, ${num(a.count)} hold up a yellow card saying it worked. Where it works, ${num(b.count)} do. ${who} can be looked at one by one with the arrow keys.`);
-  return stadium.crowd({ stands: [{ label: 'It does nothing', up: a.up, was: was?.[0].up }, { label: 'It works', up: b.up, was: was?.[1].up }], you: st.you, tag: st.tag }, how);
+  return stadium.crowd({ stands: [{ label: 'It does nothing', up: a.up, was: was?.[0].up }, { label: 'It works', up: b.up, was: was?.[1].up }], you: st.you, tag: st.tag, coin: st.step === 'toss' || Boolean(st.coin) }, how);
 }
 const counts = (a, b, kept, row) => row && row.lo !== row.hi && st.works ? h('p.counts', `Say ${lower(T.RIVALS[row.rival].name)}. At the weakest we find believable, `, h('b', num(row.lo)), ` of 1,000 ${st.words.runners} still ${kept ? 'saw a change this big' : 'saw a clear improvement'} where it does nothing, and `, h('b', num(st.works[0])), ' where it works. At the strongest, ', h('b', num(row.hi)), ' and ', h('b', num(st.works[2])), '.') : h('p.counts',
   'Where it does nothing, ', h('b', row ? range(row) : num(a.count)), ` of 1,000 ${st.words.runners} still ${kept ? 'saw a change this big' : 'saw a clear improvement'}. Where it works, `, h('b', num(b.count)), ' did.');
@@ -97,27 +97,36 @@ const go = (step, extra = {}, quiet) => {
 async function wait(p) { const t = setTimeout(() => document.body.classList.add('busy'), 250); try { return await p; } finally { clearTimeout(t); document.body.classList.remove('busy'); } }
 const keepFocus = id => { const el = id && $(id); if (el) el.focus({ preventScroll: true }); else if (document.activeElement === document.body || !document.activeElement) { const t = document.querySelector('#words h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); } };
 
+// The first pair of stands for a true story, whether the middle setting alone tells the story, and whether a coin has anything to beat.
+const first = c => c.first ??= firstPair(c).catch(e => { c.first = null; throw e; });
+async function firstPair(c) {
+  await kit(c.id); const L = await lines(c.study); c.rows = L.rows; c.rival ??= L.first; const res = await pair(L.first, c.study, c.dials[L.first], 0, c.size?.min);
+  return { res, fill: !(L.rows[0].status === 'might' && res[0].count < 100), coin: res[0].count >= 100 && !c.study.assignment.startsWith('random') };
+}
 const STEPS = {
   // 1. A true story, already loaded
   open() {
-    const t = ++turn, c = st, facts = h('div.side.facts'); stadium.one({ tag: st.tag }); seats = null;
-    $('stands').setAttribute('aria-label', 'One person holds up a yellow card that says It worked, in front of two empty stands.');
-    const lead = h('p.big', `So did it work? Watch 1,000 ${st.words.runners} run the same study in two worlds: one where it does nothing, and one where it works.`), cnt = h('div'), acts = h('div.acts');
-    const see = btn('See what this result means', () => go('worlds', { fresh: true })), own = btn('Try your own study', () => go('ask'), '.quiet');
-    acts.append(see, own);
-    put('open', h('div.lead', h('h1', st.retelling), lead, cnt, acts), facts);
-    kit(c.id).then(async k => {
-      if (t !== turn) return; if (k.reading) facts.replaceChildren(...factList(c, k.reading));
-      const L = await lines(); if (t !== turn) return;
-      st.rows = L.rows; st.rival = L.first; const res = await pair(L.first); if (t !== turn) return;
-      await new Promise(ok => setTimeout(ok, still ? 0 : 1300)); if (t !== turn) return;                  // time to read the title first
-      if (L.rows[0].status === 'might' && res[0].count < 100) return;                                    // the middle setting alone would tell only half the story
-      stands(res, 'fill'); cnt.replaceChildren(counts(...res, Boolean(st.size)));
-      if (res[0].count >= 100 && !st.study.assignment.startsWith('random')) {                            // something for the coin to beat
-        acts.replaceChildren(btn('Toss a coin for who gets it', () => go('change', { change: { compare: 'random' } })), btn('See what this result means', () => go('worlds'), '.quiet'), own);
-      }
-      say(cnt.textContent);
-    }).catch(() => {});
+    turn++; const c = st; seats = null; st.change = {};
+    $('stands').setAttribute('aria-label', `A dark stadium. One person, ${st.tag}, stands in a spotlight holding up a yellow card that says it worked.`);
+    const run = btn('Run it in both worlds', async e => { const b = e.currentTarget; b.disabled = true; const t = turn; const r = await first(c).catch(() => null); if (t !== turn) return; go(r?.fill ? 'run' : 'worlds', { fresh: true }); });
+    put('open scene', h('div.lead', h('h1', st.retelling)), h('div.acts', run, btn('My own study', () => go('ask'), '.second')));
+    stadium.one({ tag: st.tag, you: 0 });
+    first(c).then(({ res }) => { if (st !== c || st.step !== 'open') return; const i = res[0].up.indexOf(1); st.you ??= i >= 0 ? i : Math.max(0, res[1].up.indexOf(1)); stadium.one({ tag: st.tag, you: st.you }); }).catch(() => {});
+  },
+  // The floodlights come on and both stands answer
+  async run() {
+    const t = ++turn, { res, coin } = await first(st); if (t !== turn) return; st.coin = coin; st.change = {};
+    put('run scene', h('div.lead', h('h1', `Where it does nothing, ${num(res[0].count)} of 1,000 still saw ${st.size ? 'a change this big' : 'a clear improvement'}.`)),
+      h('div.acts', coin ? btn('Toss a coin for who gets it', () => go('toss', { change: { compare: 'random' } })) : null, btn('What this result means', () => go('worlds'), coin ? '.second' : '')));
+    focusTitle(); await stands(res, 'fill'); if (t === turn) { document.body.classList.add('ran'); say(document.querySelector('#words h1').textContent); }
+  },
+  // The coin goes up, and the cards that only luck was holding come down
+  async toss() {
+    const t = ++turn; st.change = { compare: 'random' }; const f = await first(st), study = now(), d = st.dials[st.rival], [res, before] = await Promise.all([pair(st.rival, study, d), pair(st.rival, st.study, d, 0, st.size?.min)]); if (t !== turn) return;
+    const [a, b] = res, was = before[0].count, box = h('div.lead', { hidden: true }, h('h1', a.count < was ? `Toss a coin, and ${num(was)} falls to ${num(a.count)}.` : T.changeHeadline('same')), h('p.sub', `A card now means any clear improvement, big or small. Where it works, ${num(b.count)} still see one.`)),
+      acts = h('div.acts', { hidden: true }, btn('What really happened', () => go('truth')), btn('Change something else', () => go('change'), '.second'));
+    put('toss scene', box, acts); st.coin = f.coin; await stands(res, 'toss', before); if (t !== turn) return;
+    document.body.classList.add('ran'); box.hidden = acts.hidden = false; focusTitle(); say(box.textContent);
   },
 
   // 2. The two worlds, one explanation at a time
@@ -418,7 +427,7 @@ function openStories() {
 function show(id) { const x = stories.find(s => s.id === id) ?? stories[0]; fromStory(x); go('open', {}, true); }
 // Follows the address bar: #florida, #florida/change, #own, #own/draft, #paper, #paper/check
 function route() {
-  const [id, step = 'open'] = location.hash.slice(1).split('/'), later = ['worlds', 'all', 'change'].includes(step);
+  const [id, step = 'open'] = location.hash.slice(1).split('/'), later = ['run', 'toss', 'worlds', 'all', 'change'].includes(step);
   if (id === 'own' || id === 'paper') {
     if (later && st.id === id && st.rows) return go(step, {}, true);
     if (id === 'own') return go(step === 'draft' ? 'draft' : 'ask', {}, true);
@@ -438,9 +447,9 @@ function look(p) {
 }
 const cv = $('stands'), at = e => { const b = cv.getBoundingClientRect(); return stadium.hit(e.clientX - b.left, e.clientY - b.top); };
 let queued = false;
-cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || queued) return; queued = true; requestAnimationFrame(() => { queued = false; look(at(e)); }); });
+cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || queued) return; cv.style.cursor = st?.step === 'run' && stadium.coinHit(e.offsetX, e.offsetY) ? 'pointer' : ''; queued = true; requestAnimationFrame(() => { queued = false; look(at(e)); }); });
 cv.addEventListener('pointerleave', () => { if (document.activeElement !== cv) look(null); });
-cv.addEventListener('click', e => { stadium.skip(); look(at(e)); });
+cv.addEventListener('click', e => { const b = cv.getBoundingClientRect(); if (st?.step === 'run' && stadium.coinHit(e.clientX - b.left, e.clientY - b.top)) { go('toss', { change: { compare: 'random' } }); return; } stadium.skip(); look(at(e)); });
 cv.addEventListener('blur', () => look(null));
 const STEP = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 cv.addEventListener('keydown', e => {
