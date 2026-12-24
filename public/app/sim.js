@@ -1,5 +1,5 @@
 // Turns a study into two stands of people. Pure functions: used by the worker and by the tests.
-import { rng, makeWorld, tell, sizes, applies, Phi, zQuantile } from './engine.js';
+import { rng, makeWorld, tell, sizes, applies, Phi, zQuantile, TOGETHER } from './engine.js';
 
 export const SEATS = 1000;
 
@@ -8,7 +8,8 @@ export const SEATS = 1000;
 export function stand(study, opt) { const p = parts(study, opt); return p ? join(p.map(o => block(study, o))) : block(study, opt); }
 // A very big study is run in ten blocks, each with its own seed, so several workers can share it. The answer is the same however many there are.
 export function parts(study, opt) {
-  const { runs = SEATS, seed = 1 } = opt, load = study.n_per_group * ({ many_outcomes: study.outcomes_tested, regression_to_mean: 25 / study.entry_percent, dropout: 5 }[study.rival] ?? 1);
+  const { runs = SEATS, seed = 1 } = opt, has = r => study.rival === r || (study.rival === TOGETHER && r in opt.strength);
+  const load = study.n_per_group * (has('many_outcomes') ? study.outcomes_tested : 1) * (has('regression_to_mean') ? 25 / study.entry_percent : 1) * (has('dropout') ? 5 : 1);
   return runs < SEATS || load < 20_000 ? null : Array.from({ length: 10 }, (_, k) => ({ ...opt, runs: runs / 10, seed: seed * 7919 + k }));
 }
 export function join(blocks) {

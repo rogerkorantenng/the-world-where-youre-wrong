@@ -124,16 +124,18 @@ export const FIXES = {
 export const applyFixes = (s, names) => names.reduce((x, f) => FIXES[f](x), s);
 
 // ---------- one world ----------
+export const TOGETHER = 'together';
 // opt.strength : rival strength; opt.effect : true effect (0 in the product; non-zero only to test the auditor)
 // opt.force    : undefined = as the study assigns; 0 or 1 = everyone forced off / on
 // Every random draw happens BEFORE treatment is consulted, so forcing cannot change the draws.
 export function makeWorld(s, opt) {
-  const n = s.n_per_group, two = s.groups !== 'one', N = two ? 2 * n : n, r = s.rival, k = opt.strength;
-  const on = applies(s) === null, is = x => on && r === x;
-  const rel = is('regression_to_mean') ? k : opt.rel ?? 0.8, sr = Math.sqrt(1 - rel * rel);
+  // rival 'together': several explanations at once, opt.strength = { rival: strength }. Each does just what it does alone.
+  const n = s.n_per_group, two = s.groups !== 'one', N = two ? 2 * n : n, mix = s.rival === TOGETHER ? opt.strength : null;
+  const on = applies(s) === null, is = x => mix ? x in mix : on && s.rival === x, K = x => mix ? mix[x] : opt.strength;
+  const rel = is('regression_to_mean') ? K('regression_to_mean') : opt.rel ?? 0.8, sr = Math.sqrt(1 - rel * rel);
   const sdA = s.baseline ? Math.sqrt(2 * (1 - rel)) : 1;     // SD of the analysed number (gain, or after-score)
   const cut = is('regression_to_mean') ? zQuantile(s.entry_percent / 100) : Infinity;
-  const M = is('many_outcomes') ? s.outcomes_tested : 1, rho = is('many_outcomes') ? k : 0;
+  const M = is('many_outcomes') ? s.outcomes_tested : 1, rho = is('many_outcomes') ? K('many_outcomes') : 0;
   const random = s.assignment.startsWith('random');
   const C = is('clustering') ? s.classes_per_group : 0;
   const yesCut = zQuantile(1 - s.yes_percent / 100);
@@ -141,24 +143,24 @@ export function makeWorld(s, opt) {
   const treat = new Uint8Array(N), arm = new Uint8Array(N), here = new Uint8Array(N), cls = new Int32Array(N), leave = new Float64Array(N), hidden = new Float64Array(N);
   const eff = opt.effect || 0, q = is('dropout') ? s.dropout_percent / 100 : 0;
   // hidden cause: the half with more of it is the half that chose the treatment (split at the median)
-  const pushPerSD = k / (2 * phi(0) * 2);                    // makes the between-group gap equal k: E[H|H>0]-E[H|H<0]=4*phi(0)
+  const pushPerSD = K('confounding') / (2 * phi(0) * 2);                    // makes the between-group gap equal k: E[H|H>0]-E[H|H<0]=4*phi(0)
   return function draw(R) {
-    const Rn = R.n, u = C ? Float64Array.from({ length: 2 * C }, Rn) : null, amp = C ? Math.sqrt(k / (1 - k)) * sdA : 0;
+    const Rn = R.n, u = C ? Float64Array.from({ length: 2 * C }, Rn) : null, amp = C ? Math.sqrt(K('clustering') / (1 - K('clustering'))) * sdA : 0;
     for (let i = 0; i < N; i++) {
       const a = i < n ? 1 : 0; arm[i] = a;
       // who gets in
       let b0 = Rn(); const mustBeExtreme = s.groups !== 'everyone_else' || a;
       if (cut < Infinity && mustBeExtreme) while (b0 > cut) b0 = Rn();
       const base = b0, later = rel * b0 + sr * Rn();
-      const g = is('selection') && !random && a ? k : 0;     // group formed with a head start (stable, so on both occasions)
+      const g = is('selection') && !random && a ? K('selection') : 0;     // group formed with a head start (stable, so on both occasions)
       let push = 0;
       if (is('confounding')) {
-        if (!two) push = k;                                  // something else happened to everyone at the same time
+        if (!two) push = K('confounding');                                  // something else happened to everyone at the same time
         else {                                               // hidden cause H; if people choose, arm = (H > 0)
           let h = Rn(); if (!random) h = a ? Math.abs(h) : -Math.abs(h); hidden[i] = h; push = pushPerSD * h;
         }
       }
-      if (is('maturation')) push = k;                        // everyone improves, treated or not
+      if (is('maturation')) push += K('maturation');                        // everyone improves, treated or not
       cls[i] = C ? (a ? 0 : C) + (i % n) % C : 0;
       if (C) push += amp * u[cls[i]];
       for (let m = 0; m < M; m++) {
@@ -174,20 +176,20 @@ export function makeWorld(s, opt) {
       for (let m = 0; m < M; m++) {
         const j = i * M + m;
         truth[j] = noise[j] + eff * treat[i];                // the ONLY path from treatment to the true outcome
-        rec[j] = truth[j] + (is('unblinded_marking') && treat[i] ? k : 0); // what the marker writes down
+        rec[j] = truth[j] + (is('unblinded_marking') && treat[i] ? K('unblinded_marking') : 0); // what the marker writes down
       }
       here[i] = 1;
     }
     if (q > 0) {                                             // in the treated group those doing worst tend to leave; elsewhere, at random
       for (const a of two ? [1, 0] : [1]) {
         const ids = []; for (let i = 0; i < N; i++) if (arm[i] === a) ids.push(i);
-        const w = a ? k : 0, sc = i => w * (truth[i] - (s.baseline ? before[i] : 0)) / sdA + Math.sqrt(1 - w * w) * leave[i];
+        const w = a ? K('dropout') : 0, sc = i => w * (truth[i] - (s.baseline ? before[i] : 0)) / sdA + Math.sqrt(1 - w * w) * leave[i];
         const v = new Map(ids.map(i => [i, sc(i)])); ids.sort((x, y) => v.get(x) - v.get(y));
         const out = Math.min(ids.length - 2, Math.round(q * ids.length)); for (let z = 0; z < out; z++) here[ids[z]] = 0;
       }
     }
     if (s.outcome === 'yes_no') for (let j = 0; j < N * M; j++) { before[j] = before[j] > yesCut ? 1 : 0; truth[j] = truth[j] > yesCut ? 1 : 0; rec[j] = rec[j] > yesCut ? 1 : 0; }
-    return { N, n, M, two, C, before, truth, rec, treat, arm, here, cls, hidden };
+    return { peeks: Boolean(mix) && 'stopping_early' in mix, N, n, M, two, C, before, truth, rec, treat, arm, here, cls, hidden };
   };
 }
 
@@ -229,7 +231,7 @@ function study(s, w) {
 // improved (p < 0.05 in the hoped-for direction) and, when `min` is given, improved by at least that much.
 // Returns { worked, size }, or null when no valid test exists.
 export function tell(s, w, min = -Infinity) {
-  const L = s.rival === 'stopping_early' ? s.looks : 1, out = { size: 0 }; let best = -Infinity;
+  const L = s.rival === 'stopping_early' || w.peeks ? s.looks : 1, out = { size: 0 }; let best = -Infinity;
   for (let l = 1; l <= L; l++) {
     best = -Infinity;
     for (let m = 0; m < w.M; m++) {
