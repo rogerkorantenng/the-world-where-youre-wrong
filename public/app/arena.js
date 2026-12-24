@@ -127,7 +127,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
         strip(st, D + .3, yTop, Rr, yr, 3, () => .35, () => 1, A, B);
         strip(st, Rr, yr, Rr - .1, yr + (tall ? .55 : .62), 4, () => 1, () => 1, A, B);
         const n = 4;
-        for (let i = 0; i < n; i++) { if (tall && !i) continue; const th = lerp(st.a, st.b, tall ? (i + .5) / n : st.si ? .06 + i * .17 : .94 - i * .17), p = at(th, Rr - .2, yr + (tall ? .2 : .1)); lamps.push([...p, tall ? 1.05 : 1.15, st.si]); beams.push([p, st, tall ? (i + .5) / n : st.si ? .06 + i * .17 : .94 - i * .17]); }
+        for (let i = 0; i < n; i++) { if (tall && (!i || i === 3)) continue; const th = lerp(st.a, st.b, tall ? (i + .5) / n : st.si ? .06 + i * .17 : .94 - i * .17), p = at(th, Rr - .2, yr + (tall ? .2 : .1)); lamps.push([...p, tall ? 1.05 : 1.15, st.si]); beams.push([p, st, tall ? (i + .5) / n : st.si ? .06 + i * .17 : .94 - i * .17]); }
       } else strip(st, D, st.yB, D + .2, st.yB + st.rise * 5, 2, u(.22, 1), u(.05, 1), A, B);
       for (let row = st.rows - 1; row >= 0; row--) {        // terrace steps, back to front
         const R = st.R + row * st.dR, y = st.yF + row * st.rise, v = row / (st.rows - 1);
@@ -202,8 +202,8 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
   function coinState(t) {                                   // where it is, how it is turned
     const c = L.coin, rest = { x: c.x, y: c.r * .06, z: c.z, a: .5 + (reducedMotion ? 0 : .07 * Math.sin(performance.now() / 760)), tilt: 0, lift: hover * .05 }; rest.y += hover * c.r * .22; rest.y += Math.sin(.5) * c.r * .92;
     if (scene?.how !== 'toss' || !scene.moving || t < UP_AT) return rest;
-    const topY = L.hc + (L.hor - H * (L.tall ? .5 : .3)) * (c.z * .82) / L.f;
-    if (t < LAND) { const k = (t - UP_AT) / (LAND - UP_AT), h = 4 * k * (1 - k), slow = k + .055 * Math.sin(TAU * k); return { x: lerp(c.x, c.x * .3, h), y: rest.y + topY * h, z: c.z * (1 - .18 * h), a: .5 + slow * TAU * 6, tilt: .22 * h, lift: h }; }
+    const topY = L.hc + (L.hor - H * (L.tall ? .5 : .3)) * (c.z * .66) / L.f;
+    if (t < LAND) { const k = (t - UP_AT) / (LAND - UP_AT), h = 4 * k * (1 - k), slow = k + .055 * Math.sin(TAU * k); return { x: lerp(c.x, c.x * .3, h), y: rest.y + topY * h, z: c.z * (1 - .34 * h), a: .5 + slow * TAU * 6, tilt: .22 * h, lift: h }; }
     const k = clamp((t - LAND) / (SETTLE - LAND), 0, 1), b = Math.abs(Math.sin(k * Math.PI * 2)) * (1 - k) ** 1.6;
     return { ...rest, y: rest.y + b * c.r * 1.1, a: .5 + Math.sin(k * 26) * .22 * (1 - k) ** 2, lift: b * .06 };
   }
@@ -264,19 +264,21 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
   function drawGlow(cam, power, on, dim, time, dark, beams) {
     const g = P.glow; use(g, cam); add(); gl.bindVertexArray(T.quad.v);
     const put = (kind, p, q, w, a, col) => { gl.uniform1f(g.u.uKind, kind); gl.uniform3f(g.u.uA, ...p); gl.uniform3f(g.u.uB, ...q); gl.uniform2f(g.u.uW, ...w); gl.uniform4f(g.u.uCol, ...col, a); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-    if (beams && scene?.kind === 'one' && scene.you >= 0) { const st = L.stands[0], p = st.order[scene.you], l = L.lamps[L.tall ? 1 : 2]; born ||= performance.now(); const sweep = reducedMotion ? 0 : (1 - smooth(0, 900, performance.now() - born)) * -9; put(4, l, [p.x + sweep, p.y - st.S * .4, p.z], [.3, st.S * (L.tall ? 2.4 : 3)], .55, [.8, .9, 1]); }
+    if (beams && scene?.kind === 'one' && scene.you >= 0) { const st = L.stands[0], p = st.order[scene.you], l = L.lamps[L.tall ? 0 : 2]; born ||= performance.now(); const sweep = reducedMotion ? 0 : (1 - smooth(0, 900, performance.now() - born)) * -9; put(4, l, [p.x + sweep, p.y - st.S * .4, p.z], [.3, st.S * (L.tall ? 2.4 : 3)], .55, [.8, .9, 1]); }
     if (beams && lean) return;
     if (beams) { L.beams.forEach(([p, st, u], i) => {                    // shafts of light in the haze
       const s = st.order.length ? L.stands[L.tall ? i % 2 : st.si] : st, th = lerp(s.a, s.b, clamp(1 - u + (i % 3 - 1) * .16, .08, .92)), R = s.R + 2;
       put(1, p, [R * Math.sin(th), s.yF + s.rise * 3, L.zc - R * Math.cos(th)], [.5, L.tall ? 5 : 8.5], .15 * on(i % 4) * dim * (1 + .12 * Math.sin(time * .5 + i * 2)), [.62, .8, 1]);
     }); return; }
     L.lamps.forEach(([x, y, z, s], i) => { const a = on(i % 4) * lerp(.75, 1, dim); put(2, [x, y, z], [0, 0, 0], [s * 1.5, s * .8], a, [1, 1, 1]); put(0, [x, y, z], [0, 0, 0], lean ? [s * 4, s * 4] : [s * 7, s * 7], .42 * a, [.6, .8, 1]); put(3, [x, y, z], [0, 0, 0], [s * 13, s * .5], .22 * a, [.6, .82, 1]); });
-    if (dark && scene?.you >= 0) { const st = L.stands[0], p = st.order[scene.you], l = L.lamps[L.tall ? 1 : 2], w = st.S * (L.tall ? 2.4 : 3); put(0, [p.x, p.y + st.S, p.z], [0, 0, 0], [w * 5, w * 3], .2, [.75, .86, 1]); put(0, [p.x, p.y + st.S * 1.5, p.z], [0, 0, 0], [st.S * 9, st.S * 7], .16, [1, .72, .2]); put(0, l, [0, 0, 0], [7, 7], .8, [.8, .9, 1]); }
+    if (dark && scene?.you >= 0) { const st = L.stands[0], p = st.order[scene.you], l = L.lamps[L.tall ? 0 : 2], w = st.S * (L.tall ? 2.4 : 3); put(0, [p.x, p.y + st.S, p.z], [0, 0, 0], [w * 5, w * 3], .2, [.75, .86, 1]); put(0, [p.x, p.y + st.S * 1.5, p.z], [0, 0, 0], [st.S * 9, st.S * 7], .16, [1, .72, .2]); put(0, l, [0, 0, 0], [7, 7], .8, [.8, .9, 1]); }
     if (scene?.kind === 'crowd') L.stands.forEach((st, i) => { const c = tally(i) / N, m = st.order[0]; put(0, [m.x, m.y, m.z], [0, 0, 0], [(L.tall ? 26 : 27), 13], .1 * c * power, [1, .72, .2]); });
   }
   function drawCoin(cam, c, power) {
-    const p = P.coin; use(p, cam); over(); const pop = 1 - (1 - coinIn) ** 3; gl.uniform4f(p.u.uCoin, c.x, c.y + (1 - pop) * 3, -c.z, L.coin.r * Math.max(.02, pop)); gl.uniform4f(p.u.uTurn, c.a, c.tilt, power, c.lift); gl.uniform1f(p.u.uFace, scene?.how === 'toss' && (!scene.moving || c.a > Math.PI) ? 0 : 2);
-    gl.bindTexture(gl.TEXTURE_2D, T.coin); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.bindVertexArray(coinMesh.v); gl.drawArrays(gl.TRIANGLES, 0, coinMesh.n); gl.disable(gl.CULL_FACE);
+    const p = P.coin; use(p, cam); over(); const pop = 1 - (1 - coinIn) ** 3; gl.uniform4f(p.u.uCoin, c.x, c.y + (1 - pop) * 3, -c.z, L.coin.r * Math.max(.02, pop)); gl.uniform4f(p.u.uTurn, c.a, c.tilt, power, c.lift); gl.uniform1f(p.u.uFace, scene?.how === "toss" && (!scene.moving || scene.at > LAND || c.a > Math.PI) ? 0 : 2); const done = scene?.how === 'toss' && scene.at > LAND ? smooth(LAND, LAND + 900, scene.at) : 0;
+    gl.bindTexture(gl.TEXTURE_2D, T.coin); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.bindVertexArray(coinMesh.v);
+    if (c.lift > .06) for (const [d, a] of [[-.34, .22], [-.17, .4], [.17, .3]]) { gl.uniform2f(p.u.uShow, a, 1); gl.uniform4f(p.u.uTurn, c.a + d, c.tilt, power, c.lift); gl.drawArrays(gl.TRIANGLES, 0, coinMesh.n); }   // the turn, smeared
+    gl.uniform2f(p.u.uShow, c.lift > .06 ? .8 : 1, 1 - .34 * done); gl.uniform4f(p.u.uTurn, c.a, c.tilt, power, c.lift); gl.drawArrays(gl.TRIANGLES, 0, coinMesh.n); gl.disable(gl.CULL_FACE);
     const glint = Math.pow(Math.abs(Math.cos(c.a - .55)), 40) * c.lift; if (glint > .02) { const g = P.glow; use(g, cam); add(); gl.bindVertexArray(T.quad.v); for (const [kind, w, a] of [[0, [L.coin.r * 3.4, L.coin.r * 3.4], .5], [3, [L.coin.r * 6, L.coin.r * .16], .9]]) { gl.uniform1f(g.u.uKind, kind); gl.uniform3f(g.u.uA, c.x + L.coin.r * .2, c.y + L.coin.r * .3, -c.z); gl.uniform2f(g.u.uW, ...w); gl.uniform4f(g.u.uCol, .85, .94, 1, a * glint); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } }
   }
 
