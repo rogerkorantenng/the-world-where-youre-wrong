@@ -64,3 +64,7 @@ Fewer than 12 cases is still reported, with the number.
 
 ## Who does it
 One AI helper screens each trial and copies the figures with the sentence they came from. A second one, not told the first one's figures, reads every kept case again. Differences are settled from the source and logged. Settings are committed before the run.
+
+## Two points made clear, 24 December, before any case was accepted, seen by the build lead or run
+1. "The headline rule the page uses" includes the page's correction: `misses` becomes `survives` when at least 500 of 1,000 see any clear improvement where it works. A card here needs an improvement as big as the one seen, which luck alone misses about half the time even when the effect is real. Without the correction the answer would be a coin flip.
+2. For yes/no outcomes the shares are of the good result, so if fewer relapses is better, the share who did not relapse.
