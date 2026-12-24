@@ -36,8 +36,7 @@ export function peopleAtlas() {
 
 // A scoreboard: steel case, name in lit letters, count in bulbs.
 export function boardPainter() {
-  const k = canvas(2, 2), c = k.getContext('2d'), small = canvas(2, 2), s = small.getContext('2d', { willReadFrequently: true }), lit = canvas(2, 2), l = lit.getContext('2d');
-  let mask = null, size = '';
+  const k = canvas(2, 2), c = k.getContext('2d');
   return (name, n, w, h, res, tall) => {
     const W = Math.round(w * res), H = Math.round(h * res); if (k.width !== W || k.height !== H) { k.width = W; k.height = H; }
     c.setTransform(res, 0, 0, res, 0, 0); c.clearRect(0, 0, w, h);
@@ -47,18 +46,12 @@ export function boardPainter() {
     // the name
     const text = name.toUpperCase(), max = tall ? lx - pad * 5 : w * .8; let px = tall ? h * .42 : title * .62; c.font = face(px); const tw = c.measureText(text).width; if (tw > max) { px *= max / tw; c.font = face(px); }
     c.textBaseline = 'middle'; c.textAlign = tall ? 'left' : 'center'; c.shadowColor = 'rgba(190,225,255,.75)'; c.shadowBlur = 9 * res; c.fillStyle = '#f4faff'; c.fillText(text, tall ? pad * 2.6 : w / 2, tall ? h / 2 + 1 : title * .55); c.shadowBlur = 0;
-    // the bulbs
-    const pitch = tall ? 2.3 : Math.max(2.6, h / 48), cols = Math.floor(lw / pitch), rows = Math.floor(lh / pitch), P = Math.max(2, Math.round(pitch * res)), LW = cols * P, LH = rows * P;
-    if (size !== `${cols}x${rows}x${P}`) {
-      size = `${cols}x${rows}x${P}`; small.width = cols; small.height = rows; lit.width = LW; lit.height = LH;
-      const dot = canvas(P, P), d = dot.getContext('2d'); d.fillStyle = '#fff'; d.beginPath(); d.arc(P / 2, P / 2, P * .45, 0, 7); d.fill(); mask = canvas(LW, LH); const m = mask.getContext('2d'); m.fillStyle = m.createPattern(dot, 'repeat'); m.fillRect(0, 0, LW, LH);
-    }
-    s.clearRect(0, 0, cols, rows); s.fillStyle = '#fff'; s.textAlign = 'center'; s.textBaseline = 'alphabetic';
-    const num = n == null ? '' : n.toLocaleString('en-GB'); let fp = rows * 1.2; s.font = face(fp); const nw = s.measureText('1,000').width; if (nw > cols * .93) fp *= cols * .93 / nw; s.font = face(fp); s.fillText(num, cols / 2, rows / 2 + fp * .4);
-    const im = s.getImageData(0, 0, cols, rows); for (let i = 3; i < im.data.length; i += 4) { const on = im.data[i] > 105; im.data[i] = 255; im.data[i - 3] = on ? 250 : 22; im.data[i - 2] = on ? 253 : 33; im.data[i - 1] = on ? 255 : 42; } s.putImageData(im, 0, 0);
-    l.globalCompositeOperation = 'source-over'; l.imageSmoothingEnabled = false; l.clearRect(0, 0, LW, LH); l.drawImage(small, 0, 0, LW, LH); l.globalCompositeOperation = 'destination-in'; l.drawImage(mask, 0, 0);
-    const ox = lx + (lw - LW / res) / 2, oy = ly + (lh - LH / res) / 2; c.drawImage(lit, ox, oy, LW / res, LH / res);
-    c.globalCompositeOperation = 'lighter'; c.globalAlpha = .38; c.filter = `blur(${5 * res}px)`; c.drawImage(lit, ox, oy, LW / res, LH / res); c.filter = 'none'; c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    // the count, drawn at full size and crossed by the fine gaps between the lamps
+    const pitch = tall ? 3 : Math.max(3.4, h / 38), num = n == null ? '' : n.toLocaleString('en-GB');
+    c.fillStyle = '#17242e'; for (let y = ly + pitch / 2; y < ly + lh; y += pitch) for (let x = lx + pitch / 2; x < lx + lw; x += pitch) c.fillRect(x - pitch * .2, y - pitch * .2, pitch * .4, pitch * .4);
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const fp = lh * 1.06, mx = lx + lw / 2, my = ly + lh / 2 + fp * .388; c.font = face(fp);
+    c.shadowColor = 'rgba(200,228,255,.7)'; c.shadowBlur = 12 * res; c.fillStyle = '#fbfdff'; c.fillText(num, mx, my); c.shadowBlur = 0;
+    c.fillStyle = 'rgba(6,12,18,.34)'; const g2 = pitch * .2; for (let y = ly; y < ly + lh; y += pitch) c.fillRect(lx, y, lw, g2); for (let x = lx; x < lx + lw; x += pitch) c.fillRect(x, ly, g2, lh);
     return k;
   };
 }
@@ -75,7 +68,7 @@ export function coinPicture() {
   [['GETS', 'IT'], ['GOES', 'WITHOUT']].forEach((t, i) => {
     c.save(); c.translate(S * i + S / 2, S / 2); c.strokeStyle = '#e8e8e8'; c.lineWidth = 20; c.beginPath(); c.arc(0, 0, S * .455, 0, 7); c.stroke();
     c.fillStyle = '#d8d8d8'; for (let a = 0; a < 60; a++) { c.save(); c.rotate(a / 60 * Math.PI * 2); c.beginPath(); c.arc(0, -S * .405, 4.6, 0, 7); c.fill(); c.restore(); }
-    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; t.forEach((x, j) => { let px = 150; c.font = face(px); const w = c.measureText(x).width; px = Math.min(150, px * 340 / w); c.font = face(px); c.fillText(x, 0, j ? 70 : -58); }); c.restore();
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; t.forEach((x, j) => { let px = 168; c.font = face(px); const w = c.measureText(x).width; px = Math.min(168, px * 330 / w); c.font = face(px); c.fillText(x, 0, j ? 76 : -66); }); c.restore();
   });
   const o = canvas(S * 2, S), d = o.getContext('2d'); d.filter = 'blur(2.2px)'; d.drawImage(k, 0, 0); return o;
 }

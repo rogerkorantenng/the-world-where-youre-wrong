@@ -2,8 +2,8 @@
 @font-face{font-family:Schibsted;src:url(fonts/Schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{--sky:#c3dcec;--line:#8fb3c9;--stand:#27506b;--ink:#10273a;--card:#ffcb1f;--edge:#b98700}
 *{box-sizing:border-box;margin:0}
-html{background:var(--sky)}
-body{font:400 18px/1.45 Schibsted,sans-serif;color:var(--ink);background:var(--sky);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+html{background:#070b14}
+body{font:400 18px/1.45 Schibsted,sans-serif;color:#f4f1e6;background:#070b14;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
 main{flex:1;display:flex;flex-direction:column}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 56px 0}

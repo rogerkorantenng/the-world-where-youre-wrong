@@ -170,6 +170,17 @@ dialog .told{font-size:17px;color:#d3dce7;text-wrap:pretty}
 .mini span:before{width:100%;background:#4d6480}
 .mini i{background:#ffc629}.mini i:not([style]){display:none}
 .mini b{position:absolute;top:37px;font:800 19px/1 "Big Shoulders",sans-serif}
+/* how it works */
+.late[data-step=how] #ground{right:0}
+.late[data-step=how] #words{position:fixed;left:50%;top:88px;bottom:0;translate:-50%;z-index:1;display:block;width:min(960px,calc(100vw - 112px));overflow:auto;background:linear-gradient(#131b28,#0d131d);border:8px solid #05080d;border-bottom:0;outline:1px solid #4d6078;box-shadow:0 30px 80px #000c;padding:38px 48px 64px;scrollbar-color:#4a607c transparent}
+.how h1{margin-bottom:26px;max-width:20ch}
+.how .part>div{padding:4px 0 26px}.how .part>div>*+*{margin-top:12px}
+.how p,.how li{font-size:17px;line-height:1.55;color:#d3dce7;max-width:68ch}
+.how .part>summary{min-height:68px}
+.how li{padding:10px 0;border-top:1px solid var(--rule)}
+.how code{font-size:.92em}
+.scroll{overflow-x:auto}.how table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+.how :is(th,td){text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-top:1px solid var(--rule)}
 body.busy.late #stands{opacity:1}
 @media (max-width:900px),(max-aspect-ratio:1/1){
  .late .top{padding:0 6px 0 16px;height:50px;flex-direction:row;align-items:center;background:linear-gradient(#070b14,#070b1400)}
@@ -193,6 +204,8 @@ body.busy.late #stands{opacity:1}
  .late:is([data-step=truth],[data-step=ask],[data-step=open]) :is(.lead,.side){display:contents}
  .late:is([data-step=truth],[data-step=ask],[data-step=open]) .acts{margin-top:22px!important}
  .late[data-step=truth] h1{font-size:clamp(34px,9.6vw,54px)}
+ .late[data-step=how] #words{left:0;top:50px;translate:none;width:100%;border-width:6px 0 0;outline:0;padding:24px 16px 48px;display:block}
+ .how .part>summary{min-height:58px}.how h2{font-size:24px}
  dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-width:6px 0 0;padding:14px 16px}
  .bill h2{font-size:34px}
  dialog li button{grid-template-columns:1fr 104px;gap:4px 14px;min-height:96px;padding:12px 8px}
