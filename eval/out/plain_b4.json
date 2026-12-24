@@ -1,0 +1,259 @@
+{
+  "S25": {
+    "can_run": false,
+    "turn_away": "one_person",
+    "claims": [
+      "Moving bedtime later by five minutes a day had no effect; she just slept less",
+      "Cutting snacks after 4 and having dinner nearer bedtime seemed to help for a few days",
+      "Putting her back down and cuddling her works less and less"
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 1,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "objective",
+      "weeks": 2,
+      "population": "age5_7",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["assignment", "entry", "entry_percent", "yes_percent", "weeks", "population", "dropout_percent", "outcomes_tested", "looks", "classes_per_group", "seen"],
+    "question": "Did her waking time keep moving earlier during the weeks when you changed nothing, or only when you changed snacks and dinner?",
+    "question_field": "groups"
+  },
+  "S26": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [
+      "Online students did not take part in the same way as on-campus students",
+      "Online students did not learn the same as on-campus students"
+    ],
+    "study": {
+      "groups": "similar_people",
+      "assignment": "chosen",
+      "n_per_group": 1,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 1,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["groups", "assignment", "n_per_group", "entry", "entry_percent", "baseline", "outcome", "yes_percent", "marking", "weeks", "population", "dropout_percent", "outcomes_tested", "looks", "classes_per_group", "seen"],
+    "question": "Did you measure how much the online and on-campus students learned, using the same test, and how many of each group finished the course?",
+    "question_field": "seen"
+  },
+  "S27": {
+    "can_run": false,
+    "turn_away": "one_person",
+    "claims": [
+      "The 12-colour string stuck on the clock cut down her mistakes with quarter past and quarter to"
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 1,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 2,
+      "population": "age5_7",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["baseline", "weeks", "population", "dropout_percent", "outcomes_tested", "looks", "seen"],
+    "question": "How many quarter past and quarter to answers did she get wrong before the string, and how many on the same set of questions after it?",
+    "question_field": "seen"
+  },
+  "S28": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [
+      "After about six weeks the group does not see the value in the board",
+      "The board gives them the overall picture and stops them forgetting things",
+      "The board is more upkeep, and they hardly ever update it before the meeting",
+      "There are too many tickets, which then sit in progress for weeks"
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 4,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 6,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["baseline", "outcome", "marking", "outcomes_tested", "looks", "dropout_percent", "seen"],
+    "question": "Before the board went up, how long did meetings run and how many items were missed or forgotten, and have those numbers changed since?",
+    "question_field": "seen"
+  },
+  "S29": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [
+      "Standing together for 10 to 15 minutes, then small groups, is better than watching every card",
+      "Tracking who is stuck on a tool costs more time in typing updates",
+      "Since moving stand-ups to the mornings, the team has become more productive"
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 4,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 4,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["baseline", "n_per_group", "weeks", "outcome", "marking", "dropout_percent", "outcomes_tested", "looks", "seen"],
+    "question": "What did you count to see that the team became more productive after the move to mornings, and what was it before?",
+    "question_field": "seen"
+  },
+  "S30": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 6,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 1,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["groups", "n_per_group", "assignment", "entry", "entry_percent", "baseline", "outcome", "yes_percent", "marking", "weeks", "dropout_percent", "outcomes_tested", "looks", "classes_per_group", "seen"],
+    "question": "When you asked people one at a time why it goes quiet, what did they say, and have the silences in the retrospectives got shorter since?",
+    "question_field": "seen"
+  },
+  "S31": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "After about 8 to 10 classes of critiquing anonymous student proofs, the bright students had caught on and got very good at it",
+      "Critiquing proofs also made their own work better",
+      "The middle students took about double that time, and some never really got it",
+      "It took about half of a 15-week semester before students were properly sceptical"
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 20,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 7,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 1
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["n_per_group", "population", "dropout_percent", "looks", "seen"],
+    "question": "Did the students' own proofs improve more than those of a similar class that did not do the critiques, or only compared with their own earlier work?",
+    "question_field": "groups"
+  },
+  "S32": {
+    "can_run": false,
+    "turn_away": "one_person",
+    "claims": [
+      "Incline push-ups on the stairs, three sets every other day, made them able to do quite a few push-ups after about 12 sessions"
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 1,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "objective",
+      "weeks": 4,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {
+      "size": "not_said",
+      "yes_percent": 0
+    },
+    "not_stated": ["entry", "dropout_percent", "looks", "seen"],
+    "question": "Did your push-up count stay the same across the weeks when you did no training, and were you doing anything else new, such as more walking, at the same time?",
+    "question_field": "other"
+  }
+}
