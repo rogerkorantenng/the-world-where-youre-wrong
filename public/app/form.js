@@ -16,7 +16,7 @@ export const ROWS = [
   { key: 'marking', q: () => 'Who worked out the result?', pick: opt({ objective: 'A test, a count or a machine', judged_blind: 'Someone who didn’t know who had it', judged_not_blind: 'Someone who knew who had it' }) },
   { key: 'weeks', q: () => 'How many weeks from start to finish?', min: 0, max: 260 },
   { key: 'population', q: () => 'Who were they?', pick: opt({ adult: 'Adults, or anything not listed', age5_7: 'Children of 5 to 7', age8_11: 'Children of 8 to 11', age12_17: 'Children of 12 to 17', recovering: 'People getting over something' }) },
-  { key: 'dropout_percent', q: () => 'Out of 100, how many dropped out?', min: 0, max: 70 },
+  { key: 'dropout_percent', q: () => 'Out of 100, how many dropped out before the end?', min: 0, max: 70 },
   { key: 'outcomes_tested', q: () => 'How many different results were checked?', min: 1, max: 20 },
   { key: 'looks', q: () => 'How many times were the results looked at?', min: 1, max: 20 },
   { key: 'classes_per_group', show: s => s.groups !== 'one', q: () => 'How many classes or teams in each group? (0 if none)', min: 0, max: 500 },

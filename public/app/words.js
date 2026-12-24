@@ -69,11 +69,11 @@ export const RIVALS = {
     reason: w => `The results were checked along the way. Look often enough and there will be a lucky moment to stop.`,
   },
   clustering: {
-    name: 'It was the class, not the treatment',
-    reason: w => `The ${w.people} came in classes. A class can have a good or bad year together, and that moves everyone in it at once.`,
-    hinge: 'how much whole classes differ',
-    ask: 'How much do whole classes differ?', ends: ['Not at all', 'A lot'],
-    say: d => `About ${pct(d)} of the spread in results comes from which class someone is in.`,
+    name: 'It was the group they were in',
+    reason: w => `The ${w.people} came in ready-made groups, like a class, a team or a flower bed. A whole group can do well or badly together, and that moves everyone in it at once.`,
+    hinge: 'how much whole groups differ',
+    ask: 'How much do whole groups differ?', ends: ['Not at all', 'A lot'],
+    say: d => `About ${pct(d)} of the spread in results comes from which group someone is in.`,
     source: 'Between published figures for GP surgeries (Adams and others, 2004) and for Texas schools. Yours may differ.',
   },
 };
@@ -96,7 +96,7 @@ export const SWITCH = {
   trace: 'Track down everyone who left',
   one_outcome: 'Name one result in advance and stick to it',
   fixed_end: 'Set the end date before starting',
-  by_class: 'Compare whole classes, not single people',
+  by_class: 'Compare group with group, not person with person',
 };
 export const sizeWords = { small: 'Small', medium: 'Medium', large: 'Large', huge: 'Huge' };
 export const sizeSays = k => `an average one now passes ${beats(SIZE[k])} in 100`;
@@ -116,6 +116,7 @@ export const TROUBLE = {
   empty: 'Write one or two sentences about what you did and what happened.',
   long: 'That is a lot. Can you say it in a few sentences?',
   busy: 'Lots of people are asking right now. Your words are still here. Try again in a minute.',
+  worse: 'By these numbers, things went the wrong way. We can only run studies where the result looked good.',
   off: 'We can’t read new studies right now. You can still fill in your study by hand, or open a true story.',
 };
 
@@ -123,19 +124,20 @@ export const TROUBLE = {
 export function blockedWhy(rival, s) {
   return {
     regression_to_mean: s.entry === 'extreme_scores' ? 'Nothing was measured before it began, so our form can’t run this one.' : 'Nobody was picked for having an unusual result.',
+    maturation: 'Both groups had the same time to improve, so time can’t open a gap between them.',
     selection: s.assignment.startsWith('random') ? 'Chance decided who got it, so nobody was picked to start ahead.' : 'There is only one group, so nobody could start ahead of anyone.',
     confounding: 'Chance decided who got it, so any hidden difference was shared out between both groups.',
     unblinded_marking: s.marking === 'judged_blind' ? 'Whoever judged the result didn’t know who had it.' : 'The result didn’t rest on anyone’s judgement.',
     dropout: 'Nobody left.',
     many_outcomes: 'Only one result was named.',
     stopping_early: 'The results were looked at once, at the end.',
-    clustering: s.groups === 'one' ? 'There is only one group.' : 'People didn’t come in classes or teams.',
+    clustering: s.groups === 'one' ? 'There is only one group.' : 'Nobody came in ready-made groups, like classes or teams.',
   }[rival] ?? 'It can’t happen in this design.';
 }
 export const times = r => r >= 20 ? 'more than 20 times' : r >= 9.5 ? `about ${Math.round(r)} times` : `about ${Math.round(r)} times`;
 
 // ---- headlines over the two stands ----
-export function headline(kind, { w, n, own }) {
+export function headline(kind, { w, n, own, hinge }) {
   const them = own ? 'you’re' : 'they’re', you = own ? 'You’d' : 'They’d';
   return {
     survives: `We couldn’t build a believable world where ${them} wrong.`,
@@ -143,7 +145,7 @@ export function headline(kind, { w, n, own }) {
     misses: 'A study like this would often miss a real effect.',
     either: `${you} have seen this almost either way.`,
     unclear: 'This result can’t clearly tell the two worlds apart.',
-    depends: 'It hangs on one thing we don’t know.',
+    depends: `It hangs on ${hinge}.`,
     leans: `A result like this is ${times(w / Math.max(1, n))} as common where it works.`,
     no_test: 'This study can’t answer the question.',
   }[kind];
@@ -155,9 +157,10 @@ export const changeHeadline = kind => ({
   worse: 'That fooled more people, not fewer.',
   same: 'That hardly changed who gets fooled.',
   bigger: 'A bigger unfair study is still unfair.',
+  still_sound: 'Nothing we simulate fools this one either.',
   only_some: 'Better, but only if the flaw is mild.',
   fewer: 'Fewer are fooled. Plenty still are.',
-  no_test: 'With one class on each side, nobody can tell.',
+  no_test: 'With one class or team on each side, nobody can tell.',
 })[kind];
 
 // ---- the one question worth asking ----

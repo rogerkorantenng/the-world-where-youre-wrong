@@ -3,7 +3,10 @@ export const COPY = {
   florida: {
     retelling: 'Florida gave its 100 weakest schools an extra hour of reading. Scores rose.',
     words: { runners: 'states', people: 'schools', thing: 'the extra hour', outcome: 'reading scores' },
-    truth_title: 'The honest answer was “can’t tell”.',
+    truth_title: 'They should have risen 7.1 points anyway. They rose 7.7.',
+    happened: ['That is what the people who studied it worked out for schools with scores this low. So the rise couldn’t tell anyone whether the extra hour helped.',
+      'Two years later, other researchers compared schools that had just missed the list with schools that had just made it. That is a much fairer test, and it found that the extra hour did help a little in its first year.'],
+    fairness: 'A weak result is not proof that something failed. It only means you need a better test.',
     rebuild: { rival: 'regression_to_mean', scale: 22.31, text: n => `In our world where the extra hour does nothing, schools picked this way rise ${n} points on average. The report expected 7.1 and saw 7.7. We built this after reading the report, using its own figures, so it is a reconstruction and not a prediction.` },
     reasons: {
       regression_to_mean: 'Florida picked the schools with the lowest scores in one year. Some of them were just having a bad year, so their scores would have come back up anyway.',

@@ -40,6 +40,7 @@ b{font-weight:800}
 .open~#ground,.ask~#ground{flex-basis:440px}
 canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 #seat{position:absolute;left:50%;bottom:14px;translate:-50%;background:#fff;padding:9px 14px;font-weight:600;font-size:16px;width:max-content;max-width:94%;pointer-events:none}
+#cap{display:none;position:absolute;left:0;right:0;bottom:0;background:#fff;font-weight:700;font-size:15px;text-align:center;padding:4px;max-width:none}
 /* the dial */
 .dial label{font-weight:700;display:block}
 .dial .say{min-height:2.9em;font-size:17px}
@@ -99,8 +100,17 @@ textarea{font-size:19px;line-height:1.4;padding:14px;resize:vertical;display:blo
 textarea::placeholder{color:#4f6b7e;opacity:1}
 .trouble:not(:empty){font-weight:600;border-left:6px solid var(--ink);padding-left:12px}
 #words.check{grid-template-columns:.9fr 1.1fr}
-.check~#ground{display:none}
-.check .lead{position:sticky;top:20px}
+.hand~#ground{display:none}
+.check~#ground{position:sticky;bottom:0;z-index:2;flex:none;height:clamp(200px,34vh,330px);background:var(--sky)}
+.check .not{margin-top:26px}
+.sofar .counts{font-size:19px;margin-top:2px}
+.lead>p:empty{display:none}
+.told li{border-top:2px solid var(--line)}
+.told li button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:400 16px/1.35 Schibsted,sans-serif;padding:11px 0;cursor:pointer}
+.told li button b{display:block;font-size:18px;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.told li button:hover b{text-decoration-thickness:3px}
+.help{font-size:16px}
+body.busy .counts,body.busy #stands{opacity:.45}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;align-items:center;padding:9px 0;border-top:2px solid var(--line)}
 .row+.row,.rows>*+*{margin-top:0}
 .row>label:first-child{font-weight:600;line-height:1.25}
@@ -108,7 +118,8 @@ textarea::placeholder{color:#4f6b7e;opacity:1}
 .gap .from{font-weight:700}
 .gap select,.gap input{border-style:dashed}
 .one fieldset{border-left:6px solid var(--ink);padding-left:18px}
-.one legend{font-size:19px;float:left;width:100%}
+.one legend{font-size:20px;line-height:1.25;float:left;width:100%}
+.one .quiet{padding:9px 0}
 .one .opts{margin-top:4px}
 dialog{margin:auto;border:0;padding:30px 34px;background:#fff;color:var(--ink);width:min(560px,92vw)}
 dialog::backdrop{background:#10273acc}
@@ -125,7 +136,12 @@ dialog ul{margin:14px 0}
  #words,#words.change,#words.all,#words.check{grid-template-columns:minmax(0,1fr);padding:14px 20px 20px;gap:22px}
  .acts{gap:4px 20px}.acts>button:not(.quiet){width:100%;padding:18px;min-height:54px}
  #ground,.open~#ground,.ask~#ground{flex:none;height:430px}
- .check .lead{position:static}
+ #cap:not(:empty){display:block}
+ nav button,nav a{white-space:nowrap}
+ main:has(.check){display:grid}main:has(.check) #words,main:has(.check) .lead{display:contents}
+ main:has(.check) .lead>*{order:3;margin:14px 20px 0!important}main:has(.check) .lead>h1,main:has(.check) .lead>h1+.big{order:1}
+ main:has(.check) #ground{order:2;position:sticky;top:0;bottom:auto;height:min(340px,42vh);margin-top:12px}
+ main:has(.check) .side{order:4;padding:26px 20px 0}
  .row{grid-template-columns:1fr}.from{grid-column:1}
  #words.open{display:contents}.open .lead{padding:14px 20px 0}main:has(.open)>#ground{order:2}.open .facts{order:3;padding:22px 20px}.facts dl>div{grid-template-columns:1fr}
  main:has(.worlds),main:has(.change){display:grid}
@@ -139,5 +155,11 @@ dialog ul{margin:14px 0}
  main:has(.change) .lead>.acts,main:has(.change) .lead>.notsay{order:4}
  main{padding-bottom:24px;align-content:start}
  fieldset:has([name=n]) .opts{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){nav{gap:14px}nav button,nav a{font-size:14px}}
+@media(min-width:761px) and (max-height:800px){
+ h1,#words.change h1{font-size:36px}
+ #words{padding-top:12px;padding-bottom:16px}.counts,.big{font-size:19px}.lead>*+*{margin-top:9px}.acts{margin-top:12px!important}.acts>button,.plan{padding:13px 20px}.acts>.quiet{padding:9px 0}
+ .worlds~#ground,.all~#ground,.change~#ground{position:sticky;bottom:0;z-index:2;flex:none;height:38vh;background:var(--sky)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

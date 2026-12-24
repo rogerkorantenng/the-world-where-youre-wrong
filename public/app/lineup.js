@@ -1,12 +1,12 @@
 // Runs every rival explanation the design allows and sorts them by what they can do. No AI and no hand-picking.
 import { SCHEMA, applies } from './engine.js';
-import { dial, stand } from './sim.js';
+import { dial, stand, picked } from './sim.js';
 import { CUT } from './verdict.js';
 
 // The runs needed for one rival: nothing-world at the weakest, middle and strongest believable setting, works-world at the middle.
 export function jobsFor(study, rival, { strengths, min, effect, rel, seed = 1 } = {}) {
   const s = { ...study, rival };
-  if (applies(s) || byChance(study, rival)) return null;
+  if (applies(s) || cancelled(study, rival)) return null;
   const d = dial(s, strengths?.[rival]), at = x => (d ? d.toStrength(x) : 0), o = { min, rel, seed };
   return { study: s, dial: d,
     lo: { ...o, strength: at(d?.low) }, mid: { ...o, strength: at(d?.mid) }, hi: { ...o, strength: at(d?.high) },
@@ -14,6 +14,8 @@ export function jobsFor(study, rival, { strengths, min, effect, rel, seed = 1 } 
 }
 // Where chance decided who got it, no hidden difference can favour one side. What luck is left is already in every run.
 export const byChance = (study, rival) => study.assignment.startsWith('random') && (rival === 'selection' || rival === 'confounding');
+// Time passes for both groups, so it can't open a gap between them.
+export const cancelled = (study, rival) => byChance(study, rival) || (study.groups !== 'one' && rival === 'maturation');
 // can: fools people even at its weakest believable setting. might: only if strong enough. cannot: not even at its strongest.
 export function status({ blocked, noTest, lo, mid, hi }) {
   if (blocked) return 'blocked';
@@ -26,6 +28,7 @@ const RANK = { no_test: 0, can: 1, might: 1, cannot: 2, blocked: 3 };
 export async function lineup(study, opt, run = stand) {
   const rows = await Promise.all(SCHEMA.rival.map(async rival => {
     const j = jobsFor(study, rival, opt);
+    if (picked(study) && rival !== 'regression_to_mean') return { rival, blocked: true, unheld: true, status: 'blocked' };   // the simulator only picks people in that one world
     if (!j) return { rival, blocked: true, status: 'blocked' };
     const same = !j.dial, lo = run(j.study, j.lo), [a, b, c, w] = await Promise.all([lo, same ? lo : run(j.study, j.mid), same ? lo : run(j.study, j.hi), run(j.study, j.works)]);
     const row = { rival, noTest: a.noTest, lo: a.count, mid: b.count, hi: c.count, works: w.count, dial: j.dial };
@@ -39,4 +42,4 @@ export function sureFirst(rows) {
   const live = rows.filter(r => r.status === 'can' || r.status === 'might');
   return live.length > 0 && live.slice(1).every(r => live[0].lo > r.hi);
 }
-export const survives = rows => rows.every(r => r.status === 'cannot' || r.status === 'blocked');
+export const survives = rows => rows.every(r => (r.status === 'cannot' || r.status === 'blocked') && !r.unheld);

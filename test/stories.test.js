@@ -45,7 +45,7 @@ test('reported sizes follow from the counts in the sources', () => {
   near(by.camden.seen.yes_percent, 100 - 62.34); near(by.florida.seen.sd, 7.7 / 22.31, 0.001);
 });
 for (const { id } of stories) test(`engine still gives the recorded counts: ${id}`, async () => {
-  const s = settings(id), recorded = read(`../docs/sources/settings-${id}.md`).split('## Output, unedited')[1].split('\n## ')[0];
+  const s = { ...settings(id), strengths: settings(id).strengths }, recorded = read(`../docs/sources/settings-${id}.md`).split('## Output, unedited')[1].split('\n## ')[0];
   const now = table(await runCase(s), s.effect).split('\n').filter(l => l.startsWith('| ') && !l.startsWith('| Rival') && !l.includes('| blocked |'));   // rows the page now rules out were simulated in the record
   for (const line of now) assert.ok(recorded.includes(line), `changed: ${line}`);
 });

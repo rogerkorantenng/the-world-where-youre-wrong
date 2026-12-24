@@ -1,5 +1,5 @@
 // A small pool of background workers, so the page never freezes while people run their studies.
-export function createPool(size = Math.max(2, Math.min(4, (navigator.hardwareConcurrency || 4) - 1))) {
+export function createPool(size = Math.max(2, Math.min(8, (navigator.hardwareConcurrency || 4) - 1))) {
   const url = new URL('./worker.js', import.meta.url), idle = [], waiting = [], busy = new Map();
   let next = 1;
   const spawn = () => {

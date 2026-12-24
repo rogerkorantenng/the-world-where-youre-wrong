@@ -56,7 +56,7 @@ const PEOPLE = (() => {
 })();
 const tiltOf = i => (i / (TILTS - 1) - .5) * .15;
 
-function box(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+function box(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, [r].flat().map(v => Math.max(0, v))); }
 
 function newCanvas(w, h) {
   const k = document.createElement('canvas');
@@ -155,7 +155,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
   function layout() {
     W = canvas.clientWidth; H = canvas.clientHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 3);
-    if (!W || !H) { L = null; return; }
+    if (W < 80 || H < 140) { L = null; return; }           // too small to draw, for example while the page is changing
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     const phone = W <= 700, gap = phone ? 8 : clamp(W * .036, 30, 64);
     const boxes = phone

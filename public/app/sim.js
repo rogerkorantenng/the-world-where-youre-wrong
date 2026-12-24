@@ -40,15 +40,27 @@ export function ticks(d) {
 export const SIZE = { small: 0.2, medium: 0.5, large: 0.8, huge: 1.2 };   // conventional labels (Cohen 1988); "huge" is ours
 export const beats = sd => Math.round(100 * Phi(sd));                      // an average treated person now beats this many in 100
 
-const probit = share => zQuantile(Math.min(0.999, Math.max(0.001, share)));
+const probit = share => zQuantile(Math.min(0.9999, Math.max(0.0001, share)));
 // What the visitor saw, in engine units: `min` is what a card must reach, `sd` the same thing in standard deviations.
+// One group, picked for being extreme, with a yes-or-no result: the share before says nothing about the usual spread.
+// So the effect in the second world is found by trying: the smallest one that gives a result this big on average.
+export const picked = s => s.outcome === 'yes_no' && s.groups === 'one' && s.entry === 'extreme_scores';
+export function effectFor(study, need) {
+  const s = { ...study, rival: 'regression_to_mean' }, strength = sizes(s)[1];
+  const average = effect => stand(s, { strength, effect, runs: 60, seed: 11 }).size.reduce((a, b) => a + b, 0) / 60;
+  let lo = 0, hi = 6; if (average(hi) < need) return undefined;
+  for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; average(m) < need ? lo = m : hi = m; }
+  return round(hi);
+}
 export function seenSize(study, seen) {
   if (!seen) return null;
   if (study.outcome === 'yes_no') {
     const p = seen.yes_percent, base = seen.base_percent ?? study.yes_percent;
     if (p == null || p <= base) return null;
+    const need = (p - base) / 100;
+    if (picked(study)) return { min: need, sd: effectFor(study, need) };
     // From 0 or 100 there is no spread to measure against, so the size has no meaning in standard deviations.
-    const sd = base < 1 || p > 99.9 ? undefined : probit(p / 100) - probit(base / 100);
+    const sd = base < 1 ? undefined : probit(p / 100) - probit(base / 100);
     return { min: (p - base) / 100, sd };
   }
   const sd = seen.sd ?? SIZE[seen.size];
