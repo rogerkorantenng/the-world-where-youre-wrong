@@ -1,0 +1,109 @@
+{
+  "S09": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Putting retrospective action points into the sprint backlog as tasks made good progress",
+      "Teams began writing more concrete action points and getting them done one after another"
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 6, "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 6, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "marking", "weeks", "dropout_percent", "outcomes_tested", "looks", "seen"],
+    "question": "How many action points were finished per sprint before the change and after it, and how many people were on the team?",
+    "question_field": "seen"
+  },
+  "S10": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Teaching structured code from the start, with small methods, helped students structure their code from the beginning",
+      "The approach worked much better than the tangled code beginners usually write"
+    ],
+    "study": {"groups": "everyone_else", "assignment": "chosen", "n_per_group": 20, "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "marking", "weeks", "population", "dropout_percent", "outcomes_tested", "looks", "seen"],
+    "question": "Compared with what, exactly: did you check against a similar class taught the usual way, or against how beginners usually code?",
+    "question_field": "groups"
+  },
+  "S11": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "The newer algorithm is overrated",
+      "The newer algorithm was easier for students to see how to build",
+      "Students got a deeper understanding with the old algorithm, including seeing that agreement happens first and the machines find out later",
+      "Going through the ways it can fail works better with the old algorithm",
+      "The newer algorithm is not really easier to understand"
+    ],
+    "study": {"groups": "similar_people", "assignment": "chosen", "n_per_group": 20, "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 36, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 1},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "weeks", "population", "dropout_percent", "outcomes_tested", "looks", "seen"],
+    "question": "How did you judge that understanding was deeper with the old algorithm: did both years sit the same test, marked the same way?",
+    "question_field": "marking"
+  },
+  "S12": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Doing away with grades was what worked in the end"
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 20, "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 36, "population": "age12_17", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "weeks", "population", "dropout_percent", "outcomes_tested", "looks", "marking", "seen"],
+    "question": "What measured result showed it worked, such as test scores or pass rates, compared with the same students before grades were dropped?",
+    "question_field": "seen"
+  },
+  "S13": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [
+      "Making design part of what makes a story ready keeps stories from getting stuck, and the team can still see what is coming"
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 6, "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 8, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "marking", "weeks", "dropout_percent", "outcomes_tested", "looks", "seen"],
+    "question": "What did the team measure after the change, such as how many stories got stuck waiting for sign-off, compared with before?",
+    "question_field": "seen"
+  },
+  "S14": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [
+      "Teaching out-of-work coal miners in Appalachia to program did not work on its own; the real trick is being the kind of person who can get good at programming"
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 10, "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "yes_no", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "outcome", "weeks", "marking", "dropout_percent", "outcomes_tested", "looks", "seen"],
+    "question": "How many of the miners who took the programming training were still working in programming months later?",
+    "question_field": "seen"
+  },
+  "S15": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "The shared notebook file worked pretty well for a spread-out group",
+      "Getting stories into the shared notebook was slow and laborious",
+      "Getting stories back into the company system was a pain"
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 6, "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 4, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "weeks", "dropout_percent", "outcomes_tested", "looks", "marking", "seen"],
+    "question": "How did you measure that it worked pretty well, such as how long planning took before and after or how many stories got through?",
+    "question_field": "seen"
+  },
+  "S16": {
+    "can_run": false,
+    "turn_away": "one_person",
+    "claims": [
+      "Sprints could not be used to plan their work, because outside interruptions ate most of the sprint",
+      "Kanban-style planning lets them deal with things without wrecking the plan",
+      "Going back to sprints failed both times they tried",
+      "Sprints seem to work much better for other teams of 3 to 7 people"
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 1, "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 2, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["entry", "entry_percent", "weeks", "dropout_percent", "outcomes_tested", "looks", "marking", "seen"],
+    "question": "Is there any group of at least four people using Kanban, and how did their planned work compare with the sprint period?",
+    "question_field": "n_per_group"
+  }
+}

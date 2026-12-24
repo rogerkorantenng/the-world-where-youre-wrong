@@ -1,0 +1,90 @@
+{
+  "S09": {
+    "can_run": false,
+    "turn_away": "over_time",
+    "words": {"runners": "scrum team", "people": "sprint teams", "thing": "the action points as backlog tasks", "outcome": "progress on action points"},
+    "claims": ["action points as backlog tasks gave good progress"],
+    "retelling": "You moved retro action points into the sprint backlog, and your teams made good progress.",
+    "health": false,
+    "study": {"n_per_group": 10, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "objective", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S10": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "teacher", "people": "students", "thing": "writing structured code from the start", "outcome": "structuring code from the beginning"},
+    "claims": ["structured code from the start helped students"],
+    "retelling": "You taught students structured code from day one, and it seemed to work well.",
+    "health": false,
+    "study": {"n_per_group": 20, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "worked well for getting them to structure their code", "yes_percent": "", "marking": "It seems to have worked well", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S11": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "teacher", "people": "students", "thing": "the newer algorithm", "outcome": "deeper understanding of the algorithm"},
+    "claims": ["the older algorithm gave students deeper understanding", "the newer algorithm was easier to build"],
+    "retelling": "You taught the new algorithm one year, went back, and felt the old one gave deeper understanding.",
+    "health": false,
+    "study": {"n_per_group": 20, "groups": "similar_people", "assignment": "chosen", "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 2, "looks": 1, "classes_per_group": 1},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "I taught it one year in place of the old one and ended up going back", "entry": "", "entry_percent": "", "baseline": "", "outcome": "my students got a deeper understanding with the old one", "yes_percent": "", "marking": "I think my students got a deeper understanding", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "much easier for them to see how to build it", "looks": "", "classes_per_group": "I taught it one year in place of the old one", "seen": ""}
+  },
+  "S12": {
+    "can_run": false,
+    "turn_away": "over_time",
+    "words": {"runners": "school", "people": "students", "thing": "doing away with grades", "outcome": "mastery of the material"},
+    "claims": ["dropping grades worked in the end"],
+    "retelling": "You dropped grades in favour of mastered or not, and in the end that worked.",
+    "health": false,
+    "study": {"n_per_group": 10, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "objective", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S13": {
+    "can_run": false,
+    "turn_away": "over_time",
+    "words": {"runners": "team", "people": "sprint stories", "thing": "the design-readiness rule", "outcome": "velocity and sign-off waits"},
+    "claims": ["design as part of story readiness"],
+    "retelling": "You made design part of story readiness, and you can still see what's coming.",
+    "health": false,
+    "study": {"n_per_group": 10, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "objective", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S14": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "words": {"runners": "trainers", "people": "out-of-work coal miners", "thing": "programming training", "outcome": "getting good at programming"},
+    "claims": ["the real trick is being the kind of person who learns it"],
+    "retelling": "You tried programming training with out-of-work coal miners, and found the real trick was the person.",
+    "health": false,
+    "study": {"n_per_group": 20, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "objective", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S15": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "team", "people": "team members", "thing": "the shared notebook file", "outcome": "how well planning worked"},
+    "claims": ["a shared notebook file worked for a spread-out group"],
+    "retelling": "You tried a shared notebook file for planning, and it worked pretty well for your spread-out group.",
+    "health": false,
+    "study": {"n_per_group": 8, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "that actually worked pretty well", "yes_percent": "", "marking": "that actually worked pretty well", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S16": {
+    "can_run": false,
+    "turn_away": "over_time",
+    "words": {"runners": "team", "people": "one-person projects", "thing": "the Kanban-style planning", "outcome": "plans surviving interruptions"},
+    "claims": ["Kanban planning copes with interruptions better than sprints"],
+    "retelling": "You swapped sprints for Kanban, which copes with interruptions; going back to sprints failed twice.",
+    "health": false,
+    "study": {"n_per_group": 10, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "objective", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  }
+}
