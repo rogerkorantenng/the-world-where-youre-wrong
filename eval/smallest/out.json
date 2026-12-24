@@ -1,0 +1,613 @@
+{
+ "cases": [
+  {
+   "id": "already-fair",
+   "key": [],
+   "answer": [],
+   "right": true,
+   "nothing": 25,
+   "works": 1000,
+   "again": [
+    27,
+    1000
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      25,
+      1000
+     ],
+     "full": [
+      25,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowing-marker",
+   "key": [
+    "blind"
+   ],
+   "answer": [
+    "blind"
+   ],
+   "right": true,
+   "nothing": 25,
+   "works": 1000,
+   "again": [
+    27,
+    1000
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "blind"
+     ],
+     "points": 1,
+     "quick": [
+      25,
+      1000
+     ],
+     "full": [
+      25,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "many-results",
+   "key": [
+    "one_outcome"
+   ],
+   "answer": [
+    "one_outcome"
+   ],
+   "right": true,
+   "nothing": 25,
+   "works": 1000,
+   "again": [
+    27,
+    1000
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      190,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "one_outcome"
+     ],
+     "points": 1,
+     "quick": [
+      25,
+      1000
+     ],
+     "full": [
+      25,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peeking",
+   "key": [
+    "fixed_end"
+   ],
+   "answer": [
+    "fixed_end"
+   ],
+   "right": true,
+   "nothing": 25,
+   "works": 1000,
+   "again": [
+    27,
+    1000
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      90,
+      1000
+     ],
+     "full": [
+      110,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "fixed_end"
+     ],
+     "points": 1,
+     "quick": [
+      25,
+      1000
+     ],
+     "full": [
+      25,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leavers",
+   "key": [
+    "trace"
+   ],
+   "answer": [
+    "trace"
+   ],
+   "right": true,
+   "nothing": 25,
+   "works": 1000,
+   "again": [
+    27,
+    1000
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      960,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "trace"
+     ],
+     "points": 2,
+     "quick": [
+      25,
+      1000
+     ],
+     "full": [
+      25,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "too-small",
+   "key": [
+    "n2"
+   ],
+   "answer": [],
+   "right": false,
+   "nothing": 29,
+   "works": 902,
+   "again": [
+    23,
+    908
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      45,
+      925
+     ],
+     "full": [
+      29,
+      902
+     ]
+    }
+   ]
+  },
+  {
+   "id": "far-too-small",
+   "key": [
+    "n4"
+   ],
+   "answer": [
+    "n2"
+   ],
+   "right": false,
+   "nothing": 27,
+   "works": 878,
+   "again": [
+    38,
+    870
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      25,
+      565
+     ]
+    },
+    {
+     "ids": [
+      "n2"
+     ],
+     "points": 2,
+     "quick": [
+      30,
+      885
+     ],
+     "full": [
+      27,
+      878
+     ]
+    }
+   ]
+  },
+  {
+   "id": "before-after",
+   "key": [
+    "random"
+   ],
+   "answer": [
+    "random"
+   ],
+   "right": true,
+   "nothing": 21,
+   "works": 1000,
+   "again": [
+    25,
+    1000
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "n2"
+     ],
+     "points": 2,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "similar"
+     ],
+     "points": 3,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "random"
+     ],
+     "points": 4,
+     "quick": [
+      30,
+      1000
+     ],
+     "full": [
+      21,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "people-chose",
+   "key": [
+    "random"
+   ],
+   "answer": [
+    "random"
+   ],
+   "right": true,
+   "nothing": 21,
+   "works": 1000,
+   "again": [
+    25,
+    1000
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "random"
+     ],
+     "points": 2,
+     "quick": [
+      30,
+      1000
+     ],
+     "full": [
+      21,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bad-day",
+   "key": [
+    "random"
+   ],
+   "answer": [
+    "random"
+   ],
+   "right": true,
+   "nothing": 21,
+   "works": 1000,
+   "again": [
+    37,
+    1000
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "measure_twice"
+     ],
+     "points": 2,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "n2"
+     ],
+     "points": 2,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "similar"
+     ],
+     "points": 3,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "random"
+     ],
+     "points": 4,
+     "quick": [
+      30,
+      1000
+     ],
+     "full": [
+      21,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chose-and-knew",
+   "key": [
+    "blind",
+    "random"
+   ],
+   "answer": [
+    "blind",
+    "random"
+   ],
+   "right": true,
+   "nothing": 21,
+   "works": 1000,
+   "again": [
+    25,
+    1000
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "blind"
+     ],
+     "points": 1,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "random"
+     ],
+     "points": 2,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "n2"
+     ],
+     "points": 2,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "blind",
+      "random"
+     ],
+     "points": 3,
+     "quick": [
+      30,
+      1000
+     ],
+     "full": [
+      21,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "small-before-after",
+   "key": [
+    "n2",
+    "random"
+   ],
+   "answer": [
+    "n2",
+    "random"
+   ],
+   "right": true,
+   "nothing": 22,
+   "works": 935,
+   "again": [
+    29,
+    950
+   ],
+   "log": [
+    {
+     "ids": [],
+     "points": 0,
+     "quick": [
+      935,
+      935
+     ]
+    },
+    {
+     "ids": [
+      "n2"
+     ],
+     "points": 2,
+     "quick": [
+      995,
+      995
+     ]
+    },
+    {
+     "ids": [
+      "similar"
+     ],
+     "points": 3,
+     "quick": [
+      625,
+      675
+     ]
+    },
+    {
+     "ids": [
+      "random"
+     ],
+     "points": 4,
+     "quick": [
+      40,
+      715
+     ],
+     "full": [
+      30,
+      678
+     ]
+    },
+    {
+     "ids": [
+      "n4"
+     ],
+     "points": 4,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "n2",
+      "similar"
+     ],
+     "points": 5,
+     "quick": [
+      945,
+      940
+     ]
+    },
+    {
+     "ids": [
+      "n10"
+     ],
+     "points": 6,
+     "quick": [
+      1000,
+      1000
+     ]
+    },
+    {
+     "ids": [
+      "n2",
+      "random"
+     ],
+     "points": 6,
+     "quick": [
+      25,
+      955
+     ],
+     "full": [
+      22,
+      935
+     ]
+    }
+   ]
+  }
+ ]
+}
