@@ -75,3 +75,8 @@ One AI helper screens each trial and copies the figures with the sentence they c
 3. Where figures differ, the source decides. If the source can be read both ways: `entry_percent` is 25 unless the paper gives the share scoring past the cut-off; the first study is taken at the end of treatment, as the trial is; dropout is people who started and were not analysed on this outcome.
 4. If the trial gives no test of this treatment alone against going without it, the result is "didn't hold up", as "anything else" says above.
 5. Every change from the first reader's figures is listed in `cases.json` under `settled`.
+
+## The cases, committed 24 December before any was run
+23 of the 92 trials are in. Two readers agreed on 24. Trials 46 and 75 test the same first study, so 46, the later trial, is out by rule 3. `cases.json` lists every figure where the readers differed and what was settled. `left-out.json` gives one reason for each of the other 69.
+
+Where a paper gives only how many people it turned away and why, that isn't "the share scoring past the cut-off", so `entry_percent` is 25 (cases 17, 64 and 69). `yes_percent` is filled in as 50 for scores, where the simulator doesn't use it.

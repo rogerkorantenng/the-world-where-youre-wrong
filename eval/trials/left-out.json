@@ -1,0 +1,485 @@
+[
+ {
+  "n": 4,
+  "pmcid": "PMC13088628",
+  "rule": "e",
+  "why": "first study's first improved outcome is parents' anxiety (GAD-7); trial has no anxiety measure for parents, only a 4-question distress score listed per arm with no between-group result",
+  "by": "first reader"
+ },
+ {
+  "n": 5,
+  "pmcid": "PMC13005415",
+  "rule": "e",
+  "why": "protocol/design paper: describes a trial that has not reported results, so no between-group result",
+  "by": "first reader"
+ },
+ {
+  "n": 6,
+  "pmcid": "PMC13432472",
+  "rule": "a",
+  "why": "pilot (Mason 2021) surveyed patients after the leaflet, with no before measurement; only reported difference is question-askers against non-askers, not before against after",
+  "by": "first reader"
+ },
+ {
+  "n": 8,
+  "pmcid": "PMC12827617",
+  "rule": "a",
+  "why": "this is itself the open pilot (not randomised); no earlier one-group study of the same treatment measured before and after",
+  "by": "first reader"
+ },
+ {
+  "n": 9,
+  "pmcid": "PMC12789236",
+  "rule": "e",
+  "why": "first study (Avila-Alvarez 2020) scored communication and interaction by observation (ACIS); trial reports only parent questionnaires of quality of life and difficulties. Its abstract also gives no figures (c)",
+  "by": "first reader"
+ },
+ {
+  "n": 10,
+  "pmcid": "PMC12716071",
+  "rule": "b",
+  "why": "trial of extra parts added to a diabetes class that both groups took",
+  "by": "first reader"
+ },
+ {
+  "n": 11,
+  "pmcid": "PMC12693598",
+  "rule": "b",
+  "why": "trial tests adding whey protein to fasting; both groups fasted",
+  "by": "first reader"
+ },
+ {
+  "n": 12,
+  "pmcid": "PMC12389566",
+  "rule": "b, c",
+  "why": "b: trial is of an added part: methimazole plus the supplement against methimazole alone (no placebo). c: first study only readable as an abstract, which gives no number of people, no dropout and no count of outcomes. People also differ (subclinical, no thyroid drug, in the first study; overt Graves' disease in the trial).",
+  "by": "second reader"
+ },
+ {
+  "n": 15,
+  "pmcid": "PMC12314690",
+  "rule": "b",
+  "why": "Control was the same number and length of sessions with the same kind of peer worker, without the app. Peer support is half of the treatment in the first study, so the trial tests the added part, not the treatment against going without. The paper does call it \"peer support as usual\", so someone reading \"usual care\" loosely would keep it; figures given.",
+  "by": "second reader"
+ },
+ {
+  "n": 16,
+  "pmcid": "PMC12041193",
+  "rule": "b",
+  "why": "compared with another active therapy: brisk walking",
+  "by": "first reader"
+ },
+ {
+  "n": 18,
+  "pmcid": "PMC11995464",
+  "rule": "a, b",
+  "why": "a: different treatment. The first study is a Swedish 12-module programme with a parallel parent course, ages 12-17; the trial tested ImaginYouth, a German programme its authors developed themselves, ages 15-21, no parent course. It is cited as related work, not as a pilot of this treatment. b (less sure): control was supportive online therapy with reading material and weekly counselling by the same therapist, called an active control, though also described as controlling for attention.",
+  "by": "second reader"
+ },
+ {
+  "n": 20,
+  "pmcid": "PMC11686029",
+  "rule": "a",
+  "why": "no earlier study of this app's program for obsessive thoughts; the open pilot cited tested a different app used with a therapist",
+  "by": "first reader"
+ },
+ {
+  "n": 21,
+  "pmcid": "PMC11644667",
+  "rule": "c",
+  "why": "first study (Biedermann 2013, bilberry, 13 patients) is closed; its abstract gives no spread and not how many were analysed",
+  "by": "first reader"
+ },
+ {
+  "n": 22,
+  "pmcid": "PMC11638691",
+  "rule": "c",
+  "why": "first study (Backman 2018, SCOPE) is closed and no free abstract with figures was found",
+  "by": "first reader"
+ },
+ {
+  "n": 23,
+  "pmcid": "PMC11724996",
+  "rule": "a",
+  "why": "the one-group study cited (Haik 2022) gave four weeks of the hands-on treatment plus exercises; the trial tested one session of the hands-on treatment alone against a sham",
+  "by": "first reader"
+ },
+ {
+  "n": 26,
+  "pmcid": "PMC11323610",
+  "rule": "c",
+  "why": "two studies cited: Cunningham 2004 asked clients their views (not before and after); the 1998 award report could not be opened and has no abstract",
+  "by": "first reader"
+ },
+ {
+  "n": 27,
+  "pmcid": "PMC11307134",
+  "rule": "b",
+  "why": "The first study tested practice with the app plus feedback. In the trial both groups had the lecture and the same app practice; only the feedback was held back from the control group. That tests an added part, not the treatment against going without. If feedback alone is taken as the treatment, the control is a delayed-feedback waiting list and the pair fits; figures given.",
+  "by": "second reader"
+ },
+ {
+  "n": 28,
+  "pmcid": "PMC11427489",
+  "rule": "d",
+  "why": "first study (Dale 2018) describes five women one by one, with no statistical test of the change",
+  "by": "first reader"
+ },
+ {
+  "n": 29,
+  "pmcid": "PMC11223375",
+  "rule": "e",
+  "why": "this is a plan for the statistics of a trial; no results in it",
+  "by": "first reader"
+ },
+ {
+  "n": 30,
+  "pmcid": "PMC12757116",
+  "rule": "b",
+  "why": "both groups got the family weight programme; the trial tests extra parenting training added to it",
+  "by": "first reader"
+ },
+ {
+  "n": 31,
+  "pmcid": "PMC10804551",
+  "rule": "e",
+  "why": "interview study of why the trial recruited only 14 of 60; no between-group result",
+  "by": "first reader"
+ },
+ {
+  "n": 32,
+  "pmcid": "PMC10768056",
+  "rule": "c",
+  "why": "first study (Beauchet 2020, Maturitas) has no free full text; abstract gives no SD, effect size or t, and no drop-out figure",
+  "by": "first reader"
+ },
+ {
+  "n": 33,
+  "pmcid": "PMC10562829",
+  "rule": "a",
+  "why": "the two earlier studies cited are a trial protocol (Dieris-Hirche 2021) and a study with random assignment and a control group (Su 2011), neither a one-group before-and-after study of this programme",
+  "by": "first reader"
+ },
+ {
+  "n": 34,
+  "pmcid": null,
+  "rule": "e",
+  "why": "paper is a process evaluation of a feasibility trial; no between-group result (free full text not in Europe PMC, judged on its abstract)",
+  "by": "first reader"
+ },
+ {
+  "n": 35,
+  "pmcid": "PMC10154707",
+  "rule": "c",
+  "why": "unsure: first study (Rauschenberg 2021, n=10) names stress sensitivity first, but reports it only as regression slopes, so no before/after score, SD, effect size or t to work out the size seen",
+  "by": "first reader"
+ },
+ {
+  "n": 36,
+  "pmcid": "PMC10148208",
+  "rule": "b",
+  "why": "compared with another quit-smoking text programme (SmokefreeVET)",
+  "by": "first reader"
+ },
+ {
+  "n": 37,
+  "pmcid": "PMC10947267",
+  "rule": "c",
+  "why": "unsure: first one-group study (Ahlbeck 2018, 10 people, free manuscript) gives symptom means (14.0 to 7.6, p<0.01) with quartiles but no SD, effect size or t, so the size seen cannot be worked out under the rule",
+  "by": "first reader"
+ },
+ {
+  "n": 38,
+  "pmcid": "PMC10016415",
+  "rule": "b",
+  "why": "Control was VRelax, therapist-led VR relaxation therapy with psychoeducation, coping skills and relaxation exercises over 16 sessions: another active treatment. The paper calls it an \"active control condition\" and never a placebo, sham or attention control. All other rules met.",
+  "by": "second reader"
+ },
+ {
+  "n": 39,
+  "pmcid": "PMC9926687",
+  "rule": "a",
+  "why": "the single-arm pilot cited (Raiff, n=8) was of paid incentives to stop vaping, a different treatment from the text messages",
+  "by": "first reader"
+ },
+ {
+  "n": 40,
+  "pmcid": "PMC9880805",
+  "rule": "d",
+  "why": "first study (Low 2020, usability and feasibility) reports use and satisfaction only; no outcome tested before against after",
+  "by": "first reader"
+ },
+ {
+  "n": 41,
+  "pmcid": "PMC9757562",
+  "rule": "e",
+  "why": "paper describes a trial still to be done (protocol); no results",
+  "by": "first reader"
+ },
+ {
+  "n": 42,
+  "pmcid": "PMC9639834",
+  "rule": "a",
+  "why": "the single-arm pilot looked at how many people linked to care after screening, with no before measurement",
+  "by": "first reader"
+ },
+ {
+  "n": 43,
+  "pmcid": "PMC9928623",
+  "rule": "c",
+  "why": "first study (Imai 2019) has no free full text; abstract gives no scores",
+  "by": "first reader"
+ },
+ {
+  "n": 44,
+  "pmcid": "PMC10482724",
+  "rule": "c",
+  "why": "first study (Swanson 2013) has no free full text; abstract gives no figures",
+  "by": "first reader"
+ },
+ {
+  "n": 45,
+  "pmcid": "PMC9250061",
+  "rule": "a",
+  "why": "the earlier one-group pilot was of a different game; two new games were made for the trial",
+  "by": "first reader"
+ },
+ {
+  "n": 46,
+  "pmcid": "PMC9185965",
+  "rule": "same first study",
+  "why": "Tests the same first study as case 75, which is the earlier trial.",
+  "by": "rule 3"
+ },
+ {
+  "n": 47,
+  "pmcid": "PMC9127209",
+  "rule": "b",
+  "why": "compared with an antidepressant (escitalopram); also a protocol without results",
+  "by": "first reader"
+ },
+ {
+  "n": 48,
+  "pmcid": "PMC8887735",
+  "rule": "c",
+  "why": "unsure: first study (Matos 2021, teachers) could not be opened: closed at the publisher, not in Europe PMC; free copies are listed at two Portuguese repositories (hdl.handle.net/11328/4890 stops at a robot check, repositorio.ismt.pt gave nothing; the Coimbra file is only a correction notice). If a person can open one, rules a, b look met (waiting-list control)",
+  "by": "first reader"
+ },
+ {
+  "n": 52,
+  "pmcid": "PMC9908639",
+  "rule": "c",
+  "why": "first study (Johnson 2012, open study of Collaborative Problem Solving) has no free full text",
+  "by": "first reader"
+ },
+ {
+  "n": 53,
+  "pmcid": "PMC8245616",
+  "rule": "d",
+  "why": "first study (Wright 2020) gives means and effect sizes but no test or interval for the change",
+  "by": "first reader"
+ },
+ {
+  "n": 54,
+  "pmcid": "PMC7952984",
+  "rule": "c",
+  "why": "first study (Christopher 2016) has no free full text; it was also a different mindfulness course (MBRT, not MBHP)",
+  "by": "first reader"
+ },
+ {
+  "n": 55,
+  "pmcid": "PMC7910815",
+  "rule": "c",
+  "why": "the one-group pilot cited (McNally 2018) has no free full text; the other pilot cited was a randomised trial",
+  "by": "first reader"
+ },
+ {
+  "n": 56,
+  "pmcid": "PMC8142241",
+  "rule": "b",
+  "why": "paper reports the uncontrolled pilot itself; no comparison group and no between-group result",
+  "by": "first reader"
+ },
+ {
+  "n": 57,
+  "pmcid": "PMC9650062",
+  "rule": "b",
+  "why": "self-monitoring modules were an added part on top of depression treatment; the pilots cited were of different apps",
+  "by": "first reader"
+ },
+ {
+  "n": 58,
+  "pmcid": "PMC7428440",
+  "rule": "b",
+  "why": "factorial test of parts of an app; protocol without results",
+  "by": "first reader"
+ },
+ {
+  "n": 59,
+  "pmcid": "PMC7391669",
+  "rule": "b",
+  "why": "control group got the same web-based programme and wearable; only the text messages were the added part",
+  "by": "first reader"
+ },
+ {
+  "n": 60,
+  "pmcid": "PMC7305088",
+  "rule": "c",
+  "why": "first study (Hutchings & Clarkson 2015) has no free full text I could open and its abstract gives no figures; the trial introduction quotes 16% to 9% bullied, but settings must come from the first study",
+  "by": "first reader"
+ },
+ {
+  "n": 62,
+  "pmcid": "PMC7223015",
+  "rule": "b",
+  "why": "compared with other removable offloading devices; pilot was also unpublished",
+  "by": "first reader"
+ },
+ {
+  "n": 63,
+  "pmcid": "PMC7071174",
+  "rule": "c",
+  "why": "First study (Toshimitsu 2019, Nutrition, 10.1016/j.nut.2018.07.116) is closed; its abstract gives no means, SDs or effect size",
+  "by": "first reader"
+ },
+ {
+  "n": 65,
+  "pmcid": "PMC6859828",
+  "rule": "b",
+  "why": "Compared with Relaxation Response meditation, another active treatment",
+  "by": "first reader"
+ },
+ {
+  "n": 66,
+  "pmcid": "PMC6752630",
+  "rule": "c",
+  "why": "The two earlier uncontrolled pilots are described as unpublished, so they cannot be read",
+  "by": "first reader"
+ },
+ {
+  "n": 67,
+  "pmcid": "PMC6685131",
+  "rule": "c",
+  "why": "First study (Ligibel 2010, 10.1089/jwh.2009.1760) is closed; its abstract gives no SD, effect size or t",
+  "by": "first reader"
+ },
+ {
+  "n": 68,
+  "pmcid": "PMC6820579",
+  "rule": "c",
+  "why": "First study (Manzano 2004, 10.1111/j.1754-4505.2004.tb01699.x) is closed; its abstract gives p values but no sizes, SDs or shares",
+  "by": "first reader"
+ },
+ {
+  "n": 70,
+  "pmcid": "PMC6287359",
+  "rule": "d",
+  "why": "The uncontrolled study cited (Landier 2018, PMC5946089) reports malaria incidence as a rate ratio across villages, not a score or yes/no share per person; the pilots cited before it had comparison villages or used another drug",
+  "by": "first reader"
+ },
+ {
+  "n": 71,
+  "pmcid": "PMC6006663",
+  "rule": "a",
+  "why": "The single-arm pilot cited tested a different robot (Anklebot, seated ankle training), not the powered ankle brace worn for walking that this trial tests",
+  "by": "first reader"
+ },
+ {
+  "n": 72,
+  "pmcid": "PMC6200670",
+  "rule": "c",
+  "why": "The single-arm bone study is cited as unpublished data; the earlier open trial of the same bacteria on gut flora (Suzuki 2004) could not be found in any free readable form",
+  "by": "first reader"
+ },
+ {
+  "n": 74,
+  "pmcid": "PMC5937852",
+  "rule": "b",
+  "why": "Compared with group psychoeducation and supportive counselling, another active therapy",
+  "by": "first reader"
+ },
+ {
+  "n": 76,
+  "pmcid": "PMC5715979",
+  "rule": "c",
+  "why": "Only the abstract of the first study is free (no full text at Europe PMC; OpenAlex lists it as closed). The abstract doesn't say how many started or dropped out, nor the full list of outcomes. Other rules are met.",
+  "by": "second reader"
+ },
+ {
+  "n": 77,
+  "pmcid": "PMC5517338",
+  "rule": "b",
+  "why": "Tests adding a drug to standard chemotherapy, against the standard chemotherapy",
+  "by": "first reader"
+ },
+ {
+  "n": 78,
+  "pmcid": "PMC5434251",
+  "rule": "a",
+  "why": "The uncontrolled study cited tested a mindfulness course for inpatients, not the text-message feedback this trial tests",
+  "by": "first reader"
+ },
+ {
+  "n": 79,
+  "pmcid": "PMC5215804",
+  "rule": "b",
+  "why": "Compares drug regimens with albendazole, another active drug",
+  "by": "first reader"
+ },
+ {
+  "n": 81,
+  "pmcid": "PMC5116348",
+  "rule": "b",
+  "why": "Phone version compared with the same coping skills training given in person",
+  "by": "first reader"
+ },
+ {
+  "n": 82,
+  "pmcid": "PMC5294450",
+  "rule": "a",
+  "why": "Not the same treatment. First study: a powder of six bacterial strains, after three days of enemas. Trial: yogurt with two other added strains (La-5, Bb-12). The comparison yogurt also held live cultures.",
+  "by": "second reader"
+ },
+ {
+  "n": 83,
+  "pmcid": "PMC4994273",
+  "rule": "e",
+  "why": "Paper is the trial's design (iTrain protocol); it reports no results",
+  "by": "first reader"
+ },
+ {
+  "n": 84,
+  "pmcid": "PMC4821535",
+  "rule": "b",
+  "why": "Ciclosporin compared with prednisolone, the standard active drug",
+  "by": "first reader"
+ },
+ {
+  "n": 85,
+  "pmcid": "PMC4748138",
+  "rule": "a",
+  "why": "The single-group pilot cited (Burns, Mobilyze!) tested a different app, not MoodHacker",
+  "by": "first reader"
+ },
+ {
+  "n": 86,
+  "pmcid": "PMC4511982",
+  "rule": "a",
+  "why": "The uncontrolled pilot cited (Gijbels 2011) tested a different device (Armeo Spring, unpowered arm support), not the robot with virtual learning environment tested here",
+  "by": "first reader"
+ },
+ {
+  "n": 88,
+  "pmcid": "PMC4446109",
+  "rule": "e",
+  "why": "Paper describes the trial's design only; no results, and the comparison is another active weight-loss programme",
+  "by": "first reader"
+ },
+ {
+  "n": 90,
+  "pmcid": "PMC3374126",
+  "rule": "c",
+  "why": "First study (Goessens 2008, 10.1016/j.pec.2008.06.004) is closed; its abstract gives no test result, SD or loss to follow-up",
+  "by": "first reader"
+ }
+]

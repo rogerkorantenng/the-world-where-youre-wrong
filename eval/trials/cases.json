@@ -1,0 +1,1758 @@
+[
+ {
+  "id": "t1",
+  "n": 1,
+  "say": "Adults with drink or drug problems used a chat app for eight weeks and their cravings eased.",
+  "thing": "a chat app that coaches people to cut down",
+  "people": "adults with drink or drug problems",
+  "outcome": "cravings",
+  "first": {
+   "cite": "Prochaska 2021",
+   "title": "A therapeutic relational agent for reducing problematic substance use (Woebot): Development and usability study",
+   "pmcid": "PMC8074987",
+   "pmid": "33755028",
+   "doi": "10.2196/24850"
+  },
+  "trial": {
+   "cite": "Prochaska 2026",
+   "title": "A relational agent for treating substance use in adults: A randomized controlled trial with a psychoeducational comparator",
+   "pmcid": "PMC13826025",
+   "doi": "10.1016/j.josat.2026.209993"
+  },
+  "settings": {
+   "n_per_group": 87,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 8,
+   "population": "recovering",
+   "dropout_percent": 14,
+   "outcomes_tested": 19
+  },
+  "seen": {
+   "sd": 0.73
+  },
+  "trial_result": {
+   "same_outcome": "same thing, other scale",
+   "control": "weekly emailed factsheets (attention control)",
+   "n_total": 202,
+   "difference": 0.0804,
+   "ci": [
+    -0.239,
+    0.415
+   ],
+   "p": 0.568,
+   "sd": -0.07,
+   "sd_how": "-0.0804 / baseline SD about 1.15, better = positive",
+   "held_up": false,
+   "timepoint": "8 weeks, end of treatment"
+  },
+  "quotes": {
+   "first_outcome": "From treatment start to end, in-app craving ratings were reduced by half (87/101, 86.1% reporting cravings in the app; odds ratio 0.48, 95% CI 0.32-0.73). (Abstract, Results)",
+   "before": "Week 1c | 82 (81.2) | 1.59 (0.11) (Table 2)",
+   "after": "Week 9e | 20 (19.8) | 0.86 (0.2) | -.73 | 0.21 | 11.62 (1) | .001 (Table 2)",
+   "control": "efficacy of W-SUD relative to an attention control condition (email-delivered psychoeducation) (trial, Introduction)",
+   "trial": "Cravings | 0.0804 (0.568; [-0.239, 0.415]) (trial, Table 3)"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "outcomes_tested",
+     "first_reader": 18,
+     "second_reader": 19,
+     "settled": 19
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t2",
+  "n": 2,
+  "say": "Family carers of people with dementia took a communication course and felt less stressed.",
+  "thing": "a course on talking with someone who has dementia",
+  "people": "family carers of people with dementia",
+  "outcome": "stress",
+  "first": {
+   "cite": "Morris 2021",
+   "title": "A feasibility study of the impact of a communication-skills course, 'Empowered Conversations', for care partners of people living with dementia",
+   "pmcid": "PMC8671646",
+   "pmid": "33998912",
+   "doi": "10.1177/14713012211018929"
+  },
+  "trial": {
+   "cite": "Morris 2026",
+   "title": "A feasibility randomised controlled trial of Empowered Conversations: training family carers to enhance their relationships and communication with people living with dementia",
+   "pmcid": "PMC13169528",
+   "doi": "10.1186/s40814-026-01799-6"
+  },
+  "settings": {
+   "n_per_group": 159,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 4,
+   "population": "adult",
+   "dropout_percent": 0,
+   "outcomes_tested": 4
+  },
+  "seen": {
+   "sd": 0.18
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "usual care, waiting list",
+   "n_total": 58,
+   "difference": -0.84,
+   "ci": [
+    -3.8,
+    2.12
+   ],
+   "p": null,
+   "sd": 0.13,
+   "held_up": false,
+   "timepoint": "6 months (only follow-up)"
+  },
+  "quotes": {
+   "means": "PSS | 19.0 (6.8) | 17.8 (6.6) | 15.9 (6.1) (Table 3)",
+   "test": "PSS | 39.80*** | -1.52*** | 0.24 | -2.00, -1.05 (Table 2)",
+   "n": "All 159 participants are included in the multilevel analyses. (Outcomes)",
+   "weeks": "EC runs weekly for 4 weeks (Intervention)",
+   "control": "The two arms were the EC intervention (plus Treatment as Usual) and Treatment as Usual (TAU) waitlist control. (trial, Trial design)",
+   "trial": "Perceived Stress Scale (PSS)* | 0 to 40 | 58 | -0.84 | EC | (-3.80 to 2.12) ... 6.71 | -0.13 (-0.57 to 0.32) (trial, table of candidate primary outcomes)"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "weeks",
+     "first_reader": 17,
+     "second_reader": 4,
+     "settled": 4
+    },
+    {
+     "field": "seen.sd",
+     "first_reader": 0.456,
+     "second_reader": 0.18,
+     "settled": 0.18
+    }
+   ],
+   "why": "First study taken at the end of the course, as the trial is."
+  }
+ },
+ {
+  "id": "t3",
+  "n": 3,
+  "say": "Teenagers with lupus had six talking-therapy sessions and felt less tired.",
+  "thing": "six sessions of talking therapy made for lupus",
+  "people": "teenagers with lupus",
+  "outcome": "tiredness",
+  "first": {
+   "cite": "Cunningham 2019",
+   "title": "Development and pilot testing of the Treatment and Education Approach for Childhood-onset Lupus (TEACH): a cognitive behavioral treatment",
+   "pmcid": "PMC6380024",
+   "pmid": "30777090",
+   "doi": "10.1186/s12969-019-0307-8"
+  },
+  "trial": {
+   "cite": "Cunningham 2026",
+   "title": "Cognitive Behavioral Therapy for Youth With Childhood-Onset Lupus: A Randomized Clinical Trial",
+   "pmcid": "PMC13420951",
+   "doi": "10.1002/acr.70010"
+  },
+  "settings": {
+   "n_per_group": 10,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 6,
+   "population": "recovering",
+   "dropout_percent": 41,
+   "outcomes_tested": 4
+  },
+  "seen": {
+   "sd": 0.52
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "usual medical care alone",
+   "n_total": 64,
+   "difference": -3.91,
+   "ci": [
+    -7.39,
+    -0.44
+   ],
+   "p": 0.028,
+   "sd": 0.51,
+   "sd_how": "3.91 / pooled baseline SD 7.65 (8.5 and 6.7); worked out",
+   "held_up": true,
+   "timepoint": "8 weeks"
+  },
+  "quotes": {
+   "means": "PROMIS Fatigue | <= 17 years: n = 10 | 20.00 | 14.60 | 5.40 | -2.81 | .005 | -.63 (Table 4)",
+   "sd": "PROMIS Fatigue | 2-34 | 0-40 | >= 26 | 20.00 | 10.46 (Table 1, under 18, n = 10)",
+   "entry": "Participants who met clinical cutoff scores on fatigue, depressive symptoms, or pain (see Measures section below) were scheduled to begin the TEACH intervention. (Procedure)",
+   "dropout": "Of these, one withdrew prior to starting treatment due to scheduling difficulties and three withdrew after session 2. (Recruitment and retention)",
+   "trial": "Fatigue, T-score | 55.8 (52.3 to 59.3) | 51.9 (49.1 to 54.7) | 3.91 (0.44 to 7.39) | 0.028 (trial, Table 5)"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "entry",
+     "first_reader": "extreme_scores",
+     "second_reader": "everyone",
+     "settled": "everyone"
+    },
+    {
+     "field": "entry_percent",
+     "first_reader": 53,
+     "second_reader": 25,
+     "settled": 25
+    },
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    }
+   ],
+   "why": "17 started and 10 were analysed on this outcome. Entry was a cut-off on tiredness, low mood or pain, so passing on tiredness was not required."
+  }
+ },
+ {
+  "id": "t7",
+  "n": 7,
+  "say": "Women struggling to conceive watched six short self-help videos and their quality of life improved.",
+  "thing": "short self-help videos about coping with infertility",
+  "people": "women struggling to conceive",
+  "outcome": "quality of life",
+  "first": {
+   "cite": "Poulter 2024",
+   "title": "Pilot trial of a new self-directed psychological intervention for infertility-related distress",
+   "pmcid": "PMC11328509",
+   "pmid": "39152484",
+   "doi": "10.1186/s40814-024-01535-y"
+  },
+  "trial": {
+   "cite": "Poulter 2025",
+   "title": "Testing the efficacy of a self-guided psychotherapy intervention for infertility-related distress: a randomized controlled trial",
+   "pmcid": "PMC12864156",
+   "doi": "10.1093/humrep/deaf237"
+  },
+  "settings": {
+   "n_per_group": 15,
+   "entry": "extreme_scores",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 6,
+   "population": "recovering",
+   "dropout_percent": 29,
+   "outcomes_tested": 4
+  },
+  "seen": {
+   "sd": 1.05
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "waiting list, usual life",
+   "n_total": 160,
+   "difference": 8.7,
+   "ci": null,
+   "p": "<.001",
+   "sd": 0.53,
+   "held_up": true,
+   "timepoint": "average over post-treatment and 16 weeks of follow-up (final model means)"
+  },
+  "quotes": {
+   "before": "Baseline Fertility Quality of Life score | 43.1 (11.5) (Table 2)",
+   "effect": "Fertility-related quality of life improved significantly over time (F(6, 84) = 4.4, p = .0007) ... This effect translates to a Cohen's d of 1.05 from baseline to the end of the intervention (Mental health outcomes)",
+   "entry": "defined as a score of <= 52 out of 100 on the Fertility Quality of Life Tool (FertiQoL) (Participants)",
+   "dropout": "Of the 21 women enrolled in the study, two became pregnant and were removed ... Of the remaining 19 women, 15 completed all six modules (Study retention)",
+   "primary": "Fertility-related quality of life was considered the primary outcome (Measures)",
+   "trial": "FertiQoL | 48.7 (1.5) | 63.2 (0.5) | 50.4 (1.6) | 54.5 (0.5) | < .001 | 0.53 | .97 (trial, Table 5)"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "n_per_group",
+     "first_reader": 21,
+     "second_reader": 15,
+     "settled": 15
+    },
+    {
+     "field": "entry_percent",
+     "first_reader": 64,
+     "second_reader": 25,
+     "settled": 25
+    },
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "weeks",
+     "first_reader": 7,
+     "second_reader": 6,
+     "settled": 6
+    },
+    {
+     "field": "dropout_percent",
+     "first_reader": 0,
+     "second_reader": 29,
+     "settled": 29
+    }
+   ],
+   "why": "The test has 84 error degrees of freedom, which fits 15 people. The share past the cut-off is not given."
+  }
+ },
+ {
+  "id": "t13",
+  "n": 13,
+  "say": "Teenagers with suicidal thoughts and their parents joined six online group sessions and the thoughts eased.",
+  "thing": "six online group sessions for teenagers and their parents",
+  "people": "teenagers with suicidal thoughts",
+  "outcome": "suicidal thoughts",
+  "first": {
+   "cite": "Sheridan 2024",
+   "title": "Building Resilience and Attachment in Vulnerable Adolescents: The Feasibility of a Virtually Delivered Group Intervention for Adolescents with Suicidal Ideation and Their Caregivers",
+   "pmcid": "PMC10927228",
+   "pmid": "38469169",
+   "doi": "10.1089/tmr.2023.0056"
+  },
+  "trial": {
+   "cite": "Kennedy 2025",
+   "title": "BRAVA: A randomized controlled trial of a brief group intervention for youth with suicidal ideation and their caregivers",
+   "pmcid": "PMC12265114",
+   "doi": "10.1186/s13034-025-00941-1"
+  },
+  "settings": {
+   "n_per_group": 6,
+   "entry": "extreme_scores",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 8,
+   "population": "recovering",
+   "dropout_percent": 0,
+   "outcomes_tested": 2
+  },
+  "seen": {
+   "sd": 1.26
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "usual care plus weekly text messages, course afterwards",
+   "n_total": 99,
+   "difference": -6.3,
+   "ci": null,
+   "p": 0.261,
+   "sd": 0.38,
+   "sd_how": "6.3 / baseline SD 16.6; worked out",
+   "held_up": false,
+   "timepoint": "exit, after the six sessions"
+  },
+  "quotes": {
+   "means": "SIQ-JR | 50.67 (16.7) | 29.7 (20.4) | 5.7 | 0.002 | 11.52-30.5 (Table 2)",
+   "entry": "had mild-to-moderate SI, rated as a score of 1 (no immediate intent and the ability to safety plan) on the HEADS-ED screening tool (Participants)",
+   "weeks": "We conducted an 8-week pre-post trial (Abstract)",
+   "dropout": "42.9% (n = 6) were enrolled and retention was complete (n = 6, 100%) (Participant flow)",
+   "trial": "no statistically significant difference in youth SIQ-JR post-intervention scores between the BRAVA (EMM = 40.7) and ETU Control groups (EMM = 47.0; t(96)=-1.146, p = 0.261 (trial, Primary outcome)"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t14",
+  "n": 14,
+  "say": "People with weak hearts had a small current device fitted and their hearts pumped better.",
+  "thing": "an implant that sends a tiny current to the heart",
+  "people": "people with heart failure",
+  "outcome": "how well the heart pumps",
+  "first": {
+   "cite": "Kosevic 2021",
+   "title": "Cardio-microcurrent device for chronic heart failure: first-in-human clinical study",
+   "pmcid": "PMC8006737",
+   "pmid": "33559358",
+   "doi": "10.1002/ehf2.13242"
+  },
+  "trial": {
+   "cite": "Rame 2025",
+   "title": "Cardio-microcurrent device treatment for heart failure with reduced ejection fraction: Results from the C-MIC II open-label randomized controlled trial",
+   "pmcid": "PMC12575409",
+   "doi": "10.1002/ejhf.3763"
+  },
+  "settings": {
+   "n_per_group": 10,
+   "entry": "extreme_scores",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 26,
+   "population": "recovering",
+   "dropout_percent": 0,
+   "outcomes_tested": 10
+  },
+  "seen": {
+   "sd": 2.59
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "usual heart medicines alone, open label",
+   "n_total": 65,
+   "difference": 5.1,
+   "ci": [
+    3.1,
+    7.1
+   ],
+   "p": "<0.001",
+   "sd": 1.55,
+   "sd_how": "5.1 / baseline SD about 3.3 (3.6 and 3.0); worked out",
+   "held_up": true,
+   "timepoint": "6 months, primary"
+  },
+  "quotes": {
+   "means": "LVEF (%) | 31.8 +/- 3.9; r, 26-35 | 39.8 +/- 6.9 | 0.001 | 41.9 +/- 9.0; r, 29-54 | 0.005 (Table 2)",
+   "entry": "LVEF of 35% or less despite optimized medical management (Trial design)",
+   "trial": "Change in LVEF from baseline to 6 months | 6.6 +/- 0.7 | 1.5 +/- 0.7 | 5.1 (3.1, 7.1) | <0.001 (trial, Table 2)"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    }
+   ],
+   "why": "The results table tests 10, with blood pressures and QRS."
+  }
+ },
+ {
+  "id": "t17",
+  "n": 17,
+  "say": "People with long-term insomnia did one night of repeated falling asleep and then fell asleep faster.",
+  "thing": "one night of falling asleep again and again",
+  "people": "people with long-term insomnia",
+  "outcome": "minutes taken to fall asleep",
+  "first": {
+   "cite": "Mair 2022",
+   "title": "Intensive sleep retraining treatment for insomnia administered by smartphone in the home: an uncontrolled pilot study",
+   "pmcid": "PMC9163610",
+   "pmid": "35641889",
+   "doi": "10.5664/jcsm.9892"
+  },
+  "trial": {
+   "cite": "Le Bouthillier 2025",
+   "title": "Intensive Sleep Retraining and Total Sleep Deprivation for Treating Chronic Insomnia: A Randomised Controlled Trial",
+   "pmcid": "PMC12856128",
+   "doi": "10.1111/jsr.70043"
+  },
+  "settings": {
+   "n_per_group": 12,
+   "entry": "extreme_scores",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 2,
+   "population": "recovering",
+   "dropout_percent": 0,
+   "outcomes_tested": 11
+  },
+  "seen": {
+   "sd": 0.65
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "one ordinary night in the laboratory, no treatment",
+   "n_total": 34,
+   "difference": -17.89,
+   "ci": null,
+   "p": "none given for this treatment alone; 0.06 across the three groups after treatment; <0.05 one-tailed for the two treatments pooled against control",
+   "sd": 1.17,
+   "sd_how": "17.89 / 15.3, the SD implied by the paper's own d (-17.50 = -1.14); worked out",
+   "held_up": false,
+   "timepoint": "after treatment"
+  },
+  "quotes": {
+   "means": "SOL, min | 4.75 | .038 | 0.30 | 107.58 (82.87) | 53.42 (53.68) | .024 | 0.64 (Table 1)",
+   "entry": "had an SOL > 30 minutes on average (Participants); Screening excluded 37 individuals because of SOL < 30 minutes on average (8) ...; 49 individuals were assessed (Participants)",
+   "trial": "ISR | 43.47 (4.44) | 25.97 (4.44) | -17.50** (-1.14); Control | 41.23 (4.87) | 41.62 (4.87) | 0.39 (0.03); Comparison between groups | p = 0.94 | p = 0.06 | ISR + TSD != CTL p < 0.05 (trial, sleep diary table)",
+   "trial2": "No significant condition x time interactions were observed for SOL ...; ISR and TSD reported a significant decrease in SOL ... compared with the control condition (p < 0.05, one-tailed) (trial, Sleep Diary Variables)"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "entry_percent",
+     "first_reader": 24,
+     "second_reader": 84,
+     "settled": 25
+    },
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "held_up",
+     "first_reader": true,
+     "second_reader": false,
+     "settled": false
+    }
+   ],
+   "why": "The paper gives counts turned away, not the share past the cut-off. The trial gives no test of this treatment alone against control, so it did not hold up."
+  }
+ },
+ {
+  "id": "t19",
+  "n": 19,
+  "say": "Women treated for breast cancer used a self-help website and feared its return less.",
+  "thing": "a self-help website about fear of cancer returning",
+  "people": "women treated for breast cancer",
+  "outcome": "fear of cancer coming back",
+  "first": {
+   "cite": "Smith 2022",
+   "title": "Feasibility and preliminary efficacy of iConquerFear: a self-guided digital intervention for fear of cancer recurrence",
+   "pmcid": "PMC9309991",
+   "pmid": "35876964",
+   "doi": "10.1007/s11764-022-01233-9"
+  },
+  "trial": {
+   "cite": "Wu 2025",
+   "title": "Assessing the impact of a self-guided digital intervention for fear of cancer recurrence (iConquerFear) in ovarian cancer survivors: a pilot randomised waitlist-controlled trial",
+   "pmcid": "PMC11929991",
+   "doi": "10.1186/s12885-025-13639-6"
+  },
+  "settings": {
+   "n_per_group": 27,
+   "entry": "extreme_scores",
+   "entry_percent": 83,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 10,
+   "population": "recovering",
+   "dropout_percent": 39,
+   "outcomes_tested": 4
+  },
+  "seen": {
+   "sd": 0.88
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "waiting list with the usual booklet",
+   "n_total": 29,
+   "difference": 0.8,
+   "ci": null,
+   "p": 0.65,
+   "sd": -0.16,
+   "held_up": false,
+   "timepoint": "8 weeks"
+  },
+  "quotes": {
+   "means": "from T0 (mean = 19.93, SD = 3.9) to T1 (mean = 16.48, SD = 5.2, mean reduction (95%CI): -3.44 (-5.18, -1.71), p = 0.0002 (Primary outcome)",
+   "entry": "101 ultimately completed screening, 83 (83%) reported FCRI-SF scores >= 13 (Participants)",
+   "dropout": "Forty-four of 65 eligible participants (67.6%) completed the baseline survey and accessed the website (Feasibility); For the 27 participants with FCRI-SF data at all three time points (Primary outcome)",
+   "trial": "The mean difference in intervention and control group FCRI-SF score changes from baseline to 8-week assessment were small (d = 0.16) and non-significant (p = 0.65). (trial, Exploratory aims)"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "dropout_percent",
+     "first_reader": 43,
+     "second_reader": 39,
+     "settled": 39
+    }
+   ],
+   "why": "The paper prints 83%."
+  }
+ },
+ {
+  "id": "t24",
+  "n": 24,
+  "say": "People with advanced cancer joined six mindfulness classes with a relative and their mood lifted.",
+  "thing": "six weekly mindfulness classes",
+  "people": "people with advanced cancer",
+  "outcome": "low mood",
+  "first": {
+   "cite": "Johns 2020",
+   "title": "Mindfulness training supports quality of life and advance care planning in adults with metastatic cancer and their caregivers: results of a pilot study",
+   "pmcid": "PMC8112585",
+   "pmid": "31378080",
+   "doi": "10.1177/1049909119862254"
+  },
+  "trial": {
+   "cite": "Mosher 2024",
+   "title": "Mindfulness to enhance quality of life and support advance care planning: a pilot randomized controlled trial for adults with advanced cancer and their family caregivers",
+   "pmcid": "PMC11439323",
+   "doi": "10.1186/s12904-024-01564-7"
+  },
+  "settings": {
+   "n_per_group": 11,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 6,
+   "population": "recovering",
+   "dropout_percent": 15,
+   "outcomes_tested": 20
+  },
+  "seen": {
+   "sd": 0.57
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "usual cancer care",
+   "n_total": 55,
+   "difference": -1.71,
+   "ci": null,
+   "p": 0.06,
+   "sd": 0.36,
+   "sd_how": "1.71 / baseline SD about 4.7 (5.12 and 4.02); worked out",
+   "held_up": false,
+   "timepoint": "end of the six weeks"
+  },
+  "quotes": {
+   "means": "Depression (PHQ-8) | 0-24 | 7.91 (4.44) | 5.36 (5.14) | 4.18 (4.62) | -0.91 (-1.58, -0.24)* .0131 (Table 4)",
+   "dropout": "One dyad withdrew after Session 1 and one patient died between T2 and T3, resulting in retention rates of 84.6% for patients (Feasibility)",
+   "weeks": "impact of a 6-week group mindfulness intervention (Abstract)",
+   "trial": "PT depressive symptoms | 7.45 (5.12) | 5.52 (4.97) | 6.88 (5.90) | 4.32 (4.02) | 4.10 (4.14) | 3.26 (3.31); Group x time | 93.80 | 2.97 | 0.06 (trial, Table 3)"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t25",
+  "n": 25,
+  "say": "People with Parkinson's ate a Mediterranean diet for five weeks and were less constipated.",
+  "thing": "a Mediterranean diet",
+  "people": "people with Parkinson's",
+  "outcome": "constipation",
+  "first": {
+   "cite": "Rusch 2021",
+   "title": "Mediterranean diet adherence in people with Parkinson's disease reduces constipation symptoms and changes fecal microbiota after a 5-week single-arm pilot study",
+   "pmcid": "PMC8733603",
+   "pmid": "35002935",
+   "doi": "10.3389/fneur.2021.794640"
+  },
+  "trial": {
+   "cite": "Rusch 2024",
+   "title": "Promotion of a Mediterranean Diet Alters Constipation Symptoms and Fecal Calprotectin in People with Parkinson's Disease: A Randomized Controlled Trial",
+   "pmcid": "PMC11396875",
+   "doi": "10.3390/nu16172946"
+  },
+  "settings": {
+   "n_per_group": 8,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 5,
+   "population": "recovering",
+   "dropout_percent": 0,
+   "outcomes_tested": 20
+  },
+  "seen": {
+   "sd": 0.52
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "usual constipation advice",
+   "n_total": 36,
+   "difference": 0.3,
+   "ci": null,
+   "p": 0.6,
+   "sd": null,
+   "held_up": false,
+   "timepoint": "8 weeks, primary"
+  },
+  "quotes": {
+   "means": "Constipation syndrome | 2.25 +/- 0.48 | 1.54 +/- 0.31 | 0.04* (Table 2)",
+   "se": "Data are presented as means +/- standard error (SEM). (Statistical Methods)",
+   "dropout": "All participants with PD completed the 2-week baseline and 5-week intervention period (Participant Characteristics)",
+   "trial": "changes from baseline were not different between groups (MediDiet, -0.5 [-1.0, 0]; control, -0.8 [-1.0, 0.2]; median [25th, 75th]; p = 0.60) (trial, Abstract)"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t49",
+  "n": 49,
+  "say": "People with chest pain not caused by their heart took online therapy and worried less about it.",
+  "thing": "online talking therapy course with weekly calls",
+  "people": "people with chest pain not caused by heart disease",
+  "outcome": "worry about the heart",
+  "first": {
+   "cite": "Thesen 2021",
+   "title": "Internet-assisted cognitive behavioural therapy for non-cardiac chest pain: a pilot and feasibility study",
+   "pmcid": null,
+   "pmid": null,
+   "doi": "10.1017/S1754470X21000155"
+  },
+  "trial": {
+   "cite": "Thesen 2022",
+   "title": "Effectiveness of Internet-Based Cognitive Behavioral Therapy With Telephone Support for Noncardiac Chest Pain: Randomized Controlled Trial.",
+   "pmcid": "PMC8822426",
+   "doi": "10.2196/33631"
+  },
+  "settings": {
+   "n_per_group": 10,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 6,
+   "population": "recovering",
+   "dropout_percent": 0,
+   "outcomes_tested": 11
+  },
+  "seen": {
+   "sd": 0.8
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "usual care",
+   "n_total": 161,
+   "difference": -1.0,
+   "ci": [
+    -3.3,
+    1.2
+   ],
+   "p": 0.36,
+   "sd": 0.1,
+   "held_up": false,
+   "timepoint": "end of treatment (6 weeks)",
+   "other_timepoint": "12 months: -3.4 (-5.7 to -1.1), p=.004, d=0.38"
+  },
+  "quotes": {
+   "first": "Table 1: CAQ 25 (10) | 17 (10) | 0.02 | 0.91 (n=10, n=10)",
+   "dropout": "Results: participants \"completed the intervention and the pre- and post-questionnaires\"; abstract: \"The retention rate was 100%\"",
+   "weeks": "Intervention: first session at the department, then \"five additional weekly internet-assisted treatment sessions\"",
+   "entry": "Methods: \"Eligible patients had no cardiac or other obvious somatic diseases that could explain their chest pain symptoms\" (no score cut-off)",
+   "trial": "Table 2: CAQ Post | 17.5 (9.1) | 18.4 (9.7) | -1.0 (-3.3 to 1.2) | .36",
+   "timepoint": "ClinicalTrials.gov NCT03096925, primary outcome: \"difference in mean score between intervention arm and control arm for CAQ at end of treatment (6 weeks after randomization for both arms)\"",
+   "control": "Methods: \"Participants in the control group received treatment as usual\""
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "entry_percent",
+     "first_reader": null,
+     "second_reader": 25,
+     "settled": 25
+    },
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    }
+   ],
+   "why": "End of treatment is the primary time point in the trial registration."
+  }
+ },
+ {
+  "id": "t50",
+  "n": 50,
+  "say": "New mothers got daily text messages about baby care for six weeks and felt more confident as parents.",
+  "thing": "daily text messages for new mothers",
+  "people": "new mothers",
+  "outcome": "confidence as a parent",
+  "first": {
+   "cite": "Dol 2022",
+   "title": "Implementing Essential Coaching for Every Mother during the COVID-19 pandemic: A pre-post intervention study.",
+   "pmcid": null,
+   "pmid": "34862659",
+   "doi": "10.1111/birt.12603"
+  },
+  "trial": {
+   "cite": "Dol 2022",
+   "title": "Effectiveness of the \"Essential Coaching for Every Mother\" postpartum text message program on maternal psychosocial outcomes: A randomized controlled trial.",
+   "pmcid": "PMC9203955",
+   "doi": "10.1177/20552076221107886"
+  },
+  "settings": {
+   "n_per_group": 83,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 5,
+   "population": "adult",
+   "dropout_percent": 6,
+   "outcomes_tested": 10
+  },
+  "seen": {
+   "sd": 0.64
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "usual care",
+   "n_total": 146,
+   "difference": null,
+   "ci": null,
+   "p": 0.219,
+   "sd": 0.21,
+   "held_up": false,
+   "timepoint": "six weeks after birth (end of programme)",
+   "subgroup": "first-time mothers only: mean change 4.84 vs 2.13, p=0.034 (interaction); multiparous no effect"
+  },
+  "quotes": {
+   "primary": "Measures: \"standardized assessments of self-efficacy (primary outcome)\"",
+   "first": "Table 2: Self-Efficacy (KPCS) | 83 | 33.70 (6.57) | 37.92 (5.54) | -4.22 (5.17) | 0.65 | 0.000",
+   "dropout": "Results: \"Out of the 88 remaining participants, 76 (86.4%) fully completed both surveys\"; Table 2 N=83",
+   "weeks": "Results: \"average time between completion of the baseline survey and follow-up survey was 36.8 days or 5.25 weeks\"",
+   "entry": "Procedures: \"(1) have given birth to their first baby at IWK Health ...\" (no score cut-off)",
+   "trial": "Table 3: Self-Efficacy, Allocation | 1 | 34.34 | 1.53 | 0.219 | 0.011; Allocation x parity | 4.61 | 0.034; Error df 141",
+   "hypothesis": "Introduction: \"higher maternal self-efficacy for participants who received the intervention, regardless of parity\"",
+   "trial_n": "Results: \"146 completed the primary outcome (self-efficacy) at 6 weeks\""
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "entry_percent",
+     "first_reader": null,
+     "second_reader": 25,
+     "settled": 25
+    },
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t51",
+  "n": 51,
+  "say": "Teenagers with long-lasting unexplained physical symptoms had group therapy and their physical health scores rose.",
+  "thing": "group acceptance therapy",
+  "people": "teenagers with long-lasting unexplained physical symptoms",
+  "outcome": "physical health score",
+  "first": {
+   "cite": "Kallesøe 2020",
+   "title": "Feasibility of group-based acceptance and commitment therapy for adolescents (AHEAD) with multiple functional somatic syndromes: a pilot study.",
+   "pmcid": "PMC7507241",
+   "pmid": null,
+   "doi": "10.1186/s12888-020-02862-z"
+  },
+  "trial": {
+   "cite": "Kallesøe 2021",
+   "title": "Group-based Acceptance and Commitment Therapy (AHEAD) for adolescents with multiple functional somatic syndromes: A randomised trial.",
+   "pmcid": "PMC10242822",
+   "doi": "10.1002/jcv2.12047"
+  },
+  "settings": {
+   "n_per_group": 20,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 35,
+   "population": "recovering",
+   "dropout_percent": 5,
+   "outcomes_tested": 9
+  },
+  "seen": {
+   "sd": 1.19
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "enhanced usual care",
+   "n_total": 91,
+   "difference": 1.2,
+   "ci": [
+    -1.6,
+    4.0
+   ],
+   "p": 0.404,
+   "sd": 0.17,
+   "held_up": false,
+   "timepoint": "12 months after randomisation (pre-defined primary endpoint)",
+   "other_timepoint": "8 months: 3.3 (0.5 to 6.2), p=.023"
+  },
+  "quotes": {
+   "primary": "Abstract: \"Self-reported physical health at 3 months follow-up (FU) after end of treatment was the primary outcome\"",
+   "first": "Results: \"The mean score changed from 33.8 to 42.7 with an overall change of 8.9 (95% CI [5.4; 12.4]; SRM 0.91\"",
+   "sd": "Table 2: Physical health (aggregate score) (SF-36) | 34.4 (7.5)",
+   "n": "Table 3: SF-36, PPH n = 6-20; Methods: \"All available data from all participants (including two patients who discontinued participation) were included\"; 21 included",
+   "weeks": "Table 3: months 0 (Assessment) to 8 (3-month FU)",
+   "entry": "Table 1: \"Bodily Distress Syndrome, multi-organ type\"; \"Moderate or severe impairment\" (no cut-off on this score)",
+   "trial": "Results: \"at the pre-defined primary endpoint (12 months after randomisation ...) a relevant difference was no longer observed between interventions (1.2, 95% CI(-1.6; 4.0), p = .404)\"",
+   "control": "Methods: \"Patients allocated to EUC received a 1½-hour manualised psychiatric consultation\""
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "entry_percent",
+     "first_reader": null,
+     "second_reader": 25,
+     "settled": 25
+    },
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t61",
+  "n": 61,
+  "say": "People treated for a blood cancer exercised for six months and rated their quality of life higher.",
+  "thing": "tailored exercise programme",
+  "people": "people treated for myeloma, a blood cancer",
+  "outcome": "quality of life score",
+  "first": {
+   "cite": "Groeneveldt 2013",
+   "title": "A mixed exercise training programme is feasible and safe and may improve quality of life and muscle strength in multiple myeloma survivors.",
+   "pmcid": "PMC3584898",
+   "pmid": null,
+   "doi": "10.1186/1471-2407-13-31"
+  },
+  "trial": {
+   "cite": "Koutoukidis 2020",
+   "title": "Fatigue, quality of life and physical fitness following an exercise intervention in multiple myeloma survivors (MASCOT): an exploratory randomised Phase 2 trial utilising a modified Zelen design.",
+   "pmcid": "PMC7374110",
+   "doi": "10.1038/s41416-020-0866-y"
+  },
+  "settings": {
+   "n_per_group": 28,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 26,
+   "population": "recovering",
+   "dropout_percent": 24,
+   "outcomes_tested": 8
+  },
+  "seen": {
+   "sd": 0.6
+  },
+  "trial_result": {
+   "same_outcome": "same thing, other scale",
+   "control": "usual care",
+   "n_total": 85,
+   "difference": 0.0,
+   "ci": [
+    -1.5,
+    1.5
+   ],
+   "p": 0.97,
+   "sd": 0.0,
+   "held_up": false,
+   "timepoint": "3 months (primary time point), FACT functional part; emotional part 0.0 (-1.5, 1.5), p=.99. At 6 months 0.1 (-2.4, 2.7), p=.91"
+  },
+  "quotes": {
+   "primary": "Methods: \"The primary objective was to assess the feasibility ... and safety\"",
+   "order": "Abstract: \"improvement in FACT-G and Fatigue scores over time from baseline (p<0.01 for both ...) to 6 months\"",
+   "first": "Table 2: FACT-G | 82.5 ± 12.1 | 89.8 ± 12.1 | 7.3 | <0.001 (n=28)",
+   "dropout": "Results: \"All 37 patients who started on the programme completed 3 months, of these, only 28 were able to proceed to the second 3 months because of funding constraints\"",
+   "alternative": "Table 2: FATIGUE | 36.6 ± 10.6 | 41 ± 10.3 | 4.4 | <0.001 (n=28)",
+   "trial": "Table 2: FACT-functional | 19.7 (6.7) | 20.1 (6.1) | 45 | 21.4 (5.1) | 21.8 (6.0) | 40 | 0.0 (-1.5, 1.5) | 0.97",
+   "trial_alternative": "Table 2: Fatigue | ... | 1.6 (-1.1, 4.3) | 0.25",
+   "timepoint": "Methods: \"The primary outcome was fatigue improvement at 3 months\"",
+   "control": "Methods: \"The usual care group were asked to maintain their usual lifestyle.\""
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "n_per_group",
+     "first_reader": 37,
+     "second_reader": 28,
+     "settled": 28
+    },
+    {
+     "field": "entry_percent",
+     "first_reader": null,
+     "second_reader": 25,
+     "settled": 25
+    },
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "weeks",
+     "first_reader": 13,
+     "second_reader": 26,
+     "settled": 26
+    },
+    {
+     "field": "dropout_percent",
+     "first_reader": 0,
+     "second_reader": 24,
+     "settled": 24
+    },
+    {
+     "field": "outcomes_tested",
+     "first_reader": 6,
+     "second_reader": 8,
+     "settled": 8
+    },
+    {
+     "field": "seen.sd",
+     "first_reader": 0.3,
+     "second_reader": 0.6,
+     "settled": 0.6
+    }
+   ],
+   "why": "FACT-G is the improved outcome named first in the abstract. Taken at the end of the six-month programme."
+  }
+ },
+ {
+  "id": "t64",
+  "n": 64,
+  "say": "Nine people with Parkinson's did an online talking-therapy course; their anxiety and low mood scores fell.",
+  "thing": "online talking-therapy course",
+  "people": "people with Parkinson's disease",
+  "outcome": "anxiety and low mood",
+  "first": {
+   "cite": "Kraepelien 2015",
+   "title": "Internet-based cognitive behavioral therapy for depression and anxiety in Parkinson's disease - A pilot study",
+   "pmcid": null,
+   "pmid": null,
+   "doi": "10.1016/j.invent.2014.11.006"
+  },
+  "trial": {
+   "cite": "Kraepelien 2020",
+   "title": "Individually Tailored Internet-Based Cognitive-Behavioral Therapy for Daily Functioning in Patients with Parkinson's Disease: A Randomized Controlled Trial.",
+   "pmcid": "PMC7242852",
+   "doi": "10.3233/jpd-191894"
+  },
+  "settings": {
+   "n_per_group": 9,
+   "entry": "extreme_scores",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 12,
+   "population": "recovering",
+   "dropout_percent": 0,
+   "outcomes_tested": 7
+  },
+  "seen": {
+   "sd": 0.77
+  },
+  "trial_result": {
+   "same_outcome": "same thing, other scale",
+   "control": "standard medical treatment plus waiting list",
+   "n_total": 77,
+   "difference": "HADS-D after: 6.36 vs 8.62; HADS-A after: 6.87 vs 8.79",
+   "ci": "g 0.68 [0.22, 1.14] (HADS-D); 0.51 [0.06, 0.96] (HADS-A)",
+   "p": "0.011 (HADS-D); 0.007 (HADS-A), group by time",
+   "sd": 0.68,
+   "held_up": true,
+   "timepoint": "10 weeks, end of treatment"
+  },
+  "quotes": {
+   "seen": "HADS 20.1 (6.2) 15.3 (6.0) −4.8 (−8.3 to −1.2) 0.79 (1.36 to 0.20) t(8) = 3.09; p b .05 [Table 3, first study]",
+   "primary": "The primary outcome measure was anxiety and depression symptoms measured with the HADS scale [2.3.1]",
+   "entry": "Screened by neurologist and completed pre treatment questionnaires, n = 13; 3 did not meet inclusion criteria on HADS-A or HADS-D; 9 used in analysis [Fig. 1]",
+   "weeks": "In treatment week 12 the participant again completed internet questionnaires [2.2]",
+   "dropout": "In case of missing data at post treatment, the last available observation was used as post data [2.6]",
+   "trial": "| HADS-D | – |  | – |  |  | 0.68 [0.22, 1.14] | Wχ2= 11.20 [Table 3, trial]",
+   "same_treatment": "Hence, a new version of the ICBT-program was developed focusing more on PwP-related daily functioning. [Introduction, trial]"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "dropout_percent",
+     "first_reader": null,
+     "second_reader": 0,
+     "settled": 0
+    },
+    {
+     "field": "outcomes_tested",
+     "first_reader": null,
+     "second_reader": 7,
+     "settled": 7
+    },
+    {
+     "field": "seen.sd",
+     "first_reader": 0.79,
+     "second_reader": 0.77,
+     "settled": 0.77
+    }
+   ],
+   "why": "The paper gives counts turned away, not the share past the cut-off. Second reader had the full paper."
+  }
+ },
+ {
+  "id": "t69",
+  "n": 69,
+  "say": "People with diabetes used a self-help website for seven weeks; their depression scores fell.",
+  "thing": "self-help website and app",
+  "people": "people with diabetes and low mood",
+  "outcome": "depression score",
+  "first": {
+   "cite": "Clarke 2016",
+   "title": "Mobile Phone and Web-based Cognitive Behavior Therapy for Depressive Symptoms and Mental Health Comorbidities in People Living With Diabetes: Results of a Feasibility Study",
+   "pmcid": "PMC4908303",
+   "pmid": null,
+   "doi": "10.2196/mental.5131"
+  },
+  "trial": {
+   "cite": "Clarke 2019",
+   "title": "A Web-Based Cognitive Behavior Therapy Intervention to Improve Social and Occupational Functioning in Adults With Type 2 Diabetes (The SpringboarD Trial): Randomized Controlled Trial.",
+   "pmcid": "PMC6548532",
+   "doi": "10.2196/12246"
+  },
+  "settings": {
+   "n_per_group": 48,
+   "entry": "extreme_scores",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 7,
+   "population": "recovering",
+   "dropout_percent": 46,
+   "outcomes_tested": 12
+  },
+  "seen": {
+   "sd": 1.03
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "placebo web programme (Healthy Lifestyles)",
+   "n_total": 780,
+   "difference": 0.144,
+   "ci": "-0.720 to 1.008",
+   "p": "0.74",
+   "sd": 0.0,
+   "held_up": false,
+   "timepoint": "3 months, after the programme"
+  },
+  "quotes": {
+   "seen": "Depression (PHQ-9a) |  | 12.79 | 4.70 | 7.94 | 4.20 [Table 2, first study; baseline n=89, after n=48]",
+   "test": "Baseline vs postintervention | 4.68 | 1, 127 | 8.30 | < .001 | 3.31-6.04 [Table 3, first study]",
+   "entry": "reports symptoms of at least mild depression (score > 4 on the Patient Health Questionnaire (PHQ-9 [Methods, first study]",
+   "entry_percent": "symptoms in the normal range (n=7, 10%) [Results, first study]",
+   "dropout": "The attrition rate for the total sample at postintervention was 46% (n=41) [Study Attrition, first study]",
+   "weeks": "At the end of 7 weeks and again at week 20, participants completed the Web-based postintervention and follow-up questionnaires [Methods, first study]",
+   "trial": "Group×Time | 0.144 | 0.44 | 0.326 (604.61) | .74 | –0.720 to 1.008 [Table 5, PHQ-9, trial]",
+   "trial_means": "| PHQ-9c | 11.30 (4.03) | 10.86 (4.11) | 8.68 (5.63) | 8.24 (5.54) [Table 4, trial]"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    }
+   ],
+   "why": "The paper gives counts turned away, not the share past the cut-off."
+  }
+ },
+ {
+  "id": "t73",
+  "n": 73,
+  "say": "Fifteen people with diabetes and fatty liver disease took sitagliptin for a year; swelling of liver cells fell.",
+  "thing": "sitagliptin, a diabetes tablet",
+  "people": "people with diabetes and fatty liver disease",
+  "outcome": "swelling of liver cells",
+  "first": {
+   "cite": "Yilmaz 2012",
+   "title": "Effects of sitagliptin in diabetic patients with nonalcoholic steatohepatitis",
+   "pmcid": null,
+   "pmid": "22870790",
+   "doi": null
+  },
+  "trial": {
+   "cite": "Alam 2018",
+   "title": "Effect of sitagliptin on hepatic histological activity and fibrosis of nonalcoholic steatohepatitis patients: a 1-year randomized control trial.",
+   "pmcid": "PMC5931194",
+   "doi": "10.2147/hmer.s158053"
+  },
+  "settings": {
+   "n_per_group": 15,
+   "entry": "extreme_scores",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "judged_not_blind",
+   "weeks": 52,
+   "population": "recovering",
+   "dropout_percent": 25,
+   "outcomes_tested": 16
+  },
+  "seen": {
+   "sd": 0.72
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "no sitagliptin, same lifestyle advice",
+   "n_total": 40,
+   "difference": "improved 0.5 (0.6) vs 0.1 (0.7)",
+   "ci": null,
+   "p": "0.034",
+   "sd": 0.61,
+   "held_up": true,
+   "timepoint": "1 year, end of treatment"
+  },
+  "quotes": {
+   "seen": "Ballooning 1.53 ± 0.64 1.07 ± 0.70 0.014 [Table 1, first study]",
+   "primary": "The primary endpoints included the changes in steatosis, lobular inflammation, ballooning, fibrosis, and histological NASH score in paired liver biopsy. [Methods, first study]",
+   "abstract": "Treatment with sitagliptin resulted in a significant decrease in ballooning (P = 0.014) and NASH scores (P = 0.04) [Abstract, first study]",
+   "entry": "Only subjects with a baseline NASH score ≥ 3 were eligible for the study. [Methods, first study]",
+   "dropout": "Twenty T2D patients ... were recruited into the study. Of them, two denied consent for the second biopsy, two required insulin treatment during follow-up, and in one case the biopsy material was not sufficient [Methods, first study]",
+   "marking": "An experienced pathologist blinded to the clinical data scored the liver biopsies [Methods, first study]",
+   "trial": "| Ballooning | 0.5±0.6 | 0.1±0.7 | 0.034 [Table 3, trial]",
+   "intro": "An animal study as well as an uncontrolled pilot study on humans explored that sitagliptin improved features of liver histology in NASH patients.12 [Introduction, trial]"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t75",
+  "n": 75,
+  "say": "Pupils took three mental health first aid lessons; more felt confident to help a friend.",
+  "thing": "mental health first aid lessons",
+  "people": "teenagers at school",
+  "outcome": "feeling confident to help a friend",
+  "first": {
+   "cite": "Hart 2016",
+   "title": "'Teen Mental Health First Aid': a description of the program and an initial evaluation",
+   "pmcid": "PMC4717562",
+   "pmid": null,
+   "doi": "10.1186/s13033-016-0034-1"
+  },
+  "trial": {
+   "cite": "Hart 2018",
+   "title": "Helping adolescents to better support their peers with a mental health problem: A cluster-randomised crossover trial of teen Mental Health First Aid.",
+   "pmcid": "PMC6039867",
+   "doi": "10.1177/0004867417753552"
+  },
+  "settings": {
+   "n_per_group": 345,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "yes_no",
+   "yes_percent": 34,
+   "marking": "objective",
+   "weeks": 3,
+   "population": "age12_17",
+   "dropout_percent": 34,
+   "outcomes_tested": 20
+  },
+  "seen": {
+   "yes_percent": 56.6,
+   "base_percent": 33.7
+  },
+  "trial_result": {
+   "same_outcome": "same thing, other scale",
+   "control": "matched physical first aid lessons",
+   "n_total": 1605,
+   "difference": 0.34,
+   "ci": "0.23 to 0.45",
+   "p": "<0.001",
+   "sd": 0.37,
+   "held_up": true,
+   "timepoint": "1 week after training"
+  },
+  "quotes": {
+   "seen": "Confidence in helping % ≥ quite a bit % ≥ quite a bit Baseline33.741.5Post-test vs baseline56.64.41 (2.95–6.62)***58.93.70 (2.46–5.56)*** [Table 3, first study]",
+   "primary": "how confident (5-point Likert scale) students felt in helping the person in the vignette, and this was considered the primary outcome of interest [Methods, first study]",
+   "n": "520 students with a mean age of 16 years completed the baseline questionnaire, 345 completed the post-test [Abstract, first study]",
+   "weeks": "The three sessions of the intervention were held across 5–8 school days ... The post-course survey was then completed within 1 week of the final session. [Methods, first study]",
+   "trial": "| Confidence helping | 3.63 | 0.04 | 3.54 | 0.04 | 3.53 | 0.04 | 3.78 | 0.04 | 0.34 | [0.23 to 0.45] | <0.001 | 0.37 | 0.001 [Table 4, John, trial]",
+   "control": "compared to an active, matched Physical First Aid (PFA) training programme [Introduction, trial]"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "entry_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 25
+    },
+    {
+     "field": "yes_percent",
+     "first_reader": 33.7,
+     "second_reader": 34,
+     "settled": 34
+    },
+    {
+     "field": "dropout_percent",
+     "first_reader": 33.7,
+     "second_reader": 34,
+     "settled": 34
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t80",
+  "n": 80,
+  "say": "Overweight children and their parents went to a 12-week family course; the children's weight scores fell.",
+  "thing": "family course on parenting and healthy living",
+  "people": "overweight children",
+  "outcome": "weight for age and height",
+  "first": {
+   "cite": "Robertson 2008",
+   "title": "Pilot of 'Families for Health': community-based family intervention for obesity",
+   "pmcid": null,
+   "pmid": "18463121",
+   "doi": "10.1136/adc.2008.139162"
+  },
+  "trial": {
+   "cite": "Robertson 2017",
+   "title": "Randomised controlled trial and economic evaluation of the 'Families for Health' programme to reduce obesity in children.",
+   "pmcid": "PMC6234231",
+   "doi": "10.1136/archdischild-2016-311514"
+  },
+  "settings": {
+   "n_per_group": 22,
+   "entry": "extreme_scores",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 13,
+   "population": "recovering",
+   "dropout_percent": 19,
+   "outcomes_tested": 20
+  },
+  "seen": {
+   "sd": 0.27
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "usual care",
+   "n_total": 128,
+   "difference": 0.114,
+   "ci": "-0.001 to 0.229",
+   "p": "0.053",
+   "sd": -0.17,
+   "held_up": false,
+   "timepoint": "12 months, the trial's primary time point"
+  },
+  "quotes": {
+   "seen": "BMI z-score 2.75(0.63) 2.58(0.73) 2.55(0.68) -0.18 -0.21 (-0.30 to -0.05) 0.008 [Table 2, first study]",
+   "primary": "Primary: change in baseline BMI z-score at end of programme (3 months) and 9 month follow-up. [Abstract, first study]",
+   "entry": "Families with children aged 7 to 11 years who were overweight (BMI>91st to 98th centile) or obese (BMI>98th centile) ... were eligible. [Methods, first study]",
+   "dropout": "22 of the 27 children (from 16 families) contributed data [Attrition, first study]",
+   "trial": "There was no significant difference in BMI z-score 12-months change (0.114, 95% CI −0.001 to 0.229, p=0.053 [Abstract, trial]",
+   "control": "Families assigned to UC were offered ‘One Body One Life’,15 a group-based family intervention in site A, Change4Life advisors offering one-to-one support in site B [Methods, trial]"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "weeks",
+     "first_reader": 12,
+     "second_reader": 13,
+     "settled": 13
+    },
+    {
+     "field": "dropout_percent",
+     "first_reader": 18.5,
+     "second_reader": 19,
+     "settled": 19
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t87",
+  "n": 87,
+  "say": "Forty people with type 1 diabetes added empagliflozin for eight weeks; their long-term blood sugar fell.",
+  "thing": "empagliflozin tablets alongside insulin",
+  "people": "people with type 1 diabetes",
+  "outcome": "long-term blood sugar",
+  "first": {
+   "cite": "Perkins 2014",
+   "title": "Sodium-glucose cotransporter 2 inhibition and glycemic control in type 1 diabetes: results of an 8-week open-label proof-of-concept trial",
+   "pmcid": null,
+   "pmid": "24595630",
+   "doi": "10.2337/dc13-2338"
+  },
+  "trial": {
+   "cite": "Pieber 2015",
+   "title": "Empagliflozin as adjunct to insulin in patients with type 1 diabetes: a 4-week, randomized, placebo-controlled trial (EASE-1).",
+   "pmcid": "PMC4745028",
+   "doi": "10.1111/dom.12494"
+  },
+  "settings": {
+   "n_per_group": 40,
+   "entry": "extreme_scores",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 8,
+   "population": "recovering",
+   "dropout_percent": 5,
+   "outcomes_tested": 11
+  },
+  "seen": {
+   "sd": 0.44
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "placebo",
+   "n_total": 75,
+   "difference": -0.49,
+   "ci": "-0.75 to -0.22",
+   "p": "<0.001",
+   "sd": 0.8,
+   "held_up": true,
+   "timepoint": "4 weeks, end of treatment"
+  },
+  "quotes": {
+   "seen": "A1C decreased from 8.0 6 0.9% (64 6 10 mmol/mol) to 7.6 6 0.9% ... at the end of treatment (P , 0.0001) [Results, first study; 6 = plus-minus]",
+   "primary": "Sample size calculations were based on the primary end point, defined as the change in glomerular filtration rate (5). [Methods, first study]",
+   "entry": "A1C 6.5–11.0% (48–97 mmol/mol) [Methods, first study]",
+   "dropout": "Forty-two patients underwent baseline assessments and started the study drug. Two patients, described in RESULTS, were withdrawn [Methods, first study]",
+   "trial": "Difference vs placebo: (95% CI) p-value: -0.49% (-0.75, -0.22) <0.001, Empagliflozin 25 mg (n=18), Placebo (n=19) [Figure 2A, trial]",
+   "trial_text": "HbA1c were −0.35 to −0.49% (−3.8 to −5.4 mmol/mol; all p < 0.05 vs. placebo) [Abstract, trial]"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "dropout_percent",
+     "first_reader": 4.8,
+     "second_reader": 5,
+     "settled": 5
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t89",
+  "n": 89,
+  "say": "People with long-term back pain pressed small seeds taped to their ears for a week; their worst pain fell.",
+  "thing": "pressing seeds taped to points on the ear",
+  "people": "people with long-term low back pain",
+  "outcome": "worst pain in the last day",
+  "first": {
+   "cite": "Yeh 2012",
+   "title": "Auricular point acupressure for chronic low back pain: a feasibility study for 1-week treatment",
+   "pmcid": "PMC3395299",
+   "pmid": null,
+   "doi": "10.1155/2012/383257"
+  },
+  "trial": {
+   "cite": "Yeh 2013",
+   "title": "A randomized clinical trial of auricular point acupressure for chronic low back pain: a feasibility study.",
+   "pmcid": "PMC3603381",
+   "doi": "10.1155/2013/196978"
+  },
+  "settings": {
+   "n_per_group": 64,
+   "entry": "extreme_scores",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 1,
+   "population": "recovering",
+   "dropout_percent": 14,
+   "outcomes_tested": 4
+  },
+  "seen": {
+   "sd": 2.13
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "sham: seeds taped at other ear points",
+   "n_total": 21,
+   "difference": "after: 1.60 vs 4.38; change -3.80 vs -1.50",
+   "ci": null,
+   "p": "0.00 as printed (<0.01)",
+   "sd": 1.5,
+   "held_up": true,
+   "timepoint": "4 weeks, end of treatment"
+  },
+  "quotes": {
+   "before": "| D0 | 7.61 | (1.63) [Table 2, first study]",
+   "after": "| D7 | 4.13 | (3.15) [Table 2, first study]",
+   "change": "| D7 versus D0 | −3.48 | (2.42) | −45.72% [Table 2, first study]",
+   "abstract": "Subjects reported a 46% reduction in BPI worst pain [Abstract, first study]",
+   "entry": "pain intensity ≥ 3 on a 10 point numerical pain scale at the time of recruitment [Methods, first study]",
+   "dropout": "The retention rate was 87% (64/74). [Results, first study]",
+   "trial": "| Worst pain | True | 5.40 ± 0.97 | 1.60 ± 1.71 | −70 | 0.00 [Table 2, trial]; | (0–10) | Sham | 5.88 ± 1.89 | 4.38 ± 1.06 | −26 [Table 2, trial]",
+   "trial_sd": "Corresponding effects sizes were 1.50 for worst pain [Results, trial]"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "dropout_percent",
+     "first_reader": 13.5,
+     "second_reader": 14,
+     "settled": 14
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t91",
+  "n": 91,
+  "say": "Parents had four coaching phone calls; their young children ate more fruit and vegetables.",
+  "thing": "coaching phone calls for parents",
+  "people": "children aged 3 to 5",
+  "outcome": "fruit and vegetable score",
+  "first": {
+   "cite": "Wyse 2011",
+   "title": "A pilot study of a telephone-based parental intervention to increase fruit and vegetable consumption in 3-5-year-old children",
+   "pmcid": null,
+   "pmid": "21729470",
+   "doi": "10.1017/S1368980011001170"
+  },
+  "trial": {
+   "cite": "Wyse 2012",
+   "title": "A cluster randomized controlled trial of a telephone-based parent intervention to increase preschoolers' fruit and vegetable consumption.",
+   "pmcid": "PMC3374735",
+   "doi": "10.3945/ajcn.111.030585"
+  },
+  "settings": {
+   "n_per_group": 34,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 6,
+   "population": "age5_7",
+   "dropout_percent": 3,
+   "outcomes_tested": 2
+  },
+  "seen": {
+   "sd": 0.51
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "general nutrition booklet by post",
+   "n_total": 394,
+   "difference": 1.28,
+   "ci": "0.54 to 2.03",
+   "p": "<0.001",
+   "sd": 0.25,
+   "held_up": true,
+   "timepoint": "2 months, first follow-up after the calls"
+  },
+  "quotes": {
+   "seen": "CDQ Fruit and Vegetable subscale (n 34) 15?5 5?1 18?1 4?1 0?027 [Table 3, first study; ? = decimal point]",
+   "n": "thirty-five (12 %) completed the baseline survey and thirty-four (11 % of total families) completed the first interventional call and the follow-up survey [Results, first study]",
+   "weeks": "Telephone surveys were conducted approximately 1 week before and following intervention delivery. ... four 30-min interventional telephone calls over 4 weeks [Abstract, first study]",
+   "trial": "| 2 mo (n = 357) | 15.4 ± 0.3 | 17.0 ± 0.3 | 1.28 (0.54, 2.03) | <0.001 [Table 3, trial]",
+   "trial_later": "| 6 mo (n = 343) | 15.9 ± 0.3 | 17.0 ± 0.3 | 0.80 (0.12, 1.49) | 0.021 [Table 3, trial]",
+   "trial_sd": "F&V scores of 1.27 (equivalent to a change of 0.25 of an SD) [Methods, trial]"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "entry_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 25
+    },
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "dropout_percent",
+     "first_reader": 2.9,
+     "second_reader": 3,
+     "settled": 3
+    }
+   ],
+   "why": "Second reading used."
+  }
+ },
+ {
+  "id": "t92",
+  "n": 92,
+  "say": "Twenty-three people with OCD did a 15-week online therapy course; their symptoms fell.",
+  "thing": "online talking-therapy course with a therapist",
+  "people": "people with obsessive-compulsive disorder",
+  "outcome": "obsessive-compulsive symptoms",
+  "first": {
+   "cite": "Andersson 2011",
+   "title": "Internet-based cognitive behavior therapy for obsessive compulsive disorder: a pilot study",
+   "pmcid": "PMC3163522",
+   "pmid": null,
+   "doi": "10.1186/1471-244X-11-125"
+  },
+  "trial": {
+   "cite": "Andersson 2012",
+   "title": "Internet-based cognitive behaviour therapy for obsessive-compulsive disorder: a randomized controlled trial.",
+   "pmcid": "PMC3435873",
+   "doi": "10.1017/s0033291712000244"
+  },
+  "settings": {
+   "n_per_group": 23,
+   "entry": "everyone",
+   "entry_percent": 25,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "judged_not_blind",
+   "weeks": 15,
+   "population": "recovering",
+   "dropout_percent": 4,
+   "outcomes_tested": 12
+  },
+  "seen": {
+   "sd": 1.92
+  },
+  "trial_result": {
+   "same_outcome": "exact",
+   "control": "attention control: online supportive contact",
+   "n_total": 101,
+   "difference": null,
+   "ci": "d 1.12 (0.69 to 1.53)",
+   "p": "<0.001",
+   "sd": 1.12,
+   "held_up": true,
+   "timepoint": "10 weeks, end of treatment"
+  },
+  "quotes": {
+   "before": "| Y-BOCS (clin.) | Pre | 20.00 | (5.20) [Table 3, first study]",
+   "after": "| (n = 23) | Post | 10.00 | (7.40) | 1.56* | (0.88 - 2.19) | p < .001 [Table 3, first study]",
+   "marking": "Furthermore, the assessors were not blinded to time point. [Discussion, first study]",
+   "entry": "Yale-Brown Obsessive Compulsive Scale (Y-BOCS) < 31 which is the established cut-off for extreme OCD [Methods, first study; an upper limit only]",
+   "dropout": "Twenty-four of the interviewed participants fulfilled all criteria and were included in the study. ... This participant was retrospectively excluded from the study and all data analyses. [Methods, first study]",
+   "weeks": "The treatment lasted for 15 weeks [Methods, first study]",
+   "trial": "with a significant between-group effect size (Cohen's d) of 1.12 (95% CI 0.69–1.53) at post-treatment [Abstract, trial]",
+   "control": "There were no active treatment components such as self-help texts or worksheets. [Methods, trial]"
+  },
+  "settled": {
+   "changes": [
+    {
+     "field": "entry_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 25
+    },
+    {
+     "field": "yes_percent",
+     "first_reader": null,
+     "second_reader": null,
+     "settled": 50
+    },
+    {
+     "field": "dropout_percent",
+     "first_reader": 4.2,
+     "second_reader": 4,
+     "settled": 4
+    }
+   ],
+   "why": "Second reading used."
+  }
+ }
+]
