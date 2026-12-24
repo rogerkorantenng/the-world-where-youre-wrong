@@ -55,11 +55,12 @@ const changed = () => st.step === 'change' || st.step === 'toss';
 const touched = () => changed() && JSON.stringify(S.applyChange(st.study, st.change)) !== JSON.stringify(st.study);
 const now = () => changed() ? S.applyChange(st.study, st.change) : st.study;
 const minNow = () => touched() ? undefined : st.size?.min;                 // a changed study is a plan for the next one: any clear improvement counts
+const ANY = -Infinity;                                                     // a card for any clear improvement, whatever its size
 const relOpt = () => st.study.baseline && st.rel !== 0.8 ? st.rel : undefined;
-const opts = () => ({ strengths: st.strengths, min: minNow(), effect: st.effect, rel: relOpt() });
-async function lines(study = now()) {
+const opts = min => ({ strengths: st.strengths, min, effect: st.effect, rel: relOpt() });
+async function lines(study = now(), min = minNow()) {
   if (!st.own) await kit(st.id);
-  const l = await lineup(study, opts(), run), rows = l.rows.map(r => st.ruledOut[r.rival] ? { rival: r.rival, status: 'blocked', why: st.ruledOut[r.rival] } : r.unheld ? { ...r, why: 'Our simulator can’t run this one when people were picked this way and the result is yes or no.' } : r);
+  const l = await lineup(study, opts(min), run), rows = l.rows.map(r => st.ruledOut[r.rival] ? { rival: r.rival, status: 'blocked', why: st.ruledOut[r.rival] } : r.unheld ? { ...r, why: 'Our simulator can’t run this one when people were picked this way and the result is yes or no.' } : r);
   rows.sort((a, b) => (a.status === 'blocked') - (b.status === 'blocked'));
   const live = rows.filter(r => r.status === 'can' || r.status === 'might');
   return { rows, live, first: rows[0].rival, sure: live.length > 0 && live.slice(1).every(r => live[0].lo > r.hi) };
@@ -88,11 +89,14 @@ function stands([a, b], how, was) {
   $('stands').setAttribute('aria-label', `Two stands of 1,000. Where it does nothing, ${num(a.count)} hold up a yellow card saying it worked. Where it works, ${num(b.count)} do. ${who} can be looked at one by one with the arrow keys.`);
   return stadium.crowd({ stands: [{ label: 'It does nothing', up: a.up, was: was?.[0].up }, { label: 'It works', up: b.up, was: was?.[1].up }], you: st.you, tag: st.tag, coin: st.step === 'toss' || Boolean(st.coin) }, how);
 }
-const counts = (a, b, kept, row) => row && row.lo !== row.hi && st.works ? h('p.counts', `Say ${lower(T.RIVALS[row.rival].name)}. At the weakest we find believable, `, h('b', num(row.lo)), ` of 1,000 ${st.words.runners} still ${kept ? 'saw a change this big' : 'saw a clear improvement'} where it does nothing, and `, h('b', num(st.works[0])), ' where it works. At the strongest, ', h('b', num(row.hi)), ' and ', h('b', num(st.works[2])), '.') : h('p.counts',
-  'Where it does nothing, ', h('b', row ? range(row) : num(a.count)), ` of 1,000 ${st.words.runners} still ${kept ? 'saw a change this big' : 'saw a clear improvement'}. Where it works, `, h('b', num(b.count)), ' did.');
-const spread = (row, works, [a, b], label, kept) => h('table.spread.counts', h('caption', `How many of 1,000 ${st.words.runners} saw ${kept ? 'a change this big' : 'a clear improvement'}`),
-  h('thead', h('tr', h('td'), h('th', { scope: 'col' }, 'It does nothing'), h('th', { scope: 'col' }, 'It works'))),
-  h('tbody', [['Weakest', row.lo, works[0]], [label, a, b, '.cur'], ['Strongest', row.hi, works[2]]].map(([t, x, y, c = '']) => h(`tr${c}`, h('th', { scope: 'row' }, t), h('td', num(x)), h('td', num(y))))));
+const counts = (a, b, kept, row) => { const saw = kept ? 'a change this big' : 'a clear improvement', why = row && T.RIVALS[row.rival] ? `If ${lower(T.RIVALS[row.rival].name)}, ` : '';
+  return h('p.counts', why || 'Even where it does nothing, ', h('b', row ? range(row) : num(a.count)), ` of 1,000 ${why ? 'would see' : 'saw'} ${saw}${why ? ' even if it does nothing' : ''}. Where it works, `, h('b', num(b.count)), ` ${why ? 'would' : 'did'}.`); };
+function spread(row, works) {                                                    // the two ends of the range, under the slider
+  return h('table.spread', h('thead', h('tr', h('td'), h('th', { scope: 'col' }, 'It does nothing'), h('th', { scope: 'col' }, 'It works'))),
+    h('tbody', [['Weakest', row.lo, works[0]], ['Strongest', row.hi, works[2]]].map(([t, n, w]) => h('tr', h('th', { scope: 'row' }, t), h('td', num(n)), h('td', num(w))))));
+}
+const now2 = ([n, w], which, kept) => [h('div.now', h('p', h('b', num(n)), ' where it does nothing'), h('p', h('b', num(w)), ' where it works')),
+  h('p.cap', `Of 1,000 ${st.words.runners}, how many saw ${kept ? 'a change this big' : 'a clear improvement'}${which ? `, ${which}` : ''}.`)];
 const NOT_SAY = () => h('p.notsay', 'This can’t tell you whether it worked. It tells you whether this result could.');
 const btn = (label, onclick, cls = '') => h(`button${cls}`, { type: 'button', onclick }, label);
 let caseId = '';
@@ -108,8 +112,8 @@ const keepFocus = id => { const el = id && $(id); if (el) el.focus({ preventScro
 // The first pair of stands for a true story, whether the middle setting alone tells the story, and whether a coin has anything to beat.
 const first = c => c.first ??= firstPair(c).catch(e => { c.first = null; throw e; });
 async function firstPair(c) {
-  await kit(c.id); const L = await lines(c.study); c.rows = L.rows; c.rival ??= L.first; const res = await pair(L.first, c.study, c.dials[L.first], 0, c.size?.min);
-  return { res, fill: !(L.rows[0].status === 'might' && res[0].count < 100), coin: res[0].count >= 100 && !c.study.assignment.startsWith('random') };
+  if (!c.own) await kit(c.id); const min = c.size?.min ?? ANY, L = await lines(c.study, min); c.rows = L.rows; c.rival ??= L.first; const res = await pair(L.first, c.study, dialOf(L.first, c.study)?.mid, 0, min);
+  return { rows: L.rows, res, fill: !(L.rows[0].status === 'might' && res[0].count < 100), coin: res[0].count >= 100 && !c.study.assignment.startsWith('random') };
 }
 // On a wide window the coin itself is the button; on a phone the same button stands below it.
 function tossButton() {
@@ -118,6 +122,11 @@ function tossButton() {
   return b;
 }
 function placeCoin() { const b = document.querySelector('.toss'), at = b && stadium.coinBox(); if (!b) return; b.classList.toggle('on-coin', Boolean(at)); if (at) for (const [k, v] of Object.entries(at)) b.style.setProperty(`--${k}`, `${v}px`); }
+// An explanation that fools almost nobody at the middle setting is turned up first, so a change has something to beat.
+async function raise() {
+  const c = st, { rows } = await first(c), row = rows.find(r => r.rival === c.rival), D = c === st && dialOf(c.rival, c.study);
+  if (D && !c.raised && (c.dials[c.rival] ?? D.mid) === D.mid && row.mid <= CUT.survives && row.hi > CUT.survives) { c.raised = { rival: c.rival, d: D.mid }; c.dials[c.rival] = D.high; }
+}
 const STEPS = {
   // 1. A true story, already loaded
   open() {
@@ -147,7 +156,9 @@ const STEPS = {
   },
   // The coin goes up, and the cards that only luck was holding come down
   async toss() {
-    const t = ++turn; st.change = { compare: 'random' }; const f = await first(st), study = now(), d = st.dials[st.rival], [res, before] = await Promise.all([pair(st.rival, study, d), pair(st.rival, st.study, d, 0, st.size?.min)]); if (t !== turn) return;
+    const t = ++turn; st.change = { compare: 'random' }; const f = await first(st); if (t !== turn) return;
+    if (!f.coin) { st.step = 'change'; st.change = st.study.assignment.startsWith('random') ? {} : st.change; history.replaceState(null, '', `#${address()}`); return STEPS.change(); }        // nothing here for a coin to beat, so show the full screen
+    const study = now(), d = st.dials[st.rival], [res, before] = await Promise.all([pair(st.rival, study, d), pair(st.rival, st.study, d, 0, st.size?.min ?? ANY)]); if (t !== turn) return;
     const [a, b] = res, was = before[0].count, box = h('div.lead', { hidden: true }, h('h1', a.count < was ? `Toss a coin, and ${num(was)} falls to ${num(a.count)}.` : T.changeHeadline('same')), h('p.sub', `A card now means any clear improvement, big or small. Where it works, ${num(b.count)} still see one.`)),
       acts = h('div.acts', { hidden: true }, btn('What really happened', () => go('truth')), btn('Change something else', () => go('change'), '.second'));
     put('toss scene', box, acts); st.coin = f.coin; await stands(res, 'toss', before); if (t !== turn) return;
@@ -170,7 +181,7 @@ const STEPS = {
     if (D0 && !blocked) { const ends = await Promise.all([D0.low, D0.high].map(d => pair(st.rival, st.study, d))); if (t !== turn) return; st.works = [ends[0][1].count, res[1].count, ends[1][1].count]; } else st.works = null;
     st.sees = any?.[1].count;                                                    // how many see any clear improvement, whatever its size
     if (fresh) { await stands(res, 'fill'); if (t !== turn) return; } else stands(res, 'wave');
-    drawWorlds(L, res); if (fresh) focusTitle(); say(document.querySelector('#words h1').textContent + ' ' + document.querySelector('.counts').textContent);
+    drawWorlds(L, res); if (fresh) focusTitle(); say(document.querySelector('#words h1').textContent + ' ' + document.querySelector('.now, .counts').textContent);
   },
 
   // 3. Every explanation side by side
@@ -193,9 +204,7 @@ const STEPS = {
     const t = ++turn, study = now(), entering = document.body.dataset.step !== 'change';
     const base = await lines(st.study); if (t !== turn) return;
     if (!st.rival || (base.live.length && !base.live.some(r => r.rival === st.rival))) st.rival = base.first;
-    // An explanation that fools almost nobody at the middle setting is turned up first, so the change has something to beat.
-    const row = base.rows.find(r => r.rival === st.rival), D = dialOf(st.rival, st.study);
-    if (!touched() && !st.raised && D && (st.dials[st.rival] ?? D.mid) === D.mid && row.mid <= CUT.survives && row.hi > CUT.survives) { st.raised = { rival: st.rival, d: D.mid }; st.dials[st.rival] = D.high; }
+    await raise(); if (t !== turn) return;
     const d = st.dials[st.rival], list = lines(study), [res, first] = await wait(Promise.all([pair(st.rival, study, d), pair(st.rival, st.study, d)])); if (t !== turn) return;
     const L = await Promise.race([list, new Promise(ok => setTimeout(ok, 400))]); if (t !== turn) return;
     if (!L) { drawChange(base, null, res, first); stands(res, 'wave', seats ?? first); if (entering) focusTitle(); const late = await list; if (t !== turn) return; drawChange(base, late, res, first); say(document.querySelector('#words h1').textContent + ' ' + document.querySelector('.counts')?.textContent); return; }
@@ -217,16 +226,19 @@ const STEPS = {
     } }).catch(e => { if (e.name !== 'AbortError') console.error(e); return null; });
     if (t !== turn) return;
     if (!r) return put('smallest', h('div.lead', h('h1', 'That search didn’t finish.'), h('div.acts', btn('Try again', () => go('smallest')), btn('Change the study yourself', () => go('change'), '.quiet'))));
+    // The stands show the same run as the coin toss and the change screen: the explanation being looked at. The search itself had to beat them all.
+    if (r.best) { if (!st.rival) await first(st); await raise(); const res = await pair(st.rival, r.best.study, st.dials[st.rival], 0, ANY); if (t !== turn) return; r = { ...r, best: { ...r.best, stands: res } }; }
     drawSmallest(r); if (r.best) stands(r.best.stands, 'wave', seats); focusTitle(); say(document.querySelector('#words').innerText);
   },
 
   // 6. What better evidence found
   truth() {
     turn++; const x = st.story;
-    put('truth', h('div.lead', h('h1', x.truth_title ?? 'What really happened'), x.happened.map(p => h('p.big', p)), h('p.fair', x.fairness),
+    const both = h('p.both', { 'aria-hidden': 'true' }), light = ([a, b]) => both.replaceChildren(h('span', 'It does nothing ', h('b', num(a.count))), h('span', 'It works ', h('b', num(b.count))));
+    put('truth', h('div.lead', both, h('h1', x.truth_title ?? 'What really happened'), x.happened.map(p => h('p.big', p)), h('p.fair', x.fairness),
       h('div.acts', btn('Now try your own story', () => go('ask')), btn('Another true story', openStories, '.quiet'))),
     h('div.side', h('h2', 'Where this comes from'), h('ul.src', x.sources.map(s => h('li', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.label), h('details.why', h('summary', `Their words${s.read === 'abstract' ? ' (summary only)' : ''}`), h('q', s.quote))))), x.rebuild ? rebuilt(x.rebuild) : null));
-    if (!seats) { const t = turn; first(st).then(({ res }) => { if (t === turn) stands(res, 'none'); }, () => {}); }
+    if (seats) light(seats); else { const t = turn; first(st).then(({ res }) => { if (t === turn) { stands(res, 'none'); light(res); } }, () => {}); }
     focusTitle();
   },
 
@@ -291,7 +303,7 @@ function bar(r) {
 
 function drawWorlds(L, res) {
   const s = st.study, rival = st.rival, found = L.rows.find(r => r.rival === rival), out = found.status === 'blocked', row = out ? { ...found, lo: res[0].count, mid: res[0].count, hi: res[0].count } : found, D = out ? null : dialOf(rival), kept = Boolean(st.size), note = h('p'), short = h('p');
-  const none = survives(L.rows), at = L.live.findIndex(r => r.rival === rival), title = h('h1'), cnt = h('div');
+  const none = survives(L.rows), at = L.live.findIndex(r => r.rival === rival), title = h('h1'), cnt = h('div'), ends = h('div');
   const paint = ([a, b]) => {
     let kind = judge({ n: a.count, w: b.count, lo: row.lo, hi: row.hi, noTest: a.noTest });
     if (kind === 'misses' && st.sees >= CUT.misses) kind = 'survives';             // a bar set at the true size is missed half the time by luck alone
@@ -299,7 +311,7 @@ function drawWorlds(L, res) {
     title.textContent = T.headline(kind, { n: a.count, w: b.count, own: st.own && !st.paper, hinge: T.RIVALS[rival].hinge });
     short.textContent = !none && kept && b.count < 700 && st.sees >= b.count + 200 ? `Where it works, luck leaves many just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : '';
     const d = st.dials[rival], middle = D && Math.abs(d - D.mid) < 1e-9, pairs = row.lo !== row.hi && st.works;
-    cnt.replaceChildren(pairs ? spread(row, st.works, [a.count, b.count], !middle ? 'Your setting' : st.strengths?.[rival] ? 'As measured' : 'Our middle guess', kept) : counts(a, b, kept, row));
+    cnt.replaceChildren(...(D ? now2([a.count, b.count], !middle ? 'at your setting' : st.strengths?.[rival] ? 'as measured' : 'at our middle guess', kept) : [counts(a, b, kept, row)])); ends.replaceChildren(...(pairs ? [spread(row, st.works)] : []));
     note.textContent = '';
   };
   paint(res);
@@ -308,13 +320,14 @@ function drawWorlds(L, res) {
   const next = L.live.length > 1 ? L.live[(at + 1) % L.live.length] : null;
   const max = Math.max(...L.rows.filter(r => r.hi != null).map(r => Math.max(r.lo, r.mid, r.hi)));
   const why = none ? h('p', out ? `Every explanation we simulate is ruled out by how this study was done. The ${num(res[0].count)} are just luck. There may be other explanations we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}` : `None of the explanations we simulate gives more than ${num(max)} of 1,000 a result like this, even at its strongest. There may be others we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}`) : [note, short];
+  const more = () => h('div.more', btn('See all nine explanations', () => go('all'), '.link'), st.own ? btn('Back to the form', () => backToForm(), '.link') : btn('What really happened', () => go('truth'), '.link'));
   put('worlds', h('div.lead', title, NOT_SAY(), st.health ? h('p.notsay', 'Don’t start or stop any treatment because of this.') : null,
-    h('div.acts', btn('Change the study', () => go('change')), btn('Find the smallest change that would tell', () => go('smallest'), '.quiet'), btn('See all nine explanations', () => go('all'), '.quiet'), st.own ? btn('Back to the form', () => backToForm(), '.quiet') : btn('What really happened', () => go('truth'), '.quiet'))),
-  out ? h('div.side', cnt, why, h('h2', 'Why none of them works here'), h('ul.off', L.rows.map(r => h('li', h('b', T.RIVALS[r.rival].name), ' ', r.why ?? T.blockedWhy(r.rival, s)))), assumed()) : h('div.side',
-    h('h2', T.RIVALS[rival].name), h('p', st.story?.reasons?.[rival] ?? T.RIVALS[rival].reason(st.words, s)),
-    D ? dialView({ study: { ...s, rival }, dial: D, value: st.dials[rival] ?? D.mid, source: st.strengths?.[rival]?.why, count: async (d, w) => (await pair(rival, s, d, 5))[w === 'works' ? 1 : 0].count, onmove: d => move(d, 'none'), onset: d => move(d, 'none') }) : null, cnt, why,
+    h('div.acts', btn('Find the smallest change that would tell', () => go('smallest')), btn('Change the study', () => go('change'), '.quiet'))),
+  out ? h('div.side', cnt, why, h('h2', 'Why none of them works here'), h('ul.off', L.rows.map(r => h('li', h('b', T.RIVALS[r.rival].name), ' ', r.why ?? T.blockedWhy(r.rival, s)))), assumed(), more()) : h('div.side',
+    h('h2', T.RIVALS[rival].name), h('p', st.story?.reasons?.[rival] ?? T.RIVALS[rival].reason(st.words, s)), cnt,
+    D ? dialView({ study: { ...s, rival }, dial: D, value: st.dials[rival] ?? D.mid, source: st.strengths?.[rival]?.why, count: async (d, w) => (await pair(rival, s, d, 5))[w === 'works' ? 1 : 0].count, onmove: d => move(d, 'none'), onset: d => move(d, 'none') }) : null, ends, why,
     next ? h('p.next', L.sure && at === 0 ? 'This is the strongest one here. ' : at === 0 ? 'We start with this one, but its range overlaps with others, so it may not be the strongest. ' : '', btn(`Next: ${lower(T.RIVALS[next.rival].name)}`, () => go('worlds', { rival: next.rival }), '.link')) : null,
-    assumed()));
+    assumed(), more()));
   keepFocus(st.refocus); st.refocus = null;
 }
 const lower = s => s[0].toLowerCase() + s.slice(1);
@@ -345,14 +358,15 @@ function drawChange(base, L, [a, b], [a0, b0]) {
   put('change', h('div.lead', h('h1', waiting ? 'Running the new study…' : T.changeHeadline(onlyBigger ? 'bigger' : kind === 'tells' && !base.live.length ? 'still_sound' : kind)),
     !planned ? h('p', st.raised ? `We turned this explanation up to the most we find believable, so your change has something to beat.` : 'It still does nothing in the first world and still works in the second. Only the study changes.')
       : a.noTest ? null : h('p', st.size ? `This is a plan for the next study, so a card now means any clear improvement, big or small. By that test the study they ran would fool ${num(a0.count)}.` : `Before the change it was ${num(a0.count)} and ${num(b0.count)}.`),
-    h('div.acts', btn('Find the smallest change that would tell', () => go('smallest')), st.own ? null : btn('What really happened', () => go('truth'), '.quiet'), planned && !standing.length && b.count >= CUT.sees ? copyPlan() : null, btn('Back to the result', () => go('worlds'), '.quiet'))),
+    planned && !waiting && !a.noTest ? h('p', row.status === 'blocked' ? `“${T.RIVALS[st.rival].name}” can’t happen in this study, so these are luck alone.` : `These counts test “${T.RIVALS[st.rival].name}”. The others have their own.`) : null,
+    h('div.acts', btn('Find the smallest change that would tell', () => go('smallest')), btn('Back to the result', () => go('worlds'), '.quiet'))),
   h('div.side',
     how.length ? radios('compare', 'Compare them with', how, c.compare ?? 'as_is', v => set({ compare: v })) : null,
     ns.length > 1 ? radios('n', now().groups === 'one' ? `How many ${st.words.people}` : `How many ${st.words.people} in each group`, ns.map(n => [String(n), num(n)]), String(c.n ?? s.n_per_group), v => set({ n: +v })) : null,
     S.switchOptions(s).map(k => h('label.sw', h('input', { type: 'checkbox', role: 'switch', name: k, checked: Boolean(c[k]), onchange: e => set({ [k]: e.target.checked }) }), h('span', T.SWITCH[k]))),
     stand,
     a.noTest ? null : counts(a, b, !planned && Boolean(st.size)),
-    NOT_SAY()));
+    NOT_SAY(), h('div.more', planned && !standing.length && b.count >= CUT.sees ? copyPlan() : null, st.own ? null : btn('What really happened', () => go('truth'), '.link'))));
   $('cap').textContent = waiting || a.noTest ? '' : `${num(a.count)} fooled, ${num(b.count)} right`;
   if (key) document.querySelector(`#words [name="${key[0]}"][value="${key[1]}"]`)?.focus({ preventScroll: true });
 }
@@ -365,16 +379,17 @@ function drawSmallest({ answer, best, tried, of, log }) {
   const before = log.filter(x => x.quick[0] !== null && x.ids.join() !== best.ids.join());
   put('smallest', h('div.lead', h('h1', none ? 'One or two changes wouldn’t be enough.' : same ? 'Nothing needs changing.' : `The smallest change: ${T.doing(answer, people)}.`),
     none ? h('p.big', best.ids.length ? `The best we found was to ${T.doing(best.ids, people)}.` : 'None of them did better than the study as it was.') : null,
+    best.stands[0].count === best.nothing && best.stands[1].count === best.works ? null : h('p', `Every explanation we simulate has to pass, not just this one. The worst we saw from any of them was ${num(best.nothing)} fooled and ${num(best.works)} right.`),
     h('p', `That’s with ${each}. Where it works, we let it help ${st.effectName === 'seen' ? 'as much as the result showed' : `by a ${T.sizeWords[st.effectName].toLowerCase()} amount`}. A card means any clear improvement.`),
     h('div.acts', back)),
-  h('div.side', counts(...best.stands, false), NOT_SAY(), h('h2', 'How we chose'), h('p', `We tried ${none ? `all ${of} changes and pairs of changes` : tried === 1 ? 'the study as it was, and it passed' : `${tried} of ${of}, easiest first, and stopped at the first that passes`}. To pass, no explanation we simulate may fool more than ${CUT.survives} of 1,000, even at its strongest, and at least ${CUT.sees} must be right where it works. The order of effort is our own judgement.`),
-    before.length ? h('details.why', h('summary', none ? 'What else we tried' : 'What wasn’t enough'), h('ul.off', before.map(line))) : null));
+  h('div.side', now2(best.stands.map(x => x.count), '', false), h('h2', 'How we chose'), h('p', `We tried ${none ? `all ${of} changes and pairs of changes` : tried === 1 ? 'the study as it was, and it passed' : `${tried} of ${of}, easiest first, and stopped at the first that passes`}. To pass, no explanation we simulate may fool more than ${CUT.survives} of 1,000, even at its strongest, and at least ${CUT.sees} must be right where it works. The order of effort is our own judgement.`),
+    before.length ? h('details.why', { open: true }, h('summary', none ? 'What else we tried' : 'What wasn’t enough'), h('ul.off', before.map(line))) : null, NOT_SAY()));
   $('cap').textContent = `${num(best.stands[0].count)} fooled, ${num(best.stands[1].count)} right`;
 }
 function copyPlan() {
   const s = now(), c = st.change, n = num(s.n_per_group), text = [`Test ${n} ${st.words.people}${s.groups === 'one' ? '' : ' in each group'}.`,
     c.compare && c.compare !== 'as_is' ? `Compare them with: ${T.COMPARE[c.compare].toLowerCase()}.` : '', ...S.switchOptions(st.study).filter(k => c[k]).map(k => T.SWITCH[k] + '.')].filter(Boolean).join(' ');
-  return btn('Copy this plan', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.replaceWith(h('p.plan', text)); } }, '.quiet');
+  return btn('Copy this plan', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.replaceWith(h('p.plan', text)); } }, '.link');
 }
 
 // ---------- the visitor's own story ----------
@@ -384,13 +399,23 @@ const docs = {}, words = { own: '', paper: '', cite: null };
 const blank = () => ({ ...structuredClone(BLANK), kind: 'hand', done: [], found: null });
 const alone = () => { stadium.one({ tag: 'You' }); seats = null; $('seat').hidden = true; $('stands').setAttribute('aria-label', 'You, holding up a yellow card that says It worked, in front of two empty stands.'); };
 
+// Reading takes 10 to 20 seconds. Says what is happening, counts the seconds and can be stopped. It never guesses how far along it is.
+function waiting(paper) {
+  const from = Date.now(), clock = h('p.sub'), tick = () => { const s = Math.round((Date.now() - from) / 1000); clock.textContent = s < 25 ? `${s} second${s === 1 ? '' : 's'}. It usually takes 10 to 20.` : `${s} seconds. This one is taking longer than usual.`; };
+  alone(); tick();
+  put('reading scene busy', h('div.lead', h('p.told', paper ? 'Looking for how many people there were, who they were compared with, and who judged the result.' : 'Looking for how many there were, who they were compared with, and what changed.'), h('h1', paper ? 'Claude is reading the study.' : 'Claude is reading your story.'), clock),
+    h('div.acts', btn('Stop', () => { turn++; clearInterval(id); go(paper ? 'papers' : 'draft', {}, true); }, '.second')));
+  const id = setInterval(tick, 1000); focusTitle(); return id;
+}
 async function read(doc, box, trouble, send, claim) {
   const text = box.value.trim(), t = claim ? turn : ++turn, paper = doc === 'paper', stop = (...x) => { trouble.replaceChildren(...x); trouble.focus?.(); trouble.scrollIntoView?.({ block: 'nearest' }); };
   if (text.length < (paper ? 200 : 20)) { trouble.textContent = paper ? T.TROUBLE.empty_paper : T.TROUBLE.empty; box.focus(); return; }
   const was = send.textContent; send.disabled = box.readOnly = true; send.textContent = 'Reading…'; trouble.textContent = '';
+  const slow = claim ? null : waiting(paper);
   let r; try { r = await (await fetch('/api/describe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, claim, kind: paper ? 'paper' : 'story' }) })).json(); } catch { r = { code: 'offline' }; }
-  if (t !== turn) return;
+  clearInterval(slow); if (t !== turn) return;
   send.disabled = box.readOnly = false; send.textContent = was;
+  if (slow && !(r.ok && r.reading.can_run)) { await STEPS[paper ? 'papers' : 'draft'](); trouble = $('trouble'); }      // back to their text, with the reason
   if (!r.ok) { stop(claim ? 'We can’t read that one right now. You can change the form by hand.' : ({ too_short: T.TROUBLE.empty, too_long: T.TROUBLE.long, slow_down: T.TROUBLE.busy, site_limit: T.TROUBLE.busy, reader_busy: T.TROUBLE.busy })[r.code] ?? (paper ? T.TROUBLE.off_paper : T.TROUBLE.off)); return; }
   if (!r.reading.can_run) { const [a, b] = (paper ? T.PAPER_AWAY : T.AWAY)[r.reading.turn_away] ?? T.AWAY.other; stop(h('b', a), ' ', b); return; }
   reading = docs[doc] = { ...r.reading, kind: paper ? 'paper' : 'draft', done: [], found: r.reading.found ?? null, cite: paper ? words.cite : null };
@@ -467,7 +492,7 @@ async function check() {
   if (noRun(r) || !r.found) { stadium.one({ tag: 'The study' }); seats = null; if (!r.found) trouble.textContent = 'Pick what they found, and the stands will fill.'; return; }
   const L = await wait(lines()).catch(() => null); if (t !== turn || !L) return; st.rows = L.rows; st.rival = L.first;
   const res = await pair(st.rival); if (t !== turn) return;
-  cnt.replaceChildren(...(L.rows[0].status === 'blocked' ? [] : [h('p', h('b', `Say ${lower(T.RIVALS[st.rival].name)}.`))]), counts(...res, Boolean(st.size), L.rows[0].status === 'blocked' ? null : L.rows[0])); stands(res, first ? 'fill' : 'wave');
+  cnt.replaceChildren(counts(...res, Boolean(st.size), L.rows[0].status === 'blocked' ? null : L.rows[0])); stands(res, first ? 'fill' : 'wave');
   const q = ASK_ORDER.map(id => QUESTIONS.find(x => x.id === id)).find(q => q.asks.every(k => !said(k) && !isDone(k)) && (!q.only || q.only(s)) && (q.id !== 'seen' || s.outcome === 'score'));
   if (!q) { slot.append(h('p', 'Change any line you like and watch the stands.')); return; }
   const A = T.ASK[q.id];
@@ -499,11 +524,12 @@ function wizard({ r, s, w, draft, shown, single, open, said, isDone, val, again,
   const show = y => y.word ? w[y.word] : y.pick ? y.pick.find(([v]) => v === String(val(y.key)))?.[1] : num(val(y.key));
   const past = steps.filter((y, n) => !y.key.startsWith('rest') && isDone(y.key) && n !== i), others = draft && i === 0 ? (r.claims ?? []).slice(1) : [];
   if (noRun(r)) trouble.replaceChildren(...T.NOT_WORKED.parts(noRun(r)));
+  const lamps = h('ol.lamps', { 'aria-hidden': 'true' }, steps.map((y, n) => h(`li${n === i ? '.at' : isDone(y.key) ? '.lit' : ''}`)));
   const tick = h('label.tick', h('input', { type: 'checkbox', id: 't-rest', checked: Boolean(r.rest), onchange: e => { r.rest = e.target.checked; } }), 'I’ve looked at these and they’re right');
-  put('check hand', h('div.lead', h('p.step', { 'aria-label': `Question ${i + 1} of ${steps.length}` }, h('b', num(i + 1)), ` of ${steps.length}`), h('h1', { id: 'q' }, x.q(w, s)),
+  put(`check hand${rest ? ' rest' : ''}`, h('div.lead', h('p.step', { 'aria-label': `Question ${i + 1} of ${steps.length}` }, h('b', num(i + 1)), ` of ${steps.length}`), h('h1', { id: 'q' }, x.q(w, s)),
     from ? h('p.from', 'You said ', h('q', from)) : null, answers, field, rest ? [h('div.rows', shown.filter(y => !single(y)).map(row)), tick] : null, trouble,
     others.length ? h('div.claims', h('p', 'You told us more than one thing. We can run one at a time:'), others.map(c => btn(c, () => reread(c), '.quiet'))) : null,
-    h('div.acts', btn(rest ? 'Run it in both worlds' : from && !isDone(k) ? 'That’s right' : 'Next', next), i ? btn('Back', () => jump(steps[i - 1].key), '.quiet') : btn(draft ? 'Change my story' : 'Write it down and let Claude draft the form', () => go('draft'), '.quiet'))),
+    h('div.acts', btn(rest ? 'Run it in both worlds' : from && !isDone(k) ? 'That’s right' : 'Next', next), i ? btn('Back', () => jump(steps[i - 1].key), '.quiet') : btn(draft ? 'Change my story' : 'Write it down and let Claude draft the form', () => go('draft'), '.quiet')), lamps),
   h('div.side', past.length ? [h('h2', 'So far'), h('dl.past', past.map(y => h('div', h('dt', y.q(w, s)), h('dd', h('button', { type: 'button', onclick: () => jump(y.key), 'aria-label': `Change: ${show(y)}` }, show(y)))))), btn('Clear the form', () => { docs.own = null; go('ask'); }, '.link')]
     : h('p.big', draft ? 'Claude filled in what it could from your words. It can be wrong, so check each answer.' : 'Answer a few questions and we’ll run your study 1,000 times in a world where it does nothing, and 1,000 times in a world where it works.'),
     st?.id === 'own' && st.rows ? h('section.small', h('h2', 'The smallest change that would tell'), btn('Find it', () => go('smallest'), '.quiet')) : null));

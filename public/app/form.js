@@ -13,7 +13,7 @@ export const ROWS = [
   { key: 'yes_percent', show: s => s.outcome === 'yes_no', q: () => 'Out of 100 without it, how many would get the good result?', min: 2, max: 98 },
   { key: 'seen_yes', show: s => s.outcome === 'yes_no', q: () => 'And out of 100 with it? (0 if not sure)', min: 0, max: 100 },
   { key: 'baseline', show: s => s.groups !== 'one', q: () => 'Measured before it began, as well as after?', pick: [['true', 'Yes'], ['false', 'No, only after']] },
-  { key: 'marking', q: () => 'Who worked out the result?', pick: opt({ objective: 'A test, a count or a machine', judged_blind: 'Someone who didn’t know who had it', judged_not_blind: 'Someone who knew who had it' }) },
+  { key: 'marking', q: () => 'Who worked out the result?', pick: opt({ objective: 'A test, a count or a machine', judged_blind: 'Someone who didn’t know who had it', judged_not_blind: 'Someone who knew who had it, or they rated themselves' }) },
   { key: 'weeks', q: () => 'How many weeks from start to finish?', min: 0, max: 260 },
   { key: 'population', q: () => 'Who were they?', pick: opt({ adult: 'Adults, or anything not listed', age5_7: 'Children of 5 to 7', age8_11: 'Children of 8 to 11', age12_17: 'Children of 12 to 17', recovering: 'People getting over something' }) },
   { key: 'dropout_percent', q: () => 'Out of 100, how many dropped out before the end?', min: 0, max: 70 },

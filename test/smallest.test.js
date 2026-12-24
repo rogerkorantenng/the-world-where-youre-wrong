@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { plans, smallest, test as judge } from '../public/app/smallest.js';
-import { stand } from '../public/app/sim.js';
+import { stand, applyChange } from '../public/app/sim.js';
+import { keyOf } from '../public/app/runs.js';
 import { searchFor } from '../scripts/smallest.js';
 import { doing } from '../public/app/words.js';
 import { BLANK } from '../public/app/form.js';
@@ -31,3 +32,9 @@ test('says so when nothing is enough', async () => {
 test('every true story has a saved search', () => assert.deepEqual(Object.keys(saved), Object.keys(COPY)));
 for (const id of ['florida', 'chocolate']) test(`${id}: the saved search matches a fresh one`, async () => assert.deepEqual(JSON.parse(JSON.stringify(await searchFor(stories.find(x => x.id === id)))), saved[id]));
 test('reads as an instruction', () => assert.equal(doing(['n2', 'random'], 'schools'), 'toss a coin for who gets it, and have twice as many schools'));
+test('the same change is the same study, so the coin toss and the search show the same run', () => {
+  const how = { random: { compare: 'random' }, similar: { compare: 'similar_people' }, blind: { blind: true }, trace: { trace: true }, one_outcome: { one_outcome: true }, fixed_end: { fixed_end: true }, by_class: { by_class: true } };
+  for (const x of stories.filter(x => COPY[x.id])) { const { rival, ...s } = x.study_by_hand;
+    for (const p of plans(s).filter(p => p.ids.length === 1 && (how[p.ids[0]] || /^n\d/.test(p.ids[0])))) { const id = p.ids[0], c = how[id] ?? { n: s.n_per_group * id.slice(1) }; assert.equal(keyOf(p.study, {}), keyOf(applyChange(s, c), {}), `${x.id} ${id}`); }
+    if (saved[x.id].best) assert.equal(keyOf(saved[x.id].best.study, {}), keyOf(plans(s).find(p => p.ids.join() === saved[x.id].best.ids.join()).study, {})); }
+});

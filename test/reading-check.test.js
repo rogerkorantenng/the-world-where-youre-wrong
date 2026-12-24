@@ -47,8 +47,8 @@ test('choices are matched whatever the capitals or spacing', () => {
   const c = check(r, TEXT); assert.equal(c.ok, true); assert.equal(c.reading.study.entry, 'extreme_scores'); assert.equal(c.reading.seen.size, 'large');
 });
 test('lengths and markup', () => {
-  bad(r => { r.retelling = 'a '.repeat(80); }, /retelling: 159 characters/);
-  bad(r => { r.words.thing = 'x'.repeat(41); }, /words\.thing/);
+  bad(r => { r.retelling = 'a '.repeat(220); }, /retelling: 439 characters/);
+  bad(r => { r.words.thing = 'x'.repeat(61); }, /words\.thing/);
   bad(r => { r.retelling = 'You <b>won</b>.'; }, /no markup/);
   bad(r => { r.claims = ['see https://x.example']; }, /no markup/);
   bad(r => { r.from.n_per_group = 'a'.repeat(201); }, /quote only/);
@@ -60,7 +60,7 @@ test('the retelling must not comment on the study, unless the visitor used the w
 });
 test('claims: one to three, no repeats, the picked one first', () => {
   bad(r => { r.claims = []; }, /at least/); bad(r => { r.claims = ['a b', 'c d', 'e f', 'g h']; }, /at most 3/); bad(r => { r.claims = 'x'; }, /list/);
-  bad(r => { r.claims = ['z'.repeat(91)]; }, /most allowed is 90/);
+  bad(r => { r.claims = ['z'.repeat(121)]; }, /most allowed is 120/);
   const r = reading(); r.claims = ['Stretches cut times.', 'stretches cut times', 'fewer sore legs'];
   assert.equal(check(r, TEXT).reading.claims.length, 2);
   assert.equal(check(r, TEXT, 'stretches cut times').ok, true);
@@ -109,7 +109,7 @@ test('every saved reading passes and is listed', () => {
   assert.equal(saved.length, names.length);
   for (const f of names) {
     const s = JSON.parse(readFileSync(new URL(`../ai/saved/${f}`, import.meta.url)));
-    assert.equal(s.model, 'claude-haiku-5-5'); assert.match(s.how, /^helper agent, no API key/); assert.match(s.date, /^2026-12-\d\d$/);
+    assert.equal(s.model, 'claude-haiku-5-5'); assert.match(s.how, /^(helper agent, no API key|live API)/); assert.match(s.date, /^2026-12-\d\d$/);
     assert.deepEqual(check(s.reading, s.text, s.claim, s.kind).problems, [], f);
   }
 });

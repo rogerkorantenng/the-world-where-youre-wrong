@@ -3,7 +3,7 @@ import { createStadium } from './arena.js';
 import './later.js';
 import { h } from './dom.js';
 const s = createStadium(document.getElementById('stands'), { reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches });
-s.one({}); s.dim(.9); new ResizeObserver(() => s.resize()).observe(document.getElementById('ground'));
+s.one({}); s.dim(.45); new ResizeObserver(() => s.resize()).observe(document.getElementById('ground'));
 
 // One section at a time, with the list of them down the left.
 const how = document.querySelector('.how'), parts = [...how.querySelectorAll('.part')];
