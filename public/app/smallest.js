@@ -1,9 +1,8 @@
 // The smallest change that would have told you. Searches realistic changes to a study, cheapest first, and stops at the
 // first one whose stands come apart. Every answer comes from runs. The rules were fixed in eval/smallest/PASSMARKS.md.
-import { validate } from './engine.js';
+import { SCHEMA, validate } from './engine.js';
 import { stand, applyChange, picked } from './sim.js';
 import { jobsFor } from './lineup.js';
-import { SCHEMA } from './engine.js';
 import { CUT } from './verdict.js';
 
 const size = k => ({ kind: 'size', times: k, can: s => s.n_per_group * k <= 5000, make: s => ({ ...s, n_per_group: s.n_per_group * k }) });
@@ -44,18 +43,18 @@ export async function test(study, { effect, strengths, rel, seed = 1 }, run, qui
   for (const rival of SCHEMA.rival) { const j = jobsFor(study, rival, { strengths, effect, rel }); if (j) rows.push({ rival, study: j.study, strengths: j.dial ? [j.hi, j.mid, j.lo].map(x => x.strength) : [0], mid: j.mid.strength, d: j.dial?.high }); }
   const found = await Promise.all(rows.map(async r => {
     const off = await Promise.all(r.strengths.map(strength => run(r.study, { ...o, strength }))), on = await run(r.study, { ...o, strength: r.mid, effect });
-    return { rival: r.rival, d: r.d, nothing: off.some(x => x.noTest) ? 1000 : Math.max(...off.map(x => x.count)) * k, works: on.noTest ? 0 : on.count * k, noTest: off[0].noTest };
+    return { rival: r.rival, d: r.d, nothing: off.some(x => x.noTest) ? 1000 : Math.max(...off.map(x => x.count)) * k, works: on.noTest ? 0 : on.count * k, off: off.reduce((a, b) => b.count > a.count ? b : a), on };
   }));
   const bad = found.reduce((a, b) => b.nothing > a.nothing ? b : a), dim = found.reduce((a, b) => b.works < a.works ? b : a);
-  return { nothing: bad.nothing, works: dim.works, rival: bad.rival, d: bad.d, noTest: found.some(x => x.noTest), apart: bad.nothing <= CUT.survives && dim.works >= CUT.sees };
+  return { nothing: bad.nothing, works: dim.works, rival: bad.rival, d: bad.d, stands: [bad.off, dim.on], apart: bad.nothing <= CUT.survives && dim.works >= CUT.sees };
 }
 // -> { answer: ids | null, best, tried, log }. `best` is the plan to show; when answer is null it is the nearest miss.
 export async function smallest(study, opt, run = stand, { onstep = () => {}, stop = () => false } = {}) {
   const list = plans(study), log = []; let best = null;
   const nearer = (a, b) => { const A = a.nothing <= CUT.survives * 2.4, B = b.nothing <= CUT.survives * 2.4; return A !== B ? A : A ? a.works > b.works : a.nothing < b.nothing; };
   for (let i = 0; i < list.length; i++) {
-    if (stop()) return null; onstep(i + 1, list.length);
-    const p = list[i], q = await test(p.study, opt, run, true); log.push({ ids: p.ids, points: p.points, quick: [q.nothing, q.works] });
+    if (stop()) return null;
+    const p = list[i], q = await test(p.study, opt, run, true); log.push({ ids: p.ids, points: p.points, quick: [q.nothing, q.works] }); onstep(p, q, i + 1, list.length);
     if (q.unheld) continue;
     if (q.nothing <= 120 && q.works >= 700) { const full = await test(p.study, opt, run); log.at(-1).full = [full.nothing, full.works]; if (full.apart) return { answer: p.ids, best: { ...p, ...full }, tried: i + 1, of: list.length, log }; }
     if (!best || nearer(q, best)) best = { ...p, ...q };
