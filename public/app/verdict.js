@@ -5,6 +5,8 @@ export const CUT = {
   either: 0.6,      // fooled at least 0.6 times as often as right: "almost either way"
   unclear: 0.2,     // between 0.2 and 0.6: "can't clearly tell"
   same: 30,         // a change of up to 30 cards is not called a change
+  left: 20,         // more than this many in 100 dropped out: no all-clear, whatever the counts
+  tries: 5,         // more than this many results checked, or looks at the results: the same
   sees: 800,        // at least this many see a real effect: the changed study can tell the worlds apart
 };
 

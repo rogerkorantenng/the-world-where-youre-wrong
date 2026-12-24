@@ -29,6 +29,10 @@ test('a sound randomised study keeps its all-clear, and so does one where a tent
     const run = remember(), o = { min: .5, effect: .5 }; assert.ok(await allClear(s, o, run)); assert.deepEqual((await smallest(s, o, run)).answer, []);
   }
 });
+test('a result too big for any clear improvement to be the test still agrees on both screens', async () => {
+  const s = { ...trial, dropout_percent: 20, marking: 'judged_blind' }, run = remember(), o = { min: .5, effect: .5 }, r = await smallest(s, o, run), c = await allClear(s, o, run);
+  assert.deepEqual(r.answer, []); assert.equal(r.sized, true); assert.deepEqual([r.best.nothing, r.best.works], [c.nothing, c.works]);
+});
 for (const x of stories) test(`${x.id}: the headline and the next screen agree`, async () => {
   const { rival, ...s } = x.study_by_hand, seen = seenSize(s, x.seen), o = { strengths: x.strengths, min: seen?.min, effect: seen?.sd ?? SIZE.medium };
   assert.equal(Boolean(await allClear(s, o, remember())), saved[x.id].answer?.length === 0);

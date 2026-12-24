@@ -169,18 +169,33 @@ export function blockedWhy(rival, s) {
 export const times = r => r >= 20 ? 'more than 20 times' : r >= 9.5 ? `about ${Math.round(r)} times` : `about ${Math.round(r)} times`;
 
 // ---- headlines over the two stands ----
-// Nothing we simulate reaches the result, but the comparison wasn't fair, so that is no all-clear.
-export const unfair = (missing, people) => ({
-  title: missing === 'one_class' ? changeHeadline('no_test') : 'Nothing we simulate gets this far, but something else could.',
+// Nothing we simulate reaches the result, but the study has a weakness that rules out an all-clear. Named, not hidden.
+export const unfair = (missing, people = 'people', s = {}) => ({
+  title: {
+    one_class: changeHeadline('no_test'),
+    knew: 'When the result is judged by someone who knew who had it, nobody can tell.',
+    left: `With ${s.dropout_percent} in 100 gone before the end, nobody can tell.`,
+    many: `With ${s.outcomes_tested} results checked, nobody can tell a real one from a lucky one.`,
+    looks: `With ${s.looks} looks at the results, nobody can tell a real one from a lucky one.`,
+  }[missing] ?? 'Nothing we simulate gets this far, but something else could.',
   why: {
     nobody: `There was nobody to compare the ${people} with. Anything else that happened in that time would look just the same.`,
     chose: 'Chance didn’t decide who got it, so the two groups may have been different in ways nobody measured.',
     one_class: 'Anything special about one class or team would look just like a result.',
+    knew: 'That includes people rating themselves. In trials that tested this, knowing made the result look better than it was, sometimes by more than we simulate.',
+    left: 'If the ones doing badly were more likely to go, the rest would look better whether it worked or not.',
+    many: 'Check enough things and luck alone makes one of them look good.',
+    looks: 'Look often enough and luck alone gives a good moment to stop.',
   }[missing],
 });
-// Too few reach a change this big by mistake, but the study would not pass the test we set for any change to it.
-export const gap = ({ gap, nothing, works, rival }) => gap === 'misses' ? `Where it works, only ${works.toLocaleString('en-GB')} of 1,000 see any clear improvement. We ask for at least ${CUT.sees}.`
-  : `Count any clear improvement, big or small, and up to ${nothing.toLocaleString('en-GB')} of 1,000 see one where it does nothing.${RIVALS[rival] ? ` The strongest reason is “${lower(RIVALS[rival].name)}”.` : ''}`;
+// What the search for the smallest change asks for as well, when the study has one of these.
+const same = ', but the same weakness is still there';
+export const STILL = { knew: same, left: same, many: same, looks: same };
+export const ALSO = {
+  knew: 'It also needs the result judged by someone who doesn’t know who had it. ', left: `It also can’t lose more than ${CUT.left} in 100 before the end. `,
+  many: `It also can’t check more than ${CUT.tries} results. `, looks: `It also can’t look at the results more than ${CUT.tries} times. `,
+};
+export const weak = works => `Where it works, only ${works.toLocaleString('en-GB')} of 1,000 see any clear improvement. We ask for at least ${CUT.sees}.`;
 export const allOf = n => n === 2 ? 'both' : `all ${['', '', '', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n]}`;
 const lower = s => s[0].toLowerCase() + s.slice(1);
 export const names = xs => new Intl.ListFormat('en-GB').format(xs.map(r => `“${lower(RIVALS[r].name)}”`));
@@ -190,7 +205,6 @@ export function headline(kind, { w, n, own, hinge, many }) {
     survives: `We couldn’t build a believable world where ${them} wrong.`,
     together: `No single explanation does this alone. Together, these ${many} can.`,
     mixed: `On its own, this rarely does it. Together, ${many} explanations can.`,
-    smaller: 'A change this big rarely comes from nothing. A smaller one can.',
     this_fails: 'This explanation isn’t strong enough.',
     misses: 'A study like this would often miss a real effect.',
     either: `${you} have seen this almost either way.`,

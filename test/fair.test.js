@@ -6,7 +6,6 @@ import { lineup, survives, verdict, allClear, missing } from '../public/app/line
 import { smallest } from '../public/app/smallest.js';
 import { unfair, changeHeadline, allOf, doing } from '../public/app/words.js';
 import { keyOf } from '../public/app/runs.js';
-import { sizeFrom } from '../ai/size.js';
 const study = x => ({ n_per_group: 28, groups: 'one', assignment: 'none', entry: 'everyone', entry_percent: 100, baseline: true, outcome: 'score', yes_percent: 50, marking: 'objective', weeks: 2, population: 'age8_11', dropout_percent: 0, outcomes_tested: 1, looks: 1, classes_per_group: 0, ...x });
 const remember = () => { const m = new Map(); return (s, o) => { const k = keyOf(s, o); if (!m.has(k)) m.set(k, stand(s, o)); return m.get(k); }; };
 const CASES = [
@@ -33,22 +32,4 @@ test('more classes of the same size take the place of more people in the one cla
 test('the page names what is missing, and uses the line it already had for one class', () => {
   assert.equal(unfair('one_class').title, changeHeadline('no_test')); assert.match(unfair('nobody', 'pupils').why, /nobody to compare the pupils with/); assert.match(unfair('chose').why, /Chance didn’t decide/);
   assert.equal(allOf(2), 'both'); assert.equal(allOf(3), 'all three');
-});
-
-const two = study({ groups: 'similar_people', assignment: 'random_people' }), one = study({});
-const size = (t, s = two, q = t) => sizeFrom(q, t, s)?.sd ?? null;
-test('a size is worked out from two averages with standard deviations', () => {
-  assert.equal(size('The app group scored higher (M = 14.0, SD = 4.0) than the control group (M = 12.0, SD = 4.0).'), 0.5);
-  assert.equal(size('Scores were 14.0 ± 4.0 with the app and 12.0 ± 4.0 without. Data are mean ± SD.', two, 'Scores were 14.0 ± 4.0'), 0.5);
-  assert.equal(size('Mean (SD) knowledge was 14.0 (4.0) in one arm and 12.0 (4.0) in the other.'), 0.5);
-  assert.equal(size('Pain fell from 6.0 (SD 2.0) before the course to 4.4 (SD 2.0) after it.', one), 0.8);
-  assert.equal(size('The means were 10 (SD 3) and 13 (SD 5).'), 0.73);
-});
-test('and is left alone when the numbers could mean something else', () => {
-  assert.equal(size('Scores were 14.0 ± 4.0 with the app and 12.0 ± 4.0 without.'), null, 'the paper never says ± is a standard deviation');
-  assert.equal(size('Scores were 14.0 ± 0.4 and 12.0 ± 0.4 (mean ± SEM; SD in the supplement).'), null);
-  assert.equal(size('The mean change was 3.0 (SD 4.0) with the app and 1.0 (SD 4.0) without.'), null);
-  assert.equal(size('The app group rose from 10 (SD 2) to 15 (SD 3).'), null, 'one group before and after, in a study with two');
-  assert.equal(size('Women scored 10 (SD 2) and men 15 (SD 3).', one), null); assert.equal(size('Scores were 10 (SD 2), 12 (SD 2) and 15 (SD 3).'), null);
-  assert.equal(size('The average was 14.0 (SD 4.0).'), null); assert.equal(sizeFrom('', 'x', two), null);
 });

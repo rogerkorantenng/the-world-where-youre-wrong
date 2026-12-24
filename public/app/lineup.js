@@ -52,11 +52,14 @@ export function sureFirst(rows) {
   const live = rows.filter(r => r.status === 'can' || r.status === 'might');
   return live.length > 0 && live.slice(1).every(r => live[0].lo > r.hi);
 }
-// What stops this from being a fair comparison, or null. The rule is in eval/fair/PASSMARKS.md.
+// What stops this from getting an all-clear, whatever the counts, or null. The rules are in eval/fair/PASSMARKS.md and eval/gaps/PASSMARKS.md.
 export function missing(s) {
   if (s.groups === 'one') return 'nobody';
   if (!s.assignment.startsWith('random')) return 'chose';
-  return s.classes_per_group === 1 ? 'one_class' : null;                       // people chosen one by one, in no classes, need none
+  if (s.classes_per_group === 1) return 'one_class';                          // people chosen one by one, in no classes, need none
+  if (s.marking === 'judged_not_blind') return 'knew';
+  if (s.dropout_percent > CUT.left) return 'left';
+  return s.outcomes_tested > CUT.tries ? 'many' : s.looks > CUT.tries ? 'looks' : null;
 }
 export const alone = rows => rows.every(r => (r.status === 'cannot' || r.status === 'blocked') && !r.unheld);      // no single explanation does it
 export const survives = ({ rows, together }) => alone(rows) && (!together || together.status === 'cannot');         // and neither do all of them at once
@@ -65,20 +68,20 @@ export function verdict(L, { n, w, lo, hi, noTest }, sees = 0) {
   const kind = judge({ n, w, lo, hi, noTest }), clear = survives(L), mixed = L.together && !clear;
   if (kind === 'leans' && mixed && L.together.hi / w >= CUT.unclear) return alone(L.rows) ? 'together' : 'mixed';
   if (kind !== 'survives' && !(kind === 'misses' && sees >= CUT.misses)) return kind;                              // a bar set at the true size is missed half the time by luck alone
-  return clear ? (L.missing ? 'unfair' : L.sound?.gap ?? 'survives') : alone(L.rows) && mixed ? 'together' : 'this_fails';
+  return clear ? (L.missing ? 'unfair' : L.works < CUT.sees ? 'misses' : 'survives') : alone(L.rows) && mixed ? 'together' : 'this_fails';
 }
-// The same test any changed study has to pass, whatever the size that was seen (eval/gaps/PASSMARKS.md). Counts any clear improvement:
-// `nothing` is the most any explanation puts up where it does nothing, `works` the fewest where it works, `gap` the part that fails, or null.
-export async function soundness(study, opt, run = stand) {
-  const o = { ...opt, min: undefined }, s = { ...study, rival: 'confounding' }, luck = { min: undefined, rel: opt.rel, seed: opt.seed ?? 1, strength: 0 };
-  const [L, a, b] = await Promise.all([lineup(study, o, run), run(s, luck), run(s, { ...luck, effect: opt.effect })]);
-  const all = [{ rival: null, lo: a.count, mid: a.count, hi: a.count, works: b.count }, ...L.rows.filter(r => r.status !== 'blocked'), ...(L.together ? [{ ...L.together, rival: TOGETHER }] : [])];
-  const most = r => r.noTest ? 1000 : Math.max(r.lo, r.mid, r.hi), bad = all.reduce((x, y) => most(y) > most(x) ? y : x), nothing = most(bad), works = Math.min(...all.map(r => r.noTest ? 0 : r.works));
-  return { nothing, works, rival: bad.rival, gap: !survives(L) || nothing > CUT.survives ? 'smaller' : works < CUT.sees ? 'misses' : null };
+// How many see any clear improvement where it works, at the fewest, over every explanation in play.
+export async function seeing(study, opt, run = stand) {
+  const s = { ...study, rival: 'confounding' }, o = { ...opt, min: undefined };
+  const [L, b] = await Promise.all([lineup(study, o, run), run(s, { min: undefined, rel: opt.rel, seed: opt.seed ?? 1, strength: 0, effect: opt.effect })]);
+  return Math.min(b.count, ...[...L.rows.filter(r => r.status !== 'blocked'), ...(L.together ? [L.together] : [])].map(r => r.noTest ? 0 : r.works));
 }
 // Is the study fine as it was? The first screen and the search for the smallest change both ask this.
 export async function allClear(study, opt, run = stand) {
   if (missing(study)) return null;
-  const q = await soundness(study, opt, run);
-  return q.gap ? null : q;
+  const L = await lineup(study, opt, run); if (!survives(L)) return null;
+  const works = await seeing(study, opt, run); if (works < CUT.sees) return null;
+  const j = jobsFor(study, L.first, opt), luck = { ...study, rival: 'confounding' }, o = { min: opt.min, rel: opt.rel, seed: 1, strength: 0 }, [s, off, on] = j ? [j.study, j.mid, j.works] : [luck, o, { ...o, effect: opt.effect }];
+  const [a, b, any] = await Promise.all([run(s, off), run(s, on), run(s, { ...on, min: undefined })]), row = j ? L.rows[0] : { lo: a.count, hi: a.count };
+  return verdict({ ...L, works }, { n: a.count, w: b.count, lo: row.lo, hi: row.hi, noTest: a.noTest }, any.count) === 'survives' ? { nothing: a.count, works: b.count, stands: [a, b] } : null;
 }

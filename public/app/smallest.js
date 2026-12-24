@@ -2,7 +2,7 @@
 // first one whose stands come apart. Every answer comes from runs. The rules were fixed in eval/smallest/PASSMARKS.md.
 import { SCHEMA, validate, TOGETHER } from './engine.js';
 import { stand, applyChange, picked, classOptions } from './sim.js';
-import { jobsFor, togetherJobs, missing } from './lineup.js';
+import { jobsFor, togetherJobs, allClear, missing } from './lineup.js';
 import { CUT } from './verdict.js';
 
 const size = k => ({ kind: 'size', times: k, can: s => s.n_per_group * k <= 5000 && !classOptions(s).length, make: s => ({ ...s, n_per_group: s.n_per_group * k }) });
@@ -60,8 +60,8 @@ export async function smallest(study, opt, run = stand, { onstep = () => {}, sto
     const p = list[i], q = await test(p.study, opt, run, true); log.push({ ids: p.ids, points: p.points, quick: [q.nothing, q.works] }); onstep(p, q, i + 1, list.length);
     if (q.unheld) continue;
     const fair = !missing(p.study); if (!fair && q.nothing <= 120 && q.works >= 700) log.at(-1).unfair = true;      // the counts look good, but nothing here makes the comparison fair
-    const near = q.nothing <= 120 && q.works >= 700;
-    if (fair && (near || !i)) { const full = await test(p.study, opt, run); if (near || full.apart) log.at(-1).full = [full.nothing, full.works]; if (full.apart) return { answer: p.ids, best: { ...p, ...full }, tried: i + 1, of: list.length, log }; }
+    if (fair && q.nothing <= 120 && q.works >= 700) { const full = await test(p.study, opt, run); log.at(-1).full = [full.nothing, full.works]; if (full.apart) return { answer: p.ids, best: { ...p, ...full }, tried: i + 1, of: list.length, log }; }
+    if (!i && opt.min > 0) { const ok = await allClear(study, opt, run); if (ok) return { answer: [], sized: true, best: { ...p, ...ok }, tried: 1, of: list.length, log }; }      // sound for a change as big as the one seen
     failed.push({ ...p, ...q });
   }
   // Nothing passed. Show the one with the most right among those that fool few, or else the one that fools fewest.
