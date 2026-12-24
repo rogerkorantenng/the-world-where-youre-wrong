@@ -117,14 +117,14 @@ const STEPS = {
     $('stands').setAttribute('aria-label', `A dark stadium. One person, ${st.tag}, stands in a spotlight holding up a yellow card that says it worked.`);
     const run = btn('Run it in both worlds', async e => { const b = e.currentTarget; b.disabled = true; const t = turn; const r = await first(c).catch(() => null); if (t !== turn) return; go(r?.fill ? 'run' : 'worlds', { fresh: true }); });
     const cut = st.retelling.lastIndexOf('. ', st.retelling.length - 3) + 1;
-    put('open scene', h('div.lead', h('p.told', st.retelling.slice(0, cut)), h('h1', `${st.retelling.slice(cut).trim()} Did it work?`)), h('div.acts', run, btn('My own study', () => go('ask'), '.second')));
+    put(`open scene${st.retelling.length - cut > 20 ? ' long' : ''}`, h('div.lead', h('p.told', st.retelling.slice(0, cut)), h('h1', `${st.retelling.slice(cut).trim()} Did it work?`)), h('div.acts', run, btn('My own study', () => go('ask'), '.second')));
     stadium.one({ tag: st.tag, you: 0 });
     first(c).then(({ res }) => { if (st !== c || st.step !== 'open') return; const i = res[0].up.indexOf(1); st.you ??= i >= 0 ? i : Math.max(0, res[1].up.indexOf(1)); stadium.one({ tag: st.tag, you: st.you }); }).catch(() => {});
   },
   // The floodlights come on and both stands answer
   async run() {
     const t = ++turn, { res, coin } = await first(st); if (t !== turn) return; st.coin = coin; st.change = {};
-    put('run scene', h('div.lead', h('h1', `${num(res[0].count)} still looked like a success. Nothing had worked.`)),
+    put('run scene', h('div.lead', h('h1', res[0].count < 50 ? `Only ${num(res[0].count)} looked like a success when nothing had worked.` : `${num(res[0].count)} still looked like a success. Nothing had worked.`)),
       h('div.acts', coin ? tossButton() : null, btn('What this result means', () => go('worlds'), coin ? '.second' : '')));
     placeCoin(); focusTitle(); await stands(res, 'fill'); if (t === turn) { document.body.classList.add('ran'); say(`Where it does nothing, ${num(res[0].count)} of 1,000 still saw ${st.size ? 'a change this big' : 'a clear improvement'}. Where it works, ${num(res[1].count)} did.`); }
   },
