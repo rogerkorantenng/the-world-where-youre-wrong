@@ -29,12 +29,12 @@ Fill it in from the text only. Choose the main result the authors claim.
 - n_per_group: whole number 4 to 5000. People in each group (the average if unequal; the whole group if there is one group). Use the people who were analysed.
 - groups: "one" (before and after, compared with nobody), "similar_people", or "everyone_else" (the picked people against the rest).
 - assignment: "none" (one group), "chosen" (anything not random), "random_people", "random_classes".
-- entry: "everyone", or "extreme_scores" if people got in because of a very low or high score on the outcome.
-- entry_percent: whole number 5 to 100. Share who qualified (100 if entry is everyone).
+- entry: "extreme_scores" if people came in at an unusually bad or good point on the outcome: a very low or high score, the worst performers, or people who sought help or were recruited while it was at its worst (a flare-up, a crisis, a very bad month). Simply having a long-term condition is not enough. Otherwise "everyone".
+- entry_percent: whole number 5 to 100. Share who qualified, 25 if the text does not say (100 if entry is everyone).
 - baseline: true if the main outcome was measured before as well as after, else false.
 - outcome: "score" or "yes_no" for the main outcome.
 - yes_percent: whole number 2 to 98. How common yes is in the group without it (50 if the outcome is a score).
-- marking: "objective" (test key, instrument, or the person's own answers), "judged_blind", "judged_not_blind" (a person judged it and could know who got the treatment).
+- marking: "objective" if a test with right answers, a count, a record or an instrument gives the result. "judged_blind" if whoever gave the rating did not know who got the treatment. "judged_not_blind" if whoever gave it could know, and that includes people rating their own pain, mood, skill or satisfaction when they know what they had.
 - weeks: whole number 0 to 260. Time between before and after (0 if no before-measure and no follow-up).
 - population: "age5_7", "age8_11", "age12_17", "adult", "recovering" (patients expected to get better anyway).
 - dropout_percent: whole number 0 to 70.

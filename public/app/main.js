@@ -382,13 +382,23 @@ const docs = {}, words = { own: '', paper: '', cite: null };
 const blank = () => ({ ...structuredClone(BLANK), kind: 'hand', done: [], found: null });
 const alone = () => { stadium.one({ tag: 'You' }); seats = null; $('seat').hidden = true; $('stands').setAttribute('aria-label', 'You, holding up a yellow card that says It worked, in front of two empty stands.'); };
 
+// Reading takes 10 to 20 seconds. Says what is happening, counts the seconds and can be stopped. It never guesses how far along it is.
+function waiting(paper) {
+  const from = Date.now(), clock = h('p.sub'), tick = () => { const s = Math.round((Date.now() - from) / 1000); clock.textContent = s < 25 ? `${s} second${s === 1 ? '' : 's'}. It usually takes 10 to 20.` : `${s} seconds. This one is taking longer than usual.`; };
+  alone(); tick();
+  put('reading scene busy', h('div.lead', h('p.told', paper ? 'Looking for how many people there were, who they were compared with, and who judged the result.' : 'Looking for how many there were, who they were compared with, and what changed.'), h('h1', paper ? 'Claude is reading the study.' : 'Claude is reading your story.'), clock),
+    h('div.acts', btn('Stop', () => { turn++; clearInterval(id); go(paper ? 'papers' : 'draft', {}, true); }, '.second')));
+  const id = setInterval(tick, 1000); focusTitle(); return id;
+}
 async function read(doc, box, trouble, send, claim) {
   const text = box.value.trim(), t = claim ? turn : ++turn, paper = doc === 'paper', stop = (...x) => { trouble.replaceChildren(...x); trouble.focus?.(); trouble.scrollIntoView?.({ block: 'nearest' }); };
   if (text.length < (paper ? 200 : 20)) { trouble.textContent = paper ? T.TROUBLE.empty_paper : T.TROUBLE.empty; box.focus(); return; }
   const was = send.textContent; send.disabled = box.readOnly = true; send.textContent = 'Reading…'; trouble.textContent = '';
+  const slow = claim ? null : waiting(paper);
   let r; try { r = await (await fetch('/api/describe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, claim, kind: paper ? 'paper' : 'story' }) })).json(); } catch { r = { code: 'offline' }; }
-  if (t !== turn) return;
+  clearInterval(slow); if (t !== turn) return;
   send.disabled = box.readOnly = false; send.textContent = was;
+  if (slow && !(r.ok && r.reading.can_run)) { await STEPS[paper ? 'papers' : 'draft'](); trouble = $('trouble'); }      // back to their text, with the reason
   if (!r.ok) { stop(claim ? 'We can’t read that one right now. You can change the form by hand.' : ({ too_short: T.TROUBLE.empty, too_long: T.TROUBLE.long, slow_down: T.TROUBLE.busy, site_limit: T.TROUBLE.busy, reader_busy: T.TROUBLE.busy })[r.code] ?? (paper ? T.TROUBLE.off_paper : T.TROUBLE.off)); return; }
   if (!r.reading.can_run) { const [a, b] = (paper ? T.PAPER_AWAY : T.AWAY)[r.reading.turn_away] ?? T.AWAY.other; stop(h('b', a), ' ', b); return; }
   reading = docs[doc] = { ...r.reading, kind: paper ? 'paper' : 'draft', done: [], found: r.reading.found ?? null, cite: paper ? words.cite : null };

@@ -9,7 +9,8 @@
 import { SCHEMA, validate } from '../public/app/engine.js';
 import { READING_SCHEMA, PAPER_SCHEMA, TURN_AWAY, PAPER_AWAY, FOUND, SIZES, WORDS, FIELDS, SOURCED as STORY } from './schema.js';
 
-export const LIMITS = { word: 40, claims: 3, claim: 90, retelling: 120, quote: 200 };
+// What we accept. The prompts ask for less (40, 90 and 120), but a model can't count its own letters, and a good reading is not refused over a few.
+export const LIMITS = { word: 60, claims: 3, claim: 120, retelling: 200, quote: 200 };
 const MARKUP = /[<>{}[\]`*_#|\\]|https?:|www\.|&\w+;|[\u0000-\u001f\u007f]/i;
 // The retelling repeats the story. These words would be a comment on it, unless the visitor used them first.
 const COMMENT = /\b(bias(ed|es)?|confound\w*|flaw\w*|unreliable|unproven|inconclusive|p-?values?|statistic\w*|significan\w*|correlat\w*|sample size)\b/i;
@@ -67,6 +68,13 @@ function sameKeys(value, keys, name, problems) {
   return problems.length === before;
 }
 
+// The name of a failed check, safe to log: field names, fixed words and limits only, never anything a visitor or the model wrote.
+export function checkName(problem) {
+  if (/^study: /.test(problem)) return problem.replace(/^(study: unknown field).*/, '$1');
+  const field = problem.match(/^(?:words|from|seen|study)\.[a-z_]+|^(?:can_run|turn_away|health|claims|retelling|found|words|from|seen)\b/)?.[0];
+  const kind = [[/characters/, 'too long'], [/not be empty/, 'empty'], [/no markup/, 'markup'], [/without the word/, 'comment word'], [/the visitor chose/, 'not the chosen claim'], [/at most \d/, 'too many'], [/must be one of/, 'not an allowed value'], [/^missing/, 'missing field'], [/^unknown/, 'unknown field'], [/valid JSON/, 'not JSON'], [/so turn_away/, 'disagrees with can_run']].find(([r]) => r.test(problem))?.[1] ?? 'wrong type';
+  return field ? `${field} ${kind}` : kind;
+}
 const plain = s => s.trim().toLowerCase().replace(/[\s.]+/g, ' ').trim();
 
 export function check(raw, text, claim, kind = 'story') {
@@ -108,10 +116,11 @@ export function check(raw, text, claim, kind = 'story') {
     return done(r);
   }
 
-  const s = r.study = {};
+  const s = r.study = {}, unsaid = [];
   if (sameKeys(raw.study, FIELDS, 'study', problems)) {
     for (const k of FIELDS) s[k] = Array.isArray(SCHEMA[k]) ? match(raw.study[k], SCHEMA[k]) ?? raw.study[k] : raw.study[k];
     if (s.entry === 'everyone') s.entry_percent = 100;   // unused by the engine: one fixed value
+    else if (s.entry_percent === 100) { s.entry_percent = 25; unsaid.push('entry_percent'); }   // picked for being unusual, so it can't be everyone: use the form's ordinary value and ask
     if (s.outcome === 'score') s.yes_percent = 50;       // likewise
     const bad = validate({ ...s, rival: 'maturation' }); // the engine wants a rival; this one adds no rule of its own
     problems.push(...bad.map(b => `study: ${b}`));
@@ -134,6 +143,7 @@ export function check(raw, text, claim, kind = 'story') {
     }
     if (s.entry === 'everyone') r.from.entry_percent = '';
     if (s.outcome === 'score') r.from.yes_percent = '';
+    for (const k of unsaid) r.from[k] = '';
     if (r.from.n_per_group && !holdsAmount(r.from.n_per_group)) r.from.n_per_group = ''; // "my class" does not say how many
     if (r.seen && !r.from.seen) r.seen = { size: 'not_said', yes_percent: 0 };      // a result needs words behind it
     if (paper && r.found !== 'not_said' && !r.from.found) r.found = 'not_said';
