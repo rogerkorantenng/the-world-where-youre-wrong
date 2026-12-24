@@ -138,13 +138,16 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
 @media (min-width:901px) and (min-aspect-ratio:1/1){
  .late:is(.onscreen,[data-step=open]) #words{align-content:stretch;align-items:stretch}
  .late.onscreen.late .lead>*{align-self:stretch}
- .late.onscreen:has(.hand) #words{height:min(700px,calc(100dvh - 132px))}
  .hand .rows .row{grid-template-rows:1fr auto;padding:11px 0}
  .late.onscreen .lead{display:flex!important;flex-direction:column;align-items:stretch}.late.onscreen .lead>*{flex:none}
  .late.onscreen .lead>.acts{margin-top:auto!important;padding:22px 0 6px;align-self:flex-start!important}
  .late[data-step=truth] .big{font-size:20px;line-height:1.5}.late[data-step=truth] .fair{font-size:18px}
  .late[data-step=truth] .src a,.late[data-step=truth] .side p{font-size:17px}
- .hand .lead>h1{font-size:60px}.late[data-step=ask] textarea{flex:1 1 200px!important;max-height:340px}
+ .hand:not(.rest) .lead>h1{font-size:clamp(64px,6.6vw,112px);line-height:.94;margin-top:14px}
+ .hand:not(.rest) .answers,.late input.answer{max-width:none}.late input.answer{min-height:92px;font-size:48px}.late input.answer[type=text]{font-size:28px}
+ .hand:not(.rest) .answers:has(:nth-child(4)){grid-template-columns:1fr 1fr}
+ .hand .lamps{margin-top:24px!important}
+ .hand .past div{grid-template-columns:1fr 1fr;gap:14px;align-items:center;padding:4px 0}.hand .past button{text-align:right}.late[data-step=ask] textarea{flex:1 1 200px!important;max-height:340px}
 }
 .late.onscreen[data-step=truth] h1{font-size:clamp(48px,4.3vw,76px);line-height:1}
 .fair{border-left:2px solid #8b9db4;padding-left:16px;color:#d3dce7}
@@ -168,6 +171,10 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
 .late .hand .acts button{min-width:150px}
 .late.onscreen main:before{content:"";position:fixed;z-index:1;left:calc(50% - 400px);width:800px;top:0;height:104px;border:solid #16202e;border-width:0 4px;pointer-events:none}
 /* one question at a time */
+.lamps{display:flex;gap:14px;align-items:center}
+.lamps li{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#2b3d55,#121c2a 70%);box-shadow:inset 0 0 0 2px #4a6684,inset 0 -3px 5px #0008}
+.lamps .lit{background:radial-gradient(circle at 45% 40%,#fff 0 30%,#dfeaf7 60%,#a9c2de);box-shadow:0 0 22px 5px #bcd8ff66,0 0 0 2px #dfeaf7}
+.lamps .at{box-shadow:inset 0 0 0 3px var(--white)}
 .step{font:800 20px/1 "Big Shoulders",sans-serif;letter-spacing:.04em;color:#c3cedb;font-variant-numeric:tabular-nums}
 .step b{font-size:44px;color:var(--white);font-weight:800}
 .hand .from{font-size:17px}
@@ -288,6 +295,8 @@ body.busy.late #stands{opacity:1}
  .both span{display:flex;justify-content:space-between;align-items:center;background:#04070d;border:2px solid #2c435d;padding:6px 10px;font:700 15px/1 "Big Shoulders",sans-serif;text-transform:uppercase;letter-spacing:.02em}.both b{font-size:27px}
  .now b{font-size:64px}.late .more{order:7}.late .more .link{display:block}
  .hand .rows{grid-template-columns:1fr}
+ .late .lamps{order:0;margin:14px 0 4px!important;gap:10px}.lamps li{width:20px;height:20px}
+ .late.onscreen .hand:not(.rest) h1{font-size:44px;line-height:.98}
  .late .hand .side>*{order:10}.late .hand .acts button:not(.quiet){order:7}
  .late input.answer[type=text]{font-size:19px;padding:0 14px}
  .late:is(.onscreen,[data-step=open]) :is(.lead,.side){display:contents}

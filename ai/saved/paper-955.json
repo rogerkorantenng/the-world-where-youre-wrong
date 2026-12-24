@@ -2,45 +2,28 @@
  "kind": "paper",
  "text": "Visual Sensory Cues and Customer Experience Management in Coffee Shops: An Experimental Study of Gender as a Moderator\n\nBackground Coffee shops increasingly compete through managed customer experiences rather than product quality alone. Visual sensory cues, including interior color, lighting, decoration, spatial aesthetics, product presentation, and menu design, shape how consumers interpret a service environment. This study examined whether gender moderates the effect of visual sensory cues on sensory brand experience in coffee shop consumption. Methods A 2 x 2 between-subjects experiment was conducted by manipulating visual sensory cues into strong and weak conditions and comparing female and male participants. A total of 120 coffee shop consumers participated, with 30 participants assigned to each experimental cell. Manipulation-check items were used to confirm whether participants perceived the intended difference between visual cue conditions. The main hypothesis was tested using a univariate two-way ANOVA/general linear model. Results Manipulation checks confirmed that participants distinguished strong from weak visual cue conditions. The interaction between gender and visual sensory cues significantly influenced sensory brand experience (b = 2.191, SE = 0.128, t = 17.091, p < 0.001), supporting the moderation hypothesis. However, female consumers did not report higher sensory brand experience under weak visual cues, and strong visual cues did not significantly increase male consumers’ sensory brand experience. Conclusions The findings suggest that sensory design effects are contingent rather than universal. Stronger visual cues do not automatically create stronger sensory brand experience; instead, customer experience management in coffee shops depends on the fit between environmental cues, segment characteristics, and consumer perceptual processing.\n\nMethods Study design This study used a quantitative experimental approach because the objective was to examine the causal effect of manipulated visual sensory cues on sensory brand experience while considering the moderating role of gender ( ; ). The research employed a 2 x 2 between-subjects factorial design. The first factor was gender, consisting of female and male participants. The second factor was visual sensory cue condition, consisting of strong and weak visual stimuli. The balanced experimental structure is shown in Table 1 . Table 1. Experimental design. Visual sensory cue condition Female participants Male participants Total Strong visual cues 30 30 60 Weak visual cues 30 30 60 Total 60 60 120 Note : Each participant was assigned to one experimental condition only. A between-subjects design was used because each participant was exposed to only one experimental condition. This design reduced carry-over effects and helped maintain internal validity by preventing respondents from comparing multiple treatment conditions. Study setting and participants The participants were coffee shop consumers from a university student population. The experiment was conducted at Universitas Banten Jaya. A total of 120 participants took part in the experiment and were divided equally into four experimental cells, with 30 participants in each cell. Participants were screened to ensure that they had experience consuming coffee in coffee shops, with a minimum consumption frequency of twice per week. The sample size was considered appropriate for a balanced 2 x 2 experimental design because each cell contained an equal number of participants, allowing comparison of treatment conditions and interaction effects. Stimuli, materials, and procedure The independent variable was visual sensory cue condition. The strong visual condition represented a coffee shop environment with more salient and coherent visual cues, including stronger color arrangement, more visible lighting effects, richer decorative elements, clearer menu presentation, and more attractive beverage or product presentation. The weak visual condition represented a less salient visual environment with fewer visual details, less prominent aesthetic treatment, and lower visual intensity. The manipulation focused on the visual characteristics that are commonly used in coffee shop branding: interior color, lighting, decoration, spatial aesthetics, product presentation, packaging appearance, and menu design. A manipulation check was conducted to verify whether participants perceived the intended difference between strong and weak visual cue conditions. The experimental procedure consisted of participant recruitment, screening, assignment to experimental conditions, exposure to the visual stimulus, manipulation check, and sensory brand experience measurement. Before participating in the experiment, all participants received information about the study and provided written informed consent. Participants were first screened according to coffee shop consumption experience. They were then assigned to one of the four experimental cells and exposed to the assigned visual sensory cue condition. After exposure, participants completed the manipulation-check items and the sensory brand experience scale. Measures and instruments Sensory brand experience was measured using Likert-type items adapted from the brand experience literature, particularly the sensory dimension of brand experience. The item scores were processed into a composite score representing sensory brand experience for hypothesis testing. Visual sensory cue perception was measured through manipulation-check items labeled VSC1, VSC2, and VSC3. Gender was coded as a categorical moderator. Visual cue condition was also coded as a categorical factor. The interaction between gender and visual cue condition was included to test whether gender moderated the effect of visual sensory cues on sensory brand experience. The questionnaire, stimulus descriptions, and variable coding are provided as extended data so that readers can evaluate item wording, scale anchors, and replication procedures. Pilot testing and reliability The visual manipulation and questionnaire items were reviewed for face validity before administration. Manipulation-check items were used to evaluate whether the stimuli were perceived as intended, and the sensory brand experience items were processed into a composite score for hypothesis testing. Bias control and quality checks The study used a balanced between-subjects structure, with one exposure per participant, to reduce carry-over and comparison effects. Manipulation-check items were used to confirm whether the experimental treatment was perceived as intended. No personally identifiable information was analyzed, and responses were reported only in aggregate form. Levene statistics were examined to assess the homogeneity of variance assumption for the manipulation-check items. The main outcome model was checked using the same data-quality logic, including inspection of missing data and any exclusion rules before final analysis. Data analysis The manipulation check was analyzed using ANOVA to determine whether participants perceived significant differences between strong and weak visual cue conditions. Levene statistics were also examined to assess the homogeneity of variance assumption. The hypothesis was tested using a general linear model/univariate two-way ANOVA approach. The model examined the effect of gender, visual sensory cue condition, and the interaction between gender and visual sensory cue condition on sensory brand experience. The parameter estimate model was specified as follows: Y = β 0 + β 1 X1 + β 2 X2 + β 3 X 1 X2 + e where Y represents sensory brand experience, X1 represents gender, X2 represents visual sensory cue condition, and X1X2 represents the interaction term. Preregistration statement This study and its analysis plan were not preregistered. The design, procedure, measures, and analysis strategy are reported transparently to support reproducibility.",
  "model": "claude-haiku-5-5",
- "how": "helper agent, no API key, four or five papers to an agent (eval/papers/)",
+ "how": "live API through the server, reading as it came out of check.js",
  "date": "2026-12-24",
- "tries": 1,
  "reading": {
   "can_run": false,
   "turn_away": "other",
   "words": {
    "runners": "research teams",
-   "people": "university students",
-   "thing": "a coffee shop look (strong or weak)",
-   "outcome": "how the brand feels to the senses"
+   "people": "university coffee drinkers",
+   "thing": "strong or weak visual cues",
+   "outcome": "sensory brand experience"
   },
   "claims": [
-   "The effect of coffee shop looks depends on gender"
+   "Gender changes how visual cues affect sensory brand experience"
   ],
-  "retelling": "University students saw a strong or weak coffee shop look. Its effect on sensory brand experience differed by gender.",
+  "retelling": "University students saw strong or weak visual cues in a coffee shop setting, then rated sensory brand experience.",
   "health": false,
-  "study": {
-   "n_per_group": 30,
-   "groups": "everyone_else",
-   "assignment": "chosen",
-   "entry": "everyone",
-   "entry_percent": 100,
-   "baseline": false,
-   "outcome": "score",
-   "yes_percent": 50,
-   "marking": "objective",
-   "weeks": 0,
-   "population": "adult",
-   "dropout_percent": 0,
-   "outcomes_tested": 1,
-   "looks": 1,
-   "classes_per_group": 0
-  },
+  "found": "not_said",
+  "study": null,
   "seen": {
    "size": "not_said",
    "yes_percent": 0
   },
-  "found": "not_said",
   "from": {
    "n_per_group": "",
    "groups": "",

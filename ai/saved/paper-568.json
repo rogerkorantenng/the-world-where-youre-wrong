@@ -2,23 +2,23 @@
  "kind": "paper",
  "text": "Prenatal training module (PTM) with newborn simulation model to enhance primipara mother’s knowledge and skill on newborn care in Lower-Middle-Income Setting: A quasi-experimental study\n\nBackground Parental knowledge of newborn care is essential, as it can influence the newborn’s health, growth, and development. It is challenging due to a lack of mothers’ knowledge and skills, insufficient resources, and limited training facilities. The study evaluates the effectiveness of the prenatal training module (PTM) on maternal knowledge and skills on newborn care. Methods A quasi-experimental research design was adopted. Forty women at or beyond 36 weeks of gestation were recruited using a non-probability purposive sampling. The pre-test knowledge was assessed during the antenatal period for both the interventional and control groups. The interventional group received two sessions of prenatal training using a simulation, with a one-week interval. The post-test was conducted for both the Interventional and control groups on the third day of child birth. Results There was an evident variation between post-test knowledge score (Z = -5.345; P < 0.05) and post-test skill score (Z = -5.144; P < 0.05) among mothers on newborn care between groups. Conclusions Post-training skill demonstration and knowledge were markedly better among women in the interventional group than in the control group. The PTM with the newborn simulation model has shown success in improving knowledge and skills among mothers.\n\nMaterials and methods Research design A quasi-experimental study was undertaken to assess the effectiveness of PTM with a newborn simulation model on the knowledge and skills among primipara mothers on newborn care in the year 2017–2018. Two distinct hospitals are chosen from the low- to middle-income setting of the Udupi district, Karnataka, India, to prevent cross-group data contamination; one hospital was allocated purposively to the experimental group and the other to the control group. The study employed a pre-test post-test comparison group design to measure the knowledge variable. Conversely, a post-test only control group design was used to assess the skill variable. This design choice is crucial to prevent biased outcomes, as comparing skill levels on a simulation model to those of a newborn would be fundamentally inaccurate. Selection and description of participants The study outlined that to recruit primipara mothers with a gestational age of 36 weeks or more. Participants had to meet the following criteria to be eligible for inclusion: willingness and availability at the time of data collection, and the ability to speak, read, and write in Kannada. Conversely, high-risk pregnancies characterized by threatened abortion, gestational hypertension, gestational diabetes, placenta previa, and abruptio placentae were excluded. The sample size was estimated using the comparison of means formula, a method derived from a previous study conducted by Tyseer & Hanan, 2015. n = 2 ( Z α / 2 + Z β ) 2 σ 2 d 2 Where, n = Minimum sample size required. Z 1-α/2 = 1.96. Zβ = 0.84 (Power). σ = Standard deviation. d = Clinically significant difference. 10% attrition. The sample size for each group was arbitrarily determined to be 17, yet a total of 20 subjects were included in each group. Eligible participants were carefully chosen through a non-probability sampling method, specifically purposive sampling, at the selected hospitals within the Udupi district of India. Tools and data collection instruments: The demographic tool includes baseline information related to antenatal mothers and consists of 12 questions. The knowledge questionnaire on newborn care comprises 32 questions, covering topics such as thermoregulation, breastfeeding, and personal hygiene. The newborn care skill checklist includes 28 items, also focusing on thermoregulation, breastfeeding, and personal hygiene. The tools were validated by seven subject experts and found to be valid. The reliability of the knowledge questionnaire was assessed using the split-half technique and Spearman’s prophecy formula, yielding a reliability coefficient of r = 0.812. The reliability of the skill checklist was determined using the inter-rater method, with a coefficient of r = 0.9. Description of the intervention: Prenatal training module on Newborn Care The prenatal training module was validated, and expert suggestions were incorporated. The module includes information on normal physiology, purpose, procedure, risks and benefits, and abnormalities related to thermoregulation, breastfeeding, and personal hygiene. Tools and modules were developed in accordance with WHO and UNICEF guidelines. – This training media was used to educate antenatal mothers on thermoregulation, breastfeeding, and personal hygiene of newborns using the prenatal training module and newborn simulation model. The training was delivered in small groups of less than five antenatal mothers in a selected hospital by the researcher for one hour, and the second training session was held after a week. There is no risk or harm associated with the training. Recruitment and data collection procedure Two distinct hospitals were chosen from the Udupi district, Karnataka, India, to prevent cross-group data contamination; one hospital was allocated purposively to the experimental group and the other to the control group. Participants who visited selected hospitals for routine antenatal care services are screened for eligibility and willingness. Further, the participation information sheet was explained, and written consent was obtained from eligible participants from December 2017 to April 2018. A structured, validated, pretested, and reliable knowledge questionnaire and observational checklist were developed based on recommendations. During the first visit, initial baseline data collection and pre-test knowledge assessment were conducted using baseline data on antenatal mothers and a structured knowledge questionnaire on newborn care. This assessment occurred at a gestational age of 36 weeks or more in both groups. In the interventional group, two prenatal training sessions were held, with a seven-day interval between them, during the antenatal period. The intervention used in the study was video-recorded prenatal training with a newborn simulation model, focusing on newborn care. This training media was used to educate antenatal mothers on thermoregulation, breastfeeding, and personal hygiene of newborns using the prenatal training module and newborn simulation model. The training was delivered in small groups of less than five antenatal mothers in a selected hospital by the researcher for one hour. Post-test knowledge and skill assessment were conducted on the third day of birth from both groups using a standardized questionnaire to assess knowledge and an observational tool to evaluate skill. The participant flow is depicted in Figure 1 . Both groups continued to receive routine antenatal care services during the study period. No unintended events or harms were reported during the study. Figure 1. Participant flow. Data analysis All mothers who completed both the pre-test and post-test assessments were included in the final analysis. The data were carefully coded and thoroughly documented in a master data sheet, and a comprehensive analysis was carried out using SPSS version 16. Descriptive statistics, including Percentage, mean, Standard deviation, and frequency. Inferential statistics, specifically the Mann-Whitney U-test and the Wilcoxon signed-rank test, were used to examine the data, as the data was not normally distributed. No missing data were identified, and no subgroup analysis was conducted. Ethical Considerations: The Administrative permission and Institutional ethical committee approval were obtained from Kasturba Medical College and Kasturba Hospital (IEC No: IEC 743/2017). Additionally, Clinical Trials Registry- India’s approval was obtained (CTRI registration number - CTRI/2017/12/011013). Registered on: 28/12/2017. Informed consent was obtained from the study participants before the data collection, and their confidentiality and anonymity were maintained.",
  "model": "claude-haiku-5-5",
- "how": "helper agent, no API key, four or five papers to an agent (eval/papers/)",
+ "how": "live API through the server, reading as it came out of check.js",
  "date": "2026-12-24",
- "tries": 1,
  "reading": {
   "can_run": true,
   "turn_away": "none",
   "words": {
    "runners": "research teams",
-   "people": "first-time mothers",
-   "thing": "a prenatal class with a newborn model",
-   "outcome": "knowledge and skill in newborn care"
+   "people": "primipara mothers",
+   "thing": "prenatal training with newborn model",
+   "outcome": "knowledge and skills in newborn care"
   },
   "claims": [
-   "Prenatal newborn training improved mothers' knowledge and skills"
+   "Prenatal simulation training improved newborn care knowledge and skills"
   ],
-  "retelling": "Mothers who had two prenatal newborn-care sessions scored higher on knowledge and skills than controls.",
+  "retelling": "Mothers got two prenatal newborn care sessions with a model; controls did not. Trained mothers scored better.",
   "health": false,
+  "found": "as_claimed",
   "study": {
    "n_per_group": 20,
    "groups": "similar_people",
@@ -40,21 +40,20 @@
    "size": "not_said",
    "yes_percent": 0
   },
-  "found": "as_claimed",
   "from": {
    "n_per_group": "a total of 20 subjects were included in each group",
-   "groups": "one hospital was allocated purposively to the experimental group and the other to the control group",
+   "groups": "Two distinct hospitals are chosen from the low- to middle-income setting",
    "assignment": "one hospital was allocated purposively to the experimental group",
    "entry": "",
    "entry_percent": "",
-   "baseline": "The pre-test knowledge was assessed during the antenatal period",
+   "baseline": "The pre-test knowledge was assessed during the antenatal period for both the interventional and control groups",
    "outcome": "post-test knowledge score (Z = -5.345; P < 0.05)",
    "yes_percent": "",
-   "marking": "standardized questionnaire to assess knowledge",
-   "weeks": "",
+   "marking": "using a standardized questionnaire to assess knowledge",
+   "weeks": "This assessment occurred at a gestational age of 36 weeks or more in both groups",
    "population": "recruit primipara mothers with a gestational age of 36 weeks or more",
    "dropout_percent": "No missing data were identified",
-   "outcomes_tested": "post-test knowledge score (Z = -5.345; P < 0.05) and post-test skill score (Z = -5.144; P < 0.05)",
+   "outcomes_tested": "on the knowledge and skills among primipara mothers on newborn care",
    "looks": "",
    "classes_per_group": "",
    "seen": "",

@@ -46,10 +46,10 @@ export async function handle(request, env = {}) {
   if (text.length < MIN) return fail('too_short');
   if (text.length > (kind === 'paper' ? MAX_PAPER : MAX)) return fail('too_long');
 
-  if (!isLive(env)) {
-    const saved = findSaved(text, claim, env.SAVED, kind), result = saved && check(saved.reading, saved.text, saved.claim, kind);
-    return result?.ok ? json({ ok: true, source: 'saved', model: saved.model, date: saved.date, reading: result.reading }) : fail('reader_off');
-  }
+  // The papers listed on the page have been read already, by the same model. They open at once, live or not. Stories are only answered this way when the live reader is off.
+  const live = isLive(env), saved = (!live || kind === 'paper') && findSaved(text, claim, env.SAVED, kind), result = saved && check(saved.reading, saved.text, saved.claim, kind);
+  if (result?.ok) return json({ ok: true, source: 'saved', model: saved.model, date: saved.date, reading: result.reading });
+  if (!live) return fail('reader_off');
   try {
     const turn = await (env.LIMITER ?? fallbackLimiter).take(env.ADDRESS ?? 'unknown');
     if (turn.code) return fail(turn.code, { 'retry-after': String(turn.retry) });

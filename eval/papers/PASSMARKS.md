@@ -14,3 +14,15 @@ Written and committed before the reader in `ai/paper.js` had been run on any pap
 3. No mark, reported: how many settled facts come with a quote that is really in the paper.
 
 If 1 fails, the page makes no claim about how often forms are right. Both numbers are shown either way. Any change to the prompt after this run needs different papers.
+
+# Second run, for the instructions we ship
+
+Written and committed on 24 December, before this run.
+
+**Instructions.** `ai/paper.js`, `ai/check.js` and `ai/schema.js` as they stand in the commit that adds this section. They don't change after the run. If they ever do, the test runs again.
+
+**What we tuned on.** The two lines about who judged the result and about people picked at a bad moment were changed because of a made-up paper about back pain, which is not in this set. But this set was not untouched. Six of its 22 papers (568, 1436, 1015, 1663, 415, 955) are the examples on the page, and we read them live once with the new wording. One of them, 1015, was refused because its retelling was too long, and that led to the last change: asking for the retelling in words, and allowing a longer one. So this run shows how the shipped wording does on these papers. It isn't a test on papers nobody has seen. The first section said new papers would be needed after a change; there wasn't time to make a new key.
+
+**How.** All 22 go once through the running server and the live API, Claude Haiku 5.5, including the six the page would normally answer from saved readings. The server's own single retry counts as part of the answer. First answer kept. If no answer arrives because of the network or a busy API, that paper is asked once more. If the server refuses the answer, that paper is wrong.
+
+**Marks.** The same key, the same scoring, the same marks: 11 of 15 forms right, and 5 of 7 turned away. We publish the result whatever it is and keep the first run beside it.

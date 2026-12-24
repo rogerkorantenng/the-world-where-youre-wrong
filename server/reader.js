@@ -3,7 +3,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { MODEL, SYSTEM, userMessage, repairMessage } from '../ai/prompt.js';
 import { PAPER_SYSTEM } from '../ai/paper.js';
 import { READING_SCHEMA, PAPER_SCHEMA } from '../ai/schema.js';
-import { check } from '../ai/check.js';
+import { check, checkName } from '../ai/check.js';
 
 export class ReaderError extends Error { constructor(code) { super(code); this.code = code; } }
 
@@ -22,6 +22,9 @@ async function ask(client, messages, signal, kind) {
   return reply.content;
 }
 
+// Which checks refused an answer, by name only.
+const note = (attempt, problems) => console.error(`reader: answer ${attempt} refused by`, [...new Set(problems.map(checkName))].join(', '));
+
 function examine(content, text, claim, kind) {
   const answer = content.filter(b => b.type === 'text').map(b => b.text).join('');
   let raw; try { raw = JSON.parse(answer); } catch { return { ok: false, reading: null, problems: ['the answer was not valid JSON'] }; }
@@ -35,10 +38,11 @@ export async function read(client, text, { claim, kind = 'story', totalMs = 45_0
     const first = await ask(client, messages, signal, kind);
     let result = examine(first, text, claim, kind);
     if (!result.ok) {
+      note(1, result.problems);
       messages.push({ role: 'assistant', content: first }, { role: 'user', content: repairMessage(result.problems) });
       result = examine(await ask(client, messages, signal, kind), text, claim, kind);
     }
-    if (!result.ok) throw new ReaderError('reader_confused');
+    if (!result.ok) { note(2, result.problems); throw new ReaderError('reader_confused'); }
     return result.reading;
   } catch (e) { throw new ReaderError(codeFor(e)); }
 }

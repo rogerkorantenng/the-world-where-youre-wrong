@@ -22,6 +22,7 @@ body:has(.scene) h1:focus{outline:0}
 #words.scene .told{font:600 clamp(17px,1.3vw,24px)/1.35 Archivo,sans-serif;max-width:none;margin-bottom:10px;text-shadow:0 1px 10px #03120a}
 #words.open.scene .lead{max-width:min(920px,calc(100vw - 460px))}
 #words.open.scene h1{font-size:clamp(48px,5vw,92px);line-height:.96}
+#words.open.long.scene h1{font-size:clamp(42px,3.7vw,68px)}
 #words.run.scene h1{font-size:clamp(34px,2.9vw,56px);line-height:1.02;max-width:12em}
 #nav-menu{display:none}
 #words.scene .sub{font:500 17px/1.45 Archivo,sans-serif;margin-top:12px;max-width:44ch;text-shadow:0 1px 8px #03120a}
@@ -45,7 +46,7 @@ body:has(.scene) #seat{bottom:auto;top:calc(76.5vh - 20px);background:var(--dark
   body:has(.scene) nav button{font-size:14px;padding:17px 12px}
   #words.scene h1{font-size:clamp(27px,7.6vw,44px);line-height:1}
   #words.scene .told{font-size:15px;max-width:none;margin-bottom:6px}
-  #words.open.scene h1{font-size:clamp(32px,9.3vw,60px)}
+  #words.open.scene h1,#words.open.long.scene h1{font-size:clamp(32px,9.3vw,60px)}
   #words.open.scene .lead{max-width:none}
   #words.run.scene h1{font-size:clamp(27px,7.4vw,46px)}
   #words.scene{flex-direction:column;align-items:stretch;gap:12px;padding:0 16px 8px}
@@ -60,7 +61,7 @@ body:has(.scene) #seat{bottom:auto;top:calc(76.5vh - 20px);background:var(--dark
 
 /* the coin's own button: a real one, laid over the coin, with its caption on the grass */
 #words.scene .acts .toss.on-coin{position:fixed;left:calc(var(--x) - var(--r)*1.12);top:calc(var(--y) - var(--r)*.98);width:calc(var(--r)*2.24);height:calc(var(--r)*1.96);min-height:0;padding:0;background:none;box-shadow:none;border-radius:50%;transform:none}
-#words.scene .acts .toss.on-coin span{position:absolute;left:50%;top:calc(100% + 1px);translate:-50%;white-space:nowrap;font:600 17px/1.2 Archivo,sans-serif;color:var(--white);text-shadow:0 1px 8px #03120a}
+#words.scene .acts .toss.on-coin span{position:absolute;left:50%;top:calc(100% + 7px);translate:-50%;white-space:nowrap;font:600 17px/1.2 Archivo,sans-serif;color:var(--white);text-shadow:0 1px 8px #03120a}
 #words.scene .acts .toss.on-coin:hover span{text-decoration:underline;text-underline-offset:5px}
 #words.scene .acts:has(.on-coin){animation:none}
 #menu{border:0;padding:20px 16px;margin:0;width:100vw;max-width:none;background:#0b111b;color:var(--white);border-bottom:4px solid #2b4567}
