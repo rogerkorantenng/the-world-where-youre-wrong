@@ -263,7 +263,7 @@ const STEPS = {
     const list = xs => h('ul', xs.map(x => h('li', h('button', { type: 'button', onclick: () => open(x) }, h('b', x.say), h('span', x.cite)))));
     put('ask', h('form.lead', { onsubmit: e => { e.preventDefault(); if (words.cite?.text !== box.value) words.cite = null; read('paper', box, trouble, send); } }, h('h1', 'Read a published study.'),
       h('label', { htmlFor: 'story' }, 'Paste the title, abstract and methods'), box,
-      h('p.help', { id: 'help' }, 'Claude Haiku copies the design into a form and shows the paper’s own words beside each line.'), trouble,
+      h('p.help', { id: 'help' }, 'Claude Haiku copies the design into a form and shows the paper’s own words beside each answer it finds.'), trouble,
       h('div.acts', send)), side);
     focusTitle();
     papers ??= await fetch('data/papers.json').then(r => r.ok ? r.json() : null).catch(() => null);

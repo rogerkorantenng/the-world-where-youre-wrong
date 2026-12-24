@@ -9,7 +9,7 @@ It tells you whether a result could tell, not whether the treatment worked. The 
 ## What you can do
 
 - **Open a true story.** It starts with Florida, which gave its 100 weakest schools an extra hour of reading. Scores rose. In the world where the hour does nothing, 331 of 1,000 still see a rise that big. Florida is a reconstruction, built from the official report after we had read it.
-- **Read a paper.** Paste a study's title, abstract and methods. Claude fills in the form and shows the paper's own words beside each line. The stands run the study at once, and again each time you answer something the paper leaves open. Four open-access papers are one tap away, along with two that Claude turns away, with the reason.
+- **Read a paper.** Paste a study's title, abstract and methods. Claude fills in the form and shows the paper's own words beside each answer it finds. The stands run the study at once, and again each time you answer something the paper leaves open. Four open-access papers are one tap away, along with two that Claude turns away, with the reason.
 - **Try your own study.** Fill in a quick form, or let Claude draft it from your own words. You confirm it all before anything runs.
 
 `DEMO.md` has a 60-second path through the app.
