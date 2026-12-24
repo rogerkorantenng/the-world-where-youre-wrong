@@ -1,8 +1,8 @@
 // The smallest change that would have told you. Searches realistic changes to a study, cheapest first, and stops at the
 // first one whose stands come apart. Every answer comes from runs. The rules were fixed in eval/smallest/PASSMARKS.md.
-import { SCHEMA, validate } from './engine.js';
+import { SCHEMA, validate, TOGETHER } from './engine.js';
 import { stand, applyChange, picked } from './sim.js';
-import { jobsFor } from './lineup.js';
+import { jobsFor, togetherJobs, allClear } from './lineup.js';
 import { CUT } from './verdict.js';
 
 const size = k => ({ kind: 'size', times: k, can: s => s.n_per_group * k <= 5000, make: s => ({ ...s, n_per_group: s.n_per_group * k }) });
@@ -41,6 +41,7 @@ export async function test(study, { effect, strengths, rel, seed = 1 }, run, qui
   if (picked(study)) return { nothing: null, works: null, unheld: true, apart: false };                 // the simulator can only run one of the explanations here
   const luck = { ...study, rival: 'confounding' }, rows = [{ rival: null, d: 0, study: luck, strengths: [0], mid: 0 }];
   for (const rival of SCHEMA.rival) { const j = jobsFor(study, rival, { strengths, effect, rel }); if (j) rows.push({ rival, study: j.study, strengths: !j.dial ? [0] : (quick ? [j.hi] : [j.hi, j.mid, j.lo]).map(x => x.strength), mid: j.mid.strength, d: j.dial?.high }); }
+  const mix = togetherJobs(study, { strengths, effect, rel }); if (mix) rows.push({ rival: TOGETHER, study: mix.study, strengths: (quick ? [mix.hi] : [mix.hi, mix.mid, mix.lo]).map(x => x.strength), mid: mix.mid.strength });
   const found = await Promise.all(rows.map(async r => {
     const off = await Promise.all(r.strengths.map(strength => run(r.study, { ...o, strength }))), on = await run(r.study, { ...o, strength: r.mid, effect });
     return { rival: r.rival, d: r.d, nothing: off.some(x => x.noTest) ? 1000 : Math.max(...off.map(x => x.count)) * k, works: on.noTest ? 0 : on.count * k, off: off.reduce((a, b) => b.count > a.count ? b : a), on };
@@ -56,6 +57,7 @@ export async function smallest(study, opt, run = stand, { onstep = () => {}, sto
     const p = list[i], q = await test(p.study, opt, run, true); log.push({ ids: p.ids, points: p.points, quick: [q.nothing, q.works] }); onstep(p, q, i + 1, list.length);
     if (q.unheld) continue;
     if (q.nothing <= 120 && q.works >= 700) { const full = await test(p.study, opt, run); log.at(-1).full = [full.nothing, full.works]; if (full.apart) return { answer: p.ids, best: { ...p, ...full }, tried: i + 1, of: list.length, log }; }
+    if (!i && opt.min > 0) { const ok = await allClear(study, opt, run); if (ok) return { answer: [], sized: true, best: { ...p, ...ok }, tried: 1, of: list.length, log }; }      // sound for a change as big as the one seen
     failed.push({ ...p, ...q });
   }
   // Nothing passed. Show the one with the most right among those that fool few, or else the one that fools fewest.

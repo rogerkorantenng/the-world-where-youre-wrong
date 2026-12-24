@@ -7,9 +7,9 @@ import { keyOf, pack } from '../public/app/runs.js';
 import { COPY } from '../public/app/copy.js';
 const at = p => new URL(`../${p}`, import.meta.url);
 export async function searchFor(x) {
-  const { rival, ...study } = x.study_by_hand, memory = new Map(), effect = seenSize(study, x.seen)?.sd ?? SIZE.medium;
+  const { rival, ...study } = x.study_by_hand, memory = new Map(), seen = seenSize(study, x.seen), effect = seen?.sd ?? SIZE.medium;
   const run = (s, o) => { const k = keyOf(s, o); if (!memory.has(k)) memory.set(k, stand(s, o)); return memory.get(k); };
-  const r = await smallest(study, { effect, strengths: x.strengths }, run);
+  const r = await smallest(study, { effect, min: seen?.min, strengths: x.strengths }, run);
   return r.best ? { ...r, best: { ...r.best, stands: r.best.stands.map(pack) } } : r;
 }
 if (process.argv[1] === new URL(import.meta.url).pathname) {
