@@ -42,3 +42,32 @@ The paper compares both methods on many outcomes (Table IV). We took "ran in the
 | effect | default | The works world gets the size that was seen, by the app's own rule |
 
 For reference only, not used as a setting: before the programme began, 290 of 1,848 (15.69%) later participants had run in 2014 to 2016, against 99 of 1,452 (6.82%). That measured head start is 0.48 SD.
+
+## Output, unedited
+Run 2026-12-24T16:58Z, engine code at commit 2439bd7, 1,000 runs per cell, seed 1.
+
+Reported size a card must reach: 0.059 (share of people; 0.510 SD). True effect in the works world: 0.510 SD.
+
+| Rival explanation | Nothing-world, weakest | middle | strongest | Works-world, middle | Status |
+|---|---|---|---|---|---|
+| selection | 0 | 0 | 275 | 1000 | might |
+| confounding | 0 | 0 | 0 | 998 | cannot |
+| maturation | 0 | 0 | 0 | 973 | cannot |
+| regression_to_mean | cannot happen in this design | | | | blocked |
+| unblinded_marking | cannot happen in this design | | | | blocked |
+| dropout | cannot happen in this design | | | | blocked |
+| many_outcomes | cannot happen in this design | | | | blocked |
+| stopping_early | cannot happen in this design | | | | blocked |
+| clustering | cannot happen in this design | | | | blocked |
+
+## Added after seeing the output
+Not settings. These runs show how much the result leans on two numbers. Selection only, 1,000 runs, seed 1.
+
+| Head start (SD) | 0.40 | 0.45 | 0.48 | 0.50 | 0.51 | 0.55 | 0.60 | 0.75 |
+|---|---|---|---|---|---|---|---|---|
+| Fooled, "yes" at 3% (the setting) | 7 | 74 | 173 | 275 | 338 | 601 | 896 | 1000 |
+| Fooled, "yes" at 3.31% (the exact share) | 30 | 151 | 308 | 432 | 492 | 774 | 958 | 1000 |
+
+- 0.48 is the head start the authors' data show before the programme began.
+- The form takes whole numbers, so 3.31% became 3%. That makes the counts lower than they should be.
+- The true head start sits at the very top of the engine's default range (0.05 to 0.5). The range was not widened.

@@ -38,3 +38,29 @@ Written and committed before the engine was run on this case.
 | seen | 37.7 against 0 | 62.3% were back in hospital within 180 days, so 37.7% were not. Before, all had been in hospital, so 0% |
 | strengths | default ranges | **The default for regression to the mean was made for school tests.** We found no figure in the paper for how steady hospital use is from one half-year to the next, so we leave it and say so |
 | effect | 0.5 | **Judgement.** The app's usual rule turns "seen" into SDs, but from a starting point of 0% that number has no meaning. This changes only the works-world column |
+
+## Output, unedited
+Run 2026-12-24T16:58Z, engine code at commit 2439bd7, 1,000 runs per cell, seed 1.
+
+Reported size a card must reach: 0.377 (share of people; 2.777 SD). True effect in the works world: 0.500 SD.
+
+| Rival explanation | Nothing-world, weakest | middle | strongest | Works-world, middle | Status |
+|---|---|---|---|---|---|
+| regression_to_mean | 0 | 2 | 1000 | 1000 | might |
+| confounding | 0 | 0 | 0 | 0 | cannot |
+| maturation | 0 | 0 | 0 | 0 | cannot |
+| dropout | 0 | 0 | 0 | 0 | cannot |
+| selection | cannot happen in this design | | | | blocked |
+| unblinded_marking | cannot happen in this design | | | | blocked |
+| many_outcomes | cannot happen in this design | | | | blocked |
+| stopping_early | cannot happen in this design | | | | blocked |
+| clustering | cannot happen in this design | | | | blocked |
+
+## Added after seeing the output
+Not settings. Regression to the mean only, 1,000 runs, seed 1.
+
+| How closely one half-year matches the next | 0.9 | 0.8 | 0.75 | 0.7 | 0.65 | 0.6 | 0.5 |
+|---|---|---|---|---|---|---|---|
+| Fooled | 0 | 2 | 208 | 952 | 1000 | 1000 | 1000 |
+
+The trial's control group, without the programme, went from 0% to 38.3% staying out of hospital, slightly more than the 37.7% with it. So in real life the rival did produce the whole change. In our world that needs a value a little above 0.7, between our middle and strongest settings.
