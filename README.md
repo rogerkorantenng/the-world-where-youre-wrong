@@ -18,6 +18,10 @@ It tells you whether a result could tell, not whether the treatment worked. The 
 
 On 22 open-access papers, checked against an answer key written beforehand by an AI, Claude got every fact right on 9 of 15 studies that fit, and turned away 6 of 7 that didn't. We had aimed for 11. An earlier wording of its instructions got 12. That's why each line shows the paper's own words, and why you check it before the stands count. The papers, the key, the pass marks and every answer are in [eval/papers](eval/papers), with the details in [RESULTS.md](eval/papers/RESULTS.md).
 
+## Against later trials
+
+We took 23 early studies that a fair trial later tested. Our answer, "could tell" or "couldn't tell", matched what the trial found in 14 of 23. We had aimed for 70%. So don't use this to guess which results will hold up. The cases, the marks set beforehand and the results are in [eval/trials](eval/trials).
+
 ## Run it
 
 You need Node 20 or later.

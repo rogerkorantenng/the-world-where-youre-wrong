@@ -267,12 +267,6 @@ body:has(#stories[open]) #words{visibility:hidden}
 .toc button{border-radius:0!important;display:block;width:100%;min-height:50px;padding:8px 14px;text-align:left;font:600 16px/1.2 Archivo,sans-serif;color:#d3dce7;background:none;border:0;border-left:4px solid #22344d;cursor:pointer}
 .toc button:hover{background:#16263a;color:#fff}.toc [aria-current=true]{border-color:var(--white);background:#16263a;color:#fff}
 @media (min-width:901px) and (min-aspect-ratio:1/1){.tabs .toc{display:block}}
-/* first results that later met a fair trial */
-.trials ol{margin-top:22px}
-.trials li{max-width:none!important;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px 32px;padding:20px 0!important;border-top:1px solid var(--rule)}
-.trials .match{grid-column:1/-1;color:var(--white)!important;font-weight:650}
-.trials a{color:var(--white)}
-@media (max-width:900px){.trials li{grid-template-columns:minmax(0,1fr)}}
 .how code{font-size:.92em}
 .scroll{overflow-x:auto}.how table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
 .how :is(th,td){text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-top:1px solid var(--rule)}

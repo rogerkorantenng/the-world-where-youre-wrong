@@ -16,6 +16,6 @@ So we don't say the app predicts which results will hold up.
 
 - 10 of the 23 improvements held up in the trial.
 - In the 22 cases where both sizes are known, the first study saw 0.91 SD on average and the trial found 0.46. We set no mark for this.
-- 23 cases is few, and two AI readers took the figures from the papers.
+- 23 cases is few. Two AI readers took the figures from the papers.
 
 Every case is in `out.json`, misses included.

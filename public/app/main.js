@@ -14,7 +14,6 @@ import { COPY } from './copy.js';
 import { dialView, range } from './dialview.js';
 import { keyOf, unpack } from './runs.js';
 import { stage, fixtures } from './later.js';
-import { loadCases, casesBoard, caseScreen } from './cases.js';
 
 const $ = id => document.getElementById(id), { num, cap } = T;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -79,7 +78,7 @@ function put(cls, ...kids) {
   const w = $('words'); if (w.contains(document.activeElement) && document.activeElement.matches('input,select,textarea')) document.activeElement.blur();
   w.className = cls; w.replaceChildren(...kids.flat(9).filter(Boolean));
   document.body.dataset.step = cls.split(' ')[0]; $('cap').textContent = ''; stage(cls, stadium);
-  for (const n of ['paper', 'own', 'cases']) if (st && address().split('/')[0] === n) $(`nav-${n}`).setAttribute('aria-current', 'page'); else $(`nav-${n}`).removeAttribute('aria-current');
+  for (const n of ['paper', 'own']) if (st && address().split('/')[0] === n) $(`nav-${n}`).setAttribute('aria-current', 'page'); else $(`nav-${n}`).removeAttribute('aria-current');
 }
 const focusTitle = () => { const t = document.querySelector('#words h1'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } if (scrollY > 0) scrollTo({ top: 0, behavior: 'instant' }); };
 function stands([a, b], how, was) {
@@ -99,8 +98,7 @@ const now2 = ([n, w], which, kept) => [h('div.now', h('p', h('b', num(n)), ' whe
   h('p.cap', `Of 1,000 ${st.words.runners}, how many saw ${kept ? 'a change this big' : 'a clear improvement'}${which ? `, ${which}` : ''}.`)];
 const NOT_SAY = () => h('p.notsay', 'This can’t tell you whether it worked. It tells you whether this result could.');
 const btn = (label, onclick, cls = '') => h(`button${cls}`, { type: 'button', onclick }, label);
-let caseId = '';
-const address = () => ({ ask: 'own', draft: 'own/draft', papers: 'paper', check: reading?.kind === 'paper' ? 'paper/check' : 'own', cases: 'cases', case: `cases/${caseId}` })[st.step] ?? `${st.id}${st.step === 'open' ? '' : `/${st.step}`}`;
+const address = () => ({ ask: 'own', draft: 'own/draft', papers: 'paper', check: reading?.kind === 'paper' ? 'paper/check' : 'own' })[st.step] ?? `${st.id}${st.step === 'open' ? '' : `/${st.step}`}`;
 const go = (step, extra = {}, quiet) => {
   Object.assign(st, extra, { step }); if (!quiet && location.hash.slice(1) !== address()) history.pushState(null, '', `#${address()}`);
   return STEPS[step]();
@@ -137,15 +135,6 @@ const STEPS = {
     put(`open scene${st.retelling.length - cut > 20 ? ' long' : ''}`, h('div.lead', h('p.told', st.retelling.slice(0, cut)), h('h1', `${st.retelling.slice(cut).trim()} Did it work?`)), h('div.acts', run, btn('My own study', () => go('ask'), '.second')));
     stadium.one({ tag: st.tag, you: 0 });
     first(c).then(({ res }) => { if (st !== c || st.step !== 'open') return; const i = res[0].up.indexOf(1); st.you ??= i >= 0 ? i : Math.max(0, res[1].up.indexOf(1)); stadium.one({ tag: st.tag, you: st.you }); }).catch(() => {});
-  },
-  // First results that later met a fair trial: the whole list, then one at a time (cases.js)
-  async cases() { const t = ++turn, d = await wait(loadCases()); if (t !== turn) return; if (!d) { history.replaceState(null, '', `#${stories[0].id}`); return show(stories[0].id); } put('cases', casesBoard(d, id => { caseId = id; go('case'); })); focusTitle(); },
-  async case() {
-    const t = ++turn, d = await wait(loadCases()), i = d?.list.findIndex(c => c.id === caseId) ?? -1; if (t !== turn) return; if (i < 0) return go('cases', {}, true);
-    const c = d.list[i]; seats = null; $('seat').hidden = true;
-    put('case', caseScreen(c, { at: i, of: d.list.length, say, next: () => { caseId = d.list[(i + 1) % d.list.length].id; go('case'); }, all: () => go('cases') }));
-    $('stands').setAttribute('aria-label', `Two stands of 1,000. Where it does nothing, ${num(c.runs[0].count)} hold up a yellow card. Where it works, ${num(c.runs[1].count)} do.`);
-    focusTitle(); await stadium.crowd({ stands: [{ label: 'It does nothing', up: c.runs[0].up }, { label: 'It works', up: c.runs[1].up }], you: c.you, tag: c.tag, coin: false }, 'fill');
   },
   // The floodlights come on and both stands answer
   async run() {
@@ -550,7 +539,6 @@ function route() {
     if (step === 'check' && docs.paper) { reading = docs.paper; return go('check', {}, true); }
     return go('papers', {}, true);
   }
-  if (id === 'cases') { caseId = decodeURIComponent(location.hash.slice(7)); return go(caseId ? 'case' : 'cases', {}, true); }
   if (st?.id !== id || !st.rows) show(id);
   if (st.id === id && (later || step === 'truth')) go(step, {}, true); else if (st.step !== 'open') go('open', {}, true);
 }
@@ -578,8 +566,7 @@ addEventListener('keydown', e => { if (e.key !== 'Tab') stadium.skip(); });
 new ResizeObserver(() => { stadium.resize(); placeCoin(); }).observe($('ground'));
 addEventListener('hashchange', route);
 $('nav-stories').onclick = openStories; $('nav-menu').onclick = () => $('menu').showModal();
-$('menu').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b && e.target !== $('menu')) return; $('menu').close(); if (b?.dataset.go) $(b.dataset.go).click(); }); $('nav-own').onclick = () => go('ask'); $('nav-paper').onclick = () => go('papers'); $('nav-cases').onclick = () => go('cases');
-loadCases().then(d => { if (d) document.querySelectorAll('#nav-cases,[data-go=nav-cases]').forEach(b => { b.hidden = false; }); });          // no way in until the cases are there
+$('menu').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b && e.target !== $('menu')) return; $('menu').close(); if (b?.dataset.go) $(b.dataset.go).click(); }); $('nav-own').onclick = () => go('ask'); $('nav-paper').onclick = () => go('papers');
 document.querySelector('.name').addEventListener('click', e => { e.preventDefault(); next(stories[0].id); });
 
 document.fonts?.ready.then(() => stadium.resize());
@@ -587,5 +574,5 @@ try {
   const all = await (await fetch('data/stories.json')).json();
   stories = Object.keys(COPY).map(id => all.find(x => x.id === id)).filter(Boolean);        // Florida opens
   document.querySelector('.name').href = `#${stories[0].id}`;
-  show(location.hash.slice(1).split('/')[0]); if (/\/|^#(own|paper|cases)$/.test(location.hash)) route();
+  show(location.hash.slice(1).split('/')[0]); if (/\/|^#(own|paper)$/.test(location.hash)) route();
 } catch (e) { console.error(e); put('open', h('div.lead', h('h1', 'The page didn’t load fully.'), h('p.big', 'Please refresh to try again.'))); }
