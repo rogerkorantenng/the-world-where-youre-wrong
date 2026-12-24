@@ -1,11 +1,12 @@
 @font-face{font-family:"Big Shoulders";src:url(fonts/BigShoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/Archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--night:#070b14;--white:#f4f1e6;--soft:#b6c4d6;--dark:#10151e;--ring:#7fd4ff}
+:root{--night:#070b14;--white:#f4f1e6;--soft:#b6c4d6;--dark:#10151e;--ring:#7fd4ff;--m:56px}
+@media (min-width:1800px){:root{--m:72px}}
 /* The scene fills the window. Words and buttons stand on the grass. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body:has(.scene){background:var(--night);color:var(--white);height:100dvh;min-height:0;overflow:hidden;font-family:Archivo,sans-serif}
 body:has(.scene) #ground{position:fixed;inset:0;height:auto;max-height:none;margin:0;z-index:0}
-body:has(.scene) .top{position:relative;z-index:2;padding:0 56px;height:64px}
+body:has(.scene) .top{position:relative;z-index:2;padding:0 var(--m);height:64px}
 body:has(.scene) .name{font:800 21px/1 "Big Shoulders",sans-serif;letter-spacing:.02em;padding:14px 0}
 body:has(.scene) nav{gap:4px;margin-right:-14px;transition:opacity .4s}
 body:has(.open.scene) :is(#nav-paper,#nav-own){display:none}
@@ -14,7 +15,7 @@ body:has(.scene) nav :is(a,button){font:600 15px/1 Archivo,sans-serif;text-decor
 body:has(.scene) main{display:block}
 body:has(.scene) :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
 body:has(.scene) h1:focus{outline:0}
-#words.scene{position:fixed;inset:auto 0 0;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 56px 44px;pointer-events:none}
+#words.scene{position:fixed;inset:auto 0 0;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 var(--m) 44px;pointer-events:none}
 #words.scene button{pointer-events:auto}
 #words.scene .lead{max-width:calc(50vw - clamp(60px,6.2vw,110px) - 84px);animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 #words.scene h1{font:800 clamp(40px,3.55vw,66px)/.98 "Big Shoulders",sans-serif;letter-spacing:-.003em;text-wrap:balance;text-shadow:0 2px 18px #03120acc}

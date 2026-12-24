@@ -52,7 +52,7 @@ export const CROWD = [PROJ + `layout(location=0) in vec2 a; layout(location=1) i
     float m=uPass==2?uMark.z:1., h=sz.x*m, cw=sz.y*m; float sway=sin(uTime.y*(1.1+sd.x*.9)+sd.y*40.)*.03*h; vec3 p=pos; vec2 q=a; uv=a; al=1.; float turn=1.;
     if(seat){ p.x+=(a.x-.5)*cw*.74; p.y+=h*.12+a.y*h*.52; }
     else if(!card){ float hold=st.y<.5&&st.x>.5?step(k,.08):step(.45,up); p.x+=(a.x-.5)*h*1.16+sway*a.y*.5; p.y+=a.y*h*1.74+(st.y>st.x?sin(k*3.14)*.08*h:0.); uv=vec2((floor(sd.x*7.99)+a.x)/8.,(hold+a.y)*.5); }
-    else { vec2 c=(a-.5)*vec2(min(cw*.97,h*.98),h*.62); float tilt=(sd.w-.5)*.2+sway*.5; float Y=h*1.53;
+    else { vec2 c=(a-.5)*vec2(min(cw*.88,h)+.16*h,h*.76); float tilt=(sd.w-.5)*.2+sway*.5; float Y=h*1.53;
       if(uPass==1){ float a1=k*(9.+sd.x*9.), a2=k*(sd.y-.5)*9.; turn=cos(a1); c.y*=turn; tilt+=a2; Y+=h*(1.1*k-8.5*k*k); p.z+=k*3.; p.x+=h*(sd.z-.5)*3.*k*k; al=1.-smoothstep(.72,1.,k); }
       else { Y=h*(mix(.7,1.53,up)+.045*up*sin(uTime.y*(1.5+sd.z*1.4)+sd.x*50.)); tilt+=.06*sin(uTime.y*(.9+sd.y)+sd.z*40.); c.y*=mix(.25,1.,up); c.x*=mix(.7,1.,up); }
       p.x+=c.x*cos(tilt)-c.y*sin(tilt)+sway; p.y+=Y+c.x*sin(tilt)+c.y*cos(tilt); }
@@ -64,15 +64,15 @@ export const CROWD = [PROJ + `layout(location=0) in vec2 a; layout(location=1) i
   void main(){ float P=uTime.z, li=max(L.x,S.y*.8+S.z*.35)*P; vec3 haze=vec3(.09,.15,.20)*P; vec3 c; float a;
     if(S.x>1.5){ vec2 e=abs(uv-.5)*2.; a=1.-smoothstep(.82,1.,max(e.x,e.y)*.7+length(e)*.3); c=mix(vec3(.05,.10,.17),vec3(.17,.29,.44),uv.y)*li*1.5*a; c=mix(c,haze*a,L.y*.4); }
     else if(S.x<.5){ vec4 t=texture(uTex,uv,-.9); a=t.a; vec3 co=S.y>.5?vec3(.60,.07,.15):coat(seed.y); c=(t.r*co+t.g*skin(seed.z)+t.b*hair(seed.w))*(li*1.35+.12*P)*vec3(1.1,1.16,1.2)*1.18; c=mix(c,haze*a*1.15,L.y*L.y*.5+.04); }
-    else { a=1.; vec2 e=min(uv,1.-uv); vec3 y=vec3(1.,.73,.09); float sh=.80+.26*uv.y+.10*smoothstep(.25,0.,abs(uv.x-uv.y*.5-.25-.2*sin(S.w*.7+seed.x*30.)));
+    else { vec2 r0=vec2(.075,.092), g=(uv-r0)/(1.-2.*r0), b=max(-g,g-1.); float rim=max(b.x*1.2,b.y); if(rim>0.){ a=.62*(1.-smoothstep(.0,.13,rim))*abs(L.z); o=vec4(vec3(.01,.015,.03)*a*al,a*al); return; } a=1.; vec2 e=min(g,1.-g); vec3 y=vec3(1.,.73,.09); float sh=.80+.26*uv.y+.10*smoothstep(.25,0.,abs(uv.x-uv.y*.5-.25-.2*sin(S.w*.7+seed.x*30.)));
       if(L.z<0.) y=vec3(.17,.23,.28); c=y*sh*mix(.5,1.12,clamp(li,0.,1.))*mix(.55,1.,abs(L.z)); c*=mix(.72,1.,smoothstep(0.,.09,min(e.x*1.4,e.y))); c=mix(c,haze,L.y*L.y*.2); c+=vec3(1.,.72,.3)*pow(abs(L.z),6.)*step(.001,1.-abs(L.z))*.12*P; }
     o=vec4(c*al,a*al); }`];
 
 // Light added on top. 0: round glow, 1: shaft from A to B, 2: a bank of lamps, 3: a streak
 export const GLOW = [PROJ + `layout(location=0) in vec2 a; uniform float uKind; uniform vec3 uA,uB; uniform vec2 uW; out vec2 q; void main(){ q=a; vec3 p=uA; vec2 c=a-.5; if((uKind>.5&&uKind<1.5)||uKind>3.5){ p=mix(uA,uB,a.y); p.x+=c.x*mix(uW.x,uW.y,a.y)*2.; } else p.xy+=c*uW; gl_Position=proj(p); }`,
   HEAD + `in vec2 q; out vec4 o; uniform float uKind; uniform vec4 uCol; void main(){ vec2 c=q-.5; float v; float r=length(c)*2.;
-    if(uKind>3.5){ float x=abs(c.x)*2.; o=vec4(uCol.rgb*uCol.a*(1.-smoothstep(.55,1.,x))*mix(.5,.28,q.y)*smoothstep(1.,.86,q.y),0.); return; }
-    if(uKind<.5){ v=pow(max(0.,1.-r),2.2); } else if(uKind<1.5){ float x=abs(c.x)*2.; v=pow(max(0.,1.-x*x),2.)*pow(1.-q.y,1.25)*smoothstep(0.,.05,q.y); }
+    if(uKind>3.5){ float x=abs(c.x)*2.; float soft=1.-smoothstep(.0,1.,x); o=vec4(uCol.rgb*uCol.a*soft*soft*(3.-2.*soft)*smoothstep(.05,.6,q.y)*.3*smoothstep(1.,.8,q.y),0.); return; }
+    if(uKind<.5){ float m=max(0.,1.-r); v=.62*pow(m,5.)+.42*m*m; } else if(uKind<1.5){ float x=abs(c.x)*2.; v=pow(max(0.,1.-x*x),2.)*pow(1.-q.y,1.25)*smoothstep(0.,.05,q.y); }
     else if(uKind<2.5){ vec2 g=q*vec2(5.,2.), f=fract(g)-.5; float d=length(f); v=smoothstep(.46,.3,d)*1.1+.16; v*=step(r*.0,1.); }
     else { v=pow(max(0.,1.-abs(c.x)*2.),3.)*pow(max(0.,1.-abs(c.y)*2.),2.); } o=vec4(uCol.rgb*uCol.a*v,0.); }`];
 
