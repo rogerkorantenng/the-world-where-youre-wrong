@@ -1,0 +1,105 @@
+{
+  "S01": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [
+      "Reviewing code live, with the author on the phone or in the room with the reviewer, is great.",
+      "Live review often makes the writer spot their own improvements while walking through the change.",
+      "Live review gives the reviewer better feedback because they know the background."
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 0, "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 0, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "groups", "assignment", "baseline", "outcome", "marking", "weeks", "seen"],
+    "question": "Did you measure anything about the reviews, such as defects found or time to merge, before the live reviews started?",
+    "question_field": "baseline"
+  },
+  "S02": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [
+      "Having students work through the examples in groups, nearly every class, has been successful.",
+      "Printed sheets instead of slides got the students started straight away.",
+      "Students picked the lead-in exercises out in end-of-course evaluations as something they enjoyed."
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 0, "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 0, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "groups", "assignment", "baseline", "outcome", "marking", "weeks", "seen"],
+    "question": "Did students' results on the same questions change compared with a previous semester, or with a group that did not do the group work?",
+    "question_field": "seen"
+  },
+  "S03": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Having developers write a plan of attack and the test cases before coding makes them catch more details at the start.",
+      "After a few projects of this, the software is better and the developers' time estimates are more accurate."
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 6, "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 2, "looks": 3, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "weeks", "outcomes_tested", "looks", "marking", "seen"],
+    "question": "Before the planning practice started, did you record how many details were missed and how far the estimates were off, or is that from memory?",
+    "question_field": "baseline"
+  },
+  "S04": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [
+      "Telling students that quiz questions would come from their homework worked nicely, though not for every student.",
+      "Some students learned the homework answers by heart and did not get even the basic ideas."
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 0, "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "objective", "weeks": 0, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "groups", "assignment", "baseline", "outcome", "weeks", "population", "seen"],
+    "question": "How did the quiz results compare with a previous course that did not get this warning?",
+    "question_field": "seen"
+  },
+  "S05": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 0, "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "objective", "weeks": 0, "population": "adult", "dropout_percent": 0, "outcomes_tested": 3, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "groups", "assignment", "baseline", "outcome", "marking", "weeks", "seen"],
+    "question": "Do you have lead time and cycle time figures from before the switch to Kanban, so the two periods can be compared?",
+    "question_field": "baseline"
+  },
+  "S06": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "claims": [
+      "Getting students to drop celebrity billionaires as role models was half the battle.",
+      "Local business people the students had never heard of did not interest them."
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 0, "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 0, "population": "age12_17", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "groups", "assignment", "baseline", "outcome", "marking", "weeks", "seen"],
+    "question": "Did you measure how the students' choice of role models changed, or is this from observation?",
+    "question_field": "seen"
+  },
+  "S07": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Spending the first day on the drawing tools, before any coding, made the rest of the course go better.",
+      "The same thing happens with another program, where kids love painting an island with flowers."
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 20, "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 8, "population": "age8_11", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 1},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "weeks", "population", "marking", "outcomes_tested", "looks", "seen"],
+    "question": "What did you actually measure to say it was better, and how big was the difference?",
+    "question_field": "seen"
+  },
+  "S08": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "The one-on-one meetings with people who had been doing basically nothing made half of them turn around and perform, some very well.",
+      "Pressure is not the answer; finding out where the person lost motivation is."
+    ],
+    "study": {"groups": "one", "assignment": "none", "n_per_group": 8, "entry": "extreme_scores", "entry_percent": 100, "baseline": true, "outcome": "yes_no", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 50, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 50},
+    "not_stated": ["n_per_group", "entry_percent", "yes_percent", "weeks", "marking", "seen"],
+    "question": "How many people were in that group at the start, and how many of the ones who turned around had been doing badly for a long time before the meetings?",
+    "question_field": "n_per_group"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "S01": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "software teams", "people": "developers", "thing": "the live code review", "outcome": "quality of review feedback"},
+    "claims": ["live code review gives reviewers better feedback"],
+    "retelling": "You said your team has reviewed code live for about nine months, and that the feedback is better.",
+    "health": false,
+    "study": {"n_per_group": 8, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 39, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "we started doing about 9 months ago", "assignment": "", "entry": "", "entry_percent": "", "baseline": "we started doing about 9 months ago", "outcome": "the reviewer gives better feedback", "yes_percent": "", "marking": "", "weeks": "about 9 months ago", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S02": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "teacher", "people": "students", "thing": "the printed sheets", "outcome": "starting work straight away"},
+    "claims": ["printed sheets get students started straight away", "students said the lead-in exercises were enjoyable"],
+    "retelling": "You moved group examples onto printed sheets instead of slides, and students started straight away.",
+    "health": false,
+    "study": {"n_per_group": 25, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "That's what happened to me last fall", "assignment": "", "entry": "", "entry_percent": "", "baseline": "That's what happened to me last fall", "outcome": "they start straight away", "yes_percent": "", "marking": "", "weeks": "this semester", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S03": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "manager", "people": "developers", "thing": "the written plan of attack", "outcome": "details caught at the start"},
+    "claims": ["developers catch more details at the start", "time estimates became more accurate"],
+    "retelling": "You had developers write a plan and test cases first, and they now catch more details early.",
+    "health": false,
+    "study": {"n_per_group": 6, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 2, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "after a few projects of this", "outcome": "catching the details at the start", "yes_percent": "", "marking": "", "weeks": "after a few projects of this", "population": "", "dropout_percent": "", "outcomes_tested": "time estimates are a lot more accurate", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S04": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "teachers", "people": "students", "thing": "the quiz drawn from homework", "outcome": "quiz results"},
+    "claims": ["quizzes drawn from homework worked nicely", "some students learned the answers by heart"],
+    "retelling": "You told students quizzes would come from homework; it worked nicely, but some memorised answers.",
+    "health": false,
+    "study": {"n_per_group": 25, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "objective", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 2, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "that worked nicely", "outcome": "marking the quizzes", "yes_percent": "", "marking": "marking the quizzes", "weeks": "at some point in the semester", "population": "", "dropout_percent": "", "outcomes_tested": "some of them had just learned the answers by heart", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S05": {
+    "can_run": false,
+    "turn_away": "no_result",
+    "words": {"runners": "team", "people": "teams", "thing": "Kanban instead of Scrum", "outcome": "lead time and cycle time"},
+    "claims": [],
+    "retelling": "You plan to compare Kanban with Scrum on your team, and asked what else to measure.",
+    "health": false,
+    "study": {"n_per_group": 8, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 10, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S06": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "youth mentors", "people": "high school and college students", "thing": "the push away from celebrity role models", "outcome": "return to celebrity role models"},
+    "claims": ["steering teens off celebrity role models did not stick", "local business role models got no interest"],
+    "retelling": "You tried steering students away from celebrity role models, but they kept being drawn back.",
+    "health": false,
+    "study": {"n_per_group": 20, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "age12_17", "dropout_percent": 0, "outcomes_tested": 2, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "kept being drawn back", "outcome": "they kept being drawn back", "yes_percent": "", "marking": "", "weeks": "for a while", "population": "high school and college kids", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S07": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "teacher", "people": "kids", "thing": "a drawing-only first day", "outcome": "how the coding lessons went"},
+    "claims": ["a drawing-only first day improved the Scratch lessons"],
+    "retelling": "You gave a drawing-only first day with Scratch, and the lessons went better afterwards.",
+    "health": false,
+    "study": {"n_per_group": 20, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "age8_11", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "it was better after I started doing it than before", "outcome": "Worked fairly well", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S08": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "manager", "people": "employees", "thing": "the one-on-one meetings", "outcome": "turning round and performing"},
+    "claims": ["one-on-one meetings got half the staff performing again"],
+    "retelling": "You had one-on-one meetings with people who had done almost nothing; half turned around and performed.",
+    "health": false,
+    "study": {"n_per_group": 10, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "yes_no", "yes_percent": 2, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 50},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "under the manager before me", "outcome": "turned around and performed", "yes_percent": "did basically nothing", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": "half of them turned around and performed"}
+  }
+}
