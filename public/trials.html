@@ -4,20 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>When a fair test came later. The World Where You're Wrong</title>
-<meta name="theme-color" content="#c3dcec">
+<meta name="theme-color" content="#070b14">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<style>
-.trials{padding:30px 56px 80px;display:block}
-.trials ol{list-style:none;padding:0;margin:30px 0 0}
-.trials li{padding:22px 0;border-top:3px solid var(--ink);display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px 40px}
-.trials .match{grid-column:1/-1}
-@media(max-width:900px){.trials{padding:20px 20px 60px}.trials li{grid-template-columns:minmax(0,1fr)}}
-</style>
-</head>
-<body>
+<link rel="stylesheet" href="night.css">
+<link rel="stylesheet" href="later.css"></head>
+<body class="late" data-step="how">
 <header class="top"><a class="name" href="./">The World Where You’re Wrong</a><nav aria-label="Main"><a href="./">Back to the stands</a></nav></header>
-<main class="trials" id="trials"><h1>When a fair test came later</h1></main>
+<div id="ground"><canvas id="stands" aria-hidden="true"></canvas></div>
+<main class="how trials" id="words"><div id="trials"><h1>When a fair test came later</h1></div></main>
 <script type="module" src="app/trials.js"></script>
+<script type="module" src="app/how-scene.js"></script>
 </body>
 </html>

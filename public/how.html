@@ -4,70 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How it works. The World Where You're Wrong</title>
-<meta name="theme-color" content="#c3dcec">
+<meta name="theme-color" content="#070b14">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<style>
-.how{padding:30px 56px 80px;display:block}
-.how section{display:grid;grid-template-columns:minmax(200px,.45fr) 1fr;gap:10px 56px;padding:30px 0;border-top:3px solid var(--ink)}
-.how h1{padding-bottom:34px;max-width:18ch}
-.how h2{font:800 28px/1.1 Anybody,sans-serif;font-stretch:88%}
-.how section>div>*+*{margin-top:12px}
-.how li{padding:9px 0;border-top:2px solid var(--line);max-width:70ch}
-.how table{border-collapse:collapse;width:100%;font-size:16px}
-.how th,.how td{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-top:2px solid var(--line)}
-.scroll{overflow-x:auto}
-@media(max-width:760px){.how{padding:20px 20px 60px}.how section{grid-template-columns:minmax(0,1fr)}.how table{min-width:640px}}
-</style>
-</head>
-<body>
-<header class="top"><a class="name" href="./">The World Where You’re Wrong</a><nav aria-label="Main"><a href="./">Back to the stands</a></nav></header>
-<main class="how">
+<link rel="stylesheet" href="night.css">
+<link rel="stylesheet" href="later.css"></head>
+<body class="late" data-step="how">
+<header class="top"><a class="name" href="./">The World Where You’re Wrong</a><nav aria-label="Main"><a href="./#florida">Back to the stands</a><a href="./#paper">Read a paper</a><a href="./#own">Your study</a></nav></header>
+<div id="ground"><canvas id="stands" aria-hidden="true"></canvas></div>
+<main class="how" id="words">
 <h1>How it works, with the proper names for things</h1>
-<section><h2>The idea</h2><div>
+<details class="part" open><summary><h2>The idea</h2></summary><div>
 <p>You ran a study once and saw one result. We can’t rerun your study, but we can simulate it: 1,000 times in a world where the treatment has no effect, and 1,000 times in a world where it has. If your result turns up about as often in both, it couldn’t tell you which world you live in.</p>
 <p>Researchers call the first one a null simulation, and the whole habit “declare, diagnose, redesign”. It isn’t ours. The main sources are at the end.</p>
-<p>So this tells you whether your result <em>could</em> tell, not whether the treatment worked. The counts are not the chance that you are wrong either. They say how often a result like yours appears <em>if</em> there is no effect <em>and</em> one particular flaw is present. They can’t say how likely either of those is.</p></div></section>
-<section><h2>Reading a published study</h2><div>
+<p>So this tells you whether your result <em>could</em> tell, not whether the treatment worked. The counts are not the chance that you are wrong either. They say how often a result like yours appears <em>if</em> there is no effect <em>and</em> one particular flaw is present. They can’t say how likely either of those is.</p></div></details>
+<details class="part"><summary><h2>Reading a published study</h2></summary><div>
 <p>Paste a study’s title, abstract and methods. Claude Haiku 5.5 reads it and fills in a form of 15 facts, such as how many people took part and who they were compared with. The paper’s own words sit beside each line it found, and code checks that those words really are in the paper. A line with no words from the paper is marked as a guess.</p>
 <p>The two stands run the study at once. Then we ask about what the paper leaves open, one question at a time, and the stands run again with each answer. The questions come in a fixed order, starting with how many people there were. You can change any line yourself.</p>
 <p>If a study has a shape the form can’t hold, such as three or more groups, Claude turns it away and the page tells you why. Four open-access papers are one tap away, and so are two that it turns away. Those six open from saved Claude readings.</p>
-<p>On 22 open-access papers, checked against an answer key written beforehand by an AI, Claude’s form matched on 12 of 15 studies that fit, and it turned away 6 of 7 that didn’t. The papers, the answer key and every result are in <code>eval/papers</code> in the project folder.</p></div></section>
-<section><h2>Your own study</h2><div>
+<p>On 22 open-access papers, checked against an answer key written beforehand by an AI, Claude’s form matched on 12 of 15 studies that fit, and it turned away 6 of 7 that didn’t. The papers, the answer key and every result are in <code>eval/papers</code> in the project folder.</p></div></details>
+<details class="part"><summary><h2>Your own study</h2></summary><div>
 <p>You fill in a quick form. If you’d rather, tell it in your own words and Claude will draft the form, with your words beside the lines they came from. You confirm it all before anything runs: the main lines one by one, and the last few together.</p>
-<p>In both cases Claude only fills in the form. Ordinary, tested code tries the explanations, sets how strong they are and counts the cards.</p></div></section>
-<section><h2>What puts a card up</h2><div>
+<p>In both cases Claude only fills in the form. Ordinary, tested code tries the explanations, sets how strong they are and counts the cards.</p></div></details>
+<details class="part"><summary><h2>What puts a card up</h2></summary><div>
 <p>A run counts as “it worked” when the improvement passes the usual cut-off, p &lt; 0.05 on a t test, or a two-proportion test for yes or no results, in the hoped-for direction. If we know how big your improvement was, the run must also be at least that big. That second rule matters: a big enough study will find something “significant” from a tiny flaw, but a tiny flaw can’t fake a big result.</p>
 <p>In a sound study with no effect, about 25 cards in 1,000 still go up by luck.</p>
 <p>When you change the study you are planning the next one, so there a card means any clear improvement.</p>
-<p>Both stands use the same simulated people and the same random draws. The only difference is the true effect: exactly zero in the first, and in the second the size you saw, or half a standard deviation if you didn’t say. You can change it under “What else we assumed”.</p></div></section>
-<section><h2>The nine explanations</h2><div>
+<p>Both stands use the same simulated people and the same random draws. The only difference is the true effect: exactly zero in the first, and in the second the size you saw, or half a standard deviation if you didn’t say. You can change it under “What else we assumed”.</p></div></details>
+<details class="part"><summary><h2>The nine explanations</h2></summary><div>
 <p>Each runs from its weakest to its strongest believable setting. Sizes are in standard deviations of one score unless it says otherwise. These are the ranges we use for any study. Where a true story’s own report measured something, we use that figure instead. In the wellness story, the people who joined had a head start, and we use the size the paper measured.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table of the nine explanations"><table id="nine"><thead><tr><th>On the page</th><th>Proper name</th><th>Weakest, middle, strongest</th><th>Where the range comes from</th></tr></thead><tbody></tbody></table></div>
 <p>Some designs rule an explanation out. When chance decides who gets the treatment, a head start or a hidden difference can’t favour one side. When there are two groups, both grow older alike, so “they’d have grown up anyway” can’t open a gap between them.</p>
-<p>Where we write “our assumption”, we found no source that settles it. That is why the slider is there.</p></div></section>
-<section><h2>How the headline is chosen</h2><div><ul id="cuts"></ul>
-<p>We only call an explanation the strongest when its weakest believable setting beats every other one’s strongest. Otherwise the order depends on things nobody measured, and the page says so.</p></div></section>
-<section><h2>How we checked the simulator</h2><div><ul>
+<p>Where we write “our assumption”, we found no source that settles it. That is why the slider is there.</p></div></details>
+<details class="part"><summary><h2>How the headline is chosen</h2></summary><div><ul id="cuts"></ul>
+<p>We only call an explanation the strongest when its weakest believable setting beats every other one’s strongest. Otherwise the order depends on things nobody measured, and the page says so.</p></div></details>
+<details class="part"><summary><h2>How we checked the simulator</h2></summary><div><ul>
 <li>No effect means none. We ran the same people twice, once with everyone forced to have the treatment and once with nobody. Their true results matched exactly in all 162 settings tried. When we planted an effect on purpose, the check caught it.</li>
 <li>Fair studies are fooled about 5 times in 100, counting both directions, as they should be.</li>
 <li>Drift back to normal, several outcomes, repeated looks, classes and kind marking all match textbook formulas or published tables.</li>
 <li>The Florida case, rebuilt from the official report’s own figures, gives a rise of 7.2 points on average. The report expected 7.1. We already knew the answer, so that is a reconstruction and not a prediction.</li>
 <li>Very big studies are run in ten blocks, each with its own fixed seed, and shared between background workers. The answer is the same on any machine.</li>
 <li>The true stories come with their runs already worked out, so the stands fill quickly. A test runs them all again and checks that they match.</li></ul>
-<p>Anyone can rerun these with <code>node --test</code> in the project folder.</p></div></section>
-<section><h2>Which studies it runs</h2><div><ul>
+<p>Anyone can rerun these with <code>node --test</code> in the project folder.</p></div></details>
+<details class="part"><summary><h2>Which studies it runs</h2></summary><div><ul>
 <li>One group measured before and after, or two groups compared with each other.</li>
 <li>From 4 to 5,000 people in each group, with both groups treated as the same size.</li>
 <li>One main result, either a score or a yes or no. Scores are assumed to follow a bell curve.</li>
 <li>A result that looked good. The question here is whether it could have turned up anyway.</li>
-<li>Nine explanations, one at a time. In real life several can act at once, and there may be a tenth.</li></ul></div></section>
-<section><h2>Built on</h2><div><ul>
+<li>Nine explanations, one at a time. In real life several can act at once, and there may be a tenth.</li></ul></div></details>
+<details class="part"><summary><h2>Built on</h2></summary><div><ul>
 <li><a href="https://declaredesign.org/">DeclareDesign</a> by Graeme Blair, Jasper Cooper, Alexander Coppock and Macartan Humphreys: “<a href="https://doi.org/10.1017/S0003055419000194">Declaring and Diagnosing Research Designs</a>”, 2019. The idea of simulating a design to see what it can tell you, then changing it.</li>
 <li>Dorothy Bishop and Paul Thompson, <em>Evaluating What Works</em>. It teaches this lesson with simulated data where the treatment does nothing.</li>
-<li>Typefaces: Anybody and Schibsted Grotesk, both under the SIL Open Font Licence.</li></ul></div></section>
-<section><h2>Your words</h2><div><p>When the live reader is on, the story or paper you give Claude is sent to our server and on to Anthropic, the company that makes Claude. We don’t store it or log it. The simulation runs in your own browser. Please leave out names.</p></div></section>
+<li>Typefaces: Anybody and Schibsted Grotesk, both under the SIL Open Font Licence.</li></ul></div></details>
+<details class="part"><summary><h2>Your words</h2></summary><div><p>When the live reader is on, the story or paper you give Claude is sent to our server and on to Anthropic, the company that makes Claude. We don’t store it or log it. The simulation runs in your own browser. Please leave out names.</p></div></details>
 </main>
 <script type="module" src="app/how.js"></script>
+<script type="module" src="app/how-scene.js"></script>
 </body>
 </html>
