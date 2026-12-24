@@ -12,7 +12,7 @@ Run by the rule in PASSMARKS.md, 24 December 2026. "Before" is commit 20d1116. C
 ## Who keeps the all-clear
 - True stories: the 1948 streptomycin trial, as before. No other story had one. Every saved smallest-change answer is the same.
 - Listed papers: none of the four has one, as before.
-- Randomised one by one, 30, 60, 100 and 300 a group, half a standard deviation: of 56 combinations of size, leavers, marking and results, 27 keep it, the same 27 as before. Nobody left and a test did the marking: all keep it. A tenth left and the marker didn’t know: all keep it when measured before and after.
+- Randomised one by one, 30, 60, 100 and 300 a group, half a standard deviation: of 56 combinations of size, leavers, marking and results, 27 keep it, the same 27 as before. Nobody left and a test did the marking: all keep it. A tenth left and the marker didn’t know: all keep it when measured before and after, if the size of the change is given. If it isn’t, any clear improvement counts and none of these keeps it, as before.
 - Whole classes of 28 chosen by chance, five, ten or twenty a side: all keep it, for a medium and a large change.
 - Two classes a side: keeps it for a large change when pupils are compared one by one, not for a medium one. That comes from the counts, not from this rule.
 
