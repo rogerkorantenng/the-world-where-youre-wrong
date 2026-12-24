@@ -1,0 +1,64 @@
+{
+ "kind": "paper",
+ "text": "Designing Virtual Reality Game-Based Learning for Computational Thinking Competency Development: Evidence from Vocational Education\n\nAbstract* Computational thinking has become an essential skill in vocational education; however, many instructional approaches struggle to deliver authentic, engaging, and practice-oriented learning experiences. Virtual reality (VR) game-based learning presents a promising solution to address these challenges by blending immersive environments with problem-solving activities that support the development of competencies. This study explores the design and effectiveness of a VR game-based learning environment to enhance computational thinking skills in vocational education. A quasi-experimental research design was implemented, involving vocational high school students who participated in a VR-based game learning intervention integrated into their regular instructional framework. To assess computational thinking competencies, pre- and post-tests were conducted, aligned with the core components of computational thinking, and supplemented by performance-based learning tasks. The findings reveal that students experienced significant improvements in their computational thinking skills following the intervention, indicating that the VR game-based learning environment effectively supported competency development. Furthermore, the results emphasize the importance of incorporating authentic vocational scenarios and game mechanics to foster active engagement and practical problem-solving. This study contributes valuable empirical evidence to the growing body of research on game-based learning, demonstrating how thoughtfully designed virtual reality learning environments can enhance the development of computational thinking competencies in vocational education contexts.\n\nMethods Research design This study employed a quasi-experimental pretest–posttest research design to assess the effectiveness of a virtual reality (VR) game-based learning environment in enhancing computational thinking (CT) skills among vocational high school students. The focus on CT is crucial in today’s digital age, as it equips students with the problem-solving and logical reasoning abilities necessary for success in various fields. The intervention involved a carefully designed VR game seamlessly integrated into the school curriculum’s regular instructional framework. This approach allowed students to engage in learning activities that were not only immersive and interactive but also took place in authentic classroom settings. By maintaining ecological validity, the study ensured that the educational experience reflected real-world conditions students would encounter, thereby promoting greater engagement and retention of skills. The pre- and post-tests measured students’ CT competencies before and after the intervention, providing valuable insights into the impact of the VR-based learning environment on their development. Through this comprehensive approach, the study aimed to advance understanding of innovative teaching methods in vocational education. Participants took a CT pre-test before the intervention to determine their baseline competency levels. They then participated in a series of VR game-based learning sessions designed around real-world vocational problem scenarios and aligned with key computational thinking (CT) dimensions, such as decomposition, abstraction, algorithmic thinking, and debugging. After completing the intervention, participants underwent a post-test and performance-based learning tasks to measure changes in their CT competencies and applied problem-solving performance. This quasi-experimental approach was selected because random assignment of students to experimental and control groups was not feasible within the existing school timetable and curricular structure. Instead, intact classes were used, reflecting common constraints in vocational education research while enabling the examination of learning outcomes in a realistic educational setting. The design allowed for the analysis of within-group changes in CT competencies attributable to the VR game-based learning experience. Participants & context The participants in this study were vocational high-school students enrolled in the Software Engineering and Game Development Department (PPLG) at both public and private vocational schools located in the Solo Raya region, Indonesia. The study targeted approximately 40 vocational high-school students from intact PPLG classes. The PPLG program focuses on software development, programming, and digital application design, making it a relevant vocational context for the development of computational thinking competencies. Participants were drawn from intact classes as part of their regular instructional activities. This sampling approach was adopted to accommodate institutional and scheduling constraints commonly encountered in vocational education settings. All participating students had prior exposure to basic computing and introductory programming concepts through their formal curriculum but had no prior experience with immersive VR-based game learning before the study. The VR game-based learning intervention was implemented within a scheduled instructional period and integrated into the existing course structure to ensure ecological validity. Learning activities were conducted in a school environment under teacher supervision, with students engaging individually in the VR learning tasks. The instructional context emphasized applied problem solving and practice-oriented learning, reflecting the competency-based nature of vocational education and training. VR Game-based learning environment (intervention) Design framework & learning objectives The intervention consisted of a virtual reality (VR) game-based learning environment explicitly designed to support the development of computational thinking (CT) competencies in a vocational education context. The design of the VR learning environment was informed by established computational thinking frameworks and prior research on game-based learning in immersive VR, which emphasize the alignment of learning objectives, game mechanics, and interaction design to avoid technology-driven rather than pedagogy-driven implementations. The learning objectives targeted core CT dimensions commonly identified in the literature, namely problem decomposition, abstraction, algorithmic thinking, and debugging. These competencies were operationalized through authentic vocational problem scenarios relevant to the PPLG program, ensuring that CT development was situated within realistic, practice-oriented tasks rather than abstract or decontextualized programming exercises. To address the distinct requirements of vocational education compared to non-vocational CT interventions, the VR game design incorporated specific VET-aligned criteria: a. Contextualized Task Scenarios : Rather than presenting generic logic puzzles, in-game challenges were explicitly contextualized into authentic tasks relevant to the PPLG curriculum. b. First-Person Tool Interaction : Learners interacted directly with virtual objects and system interfaces, simulating the hands-on, tool-rich environment characteristic of vocational training. c. Performance-Based Applied Feedback : Immediate visual and quantitative feedback was provided within the simulated system, reinforcing procedural accuracy and real-time troubleshooting skills essential for Industry 4.0 technical occupations. In addition, the design of the VR game-based learning environment was informed by the Bebras Computational Thinking Challenge, which provides well-established task types targeting core CT dimensions. The in-game problem-solving missions were developed by adapting Bebras-style tasks and embedding them within immersive, vocationally relevant scenarios. While the underlying logical structures and cognitive demands of the Bebras tasks were preserved, the tasks were contextualized to reflect authentic work-like situations relevant to the PPLG program. Game mechanics & learning activities Learning activities were structured as problem-solving missions adapted from Bebras Computational Thinking Challenge tasks, in which students interacted with virtual objects, tools, or systems to complete tasks aligned with specific computational thinking dimensions. These mechanics included clear goals and task instructions, progressive challenge levels, immediate feedback, and task completion indicators. Each game level presented learners with a vocationally grounded problem scenario that required systematic reasoning and decision making. Learning activities were structured as problem-solving missions, in which students interacted with virtual objects, tools, or systems to complete tasks aligned with specific computational thinking dimensions. For example, learners were required to break down complex tasks into manageable steps (decomposition), identify relevant information while ignoring extraneous elements (abstraction), arrange actions in logical sequences (algorithmic thinking), and identify recurring structures or similarities across tasks to inform solution strategies (pattern recognition). The game progression was designed to gradually increase task complexity, allowing learners to build confidence and competence while minimizing cognitive overload. Feedback was provided through in-game visual cues and task outcomes, enabling learners to reflect on their actions and adjust their strategies accordingly. VR Technology & hardware The VR game-based learning environment was implemented using an immersive virtual reality system based on the Meta Quest 2 headset, a stand-alone head-mounted display suitable for classroom-based deployment in vocational education settings. The Meta Quest 2 was selected due to its portability, ease of use, and ability to operate without an external computer, making it feasible for use in both public and private vocational schools. Students interacted with the VR environment individually using the Meta Quest 2 head-mounted display and handheld motion controllers, which supported first-person interaction, object manipulation, selection, and navigation within the virtual space. The interaction design emphasized task-oriented actions and tool use relevant to vocational problem solving, rather than free exploration, to minimize extraneous cognitive load and reduce the risk of motion sickness. Procedure The study followed a structured quasi-experimental pre-test–intervention–post-test procedure. Prior to the intervention, participants completed a computational thinking pre-test to establish baseline competency levels across the targeted CT dimensions. The pre-test was administered during a regular class session under teacher ",
+ "model": "claude-haiku-5-5",
+ "how": "helper agent, no API key, four or five papers to an agent (eval/papers/)",
+ "date": "2026-12-24",
+ "tries": 1,
+ "reading": {
+  "can_run": true,
+  "turn_away": "none",
+  "words": {
+   "runners": "research teams",
+   "people": "vocational high school students",
+   "thing": "a virtual reality learning game",
+   "outcome": "computational thinking skills"
+  },
+  "claims": [
+   "A VR learning game improves computational thinking in vocational students"
+  ],
+  "retelling": "About 40 vocational students played a VR learning game. Their computational thinking improved.",
+  "health": false,
+  "study": {
+   "n_per_group": 40,
+   "groups": "one",
+   "assignment": "none",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": true,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 4,
+   "population": "age12_17",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 1
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "found": "as_claimed",
+  "from": {
+   "n_per_group": "The study targeted approximately 40 vocational high-school students from intact PPLG classes",
+   "groups": "",
+   "assignment": "",
+   "entry": "",
+   "entry_percent": "",
+   "baseline": "Participants took a CT pre-test before the intervention",
+   "outcome": "",
+   "yes_percent": "",
+   "marking": "To assess computational thinking competencies, pre- and post-tests were conducted",
+   "weeks": "",
+   "population": "The participants in this study were vocational high-school students",
+   "dropout_percent": "",
+   "outcomes_tested": "",
+   "looks": "",
+   "classes_per_group": "Participants were drawn from intact classes as part of their regular instructional activities",
+   "seen": "",
+   "found": "students experienced significant improvements in their computational thinking skills following the intervention"
+  }
+ }
+}

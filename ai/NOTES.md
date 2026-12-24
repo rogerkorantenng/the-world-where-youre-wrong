@@ -6,7 +6,9 @@
 
 **Differences from the live reader.** A helper agent has its own surrounding instructions and tools, its effort level was not set, and the schema was given as text and not enforced. Live answers may differ.
 
-**Texts.** `ai/texts.json`: 15 invented stories, two of them read a second time for another claim, four stories from `eval/stories.json` (read there in batches of eight, answers copied unchanged), plus the stories in `public/data/stories.json` (three: florida, wellness, camden). The stories were also used while the prompt was being written, so they show how the reader behaves and cannot measure how often it is right.
+**Texts.** `ai/texts.json`: 15 invented stories, two of them read a second time for another claim, plus the stories in `public/data/stories.json` (three: florida, wellness, camden). The stories were also used while the prompt was being written, so they show how the reader behaves and cannot measure how often it is right.
+
+**Papers.** `paper-*.json` are six of the 22 answers from the check in `eval/papers/`, copied unchanged.
 
 ## Rounds (24 Dec 2026)
 | Round | Texts run | What went wrong | Change |

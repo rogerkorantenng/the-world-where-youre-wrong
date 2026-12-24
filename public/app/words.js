@@ -112,11 +112,32 @@ export const AWAY = {
   over_time: ['This follows something over many moments in time.', 'We can only hold one before and one after. If you can boil it down to those two, try again.'],
   other: ['Our form can’t hold this study.', 'It isn’t a judgement on your work. We can run “we did this, and that changed” studies with one or two groups.'],
 };
+export const PAPER_AWAY = {
+  nothing_tried: ['Nothing was tried on anyone here.', 'The form needs a study where people were given something, did something or went through something, and a result was measured.'],
+  link_only: ['This study looks at which things go together.', 'Nobody was given anything, and no two groups were compared, so there is no “it worked” to rebuild.'],
+  too_many_groups: ['This study compares three or more groups.', 'The form holds two at most. Squeezing it in would mean running a study that nobody did.'],
+  too_few: ['There are fewer than four people in a group.', 'That is too few for our simulator to run.'],
+  over_time: ['This study follows people over many dates.', 'The form holds one before and one after.'],
+  not_stated: ['The text doesn’t say how many people took part.', 'Without that we’d be making the study up. If the number is elsewhere in the paper, add that part.'],
+  no_result: ['There is no result in this text yet.', 'We can only test a result that somebody saw.'],
+  other: ['This study has a shape our form can’t hold.', 'That says nothing about how good it is. The form holds one before and after, or two groups.'],
+};
+export const FOUND = {
+  own: { as_claimed: 'It got better', no_difference: 'It made no difference', opposite: 'It got worse' },
+  paper: { as_claimed: 'What they were looking for', no_difference: 'No clear difference', opposite: 'The opposite' },
+};
+// This page asks whether a good result could be a false alarm. Without a good result there is nothing for it to ask.
+export const NOT_WORKED = {
+  no_difference: ['We can’t test “it made no difference”.', 'This page asks one thing: could a good result have turned up anyway? Without a good result there’s nothing to ask. A small study can also miss something real, and we don’t check for that here.'],
+  opposite: ['We can’t test “it got worse”.', 'This page only checks whether a good result could have turned up anyway. We’d rather stop here than pretend yours was one.'],
+  parts: ([a, b]) => { const x = document.createElement('b'); x.textContent = a; return [x, ' ', b]; },
+};
 export const TROUBLE = {
   empty: 'Write one or two sentences about what you did and what happened.',
-  long: 'That is a lot. Can you say it in a few sentences?',
+  long: 'That is too long for us to read. Try a shorter piece.',
   busy: 'Lots of people are asking right now. Your words are still here. Try again in a minute.',
-  worse: 'By these numbers, things went the wrong way. We can only run studies where the result looked good.',
+  empty_paper: 'We need a bit more than that. Paste the abstract and the methods section.',
+  off_paper: 'We can’t read new papers right now. You can open one of the listed ones, or fill in the form yourself.',
   off: 'We can’t read new studies right now. You can still fill in your study by hand, or open a true story.',
 };
 

@@ -5,7 +5,18 @@ export const SEATS = 1000;
 
 // One stand: the same study run once by each of `runs` people. Seat i is run i. The same seed gives the same
 // people and the same luck whatever the effect, so the two stands differ only in whether the treatment works.
-export function stand(study, { strength, effect = 0, rel, min = -Infinity, runs = SEATS, seed = 1 }) {
+export function stand(study, opt) { const p = parts(study, opt); return p ? join(p.map(o => block(study, o))) : block(study, opt); }
+// A very big study is run in ten blocks, each with its own seed, so several workers can share it. The answer is the same however many there are.
+export function parts(study, opt) {
+  const { runs = SEATS, seed = 1 } = opt, load = study.n_per_group * ({ many_outcomes: study.outcomes_tested, regression_to_mean: 25 / study.entry_percent, dropout: 5 }[study.rival] ?? 1);
+  return runs < SEATS || load < 20_000 ? null : Array.from({ length: 10 }, (_, k) => ({ ...opt, runs: runs / 10, seed: seed * 7919 + k }));
+}
+export function join(blocks) {
+  const n = blocks.reduce((a, b) => a + b.up.length, 0), up = new Uint8Array(n), size = new Float32Array(n); let i = 0, count = 0;
+  for (const b of blocks) { up.set(b.up, i); size.set(b.size, i); i += b.up.length; count += b.count; }
+  return { noTest: blocks.some(b => b.noTest), count, up, size };
+}
+export function block(study, { strength, effect = 0, rel, min = -Infinity, runs = SEATS, seed = 1 }) {
   const R = rng(seed), draw = makeWorld(study, { strength, effect, rel });
   const up = new Uint8Array(runs), size = new Float32Array(runs);
   let count = 0;

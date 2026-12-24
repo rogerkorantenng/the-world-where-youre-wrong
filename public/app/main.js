@@ -6,7 +6,7 @@ import { applies } from './engine.js';
 import * as S from './sim.js';
 import { lineup, survives, cancelled } from './lineup.js';
 import { judge, judgeChange, CUT } from './verdict.js';
-import { rankQuestions, QUESTIONS } from './question.js';
+import { QUESTIONS } from './question.js';
 import * as T from './words.js';
 import { ROWS, BLANK, settle } from './form.js';
 import { COPY } from './copy.js';
@@ -18,14 +18,14 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stadium = createStadium($('stands'), { reducedMotion: still });
 const pool = createPool(), memory = new Map();
 const work = { asked: 0, done: 0 };
-let stories = [], told = [], st = null, turn = 0, seats = null;
+let stories = [], papers = null, st = null, turn = 0, seats = null;
 
 // ---------- running studies in the background, each one only once ----------
 function run(study, opt, rank = 1) {
   const key = keyOf(study, opt);
   if (!memory.has(key)) {
-    const c = st, p = pool.run(study, opt, { rank: rank - turn * 10, stale: () => c !== st }); memory.set(key, p);      // a case nobody is looking at any more is dropped
-    work.asked++; p.catch(() => memory.delete(key)).finally(() => { work.done++; if (work.done === work.asked) work.asked = work.done = 0; });
+    const c = st, p = pool.run(study, opt, { rank: rank - turn * 10, stale: () => c !== st, asked: n => { work.asked += n; }, done: () => { work.done++; if (work.done === work.asked) work.asked = work.done = 0; } }); memory.set(key, p);      // a case nobody is looking at any more is dropped
+    p.catch(() => memory.delete(key));
     if (memory.size > 1500) memory.delete(memory.keys().next().value);
   }
   return memory.get(key);
@@ -88,7 +88,7 @@ const counts = (a, b, kept, row) => h('p.counts',
   'Where it does nothing, ', h('b', row ? range(row) : num(a.count)), ` of 1,000 ${st.words.runners} still ${kept ? 'saw a change this big' : 'saw a clear improvement'}. Where it works, `, h('b', row && st.works ? range({ lo: Math.min(...st.works), mid: st.works[1], hi: Math.max(...st.works) }) : num(b.count)), ' did.');
 const NOT_SAY = () => h('p.notsay', 'This can’t tell you whether it worked. It tells you whether this result could.');
 const btn = (label, onclick, cls = '') => h(`button${cls}`, { type: 'button', onclick }, label);
-const address = () => st.step === 'ask' ? 'own' : `${st.id}${st.step === 'open' ? '' : `/${st.step}`}`;
+const address = () => ({ ask: 'own', draft: 'own/draft', papers: 'paper', check: reading?.kind === 'paper' ? 'paper/check' : 'own' })[st.step] ?? `${st.id}${st.step === 'open' ? '' : `/${st.step}`}`;
 const go = (step, extra = {}, quiet) => {
   Object.assign(st, extra, { step }); if (!quiet && location.hash.slice(1) !== address()) history.pushState(null, '', `#${address()}`);
   return STEPS[step]();
@@ -103,7 +103,7 @@ const STEPS = {
     const t = ++turn, c = st, facts = h('div.side.facts'); stadium.one({ tag: st.tag }); seats = null;
     $('stands').setAttribute('aria-label', 'One person holds up a yellow card that says It worked, in front of two empty stands.');
     put('open', h('div.lead', h('h1', st.retelling), h('p.big', `So did it work? We build two worlds: one where it does nothing, and one where it works. Then 1,000 ${st.words.runners} run the same study in each.`),
-      h('div.acts', btn('Run it in both worlds', () => go('worlds', { fresh: true })), btn('Try your own story', () => go('ask'), '.quiet'))), facts);
+      h('div.acts', btn('Run it in both worlds', () => go('worlds', { fresh: true })), btn('Try your own study', () => go('ask'), '.quiet'))), facts);
     kit(c.id).then(k => { if (t !== turn) return; if (k.reading) facts.replaceChildren(...factList(c, k.reading)); return lines().then(l => pair(l.first)); }).catch(() => {});   // get ready while they read
   },
 
@@ -111,7 +111,7 @@ const STEPS = {
   async worlds() {
     const t = ++turn, fresh = st.fresh; st.fresh = false;
     if (fresh || !st.rows) {
-      put('worlds busy', h('div.lead', h('h1', 'Building both worlds…'), h('p.big', 'Same people, same luck. Only one thing differs: whether it works.'), h('div.long', { hidden: true }, h('p'), btn('Stop', () => { turn++; if (st.own) backToCheck(); else show(st.id); }, '.quiet'))), h('div.side'));
+      put('worlds busy', h('div.lead', h('h1', 'Building both worlds…'), h('p.big', 'Same people, same luck. Only one thing differs: whether it works.'), h('div.long', { hidden: true }, h('p'), btn('Stop', () => { turn++; if (st.own) backToForm(); else show(st.id); }, '.quiet'))), h('div.side'));
       focusTitle(); showLong(t);
     }
     if (st.raised) { st.dials[st.raised.rival] = st.raised.d; st.raised = null; }
@@ -164,21 +164,32 @@ const STEPS = {
     focusTitle();
   },
 
-  ask(note) {
-    turn++; stadium.one({ tag: 'You' }); seats = null; $('seat').hidden = true;
-    $('stands').setAttribute('aria-label', 'You, holding up a yellow card that says It worked, in front of two empty stands.');
-    const box = h('textarea', { id: 'story', rows: 5, maxLength: 2500, value: ask.text, 'aria-describedby': 'help trouble', placeholder: 'We moved our Monday meeting to standing up. Twenty-odd of us. After a month or so people said they felt less tired…' });
-    const trouble = h('p.trouble', { id: 'trouble', role: 'alert' });
-    const send = h('button', { type: 'submit' }, 'Read my story');
-    box.addEventListener('input', () => { ask.text = box.value; });
-    const open = x => { box.value = ask.text = x.text; read(box, trouble, send); };
-    put('ask', h('form.lead', { onsubmit: e => { e.preventDefault(); read(box, trouble, send); } }, h('h1', 'Tell us about something you tried that worked.'),
+  // 6. The visitor's own study: a short form, or a draft of it by Claude
+  ask() { reading = docs.own ??= blank(); return check(); },
+  draft() {
+    turn++; alone();
+    const box = h('textarea', { id: 'story', rows: 5, maxLength: 2500, value: words.own, 'aria-describedby': 'help trouble', placeholder: 'We moved our Monday meeting to standing up. Twenty-odd of us. After a month or so people said they felt less tired…', oninput: e => { words.own = e.target.value; } });
+    const trouble = h('p.trouble', { id: 'trouble', role: 'alert', tabIndex: -1 }), send = h('button', { type: 'submit' }, 'Draft the form');
+    put('ask', h('form.lead', { onsubmit: e => { e.preventDefault(); read('own', box, trouble, send); } }, h('h1', 'Say it in your own words.'),
       h('label', { htmlFor: 'story' }, 'What did you do, and what happened?'), box,
-      h('p.help', { id: 'help' }, 'Messy is fine. Leave out people’s names. Claude Haiku reads it to fill in a form, and you check every line.'), trouble,
-      h('div.acts', send, btn('Fill in the form myself', () => { reading = structuredClone(BLANK); reading.byHand = true; go('check'); }, '.quiet'))),
-    told.length ? h('div.side.told', h('h2', 'Or open a story someone told online'), h('ul', told.map(x => h('li', h('button', { type: 'button', onclick: () => open(x) }, h('b', x.title), h('q', x.bit))))), h('p.help', 'We found these on public forums and retold them in our own words, keeping the vague parts vague.')) : null);
-    if (note) { trouble.textContent = note; }
+      h('p.help', { id: 'help' }, 'Claude Haiku drafts the form from this. It often misses things in everyday stories, so nothing runs until you’ve checked every line. Leave out people’s names.'), trouble,
+      h('div.acts', send, btn('Fill in the form myself', () => go('ask'), '.quiet'))));
     focusTitle();
+  },
+  // 7. A published study, read by Claude
+  async papers() {
+    turn++; alone();
+    const box = h('textarea', { id: 'story', rows: 7, maxLength: 12000, value: words.paper, 'aria-describedby': 'help trouble', placeholder: 'Title, abstract and methods section…', oninput: e => { words.paper = e.target.value; } });
+    const trouble = h('p.trouble', { id: 'trouble', role: 'alert', tabIndex: -1 }), send = h('button', { type: 'submit' }, 'Read this study'), side = h('div.side.told');
+    const open = x => { box.value = words.paper = x.text; words.cite = x; read('paper', box, trouble, send); };
+    const list = xs => h('ul', xs.map(x => h('li', h('button', { type: 'button', onclick: () => open(x) }, h('b', x.say), h('span', x.cite)))));
+    put('ask', h('form.lead', { onsubmit: e => { e.preventDefault(); if (words.cite?.text !== box.value) words.cite = null; read('paper', box, trouble, send); } }, h('h1', 'Let Claude read a published study.'),
+      h('label', { htmlFor: 'story' }, 'Paste the title, abstract and methods'), box,
+      h('p.help', { id: 'help' }, 'Claude Haiku copies the design into a form and shows the paper’s own words beside each line. Then the stands run it. Many studies have a shape the form can’t hold, and it will say so.'), trouble,
+      h('div.acts', send)), side);
+    focusTitle();
+    papers ??= await fetch('data/papers.json').then(r => r.ok ? r.json() : null).catch(() => null);
+    if (papers) side.replaceChildren(h('h2', 'Or open one of these'), list(papers.filter(x => !x.away)), h('h2.not', 'And two it has to turn away'), list(papers.filter(x => x.away)));
   },
   check() { return check(); },
 };
@@ -219,7 +230,7 @@ function drawWorlds(L, res) {
     let kind = judge({ n: a.count, w: b.count, lo: row.lo, hi: row.hi, noTest: a.noTest });
     if (kind === 'misses' && st.sees >= CUT.misses) kind = 'survives';             // a bar set at the true size is missed half the time by luck alone
     if (kind === 'survives' && !none) kind = 'this_fails';
-    title.textContent = T.headline(kind, { n: a.count, w: b.count, own: st.own, hinge: T.RIVALS[rival].hinge });
+    title.textContent = T.headline(kind, { n: a.count, w: b.count, own: st.own && !st.paper, hinge: T.RIVALS[rival].hinge });
     short.textContent = !none && kept && b.count < 700 && st.sees >= b.count + 200 ? `Where it works, luck leaves many just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : '';
     cnt.replaceChildren(counts(a, b, kept, row));
     const d = st.dials[rival], middle = D && Math.abs(d - D.mid) < 1e-9;
@@ -233,7 +244,7 @@ function drawWorlds(L, res) {
   put('worlds', h('div.lead', title, cnt,
     none ? h('p', out ? `Every explanation we simulate is ruled out by how this study was done. The ${num(res[0].count)} are just luck. There may be other explanations we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}` : `None of the explanations we simulate gives more than ${num(max)} of 1,000 a result like this, even at its strongest. There may be others we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}`)
       : [note, short],
-    h('div.acts', btn('Change the study', () => go('change')), btn('See all nine explanations', () => go('all'), '.quiet'), st.own ? null : btn('What really happened', () => go('truth'), '.quiet')), NOT_SAY(),
+    h('div.acts', btn('Change the study', () => go('change')), btn('See all nine explanations', () => go('all'), '.quiet'), st.own ? btn('Back to the form', () => backToForm(), '.quiet') : btn('What really happened', () => go('truth'), '.quiet')), NOT_SAY(),
     st.health ? h('p.notsay', 'Don’t start or stop any treatment because of this.') : null),
   out ? h('div.side', h('h2', 'Why none of them works here'), h('ul.off', L.rows.map(r => h('li', h('b', T.RIVALS[r.rival].name), ' ', r.why ?? T.blockedWhy(r.rival, s)))), assumed()) : h('div.side',
     h('h2', T.RIVALS[rival].name), h('p', st.story?.reasons?.[rival] ?? T.RIVALS[rival].reason(st.words, s)),
@@ -288,78 +299,101 @@ function copyPlan() {
 // ---------- the visitor's own story ----------
 const ask = { text: '' };
 let reading = null;
-async function read(box, trouble, send, claim) {
-  const text = box.value.trim(), t = claim ? turn : ++turn;
-  if (text.length < 20) { trouble.textContent = T.TROUBLE.empty; box.focus(); return; }
+const docs = {}, words = { own: '', paper: '', cite: null };
+const blank = () => ({ ...structuredClone(BLANK), kind: 'hand', done: [], found: null });
+const alone = () => { stadium.one({ tag: 'You' }); seats = null; $('seat').hidden = true; $('stands').setAttribute('aria-label', 'You, holding up a yellow card that says It worked, in front of two empty stands.'); };
+
+async function read(doc, box, trouble, send, claim) {
+  const text = box.value.trim(), t = claim ? turn : ++turn, paper = doc === 'paper', stop = (...x) => { trouble.replaceChildren(...x); trouble.focus?.(); trouble.scrollIntoView?.({ block: 'nearest' }); };
+  if (text.length < (paper ? 200 : 20)) { trouble.textContent = paper ? T.TROUBLE.empty_paper : T.TROUBLE.empty; box.focus(); return; }
   const was = send.textContent; send.disabled = box.readOnly = true; send.textContent = 'Reading…'; trouble.textContent = '';
-  let r; try { r = await (await fetch('/api/describe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(claim ? { text, claim } : { text }) })).json(); } catch { r = { code: 'offline' }; }
+  let r; try { r = await (await fetch('/api/describe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, claim, kind: paper ? 'paper' : 'story' }) })).json(); } catch { r = { code: 'offline' }; }
   if (t !== turn) return;
   send.disabled = box.readOnly = false; send.textContent = was;
-  if (!r.ok) { trouble.textContent = claim ? 'We can’t read that one right now. You can change the form by hand.' : ({ too_short: T.TROUBLE.empty, too_long: T.TROUBLE.long, slow_down: T.TROUBLE.busy, site_limit: T.TROUBLE.busy, reader_busy: T.TROUBLE.busy })[r.code] ?? T.TROUBLE.off; return; }
-  if (!r.reading.can_run) { const [a, b] = T.AWAY[r.reading.turn_away] ?? T.AWAY.other; trouble.replaceChildren(h('b', a), ' ', b); box.focus(); return; }
-  reading = r.reading; go('check');
+  if (!r.ok) { stop(claim ? 'We can’t read that one right now. You can change the form by hand.' : ({ too_short: T.TROUBLE.empty, too_long: T.TROUBLE.long, slow_down: T.TROUBLE.busy, site_limit: T.TROUBLE.busy, reader_busy: T.TROUBLE.busy })[r.code] ?? (paper ? T.TROUBLE.off_paper : T.TROUBLE.off)); return; }
+  if (!r.reading.can_run) { const [a, b] = (paper ? T.PAPER_AWAY : T.AWAY)[r.reading.turn_away] ?? T.AWAY.other; stop(h('b', a), ' ', b); return; }
+  reading = docs[doc] = { ...r.reading, kind: paper ? 'paper' : 'draft', done: [], found: r.reading.found ?? null, cite: paper ? words.cite : null };
+  if (reading.found === 'not_said') reading.found = null;
+  go(paper ? 'check' : 'ask');
 }
-const unsaid = () => ROWS.filter(r => (!r.show || r.show(reading.study)) && !['seen_yes', 'entry_percent'].includes(r.key)).filter(r => !reading.from[r.key] && !reading.done?.includes(r.key)).map(r => r.key);
-const CORE = ['groups', 'assignment', 'n_per_group', 'entry', 'outcome', 'marking'];              // by hand, these have no starting answer
-const wrongWay = () => { const { study: s, seen } = reading; return s.outcome === 'yes_no' && seen.yes_percent > 0 && seen.yes_percent <= s.yes_percent; };
+// Lines that must be answered or ticked one by one. The first is always how many there were.
+const CORE = ['found', 'n_per_group', 'groups', 'assignment', 'marking', 'entry', 'entry_percent', 'outcome', 'yes_percent', 'seen_yes', 'baseline'];
+const ORDER = [...CORE, 'seen', 'dropout_percent', 'weeks', 'outcomes_tested', 'looks', 'population', 'classes_per_group'];
+const ASK_ORDER = ['n', 'compare', 'assignment', 'marking', 'entry', 'baseline', 'seen', 'dropout', 'weeks', 'outcomes', 'looks'];
+const wrongWay = ({ study: s, seen }) => s.outcome === 'yes_no' && seen.yes_percent > 0 && seen.yes_percent <= s.yes_percent;
+// Why this study can't be run, or null. The page only tests results that looked good.
+const noRun = r => r.found === 'no_difference' ? T.NOT_WORKED.no_difference : r.found === 'opposite' || wrongWay(r) ? T.NOT_WORKED.opposite : null;
 // The study in the form, as a case the stands can run. Keeps the same person marked as you.
 function caseOf(r) {
-  const s = r.study, seen = s.outcome === 'yes_no' ? (r.seen.yes_percent ? { yes_percent: r.seen.yes_percent } : null) : r.seen, clean = x => x.trim().replace(/^(the|a|an|my|our) /i, '');
-  const you = st?.id === 'own' ? st.you : undefined;
-  openCase({ id: 'own', own: true, tag: 'You', words: { ...r.words, people: clean(r.words.people) || 'people', outcome: clean(r.words.outcome) || 'result', runners: 'people' }, retelling: r.retelling, study: { ...s }, seen, ruledOut: {}, health: r.health, you });
+  const s = r.study, paper = r.kind === 'paper', id = paper ? 'paper' : 'own', seen = s.outcome === 'yes_no' ? (r.seen.yes_percent ? { yes_percent: r.seen.yes_percent } : null) : r.seen, clean = x => x.trim().replace(/^(the|a|an|my|our) /i, '');
+  openCase({ id, own: true, paper, tag: paper ? 'The study' : 'You', words: { ...r.words, people: clean(r.words.people) || 'people', outcome: clean(r.words.outcome) || 'result', runners: paper ? 'research teams' : 'people' }, retelling: r.retelling, study: { ...s }, seen, ruledOut: {}, health: r.health, you: st?.id === id ? st.you : undefined });
 }
-const backToCheck = () => { if (reading) go('check'); else go('ask'); };
+const backToForm = () => { const p = st.paper; reading = docs[p ? 'paper' : 'own'] ?? reading; return go(p ? (reading ? 'check' : 'papers') : 'ask'); };
 
 async function check() {
-  if (!reading) return go('ask', {}, true);
-  const t = ++turn, r = reading, byHand = Boolean(r.byHand), first = document.body.dataset.step !== 'check'; r.study = settle(r.study); r.done ??= [];
-  const { study: s, words: w } = r, isDone = k => r.done.includes(k);
+  const t = ++turn, r = reading, paper = r.kind === 'paper', draft = r.kind === 'draft', first = document.body.dataset.step !== 'check' || check.last !== r; check.last = r; r.study = settle(r.study);
+  const { study: s, words: w } = r, isDone = k => r.done.includes(k), said = k => r.from[k === 'seen_yes' ? 'seen' : k] || '';
+  const again = id => setTimeout(() => { if (reading !== r || document.body.dataset.step !== 'check') return; const at = document.activeElement?.id; check(); $(at && at !== 'words' && $(at) ? at : id)?.focus({ preventScroll: true }); });
   const set = (k, v) => {
-    r.done.push(k);
-    if (k === 'seen') r.seen.size = v; else if (k === 'seen_yes') r.seen.yes_percent = v; else r.study[k] = v === 'true' ? true : v === 'false' ? false : v;
-    setTimeout(() => { if (reading !== r || document.body.dataset.step !== 'check') return; const at = document.activeElement?.id; check(); $(at?.startsWith('f-') ? at : `f-${k}`)?.focus({ preventScroll: true }); });
+    r.done.push(k); if (k === 'n_per_group' || CORE.includes(k)) r.rest = false;
+    if (k === 'found') r.found = v; else if (k === 'seen') r.seen.size = v; else if (k === 'seen_yes') r.seen.yes_percent = v; else r.study[k] = v === 'true' ? true : v === 'false' ? false : v;
+    again(`f-${k}`);
   };
-  const val = k => k === 'seen' ? r.seen.size : k === 'seen_yes' ? r.seen.yes_percent : s[k];
+  const val = k => k === 'found' ? r.found : k === 'seen' ? r.seen.size : k === 'seen_yes' ? r.seen.yes_percent : s[k];
+  const FOUND = { key: 'found', q: () => paper ? 'What did they find?' : 'What did you see?', pick: Object.entries(paper ? T.FOUND.paper : T.FOUND.own) };
+  const shown = [FOUND, ...ROWS].filter(x => !x.show || x.show(s)).sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
+  const single = x => CORE.includes(x.key) || Boolean(said(x.key));                             // confirmed on its own, not with the rest
+  const open = x => !paper && single(x) && !isDone(x.key);
   const row = x => {
-    const from = r.from[x.key === 'seen_yes' ? 'seen' : x.key], done = isDone(x.key), id = `f-${x.key}`, empty = byHand && !done && CORE.includes(x.key);
-    const ctl = x.pick ? h('select', { id, onchange: e => { if (e.target.value) set(x.key, e.target.value); } }, empty ? h('option', { value: '', selected: true }, 'Choose…') : null, x.pick.map(([v, l]) => h('option', { value: v, selected: !empty && String(val(x.key)) === v }, l)))
-      : h('input', { id, type: 'number', min: x.min, max: x.max, value: empty ? '' : val(x.key), inputMode: 'numeric', onchange: e => { if (e.target.value !== '') set(x.key, Math.round(Math.min(x.max, Math.max(x.min, +e.target.value || x.min)))); } });
-    const note = done ? (byHand ? '' : 'You set this.') : from ? ['You said ', h('q', from)] : byHand ? (empty ? '' : 'Change this if it’s wrong.') : x.key === 'seen' || x.key === 'seen_yes' ? 'You didn’t say, so any clear improvement counts.' : 'You didn’t say. This is a guess.';
-    return h(`div.row${from || done || byHand ? '' : '.gap'}`, h('label', { htmlFor: id }, x.q(w, s)), ctl, h('p.from', note));
+    const k = x.key, from = said(k), id = `f-${k}`, empty = k === 'found' ? !r.found : !paper && CORE.includes(k) && !from && !isDone(k);
+    const ctl = x.pick ? h('select', { id, onchange: e => { if (e.target.value) set(k, e.target.value); } }, empty ? h('option', { value: '', selected: true }, 'Choose…') : null, x.pick.map(([v, l]) => h('option', { value: v, selected: !empty && String(val(k)) === v }, l)))
+      : h('input', { id, type: 'number', min: x.min, max: x.max, value: empty ? '' : val(k), inputMode: 'numeric', onchange: e => { if (e.target.value !== '') set(k, Math.round(Math.min(x.max, Math.max(x.min, +e.target.value || x.min)))); } });
+    const quote = from ? [paper ? 'The paper says ' : 'You said ', h('q', from)] : '';
+    const note = paper ? (isDone(k) ? 'You set this.' : quote || (k === 'seen' || k === 'seen_yes' ? 'No size found, so any clear improvement counts.' : 'Claude found no words for this, so it’s a guess.')) : quote;
+    const tick = draft && from ? h('label.tick', h('input', { type: 'checkbox', id: `t-${k}`, checked: isDone(k), onchange: e => { if (e.target.checked) r.done.push(k); else r.done = r.done.filter(y => y !== k); left(); } }), 'That’s right') : null;
+    return h(`div.row${paper && !from && !isDone(k) ? '.gap' : ''}`, h('label', { htmlFor: id }, x.q(w, s)), ctl, h('p.from', note), tick);
   };
-  const shown = ROWS.filter(x => !x.show || x.show(s)), saidSo = x => Boolean(r.from[x.key === 'seen_yes' ? 'seen' : x.key]);
-  const word = (k, label) => h('div.row', h('label', { htmlFor: `w-${k}` }, label), h('input', { id: `w-${k}`, value: isDone(`w-${k}`) ? w[k] : '', placeholder: k === 'people' ? 'tomato plants, year 9s, customers' : 'height, test marks, orders', maxLength: 40, onchange: e => { w[k] = e.target.value.trim() || BLANK.words[k]; r.done.push(`w-${k}`); } }));
-  const other = (r.claims ?? []).slice(1), slot = h('div.one'), cnt = h('div.sofar'), trouble = h('p.trouble', { role: 'alert' });
-  const run = () => {
-    const open = byHand ? shown.filter(x => CORE.includes(x.key) && !isDone(x.key)) : [];
-    if (open.length) { trouble.textContent = `We still need: ${open.map(x => x.q(w, s).replace('?', '').toLowerCase()).join('; ')}.`; $(`f-${open[0].key}`).focus(); return; }
-    if (wrongWay()) { trouble.textContent = T.TROUBLE.worse; $('f-seen_yes').focus(); return; }
-    if (byHand || !st.rows) caseOf(r); go('worlds', { fresh: byHand });
+  const word = (k, label) => h('div.row', h('label', { htmlFor: `w-${k}` }, label), h('input', { type: 'text', id: `w-${k}`, value: draft || isDone(`w-${k}`) ? w[k] : '', placeholder: k === 'people' ? 'tomato plants, year 9s, customers' : 'height, test marks, orders', maxLength: 40, onchange: e => { w[k] = e.target.value.trim() || BLANK.words[k]; r.done.push(`w-${k}`); again(`w-${k}`); } }));
+  const slot = h('div.one'), cnt = h('div.sofar'), trouble = h('p.trouble', { role: 'alert' }), togo = h('p.togo', { 'aria-live': 'polite' });
+  const left = () => { const n = shown.filter(open).length + (r.rest ? 0 : 1); togo.textContent = paper || noRun(r) ? '' : n ? `${n} ${n === 1 ? 'line' : 'lines'} to go.` : 'All set.'; };
+  const start = () => {
+    if (noRun(r)) { trouble.replaceChildren(...T.NOT_WORKED.parts(noRun(r))); return; }
+    if (paper) { if (!r.found) { trouble.textContent = 'First pick what they found. We can only test a result that looked good.'; $('f-found').focus(); return; } if (!st.rows) caseOf(r); go('worlds'); return; }
+    const miss = shown.filter(open)[0];
+    if (miss) { trouble.textContent = `Next: “${miss.q(w, s)}”`; ($(said(miss.key) && !isDone(miss.key) ? `t-${miss.key}` : `f-${miss.key}`) ?? $(`f-${miss.key}`)).focus(); return; }
+    if (!r.rest) { trouble.textContent = 'Last one: look over the lines at the end and tick the box.'; $('t-rest').focus(); return; }
+    caseOf(r); go('worlds', { fresh: true });
   };
-  put(`check${byHand ? ' hand' : ''}`, h('div.lead', h('h1', byHand ? 'Fill in your study.' : 'Is this your study?'), r.retelling ? h('p.big', r.retelling) : byHand ? h('p.big', 'Answer the lines that say “Choose…” or are empty. The rest can stay as they are.') : null,
-    slot, cnt, trouble, h('div.acts', btn(byHand ? 'Run it in both worlds' : 'See what this means', run), btn('Back to my story', () => go('ask'), '.quiet')),
+  const other = draft ? (r.claims ?? []).slice(1) : [], top = shown.filter(single), rest = shown.filter(x => !single(x)), gaps = top.filter(x => !said(x.key)), drafted = top.filter(x => said(x.key));
+  put(`check${paper ? '' : ' hand'}`, h('div.lead',
+    h('h1', paper ? 'Is this the study?' : draft ? 'Check Claude’s draft.' : 'What did you try?'),
+    h('p.big', paper ? r.retelling : draft ? 'Claude filled in what it could from your words. It can be wrong, so tick each line or change it.' : 'Answer a few questions and we’ll run your study 1,000 times in a world where it does nothing, and 1,000 times in a world where it works.'),
+    slot, cnt, trouble, togo, h('div.acts', btn(paper ? 'See what this means' : 'Run it in both worlds', start),
+      paper ? btn('Read another study', () => go('papers'), '.quiet') : btn(draft ? 'Change my story' : 'Write it down and let Claude draft the form', () => go('draft'), '.quiet'),
+      paper ? null : btn('Clear the form', () => { docs.own = null; go('ask'); }, '.quiet')),
+    r.cite ? h('p.cite', h('a', { href: r.cite.url, target: '_blank', rel: 'noopener' }, r.cite.cite), ' CC BY 4.0, shortened.') : null,
     other.length ? h('div.claims', h('p', 'You told us more than one thing. We can run one at a time:'), other.map(c => btn(c, () => reread(c), '.quiet'))) : null),
-  byHand ? h('div.side.rows', word('people', 'Who or what did you try it on?'), word('outcome', 'What did you measure?'), shown.map(row))
-    : h('div.side', h('h2', 'What Claude found in your words'), h('div.rows', shown.filter(saidSo).map(row)), h('h2.not', 'What you didn’t say'), h('div.rows', shown.filter(x => !saidSo(x)).map(row))));
-  if (first) focusTitle(); if (byHand) return;
+  paper ? h('div.side', h('h2', 'What Claude found in the paper'), h('div.rows', shown.filter(x => said(x.key)).map(row)), h('h2.not', 'What it found no words for'), h('div.rows', shown.filter(x => !said(x.key)).map(row)))
+    : h('div.side', h('div.rows', word('people', 'Who or what did you try it on?'), word('outcome', 'What did you measure?'), gaps.map(row)), draft ? [h('h2.not', 'What Claude took from your words'), h('div.rows', drafted.map(row))] : null,
+      h('h2.not', 'We’ve assumed the rest'), h('div.rows', rest.map(row)), h('label.tick', h('input', { type: 'checkbox', id: 't-rest', checked: Boolean(r.rest), onchange: e => { r.rest = e.target.checked; left(); } }), 'I’ve looked at these and they’re right')));
+  if (first) focusTitle(); left();
+  if (noRun(r)) trouble.replaceChildren(...T.NOT_WORKED.parts(noRun(r)));
+  if (!paper) return;
 
   // The stands show the study as it now reads, and move with every answer.
   caseOf(r); st.step = 'check';
-  if (wrongWay()) { trouble.textContent = T.TROUBLE.worse; stadium.one({ tag: 'You' }); seats = null; return; }
-  const qs = r.asked ? null : rankQuestions(s, unsaid(), { seen: s.outcome === 'yes_no' ? { yes_percent: r.seen.yes_percent } : r.seen, run: (a, b) => run1(a, b) }).catch(() => []);
+  if (noRun(r) || !r.found) { stadium.one({ tag: 'The study' }); seats = null; if (!r.found) trouble.textContent = 'Pick what they found, and the stands will fill.'; return; }
   const L = await wait(lines()).catch(() => null); if (t !== turn || !L) return; st.rows = L.rows; st.rival = L.first;
   const res = await pair(st.rival); if (t !== turn) return;
-  cnt.replaceChildren(h('p', h('b', `Say ${lower(T.RIVALS[st.rival].name)}.`)), counts(...res, Boolean(st.size))); stands(res, first ? 'fill' : 'wave');
-  if (!qs) { slot.append(h('p', 'Change any line you like and watch the stands.')); return; }
-  const q = (await qs)[0]; if (t !== turn) return;
-  if (!q || q.cards < 100) { slot.append(h('p', 'Nothing you left out would change much. Check the list, then go on.')); return; }
-  const A = T.ASK[q.id], all = QUESTIONS.find(x => x.id === q.id).answers.map((a, i) => [i, a]).filter(([, a]) => q.answers.includes(a));
-  slot.append(h('fieldset', h('legend', h('b', A.q(w, s))), h('p', 'You didn’t say, and of everything you left out this moves the most cards. Pick an answer and watch.'), h('div.opts', all.map(([i, a]) => btn(A.a[i], () => {
-    const { _seen, ...f } = a; Object.assign(r.study, f); if (_seen) Object.assign(r.seen, _seen); r.done.push(...q.asks, ...Object.keys(f)); r.asked = true; r.answer = { q: A.q(w, s), a: A.a[i] }; check(); document.querySelector('#words .acts button')?.focus({ preventScroll: true });
+  cnt.replaceChildren(...(L.rows[0].status === 'blocked' ? [] : [h('p', h('b', `Say ${lower(T.RIVALS[st.rival].name)}.`))]), counts(...res, Boolean(st.size), L.rows[0].status === 'blocked' ? null : L.rows[0])); stands(res, first ? 'fill' : 'wave');
+  const q = ASK_ORDER.map(id => QUESTIONS.find(x => x.id === id)).find(q => q.asks.every(k => !said(k) && !isDone(k)) && (!q.only || q.only(s)) && (q.id !== 'seen' || s.outcome === 'score'));
+  if (!q) { slot.append(h('p', 'Change any line you like and watch the stands.')); return; }
+  const A = T.ASK[q.id];
+  slot.append(h('fieldset', h('legend', h('b', A.q(w, s).replace(/\byou\b/g, 'they'))), h('p', 'Claude found no words for this in the paper. Pick an answer and watch the stands.'), h('div.opts', q.answers.map((a, i) => btn(A.a[i], () => {
+    const { _seen, ...f } = a; Object.assign(r.study, f); if (_seen) Object.assign(r.seen, _seen); r.done.push(...q.asks, ...Object.keys(f)); check(); document.querySelector('#words .one button, #words .acts button')?.focus({ preventScroll: true });
   }, '.quiet')))));
 }
-const run1 = (a, b) => run(a, b, 3);
-async function reread(claim) { const tr = h('p.trouble', { role: 'alert' }), b = h('button'); document.querySelector('.claims')?.append(tr); await read({ value: ask.text, focus() {} }, tr, b, claim); }
+async function reread(claim) { const tr = h('p.trouble', { role: 'alert' }), b = h('button'); document.querySelector('.claims')?.append(tr); await read('own', { value: words.own, focus() {} }, tr, b, claim); }
 
 // ---------- true stories ----------
 const next = id => { if (st?.id === id && st.step === 'open') return; history.pushState(null, '', `#${id}`); show(id); };
@@ -369,14 +403,17 @@ function openStories() {
   d.showModal();
 }
 function show(id) { const x = stories.find(s => s.id === id) ?? stories[0]; fromStory(x); go('open', {}, true); }
-// Follows the address bar: #florida, #florida/change, #own, #own/check
+// Follows the address bar: #florida, #florida/change, #own, #own/draft, #paper, #paper/check
 function route() {
-  const [id, step = 'open'] = location.hash.slice(1).split('/');
-  if (id === 'own') {
-    if (step === 'check' && reading) go('check', {}, true);
-    else if (st.own && ['worlds', 'all', 'change'].includes(step)) go(step, {}, true);
-    else go('ask', {}, true);
-  } else { if (st?.id !== id || !st.rows) show(id); if (st.id === id && step !== 'open' && Object.hasOwn(STEPS, step) && !['ask', 'check'].includes(step)) go(step, {}, true); else if (st.step !== 'open') go('open', {}, true); }
+  const [id, step = 'open'] = location.hash.slice(1).split('/'), later = ['worlds', 'all', 'change'].includes(step);
+  if (id === 'own' || id === 'paper') {
+    if (later && st.id === id && st.rows) return go(step, {}, true);
+    if (id === 'own') return go(step === 'draft' ? 'draft' : 'ask', {}, true);
+    if (step === 'check' && docs.paper) { reading = docs.paper; return go('check', {}, true); }
+    return go('papers', {}, true);
+  }
+  if (st?.id !== id || !st.rows) show(id);
+  if (st.id === id && (later || step === 'truth')) go(step, {}, true); else if (st.step !== 'open') go('open', {}, true);
 }
 
 // ---------- looking closer at one seat ----------
@@ -401,7 +438,7 @@ cv.addEventListener('keydown', e => {
 addEventListener('keydown', e => { if (e.key !== 'Tab') stadium.skip(); });
 new ResizeObserver(() => stadium.resize()).observe($('ground'));
 addEventListener('hashchange', route);
-$('nav-stories').onclick = openStories; $('nav-own').onclick = () => go('ask');
+$('nav-stories').onclick = openStories; $('nav-own').onclick = () => go('ask'); $('nav-paper').onclick = () => go('papers');
 document.querySelector('.name').addEventListener('click', e => { e.preventDefault(); next(stories[0].id); });
 
 document.fonts?.ready.then(() => stadium.resize());
@@ -409,6 +446,5 @@ try {
   const all = await (await fetch('data/stories.json')).json();
   stories = Object.keys(COPY).map(id => all.find(x => x.id === id)).filter(Boolean);        // Florida opens
   document.querySelector('.name').href = `#${stories[0].id}`;
-  told = await fetch('data/told.json').then(r => r.ok ? r.json() : []).catch(() => []);
-  show(location.hash.slice(1).split('/')[0]); if (location.hash.includes('/') || location.hash === '#own') route();
+  show(location.hash.slice(1).split('/')[0]); if (/\/|^#(own|paper)$/.test(location.hash)) route();
 } catch (e) { console.error(e); put('open', h('div.lead', h('h1', 'The page didn’t load fully.'), h('p.big', 'Please refresh to try again.'))); }
