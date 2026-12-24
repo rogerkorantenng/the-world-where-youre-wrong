@@ -4,11 +4,13 @@ You're a teacher, a manager, a nurse or a researcher. You tried something and it
 
 Pick a true story, open a published paper or describe your own study, then press **Run it in both worlds**. A stadium fills with 2,000 people: 1,000 ran the study in a world where the treatment does nothing, and 1,000 ran it in a world where it works. Everyone who got a good result holds up a card. If both stands fill with cards, the result can't tell you which world you're in. Then you change the study and see which explanations fall.
 
+The opening story shows the point. Florida gave its 100 weakest schools an extra hour of reading, and scores rose. Count any clear improvement as a success, and the study Florida ran sees one in all 1,000 runs where the hour does nothing. Toss a coin for which schools get the hour and that falls to 26, while 992 still see one where the hour works.
+
 It tells you whether a result could tell, not whether the treatment worked. The counts are not the chance that you're wrong.
 
 ## What you can do
 
-- **Open a true story.** It starts with Florida, which gave its 100 weakest schools an extra hour of reading. Scores rose. In the world where the hour does nothing, 331 of 1,000 still see a rise that big. Toss a coin for who gets the hour and that falls to 26, while 992 still see an improvement where it works. Florida is a reconstruction, built from the official report after we had read it.
+- **Open a true story.** It starts with Florida, which gave its 100 weakest schools an extra hour of reading. Scores rose. In the world where the hour does nothing, 331 of 1,000 still see a rise that big. Florida is a reconstruction, built from the official report after we had read it.
 - **Read a paper.** Paste a study's title, abstract and methods. Claude fills in the form and shows the paper's own words beside each answer it finds. The stands run the study at once, and again each time you answer something the paper leaves open. Four open-access papers are one tap away, along with two that Claude turns away, with the reason.
 - **Try your own study.** Fill in a quick form, or let Claude draft it from your own words. You confirm it all before anything runs.
 
