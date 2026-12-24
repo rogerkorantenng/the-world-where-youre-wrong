@@ -28,7 +28,7 @@ First run, 24 December 2026, by the marks in `PASSMARKS.md`. Nothing was rerun, 
 
 ## After this test: the instructions changed
 Later on 24 December we changed three lines of the paper instructions, so **the numbers above belong to the wording before that** (commit 3d4119a). We haven't scored the new wording.
-- **Who judged the result.** People rating their own pain, mood or skill, knowing what they had, now count as "someone who knew". Before, their own answers counted as objective, and the answer key follows that older rule.
+- **Who judged the result.** People rating their own pain, mood or skill, knowing what they had, now count as "someone who knew". Before, their own answers counted as objective. The answer key leaves this open for every paper that used people's own ratings, so it doesn't favour either wording.
 - **Picked at a bad moment.** People recruited during a flare-up or a crisis now count as picked for an unusual result.
 - **The retelling** is asked for in words, not characters.
 

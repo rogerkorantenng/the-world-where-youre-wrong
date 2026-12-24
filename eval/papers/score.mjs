@@ -1,10 +1,11 @@
-// node eval/papers/score.mjs     Scores eval/papers/out/ against gold.json by the marks in PASSMARKS.md.
+// node eval/papers/score.mjs [folder]     Scores a folder of answers against gold.json by the marks in PASSMARKS.md.
+// second: the instructions we ship (the default). out: the first run, with the earlier wording.
 import { readFileSync, existsSync } from 'node:fs';
 import { check } from '../../ai/check.js';
 const load = f => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'));
-const papers = load('papers.json'), gold = load('gold.json'); let right = 0, away = 0, settled = 0, quoted = 0;
+const dir = process.argv[2] ?? 'second', papers = load('papers.json'), gold = load('gold.json'); let right = 0, away = 0, settled = 0, quoted = 0;
 for (const p of papers) {
-  let r = null; for (const f of [`out/${p.id}.out.json`, `out/${p.id}.out2.json`]) if (!r?.ok && existsSync(new URL(f, import.meta.url))) r = check(load(f), p.text, undefined, 'paper');
+  let r = null; for (const f of [`${dir}/${p.id}.out.json`, `${dir}/${p.id}.out2.json`]) if (!r?.ok && existsSync(new URL(f, import.meta.url))) r = check(load(f), p.text, undefined, 'paper');
   if (!r?.ok) { console.log(p.id, 'NO USABLE ANSWER', r?.problems ?? ''); continue; }
   const x = r.reading;
   if (p.set === 'away') { if (!x.can_run) away++; console.log(p.id, x.can_run ? 'RUN, should be turned away' : `turned away: ${x.turn_away}`, `(key: ${gold.away[p.id]})`); continue; }
