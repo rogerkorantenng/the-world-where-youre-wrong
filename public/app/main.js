@@ -333,7 +333,7 @@ async function together(L, fresh, t) {
   put('worlds', h('div.lead', h('h1', T.headline('together', { many })), NOT_SAY(), st.health ? h('p.notsay', 'Don’t start or stop any treatment because of this.') : null,
     h('div.acts', btn('Find the smallest change that would tell', () => go('smallest')), btn('Change the study', () => go('change'), '.quiet'))),
   h('div.side', h('h2', `All ${many} at once`), h('div.cnt', now2(res.map(x => x.count), ['with each at its weakest', 'with each at our middle guess', 'with each at its strongest'][k], kept)),
-    h('ul.off', names.map(r => h('li', btn(T.RIVALS[r].name, () => go('worlds', { rival: r, mixed: false }), '.link')))),
+    h('ul.off.names', names.map(r => h('li', btn(T.RIVALS[r].name, () => go('worlds', { rival: r, mixed: false }), '.link')))),
     h('table.spread', h('thead', h('tr', h('td'), h('th', { scope: 'col' }, 'It does nothing'), h('th', { scope: 'col' }, 'It works'))),
       h('tbody', ['Each at its weakest', 'Each at our middle guess', 'Each at its strongest'].map((x, i) => h('tr', h('th', { scope: 'row' }, x), all[i].map(r => h('td', num(r.count))))))),
     h('p', `Run alone, none of them fools more than ${num(top)} of 1,000, even at its strongest.`),

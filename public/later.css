@@ -320,3 +320,5 @@ body.busy.late #stands{opacity:1}
 @media (max-width:379px){.late .name{font-size:17px}}
 /* a large screen: the board is wider, so what's on it grows too */
 @media (min-width:1800px) and (min-height:980px){.late.onscreen :is(.lead,.side)>:not(h1),.how.tabs>:not(h1){zoom:1.22}}
+/* the explanations that only do it together: each line is a button, so the line needs no room of its own */
+.late .side ul.off.names li{padding:0;margin:0}
