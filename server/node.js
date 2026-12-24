@@ -27,7 +27,7 @@ async function page(req, res, pathname) {
 
 async function api(req, res, url) {
   const parts = []; let size = 0;
-  for await (const p of req) { size += p.length; if (size <= 20_001) parts.push(p); } // read it all, keep a little: the handler refuses it by length
+  for await (const p of req) { size += p.length; if (size <= 40_001) parts.push(p); } // read it all, keep a little: the handler refuses it by length
   const headers = new Headers(); for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
   headers.set('content-length', String(size));
   const body = ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(parts);

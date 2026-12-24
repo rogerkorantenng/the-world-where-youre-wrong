@@ -1,5 +1,5 @@
 // Checks one reading, wherever it came from: a live answer, a saved file or stories.json. No Node APIs.
-// check(raw, text, claim?) -> { ok, reading, problems }
+// check(raw, text, claim?, kind?) -> { ok, reading, problems }
 //   text     : what the visitor wrote. Every quote in `from` is looked up in it.
 //   claim    : the claim the visitor asked to have read, if they picked one. It must come back first in `claims`.
 //   reading  : tidied copy, or null if not ok. Enum spelling is fixed, unused values are reset, and a quote that is
@@ -7,10 +7,9 @@
 //   problems : plain sentences that can be sent back to the model.
 // Quotes in `from` are the visitor's own characters: show them with textContent, never as HTML.
 import { SCHEMA, validate } from '../public/app/engine.js';
-import { READING_SCHEMA, TURN_AWAY, SIZES, WORDS, FIELDS, SOURCED } from './schema.js';
+import { READING_SCHEMA, PAPER_SCHEMA, TURN_AWAY, PAPER_AWAY, FOUND, SIZES, WORDS, FIELDS, SOURCED as STORY } from './schema.js';
 
 export const LIMITS = { word: 40, claims: 3, claim: 90, retelling: 120, quote: 200 };
-const TOP = Object.keys(READING_SCHEMA.properties);
 const MARKUP = /[<>{}[\]`*_#|\\]|https?:|www\.|&\w+;|[\u0000-\u001f\u007f]/i;
 // The retelling repeats the story. These words would be a comment on it, unless the visitor used them first.
 const COMMENT = /\b(bias(ed|es)?|confound\w*|flaw\w*|unreliable|unproven|inconclusive|p-?values?|statistic\w*|significan\w*|correlat\w*|sample size)\b/i;
@@ -70,7 +69,8 @@ function sameKeys(value, keys, name, problems) {
 
 const plain = s => s.trim().toLowerCase().replace(/[\s.]+/g, ' ').trim();
 
-export function check(raw, text, claim) {
+export function check(raw, text, claim, kind = 'story') {
+  const paper = kind === 'paper', TOP = Object.keys((paper ? PAPER_SCHEMA : READING_SCHEMA).properties), AWAY = paper ? PAPER_AWAY : TURN_AWAY, SOURCED = paper ? [...STORY, 'found'] : STORY;
   if (typeof text !== 'string') throw new TypeError('check(reading, text): the text is needed to look up the quotes');
   const problems = [], done = r => ({ ok: problems.length === 0, reading: problems.length ? null : r, problems });
   if (!sameKeys(raw, TOP, 'the answer', problems)) return done();
@@ -78,8 +78,8 @@ export function check(raw, text, claim) {
   const r = {};
   for (const k of ['can_run', 'health']) if (typeof raw[k] !== 'boolean') problems.push(`${k}: true or false`);
   r.can_run = raw.can_run;
-  r.turn_away = match(raw.turn_away, TURN_AWAY);
-  if (!r.turn_away) problems.push(`turn_away: must be one of ${TURN_AWAY.join('|')}`);
+  r.turn_away = match(raw.turn_away, AWAY);
+  if (!r.turn_away) problems.push(`turn_away: must be one of ${AWAY.join('|')}`);
   else if (r.can_run === true && r.turn_away !== 'none') problems.push('can_run is true, so turn_away must be none');
   else if (r.can_run === false && r.turn_away === 'none') problems.push('can_run is false, so turn_away must say why');
 
@@ -101,6 +101,7 @@ export function check(raw, text, claim) {
   const term = r.retelling.match(COMMENT)?.[0];
   if (term && !text.toLowerCase().includes(term.toLowerCase())) problems.push(`retelling: only repeat what they told you, without the word "${term}"`);
   r.health = raw.health;
+  if (paper && !(r.found = match(raw.found, FOUND))) problems.push(`found: must be one of ${FOUND.join('|')}`);
 
   if (r.can_run === false) {                             // nothing to run, so nothing about a study is kept
     r.study = null; r.seen = { size: 'not_said', yes_percent: 0 }; r.from = Object.fromEntries(SOURCED.map(k => [k, '']));
@@ -135,6 +136,7 @@ export function check(raw, text, claim) {
     if (s.outcome === 'score') r.from.yes_percent = '';
     if (r.from.n_per_group && !holdsAmount(r.from.n_per_group)) r.from.n_per_group = ''; // "my class" does not say how many
     if (r.seen && !r.from.seen) r.seen = { size: 'not_said', yes_percent: 0 };      // a result needs words behind it
+    if (paper && r.found !== 'not_said' && !r.from.found) r.found = 'not_said';
     if (r.seen && r.seen.size === 'not_said' && r.seen.yes_percent === 0) r.from.seen = '';
   }
   return done(r);

@@ -3,6 +3,8 @@
 import { SCHEMA } from '../public/app/engine.js';
 
 export const TURN_AWAY = ['none', 'nothing_tried', 'no_result', 'link_only', 'too_many_groups', 'one_person', 'over_time', 'too_few', 'other'];
+export const PAPER_AWAY = ['none', 'nothing_tried', 'link_only', 'too_many_groups', 'too_few', 'over_time', 'not_stated', 'no_result', 'other'];
+export const FOUND = ['as_claimed', 'no_difference', 'opposite', 'not_said'];
 export const SIZES = ['not_said', 'small', 'medium', 'large', 'huge'];
 export const WORDS = ['runners', 'people', 'thing', 'outcome'];
 export const FIELDS = Object.keys(SCHEMA).filter(k => k !== 'rival'); // code runs every rival explanation itself
@@ -14,14 +16,17 @@ const object = properties => ({ type: 'object', properties, required: Object.key
 const field = t => Array.isArray(t) ? pick(t) : t === 'bool' ? boolean : integer;
 
 // Every field is required and none may be null: "not said" is an empty string, 'not_said' or 0.
-export const READING_SCHEMA = object({
+const build = (away, extra, sourced) => object({
   can_run: boolean,
-  turn_away: pick(TURN_AWAY),
+  turn_away: pick(away),
   words: object(Object.fromEntries(WORDS.map(w => [w, string]))),
   claims: { type: 'array', items: string },
   retelling: string,
   health: boolean,
   study: object(Object.fromEntries(FIELDS.map(k => [k, field(SCHEMA[k])]))),
   seen: object({ size: pick(SIZES), yes_percent: integer }),
-  from: object(Object.fromEntries(SOURCED.map(k => [k, string]))),
+  ...extra,
+  from: object(Object.fromEntries(sourced.map(k => [k, string]))),
 });
+export const READING_SCHEMA = build(TURN_AWAY, {}, SOURCED);
+export const PAPER_SCHEMA = build(PAPER_AWAY, { found: pick(FOUND) }, [...SOURCED, 'found']);   // for a published study

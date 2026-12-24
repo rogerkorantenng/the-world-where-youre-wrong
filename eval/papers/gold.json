@@ -1,0 +1,529 @@
+{
+ "runs": {
+  "1132": {
+   "n_per_group": 81,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "judged_blind",
+    "judged_not_blind"
+   ],
+   "weeks": [
+    8
+   ],
+   "population": [
+    "adult"
+   ]
+  },
+  "1178": {
+   "n_per_group": 52,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    false
+   ],
+   "outcome": [
+    "yes_no"
+   ],
+   "yes_percent": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   "weeks": [
+    0
+   ],
+   "population": [
+    "adult",
+    "recovering"
+   ]
+  },
+  "1199": {
+   "n_per_group": 70,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "population": [
+    "age12_17"
+   ],
+   "outcomes_tested": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "1436": {
+   "n_per_group": 52,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "weeks": [
+    2,
+    3,
+    4
+   ],
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": [
+    0
+   ],
+   "classes_per_group": [
+    0,
+    3,
+    4
+   ]
+  },
+  "1663": {
+   "n_per_group": 38,
+   "groups": [
+    "one"
+   ],
+   "assignment": [
+    "none"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "objective"
+   ],
+   "population": [
+    "age12_17"
+   ],
+   "outcomes_tested": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "1942": {
+   "n_per_group": 2497,
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    false
+   ],
+   "outcome": [
+    "yes_no"
+   ],
+   "yes_percent": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "weeks": [
+    0
+   ]
+  },
+  "355": {
+   "n_per_group": 200,
+   "groups": [
+    "one"
+   ],
+   "assignment": [
+    "none"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "population": [
+    "age5_7",
+    "age8_11"
+   ]
+  },
+  "546": {
+   "n_per_group": 69,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    false
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "objective"
+   ],
+   "weeks": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "population": [
+    "adult"
+   ],
+   "outcomes_tested": [
+    2
+   ]
+  },
+  "568": {
+   "n_per_group": 20,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "population": [
+    "adult"
+   ],
+   "outcomes_tested": [
+    1,
+    2
+   ]
+  },
+  "579": {
+   "n_per_group": 34,
+   "groups": [
+    "one"
+   ],
+   "assignment": [
+    "none"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "population": [
+    "adult",
+    "recovering"
+   ],
+   "outcomes_tested": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "594": {
+   "n_per_group": 175,
+   "groups": [
+    "one"
+   ],
+   "assignment": [
+    "none"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "objective"
+   ],
+   "weeks": [
+    2,
+    8,
+    9
+   ],
+   "population": [
+    "adult",
+    "recovering"
+   ],
+   "outcomes_tested": [
+    1,
+    2
+   ]
+  },
+  "637": {
+   "n_per_group": 5,
+   "groups": [
+    "one"
+   ],
+   "assignment": [
+    "none"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "population": [
+    "age5_7",
+    "age8_11"
+   ],
+   "outcomes_tested": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  "948": {
+   "n_per_group": 40,
+   "groups": [
+    "one"
+   ],
+   "assignment": [
+    "none"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "weeks": [
+    4,
+    5
+   ],
+   "population": [
+    "adult"
+   ],
+   "outcomes_tested": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "1015": {
+   "n_per_group": 85,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "weeks": [
+    12,
+    13
+   ],
+   "population": [
+    "adult"
+   ],
+   "outcomes_tested": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "1043": {
+   "n_per_group": 74,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "weeks": [
+    6
+   ],
+   "population": [
+    "age12_17"
+   ],
+   "outcomes_tested": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ "away": {
+  "415": "more than two groups",
+  "777": "more than two groups",
+  "955": "the claim is how two influences combine",
+  "755": "number of people not stated",
+  "488": "illness groups compared",
+  "874": "illness groups compared",
+  "1726": "3 people in a group"
+ }
+}

@@ -110,6 +110,6 @@ test('every saved reading passes and is listed', () => {
   for (const f of names) {
     const s = JSON.parse(readFileSync(new URL(`../ai/saved/${f}`, import.meta.url)));
     assert.equal(s.model, 'claude-haiku-5-5'); assert.match(s.how, /^helper agent, no API key/); assert.match(s.date, /^2026-12-\d\d$/);
-    assert.deepEqual(check(s.reading, s.text, s.claim).problems, [], f);
+    assert.deepEqual(check(s.reading, s.text, s.claim, s.kind).problems, [], f);
   }
 });
