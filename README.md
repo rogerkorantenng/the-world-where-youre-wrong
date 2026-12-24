@@ -1,8 +1,10 @@
 # The World Where You're Wrong
 
-A study seemed to work. Could it have looked that way even if nothing had happened?
+You're a teacher, a manager, a nurse or a researcher. You tried something and it got better. This shows you whether that result could have told you if it worked.
 
-This builds two worlds, one where the treatment does nothing and one where it works, and has 1,000 people run the same study in each. Everyone who gets a good result holds up a card. If both stands fill with cards, the result can't tell you which world you're in. Then you change the study and see which explanations fall.
+Pick a true story, open a published paper or describe your own study, then press **Run it in both worlds**. A stadium fills with 2,000 people: 1,000 ran the study in a world where the treatment does nothing, and 1,000 ran it in a world where it works. Everyone who got a good result holds up a card. If both stands fill with cards, the result can't tell you which world you're in. Then you change the study and see which explanations fall.
+
+The opening story shows the point. Florida gave its 100 weakest schools an extra hour of reading, and scores rose. Count any clear improvement as a success, and the study Florida ran sees one in all 1,000 runs where the hour does nothing. Toss a coin for which schools get the hour and that falls to 26, while 992 still see one where the hour works.
 
 It tells you whether a result could tell, not whether the treatment worked. The counts are not the chance that you're wrong.
 
