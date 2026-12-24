@@ -24,15 +24,15 @@
 .time li>*+*{margin-top:8px}
 .time .when{font-size:15px;font-weight:600;color:#c3cedb}
 .time .when b{font:800 24px/1 "Big Shoulders",sans-serif;color:var(--white);margin-right:10px}
-.late .time .big{color:var(--white);font-size:19px}
+.late .time .big{color:var(--white);font-size:21px;line-height:1.4}
 .time .who{font-size:15px}.time a{color:var(--white)}
 .late .side .time .result{display:flex;align-items:center;gap:14px;font:800 40px/1 "Big Shoulders",sans-serif;color:var(--white);outline:0}
-.late .side .wait .result{color:#6f88a5}
-.time .result .card{width:32px;height:28px;border-width:3px;border-radius:2px}
+.late .card.not{text-align:center;border-style:dashed;font:800 30px/38px "Big Shoulders",sans-serif;color:#a9b8cc}
+.time .result .card{width:52px;height:46px;border-width:3px;border-radius:3px}
 .late .side .time .match{font-weight:700;color:var(--white);padding-top:4px}
 .time .fresh{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .time .fresh .card{animation:raise .55s .25s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes raise{from{opacity:0;transform:translateY(24px) rotate(-14deg)}}
+@keyframes raise{from{transform:perspective(300px) rotateX(-180deg) scale(.8)}60%{transform:perspective(300px) rotateX(20deg) scale(1.12)}}
 @media (max-width:900px),(max-aspect-ratio:1/1){
  .late[data-step=cases] #words{width:auto!important}
  .table{padding:0 0 32px}

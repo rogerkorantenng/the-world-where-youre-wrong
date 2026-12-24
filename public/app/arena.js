@@ -167,8 +167,8 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     const rank = ([st, p, kind]) => (st.si * 100 + st.rows - p.row) * 10 + (kind === 2 ? -1 : kind); list.sort((a, b) => rank(a) - rank(b));
     const d = new Float32Array(list.length * F), where = [new Int32Array(N * 2), new Int32Array(N * 2)];
     for (const [st, p, kind] of list) {
-      const q = PEOPLE[p.seat ?? p.i], o = n * F, jx = kind === 2 ? 0 : (q[0] - .5) * st.cw * .36, big = kind === 2 ? 1 : lerp(.86, 1.12, q[1]);
-      d.set([p.x + jx * Math.cos(p.th), p.y - st.rise * .04, p.z + (q[2] - .5) * .1, st.S * big, st.cw, kind, q[0], q[3], q[4], q[5], L.light(st, p.u, p.v), p.v, 0, 0, 0, 0, st.si, p.seat ?? -1], o);
+      const q = PEOPLE[p.seat ?? p.i], o = n * F, jx = kind === 2 ? 0 : (q[0] - .5) * st.cw * .2, big = kind === 2 ? 1 : lerp(.86, 1.12, q[1]);
+      d.set([p.x + jx * Math.cos(p.th), p.y - st.rise * .04, p.z + (q[2] - .5) * .1, st.S * big, kind === 1 ? st.cw * (Math.cos(p.th) + p.x * Math.sin(p.th) / -p.z) : st.cw, kind, q[0], q[3], q[4], q[5], L.light(st, p.u, p.v), p.v, 0, 0, 0, 0, st.si, p.seat ?? -1], o);
       if (kind < 2) where[st.si][p.seat * 2 + kind] = n; n++;
     }
     L.data = d; L.where = where; L.count = n;
@@ -251,12 +251,14 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
   function drawTags(cam, t) {
     const solo = scene?.kind === 'one', you = solo ? scene.you : scene?.data?.you, text = solo ? scene.tag : scene?.data?.tag;
     if (!(you >= 0) || !text) return;
-    if (tagText !== text) { tagText = text; const pic = tagPicture(tagText); T.tag = texture(pic, true, T.tag); T.tagShape = pic.width / pic.height; }
+    if (tagText !== text) { tagText = text; const pic = tagPicture(tagText); T.tag = texture(pic, true, T.tag); T.tagUnder = texture(tagPicture(tagText, true), true, T.tagUnder); T.tagShape = pic.width / pic.height; }
     use(P.pic, cam); const since = scene.moving ? 0 : performance.now() - (scene.done || 0), fade = solo || reducedMotion ? 1 : scene.moving ? (scene.how === 'fill' ? smooth(FILL_AT, FILL_AT + 500, t) : 0) : (scene.how === 'fill' ? 1 : smooth(0, 300, since)) * (1 - smooth(2600, 3300, since)); if (!fade) return;
     gl.uniform1f(P.pic.u.uAlpha, fade); gl.bindTexture(gl.TEXTURE_2D, T.tag); gl.bindVertexArray(T.quad.v); over();
     L.stands.forEach((st, i) => {
       if (solo && i) return;
-      const p = st.order[you], h = (L.tall ? 23 : solo ? 32 : 25) / p.k, y = p.y + st.S * (solo ? (L.tall ? 5 : 4.3) : 1.15 + .72 * cardAt(i, you, t));
+      const p = st.order[you], h = (L.tall ? 23 : solo ? 32 : 25) / p.k, above = p.y + st.S * (solo ? (L.tall ? 5 : 4.3) : 1.15 + .72 * cardAt(i, you, t)), b = L.boards[i];
+      const topPx = L.hor - p.k * (above + h - L.hc), px = p.px, half = h * T.tagShape * p.k / 2, under = topPx < b.y + b.h && px + half > b.x && px - half < b.x + b.w, y = under ? p.y - h : above;   // never over the scoreboard
+      gl.bindTexture(gl.TEXTURE_2D, under ? T.tagUnder : T.tag);
       gl.uniform4f(P.pic.u.uPos, p.x - h * T.tagShape / 2, y, p.z, 0); gl.uniform2f(P.pic.u.uSize, h * T.tagShape, h); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     });
   }
@@ -271,7 +273,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
       put(1, p, [R * Math.sin(th), s.yF + s.rise * 3, L.zc - R * Math.cos(th)], [.5, L.tall ? 5 : 8.5], .15 * on(i % 4) * dim * (1 + .12 * Math.sin(time * .5 + i * 2)), [.62, .8, 1]);
     }); return; }
     L.lamps.forEach(([x, y, z, s], i) => { const a = on(i % 4) * lerp(.75, 1, dim); put(2, [x, y, z], [0, 0, 0], [s * 1.5, s * .8], a, [1, 1, 1]); put(0, [x, y, z], [0, 0, 0], lean ? [s * 4, s * 4] : [s * 7, s * 7], .42 * a, [.6, .8, 1]); put(3, [x, y, z], [0, 0, 0], [s * 13, s * .5], .22 * a, [.6, .82, 1]); });
-    if (dark && scene?.you >= 0) { const st = L.stands[0], p = st.order[scene.you], l = L.lamps[L.tall ? 0 : 2], w = st.S * (L.tall ? 2.4 : 3); put(0, [p.x, p.y + st.S, p.z], [0, 0, 0], [w * 5, w * 3], .2, [.75, .86, 1]); put(0, [p.x, p.y + st.S * 1.5, p.z], [0, 0, 0], [st.S * 9, st.S * 7], .16, [1, .72, .2]); put(0, l, [0, 0, 0], [7, 7], .8, [.8, .9, 1]); }
+    if (dark && scene?.you >= 0) { const st = L.stands[0], p = st.order[scene.you], l = L.lamps[L.tall ? 0 : 2], w = st.S * (L.tall ? 2.4 : 3); put(0, [p.x, p.y + st.S, p.z], [0, 0, 0], [w * 6, w * 3.6], .3, [.75, .86, 1]); put(0, [p.x, p.y + st.S * 1.5, p.z], [0, 0, 0], [st.S * 9, st.S * 7], .16, [1, .72, .2]); put(0, l, [0, 0, 0], [8, 8], .55, [.8, .9, 1]); }
     if (scene?.kind === 'crowd') L.stands.forEach((st, i) => { const c = tally(i) / N, m = st.order[0]; put(0, [m.x, m.y, m.z], [0, 0, 0], [(L.tall ? 26 : 27), 13], .1 * c * power, [1, .72, .2]); });
   }
   function drawCoin(cam, c, power) {

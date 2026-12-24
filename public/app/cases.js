@@ -31,7 +31,7 @@ export function casesBoard(d, open) {
 export function caseScreen(c, { at, of, next, all, say }) {
   const early = h('li.early', h('p.when', h('b', c.early.year), 'The first study'), h('p.big', c.early.found), h('p.who', `${num(c.early.n)} ${c.people}. `, source(c.early)));
   const line = h('ol.time', early), acts = h('div.acts');
-  const wait = h('li.wait', h('p.when', h('b', c.trial.year), 'The fair trial'), h('p.result', '?'));
+  const wait = h('li.wait', h('p.when', h('b', c.trial.year), 'The fair trial'), h('p.result', h('i.card.not', '?')));
   const trial = quick => {
     shown.add(c.id);
     wait.remove(); line.append(h(`li.trial${quick ? '' : '.fresh'}`, h('p.when', h('b', c.trial.year), 'The fair trial'), h('p.result', { tabIndex: -1 }, card(held(c)), FOUND(c)), h('p.big', c.trial.found), h('p.who', `${num(c.trial.n)} ${c.trial.people ?? c.people}, against ${lower(c.trial.against)}. `, source(c.trial)), h('p.match', `${MATCH(c)}.`)));
