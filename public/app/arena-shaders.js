@@ -60,7 +60,7 @@ export const CROWD = [PROJ + `layout(location=0) in vec2 a; layout(location=1) i
   void main(){ float P=uTime.z, li=max(L.x,S.y*.8+S.z*.35)*P; vec3 haze=vec3(.09,.15,.20)*P; vec3 c; float a;
     if(S.x<.5){ vec4 t=texture(uTex,uv,-.9); a=t.a; vec3 co=S.y>.5?vec3(.60,.07,.15):coat(seed.y); c=(t.r*co+t.g*skin(seed.z)+t.b*hair(seed.w))*(li*1.35+.12*P)*vec3(1.1,1.16,1.2)*1.18; c=mix(c,haze*a,L.y*.24); }
     else { a=1.; vec2 e=min(uv,1.-uv); vec3 y=vec3(1.,.73,.09); float sh=.80+.26*uv.y+.10*smoothstep(.25,0.,abs(uv.x-uv.y*.5-.25-.2*sin(S.w*.7+seed.x*30.)));
-      if(L.z<0.) y=vec3(.17,.23,.28); c=y*sh*mix(.5,1.12,clamp(li,0.,1.))*mix(.55,1.,abs(L.z)); c*=mix(.72,1.,smoothstep(0.,.09,min(e.x*1.4,e.y))); c=mix(c,haze,L.y*.10); c+=vec3(1.,.95,.7)*pow(abs(L.z),6.)*step(.001,1.-abs(L.z))*.25*P; }
+      if(L.z<0.) y=vec3(.17,.23,.28); c=y*sh*mix(.5,1.12,clamp(li,0.,1.))*mix(.55,1.,abs(L.z)); c*=mix(.72,1.,smoothstep(0.,.09,min(e.x*1.4,e.y))); c=mix(c,haze,L.y*.10); c+=vec3(1.,.72,.3)*pow(abs(L.z),6.)*step(.001,1.-abs(L.z))*.12*P; }
     o=vec4(c*al,a*al); }`];
 
 // Light added on top. 0: round glow, 1: shaft from A to B, 2: a bank of lamps, 3: a streak
