@@ -1,4 +1,4 @@
-// THROWAWAY PROTOTYPE. Plain ES module: no Node APIs, no eval, no dependencies.
+// The simulator. Plain ES module: no Node APIs, no eval, no dependencies. Checked in test/engine.test.js.
 // Units: 1 = one standard deviation (SD) of a single score in the general population.
 
 // ---------- random numbers (seeded, so every result can be replayed) ----------
@@ -199,7 +199,8 @@ export function testName(s) {
   return s.baseline ? 't test comparing gains' : 't test comparing after scores';
 }
 function verdict(t, df) { return Math.abs(t) > tCrit(df) ? Math.sign(t) : 0; }
-function analyse(s, w, m, upto) {
+// `out`, if given, receives the size of the difference found (SD for scores, a share between -1 and 1 for yes/no).
+function analyse(s, w, m, upto, out) {
   const { n, M, two, C, before, rec, here, cls } = w, gain = s.baseline && !(two && s.outcome === 'yes_no');
   const val = i => rec[i * M + m] - (gain ? before[i * M + m] : 0);
   const S = [[0, 0, 0], [0, 0, 0]];                          // [control, treated] count, mean, sum of squares
@@ -210,6 +211,7 @@ function analyse(s, w, m, upto) {
     for (let c = 0; c < 2 * C; c++) if (cnt[c]) add(c < C ? 1 : 0, sum[c] / cnt[c]);
   } else for (let g = 0; g < (two ? 2 : 1); g++) for (let i = g * n; i < g * n + upto; i++) if (here[i]) add(g ? 0 : 1, val(i));
   const [c, t] = S;
+  if (out) out.size = two ? t[1] - c[1] : t[1];
   if (!two) { const v = t[2] / (t[0] - 1); return v > 0 ? verdict(t[1] / Math.sqrt(v / t[0]), t[0] - 1) : 0; }
   const df = c[0] + t[0] - 2; if (df < 1 || c[0] < 1 || t[0] < 1) return NaN; // e.g. one class per group: no valid test exists
   if (s.outcome === 'yes_no' && !s._byClass) {
@@ -222,6 +224,21 @@ function study(s, w) {
   const L = s.rival === 'stopping_early' ? s.looks : 1;
   for (let l = 1; l <= L; l++) for (let m = 0; m < w.M; m++) { const v = analyse(s, w, m, Math.round(w.n * l / L)); if (v || v !== v) return v; } // NaN = no valid test: must not be counted as 'no effect found'
   return 0;
+}
+// One person's study, told the way they would tell it. They say "it worked" if any outcome, at any look, clearly
+// improved (p < 0.05 in the hoped-for direction) and, when `min` is given, improved by at least that much.
+// Returns { worked, size }, or null when no valid test exists.
+export function tell(s, w, min = -Infinity) {
+  const L = s.rival === 'stopping_early' ? s.looks : 1, out = { size: 0 }; let best = -Infinity;
+  for (let l = 1; l <= L; l++) {
+    best = -Infinity;
+    for (let m = 0; m < w.M; m++) {
+      const v = analyse(s, w, m, Math.round(w.n * l / L), out); if (v !== v) return null;
+      if (v > 0 && out.size >= min) return { worked: true, size: out.size };
+      best = Math.max(best, out.size);
+    }
+  }
+  return { worked: false, size: best };
 }
 // ---------- headline ----------
 export function run(s, strength, { runs = 1000, seed = 1, effect = 0, rel } = {}) {
