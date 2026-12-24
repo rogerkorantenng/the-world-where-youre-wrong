@@ -29,7 +29,7 @@ A second set of defaults for unstated fields gives the same order for the two si
 - **We turned away a third of the good stories.** 8 of the 11 were called "over time", mostly teams and classes that changed how they work. Each scores 0 on (a), (b) and (c).
 - **The engine nearly always asks the same thing.** On the 22 stories we kept, it asked "how many?" 20 times. There ours scored 73.0% and always asking "how many?" 76.4%. So working out the question added nothing here.
 - **We mark too little as said.** See the next table.
-- **We miss second claims.** Ours listed one claim where there were two in most of the misses. In one story (S38) ours did give both, but the pattern written in the gold did not match; it stays a miss. Plain found more, but also gave 9 of the 20 one-claim stories two or more (ours: 1).
+- **We miss second claims.** Of our 8 misses, 4 listed only one claim, 2 were stories we turned away, 1 named a different pair (S02), and 1 (S38) did give both but in words the gold's pattern did not match; it stays a miss. Plain found more, but also gave 9 of the 20 one-claim stories two or more (ours: 1).
 
 ## Added after seeing outputs, not pass marks
 | | Ours | Plain |
