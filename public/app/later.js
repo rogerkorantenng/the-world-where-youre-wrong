@@ -2,7 +2,7 @@
 import { h } from './dom.js';
 import { num } from './words.js';
 
-const BOARD = ['truth', 'ask'], onBoard = cls => BOARD.includes(cls.split(' ')[0]) || /\bhand\b/.test(cls);
+const BOARD = ['truth', 'ask', 'cases'], onBoard = cls => BOARD.includes(cls.split(' ')[0]) || /\bhand\b/.test(cls);
 let pitch = '';                                                                 // the last view of the stands, for the way back
 export const leave = () => { location.hash = pitch || '#florida'; };
 export function stage(cls, stadium) {
