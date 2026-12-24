@@ -7,6 +7,7 @@
 //   problems : plain sentences that can be sent back to the model.
 // Quotes in `from` are the visitor's own characters: show them with textContent, never as HTML.
 import { SCHEMA, validate } from '../public/app/engine.js';
+import { sizeFrom } from './size.js';
 import { READING_SCHEMA, PAPER_SCHEMA, TURN_AWAY, PAPER_AWAY, FOUND, SIZES, WORDS, FIELDS, SOURCED as STORY } from './schema.js';
 
 // What we accept. The prompts ask for less (40, 90 and 120), but a model can't count its own letters, and a good reading is not refused over a few.
@@ -146,8 +147,10 @@ export function check(raw, text, claim, kind = 'story') {
     for (const k of unsaid) r.from[k] = '';
     if (r.from.n_per_group && !holdsAmount(r.from.n_per_group)) r.from.n_per_group = ''; // "my class" does not say how many
     if (r.seen && !r.from.seen) r.seen = { size: 'not_said', yes_percent: 0 };      // a result needs words behind it
+    const sum = paper && r.seen && sizeFrom(r.from.seen, text, s);                    // the paper's own averages, worked out here
+    if (sum) { r.seen.sd = sum.sd; r.from.seen = sum.quote; }
     if (paper && r.found !== 'not_said' && !r.from.found) r.found = 'not_said';
-    if (r.seen && r.seen.size === 'not_said' && r.seen.yes_percent === 0) r.from.seen = '';
+    if (r.seen && r.seen.size === 'not_said' && r.seen.yes_percent === 0 && !r.seen.sd) r.from.seen = '';
   }
   return done(r);
 }

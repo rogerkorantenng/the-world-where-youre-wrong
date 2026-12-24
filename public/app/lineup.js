@@ -45,12 +45,18 @@ export async function lineup(study, opt, run = stand) {
   rows.sort((a, b) => RANK[a.status] - RANK[b.status] || (b.mid ?? 0) - (a.mid ?? 0) || (b.hi ?? 0) - (a.hi ?? 0));
   let together = null;
   if (mix) { const [a, b, c, w] = ran; together = { names: mix.names, noTest: a.noTest, lo: a.count, mid: b.count, hi: c.count, works: w.count }; together.status = status(together); }
-  return { rows, together, first: rows[0].rival, sure: sureFirst(rows) };
+  return { rows, together, missing: missing(study), first: rows[0].rival, sure: sureFirst(rows) };
 }
 // The first row is only called the strongest if its weakest setting beats every other row's strongest one.
 export function sureFirst(rows) {
   const live = rows.filter(r => r.status === 'can' || r.status === 'might');
   return live.length > 0 && live.slice(1).every(r => live[0].lo > r.hi);
+}
+// What stops this from being a fair comparison, or null. The rule is in eval/fair/PASSMARKS.md.
+export function missing(s) {
+  if (s.groups === 'one') return 'nobody';
+  if (!s.assignment.startsWith('random')) return 'chose';
+  return s.classes_per_group === 1 ? 'one_class' : null;                       // people chosen one by one, in no classes, need none
 }
 export const alone = rows => rows.every(r => (r.status === 'cannot' || r.status === 'blocked') && !r.unheld);      // no single explanation does it
 export const survives = ({ rows, together }) => alone(rows) && (!together || together.status === 'cannot');         // and neither do all of them at once
@@ -59,10 +65,11 @@ export function verdict(L, { n, w, lo, hi, noTest }, sees = 0) {
   const kind = judge({ n, w, lo, hi, noTest }), clear = survives(L), mixed = L.together && !clear;
   if (kind === 'leans' && mixed && L.together.hi / w >= CUT.unclear) return alone(L.rows) ? 'together' : 'mixed';
   if (kind !== 'survives' && !(kind === 'misses' && sees >= CUT.misses)) return kind;                              // a bar set at the true size is missed half the time by luck alone
-  return clear ? 'survives' : alone(L.rows) && mixed ? 'together' : 'this_fails';
+  return clear ? (L.missing ? 'unfair' : 'survives') : alone(L.rows) && mixed ? 'together' : 'this_fails';
 }
 // Is the study fine as it was? The first screen and the search for the smallest change both ask this.
 export async function allClear(study, opt, run = stand) {
+  if (missing(study)) return null;
   const L = await lineup(study, opt, run); if (!survives(L)) return null;
   const j = jobsFor(study, L.first, opt), luck = { ...study, rival: 'confounding' }, o = { min: opt.min, rel: opt.rel, seed: 1, strength: 0 }, [s, off, on] = j ? [j.study, j.mid, j.works] : [luck, o, { ...o, effect: opt.effect }];
   const [a, b, any] = await Promise.all([run(s, off), run(s, on), run(s, { ...on, min: undefined })]), row = j ? L.rows[0] : { lo: a.count, hi: a.count };

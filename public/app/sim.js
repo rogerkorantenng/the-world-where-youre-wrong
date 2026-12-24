@@ -100,6 +100,7 @@ export function applyChange(study, change = {}) {
   const c = change.compare;
   if (c === 'everyone_else' || c === 'similar_people') s = { ...s, groups: c, assignment: 'chosen' };
   if (c === 'random') s = { ...s, groups: 'similar_people', assignment: s.classes_per_group ? 'random_classes' : 'random_people' };
+  if (change.classes > 1 && classOptions(study).includes(change.classes)) { s.n_per_group = study.n_per_group * change.classes; s.classes_per_group = change.classes; }   // more classes of the same size
   if (change.n > study.n_per_group) s.n_per_group = Math.min(5000, change.n);
   if (change.blind) s.marking = 'judged_blind';
   if (change.trace) s.dropout_percent = 0;
@@ -114,7 +115,11 @@ export function compareOptions(study) {
   if (study.groups === 'everyone_else') return ['as_is', 'random', 'similar_people'];
   return ['as_is', 'random'];
 }
+// One class or team on each side can't tell the class from the treatment. More of them can. More people in the one class can't.
+const oneClass = s => s.groups !== 'one' && s.classes_per_group === 1;
+export const classOptions = s => oneClass(s) ? [1, 5, 10].filter(k => s.n_per_group * k <= 5000) : [];
 export function sizeOptions(study) {
+  if (oneClass(study)) return [study.n_per_group];
   const n = study.n_per_group;
   return [...new Set([n, 2 * n, 4 * n, 10 * n].map(x => Math.min(5000, x)))];
 }

@@ -103,6 +103,7 @@ export const DO = {
   one_outcome: () => 'name one result in advance', fixed_end: () => 'set the end date before starting', blind: () => 'hide who got it from the person judging',
   by_class: () => 'compare group with group', measure_twice: () => 'measure twice before starting, and count from the second', before_too: () => 'measure before as well as after',
   trace: () => 'track down everyone who left', n2: p => `have twice as many ${p}`, n4: p => `have four times as many ${p}`, n10: p => `have ten times as many ${p}`,
+  classes5: () => 'have five classes or teams this size on each side', classes10: () => 'have ten classes or teams this size on each side',
   similar: () => 'add a similar group that doesn’t get it', random: () => 'toss a coin for who gets it',
 };
 const BIG_FIRST = ['random', 'similar'];                                      // the main change is said first, the number of people after it
@@ -167,6 +168,16 @@ export function blockedWhy(rival, s) {
 export const times = r => r >= 20 ? 'more than 20 times' : r >= 9.5 ? `about ${Math.round(r)} times` : `about ${Math.round(r)} times`;
 
 // ---- headlines over the two stands ----
+// Nothing we simulate reaches the result, but the comparison wasn't fair, so that is no all-clear.
+export const unfair = (missing, people) => ({
+  title: missing === 'one_class' ? changeHeadline('no_test') : 'Nothing we simulate gets this far, but something else could.',
+  why: {
+    nobody: `There was nobody to compare the ${people} with. Anything else that happened in that time would look just the same.`,
+    chose: 'Chance didn’t decide who got it, so the two groups may have been different in ways nobody measured.',
+    one_class: 'Anything special about one class or team would look just like a result.',
+  }[missing],
+});
+export const allOf = n => n === 2 ? 'both' : `all ${['', '', '', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n]}`;
 const lower = s => s[0].toLowerCase() + s.slice(1);
 export const names = xs => new Intl.ListFormat('en-GB').format(xs.map(r => `“${lower(RIVALS[r].name)}”`));
 export function headline(kind, { w, n, own, hinge, many }) {

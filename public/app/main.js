@@ -4,7 +4,7 @@ import { createStadium } from './arena.js';
 import { createPool } from './pool.js';
 import { applies, TOGETHER } from './engine.js';
 import * as S from './sim.js';
-import { lineup, survives, alone as noneAlone, verdict, togetherJobs, cancelled } from './lineup.js';
+import { lineup, survives, alone as noneAlone, verdict, togetherJobs, missing, cancelled } from './lineup.js';
 import { smallest } from './smallest.js';
 import { judgeChange, CUT } from './verdict.js';
 import { QUESTIONS } from './question.js';
@@ -62,7 +62,7 @@ async function lines(study = now(), min = minNow()) {
   const l = await lineup(study, opts(min), run), rows = l.rows.map(r => st.ruledOut[r.rival] ? { rival: r.rival, status: 'blocked', why: st.ruledOut[r.rival] } : r.unheld ? { ...r, why: 'Our simulator can’t run this one when people were picked this way and the result is yes or no.' } : r);
   rows.sort((a, b) => (a.status === 'blocked') - (b.status === 'blocked'));
   const live = rows.filter(r => r.status === 'can' || r.status === 'might');
-  return { rows, live, together: l.together, first: rows[0].rival, sure: live.length > 0 && live.slice(1).every(r => live[0].lo > r.hi) };
+  return { rows, live, together: l.together, missing: l.missing, first: rows[0].rival, sure: live.length > 0 && live.slice(1).every(r => live[0].lo > r.hi) };
 }
 // No single explanation does it, but all of them at once do.
 const onlyTogether = L => Boolean(L.together && L.together.status !== 'cannot' && noneAlone(L.rows));
@@ -185,6 +185,7 @@ const STEPS = {
       h('div.acts', btn('Change the study', () => go('change')), btn('Back to the worlds', () => go('worlds'), '.quiet'))),
     h('div.side.wide',
       h('p.big', 'We tried all nine explanations our simulator knows. Each one this design allows was run from its weakest believable setting to its strongest.'),
+      !L.live.length && !mix && L.missing ? h('p', T.unfair(L.missing, st.words.people).why) : null,
       mix ? h('section', h('h2', 'All of them at once'), h('ul.bars', bar({ ...L.together, rival: TOGETHER }))) : null,
       L.live.length > 1 && !L.sure ? h('p', 'Their ranges overlap, so we can’t say which is strongest. That depends on things nobody measured.') : null,
       group('Could do it at any believable strength', by(['can', 'no_test'])), group('Could do it, if strong enough', by(['might'])), group('Too weak, even at its strongest', by(['cannot'])),
@@ -300,20 +301,20 @@ function drawWorlds(L, res) {
   const paint = ([a, b]) => {
     let kind = verdict(L, { n: a.count, w: b.count, lo: row.lo, hi: row.hi, noTest: a.noTest }, st.sees);
     if (kind === 'together') kind = 'this_fails';                                 // they asked to see this one by itself
-    title.textContent = T.headline(kind, { n: a.count, w: b.count, own: st.own && !st.paper, hinge: T.RIVALS[rival].hinge, many: small(L.together?.names.length) });
+    title.textContent = kind === 'unfair' ? T.unfair(L.missing).title : T.headline(kind, { n: a.count, w: b.count, own: st.own && !st.paper, hinge: T.RIVALS[rival].hinge, many: small(L.together?.names.length) });
     short.textContent = !none && kept && b.count < 700 && st.sees >= b.count + 200 ? `Where it works, luck leaves many just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : '';
     const d = st.dials[rival], middle = D && Math.abs(d - D.mid) < 1e-9, pairs = row.lo !== row.hi && st.works;
-    cnt.replaceChildren(...(D ? now2([a.count, b.count], !middle ? 'at your setting' : st.strengths?.[rival] ? 'as measured' : 'at our middle guess', kept) : [counts(a, b, kept, row)])); ends.replaceChildren(...(pairs ? [spread(row, st.works)] : []));
-    note.textContent = kind === 'mixed' ? `With all ${small(L.together.names.length)} at once, each at its strongest, ${num(L.together.hi)} of 1,000 are fooled: ${T.names(L.together.names)}.` : '';
+    cnt.replaceChildren(...(D ? now2([a.count, b.count], !middle ? 'at your setting' : st.strengths?.[rival] ? 'as measured' : 'at our middle guess', kept) : [counts(a, b, kept, out && st.own ? null : row)])); ends.replaceChildren(...(pairs ? [spread(row, st.works)] : []));
+    note.textContent = kind === 'mixed' ? `With ${T.allOf(L.together.names.length)} at once, each at its strongest, ${num(L.together.hi)} of 1,000 are fooled: ${T.names(L.together.names)}.` : '';
   };
   paint(res);
   let last = 0;
   const move = async (d, how) => { const id = ++last; st.dials[rival] = d; const r = await wait(pair(rival, s, d)); if (id !== last || st.step !== 'worlds') return; paint(r); stands(r, how); if (how === 'wave') say(title.textContent); };
   const next = L.live.length > 1 ? L.live[(at + 1) % L.live.length] : null;
   const max = Math.max(...L.rows.filter(r => r.hi != null).map(r => Math.max(r.lo, r.mid, r.hi)));
-  const why = none ? h('p', out ? `Every explanation we simulate is ruled out by how this study was done. The ${num(res[0].count)} are just luck. There may be other explanations we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}` : `None of the explanations we simulate gives more than ${num(max)} of 1,000 a result like this, even at its strongest.${L.together ? ` All ${small(L.together.names.length)} at once, at their strongest, fool ${num(L.together.hi)}.` : ''} There may be others we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}`) : [note, short];
+  const why = none ? h('p', out ? `Every explanation we simulate is ruled out by how this study was done. The ${num(res[0].count)} are just luck. There may be other explanations we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}` : `None of the explanations we simulate gives more than ${num(max)} of 1,000 a result like this, even at its strongest.${L.together ? ` ${cap(T.allOf(L.together.names.length))} at once, at their strongest, fool ${num(L.together.hi)}.` : ''} There may be others we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}`) : [note, short];
   const more = () => h('div.more', onlyTogether(L) ? btn('Back to all of them together', () => go('worlds', { mixed: true }), '.link') : null, btn('See all nine explanations', () => go('all'), '.link'), st.own ? btn('Back to the form', () => backToForm(), '.link') : btn('What really happened', () => go('truth'), '.link'));
-  put('worlds', h('div.lead', title, NOT_SAY(), st.health ? h('p.notsay', 'Don’t start or stop any treatment because of this.') : null,
+  put('worlds', h('div.lead', title, none && L.missing ? h('p', T.unfair(L.missing, st.words.people).why) : null, NOT_SAY(), st.health ? h('p.notsay', 'Don’t start or stop any treatment because of this.') : null,
     h('div.acts', btn('Find the smallest change that would tell', () => go('smallest')), btn('Change the study', () => go('change'), '.quiet'))),
   out ? h('div.side', cnt, why, h('h2', 'Why none of them works here'), h('ul.off', L.rows.map(r => h('li', h('b', T.RIVALS[r.rival].name), ' ', r.why ?? T.blockedWhy(r.rival, s)))), assumed(), more()) : h('div.side',
     h('h2', T.RIVALS[rival].name), h('p', st.story?.reasons?.[rival] ?? T.RIVALS[rival].reason(st.words, s)), cnt,
@@ -322,6 +323,8 @@ function drawWorlds(L, res) {
     assumed(), more()));
   keepFocus(st.refocus); st.refocus = null;
 }
+// The range goes beside the big number, so one setting is never read as the answer.
+const withRange = (r, kids) => { kids[0].firstChild.append(h('span.rg', `${r}, weakest to strongest`)); return kids; };
 // No single explanation does it. All of them at once do, so that is the run in the stands.
 async function together(L, fresh, t) {
   const min = minNow(), J = togetherJobs(st.study, opts(min)), at = k => Promise.all([run(J.study, J[k], 0), run(J.study, { ...J[k], effect: st.effect }, 0)]);
@@ -332,7 +335,7 @@ async function together(L, fresh, t) {
   const top = Math.max(...L.rows.filter(r => r.hi != null).map(r => Math.max(r.lo, r.mid, r.hi)));
   put('worlds', h('div.lead', h('h1', T.headline('together', { many })), NOT_SAY(), st.health ? h('p.notsay', 'Don’t start or stop any treatment because of this.') : null,
     h('div.acts', btn('Find the smallest change that would tell', () => go('smallest')), btn('Change the study', () => go('change'), '.quiet'))),
-  h('div.side', h('h2', `All ${many} at once`), h('div.cnt', now2(res.map(x => x.count), ['with each at its weakest', 'with each at our middle guess', 'with each at its strongest'][k], kept)),
+  h('div.side', h('h2', `${cap(T.allOf(names.length))} at once`), h('p', 'Each one adds a little. The little bits add up.'), h('div.cnt', withRange(range(L.together), now2(res.map(x => x.count), ['with each at its weakest', 'with each at our middle guess', 'with each at its strongest'][k], kept))),
     h('ul.off.names', names.map(r => h('li', btn(T.RIVALS[r].name, () => go('worlds', { rival: r, mixed: false }), '.link')))),
     h('table.spread', h('thead', h('tr', h('td'), h('th', { scope: 'col' }, 'It does nothing'), h('th', { scope: 'col' }, 'It works'))),
       h('tbody', ['Each at its weakest', 'Each at our middle guess', 'Each at its strongest'].map((x, i) => h('tr', h('th', { scope: 'row' }, x), all[i].map(r => h('td', num(r.count))))))),
@@ -358,14 +361,14 @@ function drawChange(base, L, [a, b], [a0, b0]) {
   const onlyBigger = planned && a.count > CUT.survives && JSON.stringify({ ...now(), n_per_group: 0 }) === JSON.stringify({ ...s, n_per_group: 0 });
   const set = patch => { st.change = { ...st.change, ...patch }; go('change'); };
   if (!planned) st.listed = base.live.map(r => r.rival);
-  const mix = !waiting && onlyTogether(L), standing = L.live, was = st.listed ?? base.live.map(r => r.rival), out = was.filter(r => !standing.some(x => x.rival === r)), came = standing.filter(r => !was.includes(r.rival));
+  const mix = !waiting && onlyTogether(L), lacks = !waiting && !mix && !L.live.length && !L.rows.some(r => r.noTest) && L.missing, standing = L.live, was = st.listed ?? base.live.map(r => r.rival), out = was.filter(r => !standing.some(x => x.rival === r)), came = standing.filter(r => !was.includes(r.rival));
   const radios = (name, legend, list, value, on) => h('fieldset', h('legend', legend), h('div.opts', list.map(([v, t]) => h('label.opt', h('input', { type: 'radio', name, value: v, checked: v === value, onchange: () => on(v) }), h('span', t)))));
   const how = S.compareOptions(s).map(k => [k, k === 'as_is' ? T.COMPARE.as_is[s.groups] : T.COMPARE[k]]), ns = S.sizeOptions(s);
   const key = document.activeElement?.closest('#words') ? [document.activeElement.name, document.activeElement.value] : null;
   const item = (r, cls, note) => h(`li${cls}`, h('button', { type: 'button', 'aria-pressed': String(r === st.rival), onclick: () => go('change', { rival: r }) }, T.RIVALS[r].name), h('span', note));
-  const stand = waiting ? h('div.stand', h('h2', 'Trying the other explanations…')) : h('div.stand', h('h2', { 'aria-live': 'polite' }, standing.length ? `Still standing: ${standing.length}` : mix ? `None alone. All ${small(L.together.names.length)} together: ${range(L.together)} fooled` : 'None of the ones we simulate still stands'),
-    h('ul.who', standing.filter(r => !came.includes(r)).map(r => item(r.rival, '', r.noTest ? 'no fair test' : `${range(r)} fooled`)), came.map(r => item(r.rival, '.new', `new: ${range(r)} fooled`)), out.map(r => item(r, '.out', 'knocked out'))));
-  put('change', h('div.lead', h('h1', waiting ? 'Running the new study…' : T.changeHeadline(onlyBigger ? 'bigger' : kind === 'tells' && mix ? 'mixed_left' : kind === 'tells' && !base.live.length && survives(base) ? 'still_sound' : kind)),
+  const stand = waiting ? h('div.stand', h('h2', 'Trying the other explanations…')) : h('div.stand', h('h2', { 'aria-live': 'polite' }, standing.length ? `Still standing: ${standing.length}` : mix ? `None alone. ${cap(T.allOf(L.together.names.length))} together: ${range(L.together)} fooled` : 'None of the ones we simulate still stands'),
+    h('ul.who', standing.filter(r => !came.includes(r)).map(r => item(r.rival, '', r.noTest ? 'no fair test' : `${range(r)} fooled`)), came.map(r => item(r.rival, '.new', `new: ${range(r)} fooled`)), out.map(r => item(r, '.out', 'knocked out'))), lacks ? h('p', T.unfair(lacks, st.words.people).why) : null);
+  put('change', h('div.lead', h('h1', waiting ? 'Running the new study…' : planned && lacks && kind === 'tells' ? T.unfair(lacks).title : T.changeHeadline(onlyBigger ? 'bigger' : kind === 'tells' && mix ? 'mixed_left' : kind === 'tells' && !base.live.length && survives(base) ? 'still_sound' : kind)),
     !planned ? h('p', st.raised ? `We turned this explanation up to the most we find believable, so your change has something to beat.` : 'It still does nothing in the first world and still works in the second. Only the study changes.')
       : a.noTest ? null : h('p', st.size ? `This is a plan for the next study, so a card now means any clear improvement, big or small. By that test the study they ran would fool ${num(a0.count)}.` : `Before the change it was ${num(a0.count)} and ${num(b0.count)}.`),
     !planned && mix ? h('p', `These counts test “${T.RIVALS[st.rival].name}” alone.`) : null,
@@ -374,10 +377,11 @@ function drawChange(base, L, [a, b], [a0, b0]) {
   h('div.side',
     how.length ? radios('compare', 'Compare them with', how, c.compare ?? 'as_is', v => set({ compare: v })) : null,
     ns.length > 1 ? radios('n', now().groups === 'one' ? `How many ${st.words.people}` : `How many ${st.words.people} in each group`, ns.map(n => [String(n), num(n)]), String(c.n ?? s.n_per_group), v => set({ n: +v })) : null,
+    S.classOptions(s).length > 1 ? radios('classes', 'How many classes or teams in each group', S.classOptions(s).map(k => [String(k), `${num(k)} (${num(k * s.n_per_group)} ${st.words.people})`]), String(c.classes ?? 1), v => set({ classes: +v })) : null,
     S.switchOptions(s).map(k => h('label.sw', h('input', { type: 'checkbox', role: 'switch', name: k, checked: Boolean(c[k]), onchange: e => set({ [k]: e.target.checked }) }), h('span', T.SWITCH[k]))),
     stand,
     a.noTest ? null : counts(a, b, !planned && Boolean(st.size)),
-    NOT_SAY(), h('div.more', planned && !standing.length && !mix && b.count >= CUT.sees ? copyPlan() : null, st.own ? null : btn('What really happened', () => go('truth'), '.link'))));
+    NOT_SAY(), h('div.more', planned && !standing.length && !mix && !L.missing && b.count >= CUT.sees ? copyPlan() : null, st.own ? null : btn('What really happened', () => go('truth'), '.link'))));
   $('cap').textContent = waiting || a.noTest ? '' : `${num(a.count)} fooled, ${num(b.count)} right`;
   if (key) document.querySelector(`#words [name="${key[0]}"][value="${key[1]}"]`)?.focus({ preventScroll: true });
 }
@@ -386,19 +390,19 @@ function drawSmallest({ answer, best, tried, of, log, sized }) {
   const people = st.words.people, back = [btn('Change the study yourself', () => go('change')), btn('Back to the result', () => go('worlds'), '.quiet')];
   if (!best) return put('smallest', h('div.lead', h('h1', 'We can’t search this one.'), h('p.big', 'Our simulator can’t run every explanation when people were picked this way and the result is yes or no.'), h('div.acts', back)));
   const none = answer === null, same = answer?.length === 0, s = best.study, each = `${num(s.n_per_group)} ${people}${s.groups === 'one' ? '' : ' in each group'}`;
-  const line = x => h('li', h('b', x.ids.length ? cap(T.doing(x.ids, people)) : 'The study as it was'), ' ', h('span', x.full ? `${num(x.full[0])} of 1,000 fooled, ${num(x.full[1])} right` : `${num(x.quick[0] / 5)} of the first 200 fooled, ${num(x.quick[1] / 5)} right`));
+  const line = x => h('li', h('b', x.ids.length ? cap(T.doing(x.ids, people)) : 'The study as it was'), ' ', h('span', x.full ? `${num(x.full[0])} of 1,000 fooled, ${num(x.full[1])} right` : `${num(x.quick[0] / 5)} of the first 200 fooled, ${num(x.quick[1] / 5)} right${x.unfair ? ', but still not a fair comparison' : ''}`));
   const before = log.filter(x => x.quick[0] !== null && x.ids.join() !== best.ids.join());
   put('smallest', h('div.lead', h('h1', none ? 'One or two changes wouldn’t be enough.' : same ? 'Nothing needs changing.' : `The smallest change: ${T.doing(answer, people)}.`),
     none ? h('p.big', best.ids.length ? `The best we found was to ${T.doing(best.ids, people)}.` : 'None of them did better than the study as it was.') : null,
     best.stands[0].count === best.nothing && best.stands[1].count === best.works ? null : h('p', `Every explanation we simulate has to pass, not just this one. The worst we saw ${best.rival === TOGETHER ? 'was with all of them at once:' : 'from any of them was'} ${num(best.nothing)} fooled and ${num(best.works)} right.`),
     h('div.acts', back)),
-  h('div.side', now2(best.stands.map(x => x.count), '', sized), h('p', `That’s with ${each}. Where it works, we let it help ${st.effectName === 'seen' ? 'as much as the result showed' : `by a ${T.sizeWords[st.effectName].toLowerCase()} amount`}. A card means ${sized ? 'a clear change at least as big as the one that was seen, as on the first screen' : 'any clear improvement'}.`), !sized && st.own && st.size ? h('p', 'The first screen counted only changes as big as the one that was seen. This one plans the next study, so any clear improvement counts.') : null, h('h2', 'How we chose'), h('p', `We tried ${none ? `all ${of} changes and pairs of changes` : tried === 1 ? 'the study as it was, and it passed' : `${tried} of ${of}, easiest first, and stopped at the first that passes`}. To pass, no explanation we simulate may fool more than ${CUT.survives} of 1,000, even at its strongest${togetherJobs(best.study) ? ', nor may all of them at once' : ''}, and at least ${CUT.sees} must be right where it works. The order of effort is our own judgement.`),
+  h('div.side', now2(best.stands.map(x => x.count), '', sized), h('p', `That’s with ${each}. Where it works, we let it help ${st.effectName === 'seen' ? 'as much as the result showed' : `by a ${T.sizeWords[st.effectName].toLowerCase()} amount`}. A card means ${sized ? 'a clear change at least as big as the one that was seen, as on the first screen' : 'any clear improvement'}.`), !sized && st.own && st.size ? h('p', 'The first screen counted only changes as big as the one that was seen. This one plans the next study, so any clear improvement counts.') : null, h('h2', 'How we chose'), h('p', `We tried ${none ? `all ${of} changes and pairs of changes` : tried === 1 ? 'the study as it was, and it passed' : `${tried} of ${of}, easiest first, and stopped at the first that passes`}. To pass, no explanation we simulate may fool more than ${CUT.survives} of 1,000, even at its strongest${togetherJobs(best.study) ? ', nor may all of them at once' : ''}, and at least ${CUT.sees} must be right where it works. ${st.own && missing(st.study) ? 'It also has to be a fair comparison: chance decides who gets it, and no side rests on a single class or team. ' : ''}The order of effort is our own judgement.`),
     before.length ? h('details.why', { open: true }, h('summary', none ? 'What else we tried' : 'What wasn’t enough'), h('ul.off', before.map(line))) : null, NOT_SAY()));
   $('cap').textContent = `${num(best.stands[0].count)} fooled, ${num(best.stands[1].count)} right`;
 }
 function copyPlan() {
   const s = now(), c = st.change, n = num(s.n_per_group), text = [`Test ${n} ${st.words.people}${s.groups === 'one' ? '' : ' in each group'}.`,
-    c.compare && c.compare !== 'as_is' ? `Compare them with: ${T.COMPARE[c.compare].toLowerCase()}.` : '', ...S.switchOptions(st.study).filter(k => c[k]).map(k => T.SWITCH[k] + '.')].filter(Boolean).join(' ');
+    c.compare && c.compare !== 'as_is' ? `Compare them with: ${T.COMPARE[c.compare].toLowerCase()}.` : '', c.classes > 1 ? `Have ${c.classes} classes or teams on each side.` : '', ...S.switchOptions(st.study).filter(k => c[k]).map(k => T.SWITCH[k] + '.')].filter(Boolean).join(' ');
   return btn('Copy this plan', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.replaceWith(h('p.plan', text)); } }, '.link');
 }
 
@@ -452,12 +456,12 @@ async function check() {
   const again = id => setTimeout(() => { if (reading !== r || document.body.dataset.step !== 'check') return; const at = document.activeElement?.id; check(); $(at && at !== 'words' && $(at) ? at : id)?.focus({ preventScroll: true }); });
   const set = (k, v) => {
     r.done.push(k); if (k === 'n_per_group' || CORE.includes(k)) r.rest = false;
-    if (k === 'found') r.found = v; else if (k === 'seen') r.seen.size = v; else if (k === 'seen_yes') r.seen.yes_percent = v; else r.study[k] = v === 'true' ? true : v === 'false' ? false : v;
+    if (k === 'found') r.found = v; else if (k === 'seen') { if (v !== 'worked_out') { r.seen.size = v; delete r.seen.sd; } } else if (k === 'seen_yes') r.seen.yes_percent = v; else r.study[k] = v === 'true' ? true : v === 'false' ? false : v;
     again(`f-${k}`);
   };
-  const val = k => k === 'found' ? r.found : k === 'seen' ? r.seen.size : k === 'seen_yes' ? r.seen.yes_percent : s[k];
+  const val = k => k === 'found' ? r.found : k === 'seen' ? (r.seen.sd ? 'worked_out' : r.seen.size) : k === 'seen_yes' ? r.seen.yes_percent : s[k];
   const FOUND = { key: 'found', q: () => paper ? 'What did they find?' : 'What did you see?', pick: Object.entries(paper ? T.FOUND.paper : T.FOUND.own) };
-  const shown = [FOUND, ...ROWS].filter(x => !x.show || x.show(s)).sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
+  const shown = [FOUND, ...ROWS.map(x => x.key === 'seen' && r.seen.sd ? { ...x, pick: [['worked_out', `Worked out: an average one now passes ${S.beats(r.seen.sd)} in 100`], ...x.pick] } : x)].filter(x => !x.show || x.show(s)).sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
   const single = x => CORE.includes(x.key) || Boolean(said(x.key));                             // confirmed on its own, not with the rest
   const open = x => !paper && single(x) && !isDone(x.key);
   const row = x => {
@@ -466,8 +470,9 @@ async function check() {
       : h('input', { id, type: 'number', min: x.min, max: x.max, value: empty ? '' : val(k), inputMode: 'numeric', onchange: e => { if (e.target.value !== '') set(k, Math.round(Math.min(x.max, Math.max(x.min, +e.target.value || x.min)))); } });
     const quote = from ? [paper ? 'The paper says ' : 'You said ', h('q', from)] : '';
     const note = paper ? (isDone(k) ? 'You set this.' : quote || (k === 'seen' || k === 'seen_yes' ? 'No size found, so any clear improvement counts.' : 'Claude found no words for this, so it’s a guess.')) : quote;
+    const sum = k === 'seen' && r.seen.sd && from ? ` We worked the size out in code from those averages: ${r.seen.sd} standard deviations.` : '';
     const tick = draft && from ? h('label.tick', h('input', { type: 'checkbox', id: `t-${k}`, checked: isDone(k), onchange: e => { if (e.target.checked) r.done.push(k); else r.done = r.done.filter(y => y !== k); left(); } }), 'That’s right') : null;
-    return h(`div.row${paper && !from && !isDone(k) ? '.gap' : ''}`, h('label', { htmlFor: id }, x.q(w, s)), ctl, h('p.from', note), tick);
+    return h(`div.row${paper && !from && !isDone(k) ? '.gap' : ''}`, h('label', { htmlFor: id }, x.q(w, s)), ctl, h('p.from', note, sum), tick);
   };
   const word = (k, label) => h('div.row', h('label', { htmlFor: `w-${k}` }, label), h('input', { type: 'text', id: `w-${k}`, value: draft || isDone(`w-${k}`) ? w[k] : '', placeholder: k === 'people' ? 'tomato plants, year 9s, customers' : 'height, test marks, orders', maxLength: 40, onchange: e => { w[k] = e.target.value.trim() || BLANK.words[k]; r.done.push(`w-${k}`); again(`w-${k}`); } }));
   const slot = h('div.one'), cnt = h('div.sofar'), trouble = h('p.trouble', { role: 'alert' }), togo = h('p.togo', { 'aria-live': 'polite' });
@@ -502,7 +507,7 @@ async function check() {
   if (noRun(r) || !r.found) { stadium.one({ tag: 'The study' }); seats = null; if (!r.found) trouble.textContent = 'Pick what they found, and the stands will fill.'; return; }
   const L = await wait(lines()).catch(() => null); if (t !== turn || !L) return; st.rows = L.rows; st.rival = L.first;
   const res = await pair(st.rival); if (t !== turn) return;
-  cnt.replaceChildren(counts(...res, Boolean(st.size), L.rows[0].status === 'blocked' ? null : L.rows[0]), ...(onlyTogether(L) ? [h('p', `No single explanation does this alone. With all ${small(L.together.names.length)} at once, ${range(L.together)} of 1,000 are fooled.`)] : [])); stands(res, first ? 'fill' : 'wave');
+  cnt.replaceChildren(counts(...res, Boolean(st.size), L.rows[0].status === 'blocked' ? null : L.rows[0]), ...(onlyTogether(L) ? [h('p', `No single explanation does this alone. With ${T.allOf(L.together.names.length)} at once, ${range(L.together)} of 1,000 are fooled.`)] : [])); stands(res, first ? 'fill' : 'wave');
   const q = ASK_ORDER.map(id => QUESTIONS.find(x => x.id === id)).find(q => q.asks.every(k => !said(k) && !isDone(k)) && (!q.only || q.only(s)) && (q.id !== 'seen' || s.outcome === 'score'));
   if (!q) { slot.append(h('p', 'Change any line you like and watch the stands.')); return; }
   const A = T.ASK[q.id];

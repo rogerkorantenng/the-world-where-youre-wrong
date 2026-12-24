@@ -1,11 +1,12 @@
 // The smallest change that would have told you. Searches realistic changes to a study, cheapest first, and stops at the
 // first one whose stands come apart. Every answer comes from runs. The rules were fixed in eval/smallest/PASSMARKS.md.
 import { SCHEMA, validate, TOGETHER } from './engine.js';
-import { stand, applyChange, picked } from './sim.js';
-import { jobsFor, togetherJobs, allClear } from './lineup.js';
+import { stand, applyChange, picked, classOptions } from './sim.js';
+import { jobsFor, togetherJobs, allClear, missing } from './lineup.js';
 import { CUT } from './verdict.js';
 
-const size = k => ({ kind: 'size', times: k, can: s => s.n_per_group * k <= 5000, make: s => ({ ...s, n_per_group: s.n_per_group * k }) });
+const size = k => ({ kind: 'size', times: k, can: s => s.n_per_group * k <= 5000 && !classOptions(s).length, make: s => ({ ...s, n_per_group: s.n_per_group * k }) });
+const classes = k => ({ kind: 'size', can: s => classOptions(s).includes(k), make: s => applyChange(s, { classes: k }) });
 const flip = (name, can) => ({ can, make: s => applyChange(s, { [name]: true }) });
 // In the order that settles ties. `points` is effort, our own judgement: it only sets the order.
 export const CHANGES = {
@@ -22,6 +23,8 @@ export const CHANGES = {
   n4: { points: 4, ...size(4) },
   random: { points: 4, kind: 'compare', can: s => !s.assignment.startsWith('random'), make: s => applyChange(s, { compare: 'random' }), easier: s => s.groups === 'similar_people' ? 2 : 4 },
   n10: { points: 6, ...size(10) },
+  classes5: { points: 4, ...classes(5) },
+  classes10: { points: 6, ...classes(10) },
 };
 const IDS = Object.keys(CHANGES);
 const cost = (s, id) => CHANGES[id].easier?.(s) ?? CHANGES[id].points;
@@ -56,13 +59,14 @@ export async function smallest(study, opt, run = stand, { onstep = () => {}, sto
     if (stop()) return null;
     const p = list[i], q = await test(p.study, opt, run, true); log.push({ ids: p.ids, points: p.points, quick: [q.nothing, q.works] }); onstep(p, q, i + 1, list.length);
     if (q.unheld) continue;
-    if (q.nothing <= 120 && q.works >= 700) { const full = await test(p.study, opt, run); log.at(-1).full = [full.nothing, full.works]; if (full.apart) return { answer: p.ids, best: { ...p, ...full }, tried: i + 1, of: list.length, log }; }
+    const fair = !missing(p.study); if (!fair && q.nothing <= 120 && q.works >= 700) log.at(-1).unfair = true;      // the counts look good, but nothing here makes the comparison fair
+    if (fair && q.nothing <= 120 && q.works >= 700) { const full = await test(p.study, opt, run); log.at(-1).full = [full.nothing, full.works]; if (full.apart) return { answer: p.ids, best: { ...p, ...full }, tried: i + 1, of: list.length, log }; }
     if (!i && opt.min > 0) { const ok = await allClear(study, opt, run); if (ok) return { answer: [], sized: true, best: { ...p, ...ok }, tried: 1, of: list.length, log }; }      // sound for a change as big as the one seen
     failed.push({ ...p, ...q });
   }
   // Nothing passed. Show the one with the most right among those that fool few, or else the one that fools fewest.
-  let best = null;
-  for (const p of failed.filter(p => p.nothing <= 120).sort((a, b) => b.works - a.works)) { const full = await test(p.study, opt, run); if (full.nothing <= CUT.survives) { best = { ...p, ...full }; break; } }
-  if (!best && failed.length) { const p = failed.reduce((a, b) => b.nothing < a.nothing ? b : a); best = { ...p, ...await test(p.study, opt, run) }; }
+  const fair = failed.filter(p => !missing(p.study)), pool = fair.length ? fair : failed; let best = null;
+  for (const p of pool.filter(p => p.nothing <= 120).sort((a, b) => b.works - a.works)) { const full = await test(p.study, opt, run); if (full.nothing <= CUT.survives) { best = { ...p, ...full }; break; } }
+  if (!best && pool.length) { const p = pool.reduce((a, b) => b.nothing < a.nothing ? b : a); best = { ...p, ...await test(p.study, opt, run) }; }
   return { answer: null, best, tried: list.length, of: list.length, log };
 }

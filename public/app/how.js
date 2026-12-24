@@ -12,10 +12,11 @@ const s = { weeks: 52, population: 'age8_11' };
 document.querySelector('#nine tbody').append(...SCHEMA.rival.map(rival => h('tr', h('td', h('b', RIVALS[rival].name)), h('td', PROPER[rival][0]),
   h('td', rival === 'stopping_early' ? 'No setting. The number of looks is a fact about the study' : `${sizes({ ...s, rival }).join(', ')}${PROPER[rival][1] ? `. ${PROPER[rival][1]}` : ''}`), h('td', sourceOf({ ...s, rival }) ?? 'Nothing to assume'))));
 document.querySelector('#cuts').append(...[
-  `“Couldn’t”: no more than ${CUT.survives} of 1,000 fooled, even at the strongest believable setting. If that is true of all nine, and of all the ones your study leaves open running at once, we couldn’t build a believable world where you’re wrong.`,
+  `“Couldn’t”: no more than ${CUT.survives} of 1,000 fooled, even at the strongest believable setting. If that is true of all nine, and of all the ones your study leaves open running at once, we couldn’t build a believable world where you’re wrong. We only say so after a fair comparison: two groups, chance deciding who gets it, and more than one class or team on each side if people came in classes or teams.`,
+  `“Nothing we simulate gets this far, but something else could”: the counts would pass, but the comparison wasn’t fair. We name what’s missing.`,
   `“Together, these can”: no single explanation fools more than ${CUT.survives}, but all of them at once do. We run them together with each at its weakest, then its middle, then its strongest setting, and we name them.`,
   `“So many times as common”: only said if all of them at once, at their strongest, also fool fewer than ${CUT.unclear * 100}% as many as the study gets right.`,
-  `The smallest change has to pass both ways too: each explanation alone, and all of them at once.`,
+  `The smallest change has to pass both ways too, each explanation alone and all of them at once, and it has to be a fair comparison.`,
   `“Almost either way”: fooled at least ${CUT.either * 100}% as often as the study is right.`,
   `“Can’t clearly tell”: fooled between ${CUT.unclear * 100}% and ${CUT.either * 100}% as often.`,
   `“Hangs on one thing we don’t know”: below that at the middle setting, but above it at the strongest.`,
