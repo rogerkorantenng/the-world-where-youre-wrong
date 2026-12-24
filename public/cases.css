@@ -15,24 +15,28 @@
 .card{flex:none;display:inline-block;width:17px;height:15px;border:2px solid #8b9db4;border-radius:1px}
 .card.up{background:var(--card);border-color:var(--card)}
 .time{position:relative;margin-top:22px!important}
+.time,.table ol{list-style:none;padding:0}
+.late[data-step=case] h2{font-size:36px}.late[data-step=case] .side>.step+h2{margin-top:8px}
 .time li{position:relative;padding:0 0 26px 28px}
 .time li:before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:50%;background:var(--white)}
-.time li:not(:last-child):after,.time li:only-child:after{content:"";position:absolute;left:5.5px;top:25px;bottom:-3px;width:2px;background:#4a6684}
-.time li:only-child:after{background:linear-gradient(#4a6684,#4a668400)}
+.time li:not(:last-child):after{content:"";position:absolute;left:5.5px;top:25px;bottom:-3px;width:2px;background:#4a6684}
+.time .wait:before{background:none;border:2px solid #8b9db4;box-sizing:border-box}
 .time li>*+*{margin-top:8px}
 .time .when{font-size:15px;font-weight:600;color:#c3cedb}
 .time .when b{font:800 24px/1 "Big Shoulders",sans-serif;color:var(--white);margin-right:10px}
-.time .big{color:var(--white)}
+.late .time .big{color:var(--white);font-size:19px}
 .time .who{font-size:15px}.time a{color:var(--white)}
-.time .result{display:flex;align-items:center;gap:14px;font:800 40px/1 "Big Shoulders",sans-serif;color:var(--white);outline:0}
+.late .side .time .result{display:flex;align-items:center;gap:14px;font:800 40px/1 "Big Shoulders",sans-serif;color:var(--white);outline:0}
+.late .side .wait .result{color:#6f88a5}
 .time .result .card{width:32px;height:28px;border-width:3px;border-radius:2px}
-.time .match{font-weight:700;color:var(--white);padding-top:4px}
+.late .side .time .match{font-weight:700;color:var(--white);padding-top:4px}
 .time .now{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .time .now .card{animation:raise .55s .25s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes raise{from{opacity:0;transform:translateY(24px) rotate(-14deg)}}
 @media (max-width:900px),(max-aspect-ratio:1/1){
  .late[data-step=cases] #words{width:auto!important}
  .table{padding:0 0 32px}
+ .late[data-step=cases] #words>button{display:block;margin-left:auto!important}
  .table h1{font-size:40px!important}
  .table>.big{font-size:16px;margin-top:10px}
  .table .head{display:none}
@@ -41,6 +45,10 @@
  .table .what{grid-column:1/-1;font-size:22px}
  .table .said{display:none}
  .table .match{text-align:right}
- .time .result{font-size:36px}
+ .late .side .time .result{font-size:36px}
+ .late[data-step=case] .side>:is(.step,h2){order:0}.late[data-step=case] .side>.step{margin:0!important}
+ .late[data-step=case] .side>h2{font-size:30px;margin:4px 0 0!important}
+ .late[data-step=case] .lead h1{margin-top:14px!important;font-size:26px}.late[data-step=case] .lead .notsay{margin-top:4px!important}
+ .time li{scroll-margin-top:14px}.time li:last-child{padding-bottom:70px}
 }
 @media (prefers-reduced-motion:reduce){.time *{animation:none!important}}
