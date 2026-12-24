@@ -295,7 +295,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     if (dt > 30) slow++; else if (slow > 0) slow -= .5;
     if (slow > 40 && !lean) { slow = 0; lean = true; } else if (slow > 60 && quality > .85) { slow = 0; quality = .8; sharpen(); }   // haze goes first; never below one pixel per pixel
     const quiet = !scene?.moving && lit === 1 && Math.abs(lookTo - look) < .01 && Math.abs(hoverTo - hover) < .02 && (coinIn === 0 || coinIn === 1);
-    if (!quiet || still++ % 2 === 0) frame(now);            // at rest, half the frames are plenty
+    if (reducedMotion || !quiet || still++ % 2 === 0) frame(now);            // at rest, half the frames are plenty
     if (!reducedMotion && !document.hidden) raf = requestAnimationFrame(tick);
   }
   const wake = () => { if (!raf && !dead) { last = 0; raf = requestAnimationFrame(tick); } };
