@@ -44,7 +44,7 @@ The paper compares both methods on many outcomes (Table IV). We took "ran in the
 For reference only, not used as a setting: before the programme began, 290 of 1,848 (15.69%) later participants had run in 2014 to 2016, against 99 of 1,452 (6.82%). That measured head start is 0.48 SD.
 
 ## Output, unedited
-Run 2026-12-24T16:58Z, engine code at commit 2439bd7, 1,000 runs per cell, seed 1.
+Run 2026-12-24T16:58Z, engine code at commit 8d8775a, 1,000 runs per cell, seed 1.
 
 Reported size a card must reach: 0.059 (share of people; 0.510 SD). True effect in the works world: 0.510 SD.
 
