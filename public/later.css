@@ -20,7 +20,7 @@
 .late p{max-width:62ch}
 .late .big{font-size:18px;line-height:1.5}
 .late b{font-weight:700}
-.late .lead{position:fixed;left:56px;right:calc(var(--panel) + 36px);bottom:38px;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0 36px;pointer-events:none;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.late .lead{position:fixed;left:56px;right:calc(var(--panel) + 36px);bottom:38px;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:1fr;gap:0 36px;pointer-events:none;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
 .late .lead>*{grid-column:1;margin:0;text-shadow:0 1px 8px #03120a}
 .late .lead>*+*{margin-top:10px}
 .late .lead h1{text-shadow:0 2px 18px #03120acc;align-self:end}
@@ -122,7 +122,7 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
 @keyframes fell{from{transform:translateY(-10px);background:#31455f}}
 /* the big screen: what really happened, and pasting a paper */
 .late:is(.board,[data-step=open]) #ground{right:0}
-.late:is(.board,[data-step=open]) #words{position:fixed;left:50%;top:104px;translate:-50%;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);width:min(1100px,calc(100vw - 112px));height:min(740px,calc(100dvh - 140px));overflow:auto;scrollbar-width:thin;scrollbar-color:#4a607c transparent;align-content:start;background:#0b111b;border:6px solid #2b4567;outline:1px solid #05080d;box-shadow:inset 0 0 0 1px #1b2a40,0 40px 120px #0009;padding:0;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.late:is(.board,[data-step=open]) #words{position:fixed;left:50%;top:104px;translate:-50%;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);width:min(1100px,calc(100vw - 112px));min-height:min(560px,calc(100dvh - 140px));max-height:calc(100dvh - 140px);overflow:auto;scrollbar-width:thin;scrollbar-color:#4a607c transparent;align-content:start;background:radial-gradient(120% 70% at 50% -10%,#24384f 0,#24384f00 70%),radial-gradient(circle at 2px 2px,#1c2a3d 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;border:7px solid;border-color:#4a6684 #2c435d #1c2d41 #2c435d;outline:2px solid #05080d;box-shadow:inset 0 2px 14px #000c,0 34px 90px #000d;padding:0;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .late:is(.board,[data-step=open]) :is(.lead,.side){position:static;display:block;width:auto;padding:38px 44px;animation:none;pointer-events:auto;overflow:visible;background:none}
 .late:is(.board,[data-step=open]) .lead>*{text-shadow:none}
 .late:is(.board,[data-step=open]) .lead>*+*{margin-top:18px}
@@ -134,7 +134,7 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
 .src q{display:block;padding:0 0 14px 14px;border-left:2px solid #8b9db4;font-style:italic;color:#d3dce7}
 .late a{text-underline-offset:4px;text-decoration-thickness:1px}
 .rebuilt{padding-bottom:12px;margin-top:10px}
-.late .ask label,.late .lead>label{font-weight:700;display:block}
+.late .ask label,.late .lead>label:not(.tick){font-weight:700;display:block}
 .late .help{font-size:15px;color:#c3cedb}
 .told li{border-top:1px solid var(--rule)}.told .not{margin-top:28px;font-size:22px}
 .told button{display:block;width:100%;text-align:left;background:none;border:0;color:#b6c4d6;font:400 14px/1.35 Archivo,sans-serif;padding:12px 0;cursor:pointer}
@@ -144,7 +144,9 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
 .out:hover{color:#fff;background:#16263a}
 .late.board .side{padding-top:84px;border-left:0}
 .late.board .lead{padding:48px 20px 40px 52px}
-.late.board h1{font-size:46px;line-height:1.02}
+.late.board h1{font-size:50px;line-height:1.02}
+.late input[type=number]{appearance:textfield}.late input::-webkit-inner-spin-button{display:none}
+.late .hand .acts button{min-width:150px}
 .late.board main:before{content:"";position:fixed;z-index:1;left:calc(50% - 400px);width:800px;top:0;height:104px;border:solid #16202e;border-width:0 4px;pointer-events:none}
 /* one question at a time */
 .step{font:800 20px/1 "Big Shoulders",sans-serif;letter-spacing:.04em;color:#c3cedb;font-variant-numeric:tabular-nums}
@@ -184,7 +186,7 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
 .one{background:#1b273a;padding:18px 20px}.one legend{float:left;width:100%}.one .opts{margin-top:12px;clear:both}.one .quiet{text-align:left!important}
 .claims{display:grid;gap:8px}
 /* true stories: the match board */
-dialog{margin:auto;border:6px solid #2b4567;outline:1px solid #05080d;border-radius:0;padding:28px 36px 20px;background:#0b111b;color:#f4f1e6;width:min(1100px,94vw);max-height:92dvh;box-shadow:0 30px 80px #000c;font:400 16px/1.4 Archivo,sans-serif}
+dialog{margin:auto;border:7px solid;border-color:#4a6684 #2c435d #1c2d41 #2c435d;outline:2px solid #05080d;border-radius:0;padding:28px 36px 20px;background:radial-gradient(120% 70% at 50% -10%,#24384f 0,#24384f00 70%),radial-gradient(circle at 2px 2px,#1c2a3d 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;color:#f4f1e6;width:min(1100px,94vw);max-height:92dvh;box-shadow:0 30px 80px #000c;font:400 16px/1.4 Archivo,sans-serif}
 dialog[open]{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
 dialog::backdrop{background:#04080fb8}
 dialog :focus-visible{outline:3px solid #7fd4ff;outline-offset:-3px}
@@ -207,7 +209,7 @@ dialog .told{font-size:17px;color:#d3dce7;text-wrap:pretty}
 .mini b{position:absolute;top:37px;font:800 19px/1 "Big Shoulders",sans-serif}
 /* how it works */
 .late[data-step=how] #ground{right:0}
-.late[data-step=how] #words{position:fixed;left:50%;top:88px;bottom:0;translate:-50%;z-index:1;display:block;width:min(1100px,calc(100vw - 112px));overflow:auto;background:#0b111b;border:6px solid #2b4567;border-bottom:0;outline:1px solid #05080d;box-shadow:0 40px 120px #0009;padding:38px 48px 64px;scrollbar-color:#4a607c transparent}
+.late[data-step=how] #words{position:fixed;left:50%;top:88px;bottom:0;translate:-50%;z-index:1;display:block;width:min(1100px,calc(100vw - 112px));overflow:auto;background:radial-gradient(120% 70% at 50% -10%,#24384f 0,#24384f00 70%),radial-gradient(circle at 2px 2px,#1c2a3d 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;border:7px solid;border-color:#4a6684 #2c435d #1c2d41 #2c435d;border-bottom:0;outline:1px solid #05080d;box-shadow:0 40px 120px #0009;padding:38px 48px 64px;scrollbar-color:#4a607c transparent}
 .how h1{margin-bottom:26px;max-width:20ch}
 .how .part>div{padding:4px 0 26px}.how .part>div>*+*{margin-top:12px}
 .how p,.how li{font-size:17px;line-height:1.55;color:#d3dce7;max-width:68ch}
@@ -242,20 +244,21 @@ body.busy.late #stands{opacity:1}
  .late .lead>*{order:1}.late .lead h1{margin:0!important;align-self:auto}
  .late h1{font-size:clamp(29px,8vw,46px)}
  .late .lead .acts{display:contents}
- .late .acts button{min-height:54px}
+ .late .acts button{min-height:54px;width:100%}
  .late .acts .quiet{order:8;flex:none;margin:12px 0 0}
  .late .acts .quiet~.quiet{margin-top:10px}
  .late .acts button:not(.quiet){order:9;flex:none;position:sticky;bottom:18px;z-index:2;margin:18px 0 18px;box-shadow:0 4px 0 #a39e8b,0 4px 0 14px var(--board)}
- .late #words>*,.late fieldset{width:100%;max-width:none;min-width:0}
+ .late :is(.lead,.side)>*,.late fieldset{width:100%;max-width:none;min-width:0}
  .late #ground:after{display:none}
  .late .stand{padding-top:16px}
  .late .bar{padding-bottom:16px}
- .late:is(.board,[data-step=open]) #words{display:flex;left:0;right:0;top:50px;bottom:0;translate:none;width:auto;height:auto;border-width:4px 0 0;padding:4px 16px 0;outline:0;box-shadow:none}
+ .late:is(.board,[data-step=open]) #words{display:flex;left:0;right:0;top:92px;bottom:0;translate:none;width:auto;min-height:0;max-height:none;border-width:5px 0 0;padding:4px 16px 0;outline:0;box-shadow:none}
  .late.board main:before{display:none}
  .out{position:static;order:0;align-self:flex-end;padding:0;margin:0 0 -6px!important;width:auto!important;text-align:right}
  .late.board h1{font-size:33px}
  .hand .rows{grid-template-columns:1fr}
- .late.hand #words .side>*{order:10}
+ .late .hand .side>*{order:10}.late .hand .acts button:not(.quiet){order:7}
+ .late input.answer[type=text]{font-size:19px;padding:0 14px}
  .late:is(.board,[data-step=open]) :is(.lead,.side){display:contents}
  .late[data-step=truth] h1{font-size:clamp(34px,9.6vw,54px)}
  .late[data-step=how] #words{left:0;top:50px;translate:none;width:100%;border-width:6px 0 0;outline:0;padding:24px 16px 48px;display:block}
