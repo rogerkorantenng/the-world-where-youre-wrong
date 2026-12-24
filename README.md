@@ -53,6 +53,10 @@ The true stories come with their runs already worked out. After changing a story
 
 ## Built on
 
-The idea of simulating a study to see what it can tell you comes from [DeclareDesign](https://declaredesign.org/) (Blair, Cooper, Coppock and Humphreys, 2019). Dorothy Bishop and Paul Thompson's *Evaluating What Works* teaches the same lesson with simulated data. The fonts are Anybody and Schibsted Grotesk, under the SIL Open Font Licence, with the texts in `public/fonts/`.
+The idea of simulating a study to see what it can tell you comes from [DeclareDesign](https://declaredesign.org/) (Blair, Cooper, Coppock and Humphreys, 2019). Dorothy Bishop and Paul Thompson's *Evaluating What Works* teaches the same lesson with simulated data. The fonts are Big Shoulders Display and Archivo.
 
 Claude was used to write the code and to help find sources.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The texts of the 22 papers and the fonts keep their own licences, listed in [CREDITS.md](CREDITS.md).
