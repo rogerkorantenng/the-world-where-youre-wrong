@@ -74,7 +74,7 @@ const say = t => { $('live').textContent = t; };
 function put(cls, ...kids) {
   const w = $('words'); if (w.contains(document.activeElement) && document.activeElement.matches('input,select,textarea')) document.activeElement.blur();
   w.className = cls; w.replaceChildren(...kids.flat(9).filter(Boolean));
-  document.body.dataset.step = cls.split(' ')[0]; $('cap').textContent = '';
+  document.body.dataset.step = cls.split(' ')[0]; stadium.dim(0); $('cap').textContent = '';
 }
 const focusTitle = () => { const t = document.querySelector('#words h1'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } if (scrollY > 0) scrollTo({ top: 0, behavior: 'instant' }); };
 function stands([a, b], how, was) {
@@ -109,7 +109,8 @@ const STEPS = {
     turn++; const c = st; seats = null; st.change = {};
     $('stands').setAttribute('aria-label', `A dark stadium. One person, ${st.tag}, stands in a spotlight holding up a yellow card that says it worked.`);
     const run = btn('Run it in both worlds', async e => { const b = e.currentTarget; b.disabled = true; const t = turn; const r = await first(c).catch(() => null); if (t !== turn) return; go(r?.fill ? 'run' : 'worlds', { fresh: true }); });
-    put('open scene', h('div.lead', h('h1', st.retelling)), h('div.acts', run, btn('My own study', () => go('ask'), '.second')));
+    const cut = st.retelling.lastIndexOf('. ', st.retelling.length - 3) + 1;
+    put('open scene', h('div.lead', h('p.told', st.retelling.slice(0, cut)), h('h1', `${st.retelling.slice(cut).trim()} Did it work?`)), h('div.acts', run, btn('My own study', () => go('ask'), '.second')));
     stadium.one({ tag: st.tag, you: 0 });
     first(c).then(({ res }) => { if (st !== c || st.step !== 'open') return; const i = res[0].up.indexOf(1); st.you ??= i >= 0 ? i : Math.max(0, res[1].up.indexOf(1)); stadium.one({ tag: st.tag, you: st.you }); }).catch(() => {});
   },
