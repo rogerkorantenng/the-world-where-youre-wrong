@@ -1,0 +1,14 @@
+[
+ {"id":"already-fair","why":"Random, blind, big, one result: nothing to change.","study":{"n_per_group":200,"groups":"similar_people","assignment":"random_people","marking":"judged_blind"},"answer":[]},
+ {"id":"knowing-marker","why":"Random and big, but the marker knew. Hide it.","study":{"n_per_group":200,"groups":"similar_people","assignment":"random_people","marking":"judged_not_blind"},"answer":["blind"]},
+ {"id":"many-results","why":"Random, but ten results checked. Name one.","study":{"n_per_group":200,"groups":"similar_people","assignment":"random_people","outcomes_tested":10},"answer":["one_outcome"]},
+ {"id":"peeking","why":"Random, but looked ten times. Fix the end.","study":{"n_per_group":200,"groups":"similar_people","assignment":"random_people","looks":10},"answer":["fixed_end"]},
+ {"id":"leavers","why":"Random, but 4 in 10 left. Trace them.","study":{"n_per_group":200,"groups":"similar_people","assignment":"random_people","dropout_percent":40},"answer":["trace"]},
+ {"id":"too-small","why":"Random and clean, 35 a group, an effect of half a standard deviation. Twice as many.","study":{"n_per_group":35,"groups":"similar_people","assignment":"random_people"},"answer":["n2"]},
+ {"id":"far-too-small","why":"Random and clean, 16 a group. Four times as many.","study":{"n_per_group":16,"groups":"similar_people","assignment":"random_people"},"answer":["n4"]},
+ {"id":"before-after","why":"One group, 100 people, before and after. Only a coin toss deals with other causes.","study":{"n_per_group":100,"groups":"one","assignment":"none"},"answer":["random"]},
+ {"id":"people-chose","why":"Two groups, people chose. Toss a coin.","study":{"n_per_group":100,"groups":"similar_people","assignment":"chosen"},"answer":["random"]},
+ {"id":"bad-day","why":"One group picked for low scores, before and after. A second measurement deals with the bad day but not with other causes: coin toss.","study":{"n_per_group":100,"groups":"one","assignment":"none","entry":"extreme_scores","entry_percent":10},"answer":["random"]},
+ {"id":"chose-and-knew","why":"People chose, and the marker knew. Coin toss and hide it.","study":{"n_per_group":100,"groups":"similar_people","assignment":"chosen","marking":"judged_not_blind"},"answer":["blind","random"]},
+ {"id":"small-before-after","why":"One group of 20 with a score that is fairly steady. Coin toss and twice as many.","study":{"n_per_group":20,"groups":"one","assignment":"none"},"answer":["n2","random"]}
+]

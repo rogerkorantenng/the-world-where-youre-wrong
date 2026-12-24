@@ -1,0 +1,651 @@
+{
+ "query": "(INTRO:\"uncontrolled pilot\" OR INTRO:\"uncontrolled feasibility study\" OR INTRO:\"single-arm pilot\" OR INTRO:\"single arm pilot\" OR INTRO:\"pre-post pilot\" OR INTRO:\"pilot pre-post\" OR INTRO:\"open pilot study\" OR INTRO:\"open pilot trial\" OR INTRO:\"uncontrolled before-and-after study\" OR INTRO:\"uncontrolled study found\" OR INTRO:\"uncontrolled trial found\") AND OPEN_ACCESS:Y AND (TITLE:\"randomised\" OR TITLE:\"randomized\") AND TITLE:\"trial\" NOT TITLE:\"protocol\" AND FIRST_PDATE:[2012-01-01 TO 2026-06-30] sort_date:y",
+ "asked": "2026-12-24",
+ "hits": 92,
+ "list": [
+  {
+   "n": 1,
+   "pmcid": "PMC13826025",
+   "date": "2026-04-24",
+   "title": "A relational agent for treating substance use in adults: A randomized controlled trial with a psychoeducational comparator.",
+   "doi": "10.1016/j.josat.2026.209993"
+  },
+  {
+   "n": 2,
+   "pmcid": "PMC13169528",
+   "date": "2026-04-02",
+   "title": "A feasibility randomised controlled trial of Empowered Conversations: training family carers to enhance their relationships and communication with people living with dementia.",
+   "doi": "10.1186/s40814-026-01799-6"
+  },
+  {
+   "n": 3,
+   "pmcid": "PMC13420951",
+   "date": "2026-03-20",
+   "title": "Cognitive Behavioral Therapy for Youth With Childhood-Onset Lupus: A Randomized Clinical Trial.",
+   "doi": "10.1002/acr.70010"
+  },
+  {
+   "n": 4,
+   "pmcid": "PMC13088628",
+   "date": "2026-03-11",
+   "title": "A feasibility randomised trial of remotely delivered Video Interaction Guidance for parents of children with intellectual disability referred to specialist mental health services.",
+   "doi": "10.1186/s40814-026-01800-2"
+  },
+  {
+   "n": 5,
+   "pmcid": "PMC13005415",
+   "date": "2026-02-13",
+   "title": "Examining a multicomponent health promotion intervention among Black same gender loving men in southern ending the HIV epidemic in the U.S. jurisdictions: a randomized controlled trial.",
+   "doi": "10.1186/s12889-026-26245-3"
+  },
+  {
+   "n": 6,
+   "pmcid": "PMC13432472",
+   "date": "2026-02-06",
+   "title": "A randomized trial of I-SLEEP: A patient education and empowerment intervention on inpatient sleep duration and medical sleep disruptions.",
+   "doi": "10.1002/jhm.70273"
+  },
+  {
+   "n": 7,
+   "pmcid": "PMC12864156",
+   "date": "2026-02-01",
+   "title": "Testing the efficacy of a self-guided psychotherapy intervention for infertility-related distress: a randomized controlled trial.",
+   "doi": "10.1093/humrep/deaf237"
+  },
+  {
+   "n": 8,
+   "pmcid": "PMC12827617",
+   "date": "2026-01-09",
+   "title": "Glucocorticoids after birth trauma and the associated risk of developing posttraumatic stress disorder: a non-randomized open-label pilot trial.",
+   "doi": "10.3389/fgwh.2025.1557552"
+  },
+  {
+   "n": 9,
+   "pmcid": "PMC12789236",
+   "date": "2026-01-09",
+   "title": "Dog-assisted therapy on Hong Kong children with autism spectrum disorder: an exploratory randomized controlled trial.",
+   "doi": "10.1007/s00431-025-06720-6"
+  },
+  {
+   "n": 10,
+   "pmcid": "PMC12716071",
+   "date": "2025-12-15",
+   "title": "Investigating the Added Value of a Culturally Tailored Peer Support Intervention for Black Adults with Diabetes: A Randomized Mixed Methods Pilot Trial.",
+   "doi": "10.2147/dmso.s548440"
+  },
+  {
+   "n": 11,
+   "pmcid": "PMC12693598",
+   "date": "2025-11-25",
+   "title": "Effects of Four Weeks of Alternate-Day Fasting with or Without Protein Supplementation-A Randomized Controlled Trial.",
+   "doi": "10.3390/nu17233691"
+  },
+  {
+   "n": 12,
+   "pmcid": "PMC12389566",
+   "date": "2025-08-20",
+   "title": "Adding L-Carnitine and Selenium to Methimazole in Graves' Disease: A Prospective Randomized Trial on Thyroid Markers and Quality of Life.",
+   "doi": "10.3390/nu17162693"
+  },
+  {
+   "n": 13,
+   "pmcid": "PMC12265114",
+   "date": "2025-07-16",
+   "title": "BRAVA: A randomized controlled trial of a brief group intervention for youth with suicidal ideation and their caregivers.",
+   "doi": "10.1186/s13034-025-00941-1"
+  },
+  {
+   "n": 14,
+   "pmcid": "PMC12575409",
+   "date": "2025-07-15",
+   "title": "Cardio-microcurrent device treatment for heart failure with reduced ejection fraction: Results from the C-MIC II open-label randomized controlled trial.",
+   "doi": "10.1002/ejhf.3763"
+  },
+  {
+   "n": 15,
+   "pmcid": "PMC12314690",
+   "date": "2025-06-30",
+   "title": "PeerTECH: a randomized controlled trial of a peer-led mobile health intervention to improve medical and psychiatric self-management for persons with serious mental illness.",
+   "doi": "10.21037/mhealth-24-64"
+  },
+  {
+   "n": 16,
+   "pmcid": "PMC12041193",
+   "date": "2025-04-29",
+   "title": "Amplifying walking activity in Parkinson's disease through autonomous music-based rhythmic auditory stimulation: randomized controlled trial.",
+   "doi": "10.1038/s41531-025-00952-x"
+  },
+  {
+   "n": 17,
+   "pmcid": "PMC12856128",
+   "date": "2025-04-28",
+   "title": "Intensive Sleep Retraining and Total Sleep Deprivation for Treating Chronic Insomnia: A Randomised Controlled Trial.",
+   "doi": "10.1111/jsr.70043"
+  },
+  {
+   "n": 18,
+   "pmcid": "PMC11995464",
+   "date": "2025-04-14",
+   "title": "Efficacy of an internet-based, therapist-guided cognitive behavioral therapy intervention for adolescents and young adults with body dysmorphic disorder: a randomized controlled trial.",
+   "doi": "10.1186/s12888-025-06797-1"
+  },
+  {
+   "n": 19,
+   "pmcid": "PMC11929991",
+   "date": "2025-03-23",
+   "title": "Assessing the impact of a self-guided digital intervention for fear of cancer recurrence (iConquerFear) in ovarian cancer survivors: a pilot randomised waitlist-controlled trial.",
+   "doi": "10.1186/s12885-025-13639-6"
+  },
+  {
+   "n": 20,
+   "pmcid": "PMC11686029",
+   "date": "2024-12-16",
+   "title": "Efficacy of the mHealth App Intellect in Improving Subclinical Obsessive-Compulsive Disorder in University Students: Randomized Controlled Trial With a 4-Week Follow-Up.",
+   "doi": "10.2196/63316"
+  },
+  {
+   "n": 21,
+   "pmcid": "PMC11644667",
+   "date": "2024-12-04",
+   "title": "Efficacy and Safety of Anthocyanin-Rich Extract in Patients with Ulcerative Colitis: A Randomized Controlled Trial.",
+   "doi": "10.3390/nu16234197"
+  },
+  {
+   "n": 22,
+   "pmcid": "PMC11638691",
+   "date": "2024-11-28",
+   "title": "Internet-Delivered Psychoeducation (SCOPE) for Transition-Aged Autistic Youth: Pragmatic Randomized Controlled Trial.",
+   "doi": "10.2196/49305"
+  },
+  {
+   "n": 23,
+   "pmcid": "PMC11724996",
+   "date": "2024-11-20",
+   "title": "The immediate effects of mobilization with movement on shoulder range of motion and pain in patients with rotator cuff-related shoulder pain: A randomized controlled trial (Evolution Trial).",
+   "doi": "10.1016/j.bjpt.2024.101145"
+  },
+  {
+   "n": 24,
+   "pmcid": "PMC11439323",
+   "date": "2024-09-28",
+   "title": "Mindfulness to enhance quality of life and support advance care planning: a pilot randomized controlled trial for adults with advanced cancer and their family caregivers.",
+   "doi": "10.1186/s12904-024-01564-7"
+  },
+  {
+   "n": 25,
+   "pmcid": "PMC11396875",
+   "date": "2024-09-02",
+   "title": "Promotion of a Mediterranean Diet Alters Constipation Symptoms and Fecal Calprotectin in People with Parkinson's Disease: A Randomized Controlled Trial.",
+   "doi": "10.3390/nu16172946"
+  },
+  {
+   "n": 26,
+   "pmcid": "PMC11323610",
+   "date": "2024-08-14",
+   "title": "Dialectical behavior therapy (DBT) in an assertive community treatment structure (ACT): testing integrated care borderline (ICB) in a randomized controlled trial (RECOVER).",
+   "doi": "10.1186/s40479-024-00261-4"
+  },
+  {
+   "n": 27,
+   "pmcid": "PMC11307134",
+   "date": "2024-08-01",
+   "title": "Crowdsourced Feedback to Improve Resident Physician Error Disclosure Skills: A Randomized Clinical Trial.",
+   "doi": "10.1001/jamanetworkopen.2024.25923"
+  },
+  {
+   "n": 28,
+   "pmcid": "PMC11427489",
+   "date": "2024-07-16",
+   "title": "A Pilot Randomized Control Trial of the Striving Towards EmPowerment and Medication Adherence (STEP-AD) Intervention for Black Women Living with HIV.",
+   "doi": "10.1007/s10461-024-04408-w"
+  },
+  {
+   "n": 29,
+   "pmcid": "PMC11223375",
+   "date": "2024-07-03",
+   "title": "A hybrid digital parenting programme to prevent abuse of adolescents in Tanzania: statistical analysis plan for a pragmatic cluster randomised controlled trial.",
+   "doi": "10.1186/s13063-024-08292-6"
+  },
+  {
+   "n": 30,
+   "pmcid": "PMC12757116",
+   "date": "2024-05-03",
+   "title": "A randomized controlled trial examining general parenting training and family-based behavioral treatment for childhood obesity: The ReFRESH study design.",
+   "doi": "10.1016/j.cct.2024.107562"
+  },
+  {
+   "n": 31,
+   "pmcid": "PMC10804551",
+   "date": "2024-01-23",
+   "title": "Doing research in non-specialist mental health services for children and young people: lessons learnt from a process evaluation of the ICALM (Interpersonal Counselling for Adolescent Low Mood) feasibility randomised controlled trial.",
+   "doi": "10.1186/s40814-023-01427-7"
+  },
+  {
+   "n": 32,
+   "pmcid": "PMC10768056",
+   "date": "2023-12-21",
+   "title": "Effects of participatory 'A'rt-Based Activity On 'Health' of Older Community-Dwellers: results from a randomized control trial of the Singapore A-Health Intervention.",
+   "doi": "10.3389/fmed.2023.1238562"
+  },
+  {
+   "n": 33,
+   "pmcid": "PMC10562829",
+   "date": "2023-10-05",
+   "title": "Treating internet use disorders via the internet? Results of a two-armed randomized controlled trial",
+   "doi": null
+  },
+  {
+   "n": 34,
+   "pmcid": null,
+   "date": "2023-08-09",
+   "title": "Doing research in non-specialist mental health services for children and young people: Lessons learnt from a process evaluation of the ICALM (Interpersonal Counselling for Adolescent Low Mood) feasibility Randomised Controlled Trial",
+   "doi": "10.21203/rs.3.rs-3193096/v1"
+  },
+  {
+   "n": 35,
+   "pmcid": "PMC10154707",
+   "date": "2023-05-01",
+   "title": "Effects of a Novel, Transdiagnostic Ecological Momentary Intervention for Prevention, and Early Intervention of Severe Mental Disorder in Youth (EMIcompass): Findings From an Exploratory Randomized Controlled Trial.",
+   "doi": "10.1093/schbul/sbac212"
+  },
+  {
+   "n": 36,
+   "pmcid": "PMC10148208",
+   "date": "2023-04-14",
+   "title": "An Avatar-Led Web-Based and SMS Text Message Smoking Cessation Program for Socioeconomically Disadvantaged Veterans: Pilot Randomized Controlled Trial.",
+   "doi": "10.2196/44503"
+  },
+  {
+   "n": 37,
+   "pmcid": "PMC10947267",
+   "date": "2023-04-04",
+   "title": "Intralymphatic immunotherapy with birch and grass pollen extracts. A randomized double-blind placebo-controlled clinical trial.",
+   "doi": "10.1111/cea.14307"
+  },
+  {
+   "n": 38,
+   "pmcid": "PMC10016415",
+   "date": "2023-03-01",
+   "title": "Dynamic Interactive Social Cognition Training in Virtual Reality (DiSCoVR) versus Virtual Reality Relaxation (VRelax) for People With a Psychotic Disorder: A Single-Blind Multicenter Randomized Controlled Trial.",
+   "doi": "10.1093/schbul/sbac166"
+  },
+  {
+   "n": 39,
+   "pmcid": "PMC9926687",
+   "date": "2023-02-14",
+   "title": "A pilot randomized controlled trial of automated and counselor-delivered text messages for e-cigarette cessation.",
+   "doi": "10.18332/tpc/157598"
+  },
+  {
+   "n": 40,
+   "pmcid": "PMC9880805",
+   "date": "2023-01-12",
+   "title": "A Real-Time Mobile Intervention to Reduce Sedentary Behavior Before and After Cancer Surgery: Pilot Randomized Controlled Trial.",
+   "doi": "10.2196/41425"
+  },
+  {
+   "n": 41,
+   "pmcid": "PMC9757562",
+   "date": "2022-12-16",
+   "title": "Contingency management to promote smoking cessation in people experiencing homelessness: Leveraging the electronic health record in a pilot, pragmatic randomized controlled trial.",
+   "doi": "10.1371/journal.pone.0278870"
+  },
+  {
+   "n": 42,
+   "pmcid": "PMC9639834",
+   "date": "2022-11-07",
+   "title": "Effect of a one-time financial incentive on linkage to chronic hypertension care in Kenya and Uganda: A randomized controlled trial.",
+   "doi": "10.1371/journal.pone.0277312"
+  },
+  {
+   "n": 43,
+   "pmcid": "PMC9928623",
+   "date": "2022-11-02",
+   "title": "Smartphone Psychotherapy Reduces Fear of Cancer Recurrence Among Breast Cancer Survivors: A Fully Decentralized Randomized Controlled Clinical Trial (J-SUPPORT 1703 Study).",
+   "doi": "10.1200/jco.22.00699"
+  },
+  {
+   "n": 44,
+   "pmcid": "PMC10482724",
+   "date": "2022-09-09",
+   "title": "Treating postpartum insomnia: a three arm randomised controlled trial of cognitive behavioural therapy and light dark therapy.",
+   "doi": "10.1017/s0033291722002616"
+  },
+  {
+   "n": 45,
+   "pmcid": "PMC9250061",
+   "date": "2022-06-17",
+   "title": "Feasibility of Using Games to Improve Healthy Lifestyle Knowledge in Youth Aged 9-16 Years at Risk for Type 2 Diabetes: Pilot Randomized Controlled Trial.",
+   "doi": "10.2196/33089"
+  },
+  {
+   "n": 46,
+   "pmcid": "PMC9185965",
+   "date": "2022-06-10",
+   "title": "teen Mental Health First Aid: 12-month outcomes from a cluster crossover randomized controlled trial evaluation of a universal program to help adolescents better support peers with a mental health problem.",
+   "doi": "10.1186/s12889-022-13554-6"
+  },
+  {
+   "n": 47,
+   "pmcid": "PMC9127209",
+   "date": "2022-05-10",
+   "title": "Transcutaneous Electrical Cranial-Auricular Acupoint Stimulation vs. Escitalopram for Patients With Mild-to-Moderate Depression (TECAS): Study Design for a Randomized Controlled, Non-inferiority Trial.",
+   "doi": "10.3389/fpsyt.2022.829932"
+  },
+  {
+   "n": 48,
+   "pmcid": "PMC8887735",
+   "date": "2022-03-01",
+   "title": "Nurturing compassion in schools: A randomized controlled trial of the effectiveness of a Compassionate Mind Training program for teachers.",
+   "doi": "10.1371/journal.pone.0263480"
+  },
+  {
+   "n": 49,
+   "pmcid": "PMC8822426",
+   "date": "2022-01-24",
+   "title": "Effectiveness of Internet-Based Cognitive Behavioral Therapy With Telephone Support for Noncardiac Chest Pain: Randomized Controlled Trial.",
+   "doi": "10.2196/33631"
+  },
+  {
+   "n": 50,
+   "pmcid": "PMC9203955",
+   "date": "2022-01-01",
+   "title": "Effectiveness of the \"Essential Coaching for Every Mother\" postpartum text message program on maternal psychosocial outcomes: A randomized controlled trial.",
+   "doi": "10.1177/20552076221107886"
+  },
+  {
+   "n": 51,
+   "pmcid": "PMC10242822",
+   "date": "2021-12-08",
+   "title": "Group-based Acceptance and Commitment Therapy (AHEAD) for adolescents with multiple functional somatic syndromes: A randomised trial.",
+   "doi": "10.1002/jcv2.12047"
+  },
+  {
+   "n": 52,
+   "pmcid": "PMC9908639",
+   "date": "2021-07-03",
+   "title": "A randomized controlled trial of a new intervention in early symptomatic syndromes eliciting neurodevelopmental clinical examinations: PR-ESSENCE.",
+   "doi": "10.1007/s00787-021-01837-z"
+  },
+  {
+   "n": 53,
+   "pmcid": "PMC8245616",
+   "date": "2021-07-01",
+   "title": "Psychological therapy for mood instability within bipolar spectrum disorder: a randomised, controlled feasibility trial of a dialectical behaviour therapy-informed approach (the ThrIVe-B programme).",
+   "doi": "10.1186/s40345-021-00226-4"
+  },
+  {
+   "n": 54,
+   "pmcid": "PMC7952984",
+   "date": "2021-02-26",
+   "title": "Mindfulness Training Improves Quality of Life and Reduces Depression and Anxiety Symptoms Among Police Officers: Results From the POLICE Study-A Multicenter Randomized Controlled Trial.",
+   "doi": "10.3389/fpsyt.2021.624876"
+  },
+  {
+   "n": 55,
+   "pmcid": "PMC7910815",
+   "date": "2021-02-01",
+   "title": "Effect of Collaborative Care on Persistent Postconcussive Symptoms in Adolescents: A Randomized Clinical Trial.",
+   "doi": "10.1001/jamanetworkopen.2021.0207"
+  },
+  {
+   "n": 56,
+   "pmcid": "PMC8142241",
+   "date": "2021-01-01",
+   "title": "Primary care-based link workers providing social prescribing to improve health and social care outcomes for people with multimorbidity in socially deprived areas (the LinkMM trial): Pilot study for a pragmatic randomised controlled trial.",
+   "doi": "10.1177/26335565211017781"
+  },
+  {
+   "n": 57,
+   "pmcid": "PMC9650062",
+   "date": "2020-12-14",
+   "title": "An evaluation of the efficacy of two add-on ecological momentary intervention modules for depression in a pragmatic randomized controlled trial (ZELF-i).",
+   "doi": "10.1017/s0033291720004845"
+  },
+  {
+   "n": 58,
+   "pmcid": "PMC7428440",
+   "date": "2020-08-15",
+   "title": "Optimizing a self-directed mobile mindfulness intervention for improving cardiorespiratory failure survivors' psychological distress (LIFT2): Design and rationale of a randomized factorial experimental clinical trial.",
+   "doi": "10.1016/j.cct.2020.106119"
+  },
+  {
+   "n": 59,
+   "pmcid": "PMC7391669",
+   "date": "2020-07-15",
+   "title": "A Wearable Technology Delivering a Web-Based Diabetes Prevention Program to People at High Risk of Type 2 Diabetes: Randomized Controlled Trial.",
+   "doi": "10.2196/15448"
+  },
+  {
+   "n": 60,
+   "pmcid": "PMC7305088",
+   "date": "2020-07-01",
+   "title": "The Effectiveness of the KiVa Bullying Prevention Program in Wales, UK: Results from a Pragmatic Cluster Randomized Controlled Trial.",
+   "doi": "10.1007/s11121-020-01103-9"
+  },
+  {
+   "n": 61,
+   "pmcid": "PMC7374110",
+   "date": "2020-05-21",
+   "title": "Fatigue, quality of life and physical fitness following an exercise intervention in multiple myeloma survivors (MASCOT): an exploratory randomised Phase 2 trial utilising a modified Zelen design.",
+   "doi": "10.1038/s41416-020-0866-y"
+  },
+  {
+   "n": 62,
+   "pmcid": "PMC7223015",
+   "date": "2020-05-01",
+   "title": "Comparison of a new versus standard removable offloading device in patients with neuropathic diabetic foot ulcers: a French national, multicentre, open-label randomized, controlled trial.",
+   "doi": "10.1136/bmjdrc-2019-000954"
+  },
+  {
+   "n": 63,
+   "pmcid": "PMC7071174",
+   "date": "2020-01-31",
+   "title": "Effects of 12-Week Ingestion of Yogurt Containing <i>Lactobacillus plantarum</i> OLL2712 on Glucose Metabolism and Chronic Inflammation in Prediabetic Adults: A Randomized Placebo-Controlled Trial.",
+   "doi": "10.3390/nu12020374"
+  },
+  {
+   "n": 64,
+   "pmcid": "PMC7242852",
+   "date": "2020-01-01",
+   "title": "Individually Tailored Internet-Based Cognitive-Behavioral Therapy for Daily Functioning in Patients with Parkinson's Disease: A Randomized Controlled Trial.",
+   "doi": "10.3233/jpd-191894"
+  },
+  {
+   "n": 65,
+   "pmcid": "PMC6859828",
+   "date": "2019-11-11",
+   "title": "Kundalini Yoga Meditation Versus the Relaxation Response Meditation for Treating Adults With Obsessive-Compulsive Disorder: A Randomized Clinical Trial.",
+   "doi": "10.3389/fpsyt.2019.00793"
+  },
+  {
+   "n": 66,
+   "pmcid": "PMC6752630",
+   "date": "2019-09-12",
+   "title": "Enhancing Autonomy-Connectedness in Patients With Anxiety Disorders: A Pilot Randomized Controlled Trial.",
+   "doi": "10.3389/fpsyt.2019.00665"
+  },
+  {
+   "n": 67,
+   "pmcid": "PMC6685131",
+   "date": "2019-07-24",
+   "title": "A Web-Based Exercise System (e-CuidateChemo) to Counter the Side Effects of Chemotherapy in Patients With Breast Cancer: Randomized Controlled Trial.",
+   "doi": "10.2196/14418"
+  },
+  {
+   "n": 68,
+   "pmcid": "PMC6820579",
+   "date": "2019-06-29",
+   "title": "Cerebral palsy and bruxism: Effects of botulinum toxin injections-A randomized controlled trial.",
+   "doi": "10.1002/cre2.207"
+  },
+  {
+   "n": 69,
+   "pmcid": "PMC6548532",
+   "date": "2019-05-21",
+   "title": "A Web-Based Cognitive Behavior Therapy Intervention to Improve Social and Occupational Functioning in Adults With Type 2 Diabetes (The SpringboarD Trial): Randomized Controlled Trial.",
+   "doi": "10.2196/12246"
+  },
+  {
+   "n": 70,
+   "pmcid": "PMC6287359",
+   "date": "2018-12-10",
+   "title": "A cluster randomised controlled trial of two rounds of mass drug administration in Zanzibar, a malaria pre-elimination setting-high coverage and safety, but no significant impact on transmission.",
+   "doi": "10.1186/s12916-018-1202-8"
+  },
+  {
+   "n": 71,
+   "pmcid": "PMC6006663",
+   "date": "2018-06-19",
+   "title": "Randomized controlled trial of robot-assisted gait training with dorsiflexion assistance on chronic stroke patients wearing ankle-foot-orthosis.",
+   "doi": "10.1186/s12984-018-0394-7"
+  },
+  {
+   "n": 72,
+   "pmcid": "PMC6200670",
+   "date": "2018-06-16",
+   "title": "Effect of <i>Bacillus subtilis</i> C-3102 on bone mineral density in healthy postmenopausal Japanese women: a randomized, placebo-controlled, double-blind clinical trial.",
+   "doi": "10.12938/bmfh.18-006"
+  },
+  {
+   "n": 73,
+   "pmcid": "PMC5931194",
+   "date": "2018-04-27",
+   "title": "Effect of sitagliptin on hepatic histological activity and fibrosis of nonalcoholic steatohepatitis patients: a 1-year randomized control trial.",
+   "doi": "10.2147/hmer.s158053"
+  },
+  {
+   "n": 74,
+   "pmcid": "PMC5937852",
+   "date": "2018-03-15",
+   "title": "A cluster randomized controlled platform trial comparing group MEmory specificity training (MEST) to group psychoeducation and supportive counselling (PSC) in the treatment of recurrent depression.",
+   "doi": "10.1016/j.brat.2018.03.004"
+  },
+  {
+   "n": 75,
+   "pmcid": "PMC6039867",
+   "date": "2018-02-08",
+   "title": "Helping adolescents to better support their peers with a mental health problem: A cluster-randomised crossover trial of teen Mental Health First Aid.",
+   "doi": "10.1177/0004867417753552"
+  },
+  {
+   "n": 76,
+   "pmcid": "PMC5715979",
+   "date": "2017-12-04",
+   "title": "Sex differences in response to targeted kyphosis specific exercise and posture training in community-dwelling older adults: a randomized controlled trial.",
+   "doi": "10.1186/s12891-017-1862-0"
+  },
+  {
+   "n": 77,
+   "pmcid": "PMC5517338",
+   "date": "2017-06-22",
+   "title": "A European randomised controlled trial of the addition of etoposide to standard vincristine and carboplatin induction as part of an 18-month treatment programme for childhood (≤16 years) low grade glioma - A final report.",
+   "doi": "10.1016/j.ejca.2017.04.019"
+  },
+  {
+   "n": 78,
+   "pmcid": "PMC5434251",
+   "date": "2017-05-02",
+   "title": "Text Message Feedback to Support Mindfulness Practice in People With Depressive Symptoms: A Pilot Randomized Controlled Trial.",
+   "doi": "10.2196/mhealth.7095"
+  },
+  {
+   "n": 79,
+   "pmcid": "PMC5215804",
+   "date": "2017-01-05",
+   "title": "Comparison of Doxycycline, Minocycline, Doxycycline plus Albendazole and Albendazole Alone in Their Efficacy against Onchocerciasis in a Randomized, Open-Label, Pilot Trial.",
+   "doi": "10.1371/journal.pntd.0005156"
+  },
+  {
+   "n": 80,
+   "pmcid": "PMC6234231",
+   "date": "2016-12-21",
+   "title": "Randomised controlled trial and economic evaluation of the 'Families for Health' programme to reduce obesity in children.",
+   "doi": "10.1136/archdischild-2016-311514"
+  },
+  {
+   "n": 81,
+   "pmcid": "PMC5116348",
+   "date": "2016-11-06",
+   "title": "A Small Randomized Controlled Pilot Trial Comparing Mobile and Traditional Pain Coping Skills Training Protocols for Cancer Patients with Pain.",
+   "doi": "10.1155/2016/2473629"
+  },
+  {
+   "n": 82,
+   "pmcid": "PMC5294450",
+   "date": "2016-10-01",
+   "title": "The Effect of Probiotic Yogurt on Constipation in Pregnant Women: A Randomized Controlled Clinical Trial.",
+   "doi": "10.5812/ircmj.39870"
+  },
+  {
+   "n": 83,
+   "pmcid": "PMC4994273",
+   "date": "2016-08-22",
+   "title": "Long-term integrated telerehabilitation of COPD Patients: a multicentre randomised controlled trial (iTrain).",
+   "doi": "10.1186/s12890-016-0288-z"
+  },
+  {
+   "n": 84,
+   "pmcid": "PMC4821535",
+   "date": "2016-04-05",
+   "title": "A Randomized Controlled Double Blind Trial of Ciclosporin versus Prednisolone in the Management of Leprosy Patients with New Type 1 Reaction, in Ethiopia.",
+   "doi": "10.1371/journal.pntd.0004502"
+  },
+  {
+   "n": 85,
+   "pmcid": "PMC4748138",
+   "date": "2016-01-26",
+   "title": "MoodHacker Mobile Web App With Email for Adults to Self-Manage Mild-to-Moderate Depression: Randomized Controlled Trial.",
+   "doi": "10.2196/mhealth.4231"
+  },
+  {
+   "n": 86,
+   "pmcid": "PMC4511982",
+   "date": "2015-07-23",
+   "title": "Robot-supported upper limb training in a virtual learning environment : a pilot randomized controlled trial in persons with MS.",
+   "doi": "10.1186/s12984-015-0043-3"
+  },
+  {
+   "n": 87,
+   "pmcid": "PMC4745028",
+   "date": "2015-06-24",
+   "title": "Empagliflozin as adjunct to insulin in patients with type 1 diabetes: a 4-week, randomized, placebo-controlled trial (EASE-1).",
+   "doi": "10.1111/dom.12494"
+  },
+  {
+   "n": 88,
+   "pmcid": "PMC4446109",
+   "date": "2015-05-28",
+   "title": "Weight loss intervention for individuals with high internal disinhibition: design of the Acceptance Based Behavioral Intervention (ABBI) randomized controlled trial.",
+   "doi": "10.1186/s40359-015-0075-2"
+  },
+  {
+   "n": 89,
+   "pmcid": "PMC3603381",
+   "date": "2013-02-28",
+   "title": "A randomized clinical trial of auricular point acupressure for chronic low back pain: a feasibility study.",
+   "doi": "10.1155/2013/196978"
+  },
+  {
+   "n": 90,
+   "pmcid": "PMC3374126",
+   "date": "2012-06-12",
+   "title": "Internet based vascular risk factor management for patients with clinically manifest vascular disease: randomised controlled trial.",
+   "doi": "10.1136/bmj.e3750"
+  },
+  {
+   "n": 91,
+   "pmcid": "PMC3374735",
+   "date": "2012-05-23",
+   "title": "A cluster randomized controlled trial of a telephone-based parent intervention to increase preschoolers' fruit and vegetable consumption.",
+   "doi": "10.3945/ajcn.111.030585"
+  },
+  {
+   "n": 92,
+   "pmcid": "PMC3435873",
+   "date": "2012-02-21",
+   "title": "Internet-based cognitive behaviour therapy for obsessive-compulsive disorder: a randomized controlled trial.",
+   "doi": "10.1017/s0033291712000244"
+  }
+ ]
+}
