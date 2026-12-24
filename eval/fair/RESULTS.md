@@ -22,5 +22,7 @@ Run by the rule in PASSMARKS.md, 24 December 2026. "Before" is commit 20d1116. C
 ## The 23 later trials
 13 of 23 match (`node eval/trials/again.mjs`). The first count, with the first rule, was 14. The combined run made it 15 and this rule takes away two studies that did hold up. We had seen all the cases by then, so neither later count is a fresh test.
 
-## Sizes worked out from a paper's own averages
-All 26 saved readings are unchanged. In our 22 papers no sentence passes the checks, so this has only been tried on test sentences.
+## Sizes worked out from a paper's own averages: tried and removed
+For a while, code worked out the size of the change when a paper's quoted sentence held two averages with their standard deviations. None of our 22 papers had such a sentence, so it had only been tried on test sentences.
+
+We then tried it on one new paper, a randomised trial of 1,282 medical students (JMIR Medical Education, PMC12310184, CC BY 4.0). The sum was right and the quote was really in the paper, but the two averages were for one specialty, clinical medicine. The page gave its size, 1.41 standard deviations, for the whole study. The averages for everyone give 0.79. So we removed it. The page no longer takes the size of the change from a paper at all: the visitor picks it.

@@ -19,3 +19,8 @@ test('a paper that found nothing keeps that, and a finding with no words behind 
   assert.equal(check({ ...raw, from: { ...raw.from, found: 'words that are not there' } }, p.text, undefined, 'paper').reading.found, 'not_said');
   assert.equal(check({ ...raw, found: 'maybe' }, p.text, undefined, 'paper').ok, false);
 });
+test('the size of a change is left for the visitor, even when the paper prints averages', () => {
+  const p = saved.find(x => x.kind === 'paper' && x.reading.can_run), raw = structuredClone(p.reading), line = 'The scores were 14.0 (SD 4.0) with the course and 12.0 (SD 4.0) without.';
+  raw.seen = { size: 'huge', yes_percent: 0 }; raw.from.seen = line; raw.study.outcome = 'score';
+  const r = check(raw, `${p.text}\n${line}`, undefined, 'paper').reading; assert.deepEqual(r.seen, { size: 'not_said', yes_percent: 0 }); assert.equal(r.from.seen, '');
+});

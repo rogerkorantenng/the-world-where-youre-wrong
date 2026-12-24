@@ -456,12 +456,12 @@ async function check() {
   const again = id => setTimeout(() => { if (reading !== r || document.body.dataset.step !== 'check') return; const at = document.activeElement?.id; check(); $(at && at !== 'words' && $(at) ? at : id)?.focus({ preventScroll: true }); });
   const set = (k, v) => {
     r.done.push(k); if (k === 'n_per_group' || CORE.includes(k)) r.rest = false;
-    if (k === 'found') r.found = v; else if (k === 'seen') { if (v !== 'worked_out') { r.seen.size = v; delete r.seen.sd; } } else if (k === 'seen_yes') r.seen.yes_percent = v; else r.study[k] = v === 'true' ? true : v === 'false' ? false : v;
+    if (k === 'found') r.found = v; else if (k === 'seen') r.seen.size = v; else if (k === 'seen_yes') r.seen.yes_percent = v; else r.study[k] = v === 'true' ? true : v === 'false' ? false : v;
     again(`f-${k}`);
   };
-  const val = k => k === 'found' ? r.found : k === 'seen' ? (r.seen.sd ? 'worked_out' : r.seen.size) : k === 'seen_yes' ? r.seen.yes_percent : s[k];
+  const val = k => k === 'found' ? r.found : k === 'seen' ? r.seen.size : k === 'seen_yes' ? r.seen.yes_percent : s[k];
   const FOUND = { key: 'found', q: () => paper ? 'What did they find?' : 'What did you see?', pick: Object.entries(paper ? T.FOUND.paper : T.FOUND.own) };
-  const shown = [FOUND, ...ROWS.map(x => x.key === 'seen' && r.seen.sd ? { ...x, pick: [['worked_out', `Worked out: an average one now passes ${S.beats(r.seen.sd)} in 100`], ...x.pick] } : x)].filter(x => !x.show || x.show(s)).sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
+  const shown = [FOUND, ...ROWS].filter(x => !x.show || x.show(s)).sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
   const single = x => CORE.includes(x.key) || Boolean(said(x.key));                             // confirmed on its own, not with the rest
   const open = x => !paper && single(x) && !isDone(x.key);
   const row = x => {
@@ -470,9 +470,8 @@ async function check() {
       : h('input', { id, type: 'number', min: x.min, max: x.max, value: empty ? '' : val(k), inputMode: 'numeric', onchange: e => { if (e.target.value !== '') set(k, Math.round(Math.min(x.max, Math.max(x.min, +e.target.value || x.min)))); } });
     const quote = from ? [paper ? 'The paper says ' : 'You said ', h('q', from)] : '';
     const note = paper ? (isDone(k) ? 'You set this.' : quote || (k === 'seen' || k === 'seen_yes' ? 'No size found, so any clear improvement counts.' : 'Claude found no words for this, so it’s a guess.')) : quote;
-    const sum = k === 'seen' && r.seen.sd && from ? ` We worked the size out in code from those averages: ${r.seen.sd} standard deviations.` : '';
     const tick = draft && from ? h('label.tick', h('input', { type: 'checkbox', id: `t-${k}`, checked: isDone(k), onchange: e => { if (e.target.checked) r.done.push(k); else r.done = r.done.filter(y => y !== k); left(); } }), 'That’s right') : null;
-    return h(`div.row${paper && !from && !isDone(k) ? '.gap' : ''}`, h('label', { htmlFor: id }, x.q(w, s)), ctl, h('p.from', note, sum), tick);
+    return h(`div.row${paper && !from && !isDone(k) ? '.gap' : ''}`, h('label', { htmlFor: id }, x.q(w, s)), ctl, h('p.from', note), tick);
   };
   const word = (k, label) => h('div.row', h('label', { htmlFor: `w-${k}` }, label), h('input', { type: 'text', id: `w-${k}`, value: draft || isDone(`w-${k}`) ? w[k] : '', placeholder: k === 'people' ? 'tomato plants, year 9s, customers' : 'height, test marks, orders', maxLength: 40, onchange: e => { w[k] = e.target.value.trim() || BLANK.words[k]; r.done.push(`w-${k}`); again(`w-${k}`); } }));
   const slot = h('div.one'), cnt = h('div.sofar'), trouble = h('p.trouble', { role: 'alert' }), togo = h('p.togo', { 'aria-live': 'polite' });
