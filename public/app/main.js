@@ -84,8 +84,8 @@ function stands([a, b], how, was) {
   $('stands').setAttribute('aria-label', `Two stands of 1,000. Where it does nothing, ${num(a.count)} hold up a yellow card saying it worked. Where it works, ${num(b.count)} do. ${who} can be looked at one by one with the arrow keys.`);
   return stadium.crowd({ stands: [{ label: 'It does nothing', up: a.up, was: was?.[0].up }, { label: 'It works', up: b.up, was: was?.[1].up }], you: st.you, tag: st.tag }, how);
 }
-const counts = (a, b, kept, row) => h('p.counts',
-  'Where it does nothing, ', h('b', row ? range(row) : num(a.count)), ` of 1,000 ${st.words.runners} still ${kept ? 'saw a change this big' : 'saw a clear improvement'}. Where it works, `, h('b', row && st.works ? range({ lo: Math.min(...st.works), mid: st.works[1], hi: Math.max(...st.works) }) : num(b.count)), ' did.');
+const counts = (a, b, kept, row) => row && row.lo !== row.hi && st.works ? h('p.counts', `Say ${lower(T.RIVALS[row.rival].name)}. At the weakest we find believable, `, h('b', num(row.lo)), ` of 1,000 ${st.words.runners} still ${kept ? 'saw a change this big' : 'saw a clear improvement'} where it does nothing, and `, h('b', num(st.works[0])), ' where it works. At the strongest, ', h('b', num(row.hi)), ' and ', h('b', num(st.works[2])), '.') : h('p.counts',
+  'Where it does nothing, ', h('b', row ? range(row) : num(a.count)), ` of 1,000 ${st.words.runners} still ${kept ? 'saw a change this big' : 'saw a clear improvement'}. Where it works, `, h('b', num(b.count)), ' did.');
 const NOT_SAY = () => h('p.notsay', 'This can’t tell you whether it worked. It tells you whether this result could.');
 const btn = (label, onclick, cls = '') => h(`button${cls}`, { type: 'button', onclick }, label);
 const address = () => ({ ask: 'own', draft: 'own/draft', papers: 'paper', check: reading?.kind === 'paper' ? 'paper/check' : 'own' })[st.step] ?? `${st.id}${st.step === 'open' ? '' : `/${st.step}`}`;
@@ -111,6 +111,7 @@ const STEPS = {
       const L = await lines(); if (t !== turn) return;
       st.rows = L.rows; st.rival = L.first; const res = await pair(L.first); if (t !== turn) return;
       await new Promise(ok => setTimeout(ok, still ? 0 : 1300)); if (t !== turn) return;                  // time to read the title first
+      if (L.rows[0].status === 'might' && res[0].count < 100) return;                                    // the middle setting alone would tell only half the story
       stands(res, 'fill'); cnt.replaceChildren(counts(...res, Boolean(st.size)));
       if (res[0].count >= 100 && !st.study.assignment.startsWith('random')) {                            // something for the coin to beat
         acts.replaceChildren(btn('Toss a coin for who gets it', () => go('change', { change: { compare: 'random' } })), btn('See what this result means', () => go('worlds'), '.quiet'), own);
@@ -246,7 +247,7 @@ function drawWorlds(L, res) {
     short.textContent = !none && kept && b.count < 700 && st.sees >= b.count + 200 ? `Where it works, luck leaves many just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : '';
     cnt.replaceChildren(counts(a, b, kept, row));
     const d = st.dials[rival], middle = D && Math.abs(d - D.mid) < 1e-9;
-    note.textContent = none || row.lo === row.hi ? '' : `Where in that range depends on ${T.RIVALS[rival].hinge}. The stand shows ${num(a.count)}, ${!middle ? 'where you set the slider' : st.strengths?.[rival] ? 'using the figure that was measured' : 'our middle guess'}. Slide it and see.`;
+    note.textContent = none || row.lo === row.hi ? '' : `The stands show ${num(a.count)} and ${num(b.count)}, ${!middle ? 'where you set the slider' : st.strengths?.[rival] ? 'using the figure that was measured' : 'our middle guess'}. Slide it and see.`;
   };
   paint(res);
   let last = 0;

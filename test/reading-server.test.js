@@ -84,7 +84,9 @@ test('saved mode answers only the same text', async () => {
   assert.equal((await ask({ SAVED }, { text: `${TEXT} Twice.` })).code, 'reader_off');
   assert.equal((await ask({ SAVED }, { text: TEXT, claim: 'hill sprints cut 5k times' })).ok, true); assert.equal((await ask({ SAVED }, { text: TEXT, claim: 'something else' })).code, 'reader_off');
   const CLIENT = stub(); assert.equal((await ask({ SAVED, CLIENT, READER: 'saved' })).source, 'saved'); assert.equal(CLIENT.calls.length, 0);
-  for (const s of saved) assert.equal((await ask({}, { text: s.text, claim: s.claim })).ok, true);
+  for (const s of saved) assert.equal((await ask({}, { text: s.text, claim: s.claim, kind: s.kind })).ok, true);
+  const p = saved.find(s => s.kind === 'paper'); assert.equal((await ask({}, { text: p.text.slice(0, 2400), kind: 'paper' })).code, 'reader_off');
+  assert.equal((await ask({}, { text: p.text })).code, 'too_long'); assert.equal((await ask({}, { text: TEXT, kind: 'poem' })).code, 'bad_request');
 });
 test('limits per address, per day and for the whole site', async () => {
   let t = 1_800_000_000_000; const l = memoryLimiter({ max: { address10min: 2, addressDay: 3, siteDay: 5 }, now: () => t }), take = async a => (await l.take(a)).code;

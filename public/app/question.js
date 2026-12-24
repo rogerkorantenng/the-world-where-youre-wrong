@@ -1,5 +1,5 @@
-// Which one missing detail matters most? The engine answers this, not the AI: it tries every ordinary answer to each
-// thing the visitor didn't say, reruns every rival explanation, and counts how many cards would change.
+// The follow-up questions and their answers. The page asks them in a fixed order, starting with how many there were (ASK_ORDER in main.js).
+// rankQuestions, which lets the engine order them by cards moved, is used only by eval/: there a fixed order did better.
 import { SCHEMA, applies, validate } from './engine.js';
 import { dial, stand, seenSize } from './sim.js';
 

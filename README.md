@@ -1,12 +1,26 @@
 # The World Where You're Wrong
 
-You tried something and it seemed to work. This builds two worlds, one where it does nothing and one where it works, and has 1,000 people run your study in each. If they hold up "It worked" cards in both stands, your result can't tell you which world you're in. Then you change the study and see which explanations fall.
+A study seemed to work. Could it have looked that way even if nothing had happened?
 
-It opens on a true story: Florida gave its 100 weakest schools an extra hour of reading, and scores rose.
+This builds two worlds, one where the treatment does nothing and one where it works, and has 1,000 people run the same study in each. Everyone who gets a good result holds up a card. If both stands fill with cards, the result can't tell you which world you're in. Then you change the study and see which explanations fall.
+
+It tells you whether a result could tell, not whether the treatment worked. The counts are not the chance that you're wrong.
+
+## What you can do
+
+- **Open a true story.** It starts with Florida, which gave its 100 weakest schools an extra hour of reading. Scores rose. In the world where the hour does nothing, 331 of 1,000 still see a rise that big. Florida is a reconstruction, built from the official report after we had read it.
+- **Read a paper.** Paste a study's title, abstract and methods. Claude fills in the form and shows the paper's own words beside each line. The stands run the study at once, and again each time you answer something the paper leaves open. Four open-access papers are one tap away, along with two that Claude turns away, with the reason.
+- **Try your own study.** Fill in a quick form, or let Claude draft it from your own words. You confirm it all before anything runs.
+
+`DEMO.md` has a 60-second path through the app.
+
+## How well Claude reads papers
+
+On 22 open-access papers, checked against an answer key written beforehand by an AI, Claude's form matched on 12 of 15 studies that fit, and it turned away 6 of 7 that didn't. The papers, the key, the pass marks and every answer are in [eval/papers](eval/papers), with the details in [RESULTS.md](eval/papers/RESULTS.md).
 
 ## Run it
 
-Needs Node 20 or later.
+You need Node 20 or later.
 
 ```
 npm install
@@ -14,23 +28,31 @@ npm start          # http://localhost:4700
 node --test        # simulator, reader and stories
 ```
 
-Without a key, the true stories, the form you fill in by hand and the saved example stories in `ai/saved/` all work. To read new stories live, put a Claude API key in the server's `ANTHROPIC_API_KEY` environment variable. `READER=saved` turns the live reader off.
+Without a key you can use the true stories, the six listed papers and the form you fill in by hand. To have Claude read new text, set `ANTHROPIC_API_KEY` on the server. `READER=saved` turns the live reader off.
 
 ## Who does what
 
-- **Claude Haiku 5.5** (`claude-haiku-5-5`) turns a messy story into a 15-field form, with the visitor's own words beside each answer. It does not look for flaws, choose explanations, or set or see any number that comes out.
-- **Code** does the rest: `public/app/engine.js` simulates studies, `lineup.js` runs all nine rival explanations, `question.js` works out which missing detail matters most, `verdict.js` holds every cut-off behind a headline.
+- **Claude Haiku 5.5** (`claude-haiku-5-5`) reads the study and fills in a form of 15 facts, with a quote beside each one it found. It turns away studies whose shape the form can't hold.
+- **Code** checks that every quote is really in the text, then does all the simulating and counting. `public/app/engine.js` simulates studies, `lineup.js` tries nine other explanations, and `verdict.js` holds every cut-off behind a headline.
+- **You** answer what the text leaves open. Questions come in a fixed order, starting with how many people.
 
-There is no build step and no framework. The page is plain modules in `public/`, with simulation in background workers. The server is one route, `POST /api/describe`, that runs in Node (`server/node.js`) or as a Cloudflare Worker (`server/worker.js`, `wrangler.toml`).
+The form runs studies with one group before and after, or two groups, with 4 to 5,000 people in each.
+
+If chance decided who got the treatment, a head start and a hidden difference are ruled out. If there are two groups, both grow alike, so "they'd have grown up anyway" is ruled out too.
+
+There is no build step and no framework. The page is plain modules in `public/`, and the simulation runs in background workers. Very big studies are shared between workers in ten seeded blocks, so the answer doesn't depend on the machine. The server runs in Node (`server/node.js`) or as a Cloudflare Worker (`server/worker.js`, `wrangler.toml`).
+
+The true stories come with their runs already worked out. After changing a story or the simulator, rebuild them with `node scripts/ready.js`.
 
 ## Where the numbers come from
 
-- True stories: `public/data/stories.json`, with quotes and page numbers in `docs/sources/`. Settings for the wellness and Camden stories were committed before the simulator was run on them. Florida is a reconstruction made after reading the report.
-- The strength of each explanation: the How it works page lists each range and its source, or says it is our assumption.
-- How saved readings were made: `ai/NOTES.md`.
+- True stories: `public/data/stories.json`, with quotes and page numbers in `docs/sources/`.
+- The wellness story uses the head start measured in the paper itself. We made that change after a first run with our usual range. Both are written up in `docs/sources/`.
+- The strength of each explanation: the How it works page lists every range and its source, or says it is our assumption.
+- Saved Claude readings: `ai/NOTES.md` says how they were made.
 
 ## Built on
 
-The approach comes from DeclareDesign (Blair, Cooper, Coppock and Humphreys, 2019) and from Dorothy Bishop and Paul Thompson's *Evaluating What Works*. Fonts are Anybody and Schibsted Grotesk, SIL Open Font Licence, texts in `public/fonts/`.
+The idea of simulating a study to see what it can tell you comes from [DeclareDesign](https://declaredesign.org/) (Blair, Cooper, Coppock and Humphreys, 2019). Dorothy Bishop and Paul Thompson's *Evaluating What Works* teaches the same lesson with simulated data. The fonts are Anybody and Schibsted Grotesk, under the SIL Open Font Licence, with the texts in `public/fonts/`.
 
 Claude was used to write the code and to help find sources.
