@@ -4,7 +4,7 @@ import { createStadium } from './arena.js';
 import { createPool } from './pool.js';
 import { applies, TOGETHER } from './engine.js';
 import * as S from './sim.js';
-import { lineup, survives, alone, verdict, togetherJobs, cancelled } from './lineup.js';
+import { lineup, survives, alone as noneAlone, verdict, togetherJobs, cancelled } from './lineup.js';
 import { smallest } from './smallest.js';
 import { judgeChange, CUT } from './verdict.js';
 import { QUESTIONS } from './question.js';
@@ -65,7 +65,7 @@ async function lines(study = now(), min = minNow()) {
   return { rows, live, together: l.together, first: rows[0].rival, sure: live.length > 0 && live.slice(1).every(r => live[0].lo > r.hi) };
 }
 // No single explanation does it, but all of them at once do.
-const onlyTogether = L => Boolean(L.together && L.together.status !== 'cannot' && alone(L.rows));
+const onlyTogether = L => Boolean(L.together && L.together.status !== 'cannot' && noneAlone(L.rows));
 const dialOf = (rival, study = now()) => S.dial({ ...study, rival }, st.strengths?.[rival]);
 async function pair(rival, study = now(), d = st.dials[rival], rank = 0, min = minNow()) {
   const s = { ...study, rival };
@@ -368,6 +368,7 @@ function drawChange(base, L, [a, b], [a0, b0]) {
   put('change', h('div.lead', h('h1', waiting ? 'Running the new study…' : T.changeHeadline(onlyBigger ? 'bigger' : kind === 'tells' && mix ? 'mixed_left' : kind === 'tells' && !base.live.length && survives(base) ? 'still_sound' : kind)),
     !planned ? h('p', st.raised ? `We turned this explanation up to the most we find believable, so your change has something to beat.` : 'It still does nothing in the first world and still works in the second. Only the study changes.')
       : a.noTest ? null : h('p', st.size ? `This is a plan for the next study, so a card now means any clear improvement, big or small. By that test the study they ran would fool ${num(a0.count)}.` : `Before the change it was ${num(a0.count)} and ${num(b0.count)}.`),
+    !planned && mix ? h('p', `These counts test “${T.RIVALS[st.rival].name}” alone.`) : null,
     planned && !waiting && !a.noTest ? h('p', row.status === 'blocked' ? `“${T.RIVALS[st.rival].name}” can’t happen in this study, so these are luck alone.` : `These counts test “${T.RIVALS[st.rival].name}”. The others have their own.`) : null,
     h('div.acts', btn('Find the smallest change that would tell', () => go('smallest')), btn('Back to the result', () => go('worlds'), '.quiet'))),
   h('div.side',

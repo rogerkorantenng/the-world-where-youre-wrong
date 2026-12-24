@@ -34,17 +34,17 @@ const RANK = { no_test: 0, can: 1, might: 1, cannot: 2, blocked: 3 };
 // `run(study, opt)` returns a stand or a promise of one, so the page can use its workers and the tests can run directly.
 export async function lineup(study, opt, run = stand) {
   const mix = togetherJobs(study, opt), all = mix && Promise.all(['lo', 'mid', 'hi', 'works'].map(k => run(mix.study, mix[k])));
-  const rows = await Promise.all(SCHEMA.rival.map(async rival => {
+  const [rows, ran] = await Promise.all([Promise.all(SCHEMA.rival.map(async rival => {
     const j = jobsFor(study, rival, opt);
     if (picked(study) && rival !== 'regression_to_mean') return { rival, blocked: true, unheld: true, status: 'blocked' };   // the simulator only picks people in that one world
     if (!j) return { rival, blocked: true, status: 'blocked' };
     const same = !j.dial, lo = run(j.study, j.lo), [a, b, c, w] = await Promise.all([lo, same ? lo : run(j.study, j.mid), same ? lo : run(j.study, j.hi), run(j.study, j.works)]);
     const row = { rival, noTest: a.noTest, lo: a.count, mid: b.count, hi: c.count, works: w.count, dial: j.dial };
     return { ...row, status: status(row) };
-  }));
+  })), all]);
   rows.sort((a, b) => RANK[a.status] - RANK[b.status] || (b.mid ?? 0) - (a.mid ?? 0) || (b.hi ?? 0) - (a.hi ?? 0));
   let together = null;
-  if (mix) { const [a, b, c, w] = await all; together = { names: mix.names, noTest: a.noTest, lo: a.count, mid: b.count, hi: c.count, works: w.count }; together.status = status(together); }
+  if (mix) { const [a, b, c, w] = ran; together = { names: mix.names, noTest: a.noTest, lo: a.count, mid: b.count, hi: c.count, works: w.count }; together.status = status(together); }
   return { rows, together, first: rows[0].rival, sure: sureFirst(rows) };
 }
 // The first row is only called the strongest if its weakest setting beats every other row's strongest one.

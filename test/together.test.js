@@ -1,7 +1,8 @@
 // Explanations running together. The rule is in eval/together/PASSMARKS.md.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { stand, seenSize, SIZE } from '../public/app/sim.js';
 import { lineup, survives, alone, verdict, togetherJobs, allClear, jobsFor } from '../public/app/lineup.js';
 import { smallest } from '../public/app/smallest.js';
@@ -52,4 +53,8 @@ test('“so many times as common” is not said when all of them at once would d
 test('the headline is plain and the explanations are named', () => {
   assert.equal(headline('together', { many: 'three' }), 'No single explanation does this alone. Together, these three can.');
   assert.equal(names(['dropout', 'unblinded_marking']), '“the strugglers left” and “the marker knew”');
+});
+test('every script the page loads parses as a module', () => {
+  const dir = new URL('../public/app/', import.meta.url);
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.js'))) { const r = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(new URL(f, dir)) }); assert.equal(r.status, 0, `${f}: ${r.stderr}`); }
 });
