@@ -40,7 +40,7 @@ Written and committed before the engine was run on this case.
 | effect | 0.5 | **Judgement.** The app's usual rule turns "seen" into SDs, but from a starting point of 0% that number has no meaning. This changes only the works-world column |
 
 ## Output, unedited
-Run 2026-12-24T16:58Z, engine code at commit 2439bd7, 1,000 runs per cell, seed 1.
+Run 2026-12-24T16:58Z, engine code at commit 8d8775a, 1,000 runs per cell, seed 1.
 
 Reported size a card must reach: 0.377 (share of people; 2.777 SD). True effect in the works world: 0.500 SD.
 

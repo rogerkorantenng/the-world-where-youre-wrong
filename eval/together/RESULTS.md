@@ -1,6 +1,6 @@
 # Explanations running together: results
 
-Run once by the rule in PASSMARKS.md, 24 December 2026. Counts are out of 1,000 where the treatment does nothing. "Before" is commit b032225.
+Run once by the rule in PASSMARKS.md, 24 December 2026. Counts are out of 1,000 where the treatment does nothing. "Before" is commit a403930.
 
 ## Headlines
 None changed for the six true stories or the four listed papers. The 1948 streptomycin trial is the only one of the ten with an all-clear, before and after.
