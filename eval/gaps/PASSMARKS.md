@@ -22,12 +22,19 @@ A study with a fair comparison (`eval/fair/PASSMARKS.md`) still gets no all-clea
 4. **The results were looked at more than five times.** Pocock found little advantage in more than five looks, even with a test corrected for them (Biometrics 1982, PubMed 7082757).
 5. **Too few would see a real effect.** Where it works, fewer than 800 of 1,000 see any clear improvement. That is the cut-off we already set for a suggested change. It counts any clear improvement: a bar set at the size that was seen is missed about half the time by luck alone, even in a good trial. The 1948 trial's 842 was already saved, so we knew it passes.
 
+### Added after the first run of this rule
+Two classes on each side, entered by hand, still read "Nothing needs changing" beside counts of 0 and 491. So, before running it again:
+
+6. **People came in classes or teams, and there were fewer than four on each side.** Take the classes as they are and share them out in every way chance could have. With two a side there are 6 ways, with three there are 20, with four there are 70. So the most extreme result, in either direction, turns up by chance 1 time in 3, 1 in 10 and 1 in 35. Below four a side no result can be rarer than the usual 1 in 20.
+
 The rule covers "We couldn't build a believable world where you're wrong", "Nothing needs changing" and "Copy this plan". No strength and no existing cut-off changes.
 
 ## The smallest change
 A changed study must be free of all of these as well as pass the counts it already had to pass.
 
 ## How many classes
+For a study with one, two or three classes on each side, the search may suggest five or ten of the same size on each side.
+
 If chance picked whole classes or teams and nobody said how many, that is not known. The page no longer fills in two. In the form it is a question of its own, with nothing filled in, and the study doesn't run until it is answered. For a pasted paper the page asks, and doesn't go on until it is answered.
 
 ## A size worked out from a paper
