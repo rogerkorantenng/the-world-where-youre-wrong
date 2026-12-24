@@ -92,13 +92,15 @@ for (const { id, text } of only) {
   }
   row.arms['PLAIN FORM + ENGINE'] ??= { c: share(undefined) };
   row.arms['FIXED LIST'] = { asked: ORDER.find(q => row.ranks[0].some(x => x[0] === q)) }; row.arms['FIXED LIST'].c = share(row.arms['FIXED LIST'].asked);
+  row.arms['ALWAYS HOW MANY'] = { asked: 'n', c: share('n') };
   row.arms.RANDOM = { c: ranks.map(r => r[0]?.cards > 0 ? r.reduce((s, q) => s + q.cards / r[0].cards, 0) / r.length : null) };
   rows.push(row);
 }
 
 const run = rows.filter(r => r.can_run), sum = a => a.reduce((x, y) => x + y, 0);
 const pooled = (k, m) => rs => { const d = sum(rs.map(r => r.arms[k][m][1])); return d ? sum(rs.map(r => r.arms[k][m][0])) / d : NaN; };
-const mean = (k, i) => rs => { const v = rs.map(r => r.arms[k].c[i]).filter(x => x !== null); return v.length ? sum(v) / v.length : NaN; };
+const big = (r, i) => r.ranks[i][0]?.[1] >= 100; // the page asks nothing when fewer than 100 cards are at stake
+const mean = (k, i, big1) => rs => { const v = rs.filter(r => !big1 || big(r, i)).map(r => r.arms[k].c[i]).filter(x => x !== null); return v.length ? sum(v) / v.length : NaN; };
 function diff(f, g) { // paired bootstrap over stories
   const R = rng(1), d = [];
   for (let b = 0; b < 10000; b++) { const s = run.map(() => run[Math.floor(R.u() * run.length)]); d.push(f(s) - g(s)); }
@@ -109,10 +111,10 @@ for (const [m, name] of [['a', '(a) stated fields read correctly'], ['value', ' 
   const d = diff(pooled('OURS', m), pooled('PLAIN', m)); out[m] = { ours: pooled('OURS', m)(run), plain: pooled('PLAIN', m)(run), ...d };
   table.push([name, pts(out[m].ours), pts(out[m].plain), show(d)]);
 }
-for (const i of [0, 1]) {
-  const d = diff(mean('OURS', i), mean('PLAIN', i)), key = i ? 'c_second_defaults' : 'c'; out[key] = { ours: mean('OURS', i)(run), plain: mean('PLAIN', i)(run), ...d };
-  table.push([i ? '    same, second set of defaults' : '(c) question: share of best card change', pts(out[key].ours), pts(out[key].plain), show(d)]);
-  for (const k of ['PLAIN FORM + ENGINE', 'FIXED LIST', 'RANDOM']) { const e = diff(mean('OURS', i), mean(k, i)); out[key][k] = { value: mean(k, i)(run), ours_minus: e }; table.push([`      yardstick: ${k}`, '', pts(out[key][k].value), show(e)]); }
+for (const [i, b, key, name] of [[0, false, 'c', '(c) question: share of best card change'], [0, true, 'c_big', '    only stories with 100+ cards at stake'], [1, false, 'c_second_defaults', '    all stories, second set of defaults']]) {
+  const d = diff(mean('OURS', i, b), mean('PLAIN', i, b)); out[key] = { ours: mean('OURS', i, b)(run), plain: mean('PLAIN', i, b)(run), ...d };
+  table.push([name, pts(out[key].ours), pts(out[key].plain), show(d)]);
+  for (const k of ['PLAIN FORM + ENGINE', 'FIXED LIST', 'ALWAYS HOW MANY', 'RANDOM']) { const e = diff(mean('OURS', i, b), mean(k, i, b)); out[key][k] = { value: mean(k, i, b)(run), ours_minus: e }; table.push([`      yardstick: ${k}`, '', pts(out[key][k].value), show(e)]); }
 }
 const away = rows.filter(r => !r.can_run), two = run.filter(r => gold[r.id].claims.length > 1), one = run.filter(r => gold[r.id].claims.length === 1);
 const n = (rs, f) => k => `${rs.filter(r => f(r.arms[k])).length}/${rs.length}`;
