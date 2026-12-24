@@ -1,16 +1,19 @@
 // Checks one reading, wherever it came from: a live answer, a saved file or stories.json. No Node APIs.
-// check(raw, text?) -> { ok, reading, problems }
-//   reading  : tidied copy (enum spelling fixed, unused values reset, rival_applies added). null if not ok.
+// check(raw, text, claim?) -> { ok, reading, problems }
+//   text     : what the visitor wrote. Every quote in `from` is looked up in it.
+//   claim    : the claim the visitor asked to have read, if they picked one. It must come back first in `claims`.
+//   reading  : tidied copy, or null if not ok. Enum spelling is fixed, unused values are reset, and a quote that is
+//              not really in the text becomes '' ("you didn't say"). A study that was turned away has study: null.
 //   problems : plain sentences that can be sent back to the model.
-// `text` is what the visitor wrote. With it, a group size the text cannot account for is marked as a guess.
-import { SCHEMA, validate, applies } from '../public/app/engine.js';
-import { READING_SCHEMA, TURN_AWAY, SIZES, WORDS, GUESSABLE } from './schema.js';
+// Quotes in `from` are the visitor's own characters: show them with textContent, never as HTML.
+import { SCHEMA, validate } from '../public/app/engine.js';
+import { READING_SCHEMA, TURN_AWAY, SIZES, WORDS, FIELDS, SOURCED } from './schema.js';
 
-export const LIMITS = { word: 40, retelling: 120, reason: 220 };
+export const LIMITS = { word: 40, claims: 3, claim: 90, retelling: 120, quote: 200 };
 const TOP = Object.keys(READING_SCHEMA.properties);
 const MARKUP = /[<>{}[\]`*_#|\\]|https?:|www\.|&\w+;|[\u0000-\u001f\u007f]/i;
-const JARGON = /\b(bias(ed|es)?|confound\w*|regress(ion|ed)|placebo\w*|p-?values?|statistic\w*|significan\w*|correlat\w*|maturation|attrition|(un)?blinded|sample size|control group|null hypothesis|standard deviations?)\b/i;
-const VERDICT = /\b(claim|result|finding|conclusion|you)( is|'s| are|'re| was| were) (false|wrong|not true|untrue|mistaken|fake)\b|\b(has|had|have) no (real )?effect\b/i;
+// The retelling repeats the story. These words would be a comment on it, unless the visitor used them first.
+const COMMENT = /\b(bias(ed|es)?|confound\w*|flaw\w*|unreliable|unproven|inconclusive|p-?values?|statistic\w*|significan\w*|correlat\w*|sample size)\b/i;
 
 const isObject = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const squash = s => s.trim().toLowerCase().replace(/[\s-]+/g, '_');
@@ -26,98 +29,113 @@ export function numbersIn(text) {
     let v = null;
     if (UNITS.includes(w)) v = last !== null && last >= 20 && last % 10 === 0 && UNITS.indexOf(w) < 10 && UNITS.indexOf(w) ? last + UNITS.indexOf(w) : UNITS.indexOf(w);
     else if (w in TENS) v = TENS[w];
-    else if (w === 'dozen') v = 12 * (last || 1);
-    else if (w === 'hundred') v = 100 * (last || 1);
-    else if (w === 'thousand') v = 1000 * (last || 1);
+    else if (w === 'couple' || w === 'pair') v = 2;
+    else if (/^dozens?$/.test(w)) v = 12 * (last || 1);
+    else if (w === 'hundred' || w === 'hundreds') v = 100 * (last || 1);
+    else if (w === 'thousand' || w === 'thousands') v = 1000 * (last || 1);
     if (v !== null) found.add(v);
     last = v;
   }
   return [...found];
 }
-// Can the text account for n people in each group? Allows a total split in two, and simple sums and products of two numbers.
-export function sizeIsGrounded(n, text) {
-  const a = numbersIn(text), fits = v => [n, 2 * n, 2 * n + 1, 2 * n - 1].includes(v);
-  return a.some(x => fits(x) || a.some(y => x > 1 && y > 1 && (fits(x + y) || fits(x * y))));
+// Does this quote hold an amount? "my year 5 class" and "one of my groups" do not.
+export function holdsAmount(quote) {
+  return numbersIn(quote.replace(/\b(years?|grades?|aged?|ages|weeks?|terms?|day|set|form)[ -]?\d+/gi, ' ')).some(n => n >= 2);
 }
 
-function phrase(value, name, max, problems, { digits = true } = {}) {
+// The visitor's own characters for a quote, or '' if it is not in the text. Case, spacing, dashes and quote marks may differ.
+export function findQuote(quote, text) {
+  const words = quote.normalize('NFC').replace(/^[\s"'“”‘’.,;:…]+|[\s"'“”‘’.,;:…]+$/g, '').split(/\s+/).filter(Boolean);
+  if (!/[\p{L}\p{N}]/u.test(words.join(''))) return '';
+  const pattern = words.map(w => w.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&').replace(/['‘’]/g, "['‘’]").replace(/["“”]/g, '["“”]').replace(/[-‐‑–—]/g, '[-‐‑–—]')).join('\\s+');
+  return text.normalize('NFC').match(new RegExp(`(?<![\\p{L}\\p{N}])${pattern}(?![\\p{L}\\p{N}])`, 'iu'))?.[0] ?? '';
+}
+
+function phrase(value, name, max, problems) {
   if (typeof value !== 'string') { problems.push(`${name}: must be text`); return ''; }
   const s = value.trim().replace(/[ \u00a0]+/g, ' ');
   if (!s) problems.push(`${name}: must not be empty`);
   if (s.length > max) problems.push(`${name}: ${s.length} characters, the most allowed is ${max}`);
   if (MARKUP.test(s)) problems.push(`${name}: plain words only, no markup, links or line breaks`);
-  if (!digits && /[\d%]/.test(s)) problems.push(`${name}: must not contain digits or percentages`);
   return s;
 }
 
-export function check(raw, text) {
-  const problems = [], done = reading => ({ ok: problems.length === 0, reading: problems.length ? null : reading, problems });
-  if (!isObject(raw)) { problems.push('the answer must be one JSON object'); return done(null); }
-  for (const k of Object.keys(raw)) if (!TOP.includes(k) && k !== 'rival_applies') problems.push(`unknown field ${k}`);
-  for (const k of TOP) if (!(k in raw)) problems.push(`missing field ${k}`);
-  if (problems.length) return done(null);
+function sameKeys(value, keys, name, problems) {
+  if (!isObject(value)) { problems.push(`${name}: must be an object with ${keys.join(', ')}`); return false; }
+  const dot = name === 'the answer' ? '' : `${name}.`, before = problems.length;
+  for (const k of Object.keys(value)) if (!keys.includes(k)) problems.push(`unknown field ${dot}${k}`.slice(0, 80));
+  for (const k of keys) if (!(k in value)) problems.push(`missing field ${dot}${k}`);
+  return problems.length === before;
+}
+
+const plain = s => s.trim().toLowerCase().replace(/[\s.]+/g, ' ').trim();
+
+export function check(raw, text, claim) {
+  if (typeof text !== 'string') throw new TypeError('check(reading, text): the text is needed to look up the quotes');
+  const problems = [], done = r => ({ ok: problems.length === 0, reading: problems.length ? null : r, problems });
+  if (!sameKeys(raw, TOP, 'the answer', problems)) return done();
 
   const r = {};
-  for (const k of ['can_run', 'health']) { if (typeof raw[k] !== 'boolean') problems.push(`${k}: true or false`); r[k] = raw[k]; }
+  for (const k of ['can_run', 'health']) if (typeof raw[k] !== 'boolean') problems.push(`${k}: true or false`);
+  r.can_run = raw.can_run;
   r.turn_away = match(raw.turn_away, TURN_AWAY);
   if (!r.turn_away) problems.push(`turn_away: must be one of ${TURN_AWAY.join('|')}`);
   else if (r.can_run === true && r.turn_away !== 'none') problems.push('can_run is true, so turn_away must be none');
   else if (r.can_run === false && r.turn_away === 'none') problems.push('can_run is false, so turn_away must say why');
 
   r.words = {};
-  if (!isObject(raw.words)) problems.push('words: must hold runners, people, thing and outcome');
+  if (sameKeys(raw.words, WORDS, 'words', problems)) for (const k of WORDS)
+    r.words[k] = r.can_run === false && raw.words[k] === '' ? '' : phrase(raw.words[k], `words.${k}`, LIMITS.word, problems);
+  r.claims = [];
+  if (!Array.isArray(raw.claims)) problems.push('claims: must be a list');
   else {
-    for (const k of Object.keys(raw.words)) if (!WORDS.includes(k)) problems.push(`unknown field words.${k}`);
-    for (const k of WORDS) { // a text that is not a study has no words to give
-      if (r.can_run === false && (raw.words[k] ?? '') === '') r.words[k] = '';
-      else r.words[k] = phrase(raw.words[k], `words.${k}`, LIMITS.word, problems);
+    for (const c of raw.claims) {
+      const p = phrase(c, 'claims', LIMITS.claim, problems);
+      if (!r.claims.some(x => plain(x) === plain(p))) r.claims.push(p);
     }
+    if (r.claims.length > LIMITS.claims) problems.push(`claims: at most ${LIMITS.claims}`);
+    if (r.can_run === true && !r.claims.length) problems.push('claims: needs at least the claim that was read into the form');
+    if (r.can_run === true && claim && r.claims.length && plain(r.claims[0]) !== plain(claim)) problems.push(`claims: the first must be the one the visitor chose, word for word: ${claim}`);
   }
   r.retelling = phrase(raw.retelling, 'retelling', LIMITS.retelling, problems);
-  r.reason = phrase(raw.reason, 'reason', LIMITS.reason, problems, { digits: false });
-  for (const k of ['retelling', 'reason']) {
-    const term = r[k].match(JARGON); if (term) problems.push(`${k}: say it without the term "${term[0]}"`);
-    if (VERDICT.test(r[k])) problems.push(`${k}: must not say the claim is false, only what else could explain the result`);
-  }
+  const term = r.retelling.match(COMMENT)?.[0];
+  if (term && !text.toLowerCase().includes(term.toLowerCase())) problems.push(`retelling: only repeat what they told you, without the word "${term}"`);
+  r.health = raw.health;
 
-  if (r.can_run === false) { // nothing to run, so nothing about a study is kept
-    r.study = null; r.seen = { size: 'not_said', yes_percent: null }; r.guessed = []; r.rival_applies = false;
+  if (r.can_run === false) {                             // nothing to run, so nothing about a study is kept
+    r.study = null; r.seen = { size: 'not_said', yes_percent: 0 }; r.from = Object.fromEntries(SOURCED.map(k => [k, '']));
     return done(r);
   }
 
-  if (!isObject(raw.study)) { problems.push('study: must be filled in when can_run is true'); return done(null); }
   const s = r.study = {};
-  for (const [k, v] of Object.entries(raw.study)) s[k] = Array.isArray(SCHEMA[k]) ? match(v, SCHEMA[k]) ?? v : v;
-  if (s.entry === 'everyone') s.entry_percent = 100;     // unused by the engine: one fixed value
-  if (s.outcome === 'score') s.yes_percent = 50;         // likewise
-  const bad = validate(s); problems.push(...bad.map(b => `study: ${b}`));
-  if (!bad.length) {
-    const why = applies(s); r.rival_applies = why === null;
-    // A well-designed trial may leave its closest rival impossible. Anywhere else, a believable rival exists and must be chosen.
-    if (why && !s.assignment.startsWith('random')) problems.push(`study: rival ${s.rival} cannot happen here because ${why}; choose one that can`);
+  if (sameKeys(raw.study, FIELDS, 'study', problems)) {
+    for (const k of FIELDS) s[k] = Array.isArray(SCHEMA[k]) ? match(raw.study[k], SCHEMA[k]) ?? raw.study[k] : raw.study[k];
+    if (s.entry === 'everyone') s.entry_percent = 100;   // unused by the engine: one fixed value
+    if (s.outcome === 'score') s.yes_percent = 50;       // likewise
+    const bad = validate({ ...s, rival: 'maturation' }); // the engine wants a rival; this one adds no rule of its own
+    problems.push(...bad.map(b => `study: ${b}`));
   }
 
-  if (!isObject(raw.seen)) problems.push('seen: must hold size and yes_percent');
-  else {
-    for (const k of Object.keys(raw.seen)) if (!['size', 'yes_percent'].includes(k)) problems.push(`unknown field seen.${k}`);
+  if (sameKeys(raw.seen, ['size', 'yes_percent'], 'seen', problems)) {
     const size = match(raw.seen.size, SIZES), yes = raw.seen.yes_percent;
     if (!size) problems.push(`seen.size: must be one of ${SIZES.join('|')}`);
-    if (yes !== null && !(Number.isInteger(yes) && yes >= 0 && yes <= 100)) problems.push('seen.yes_percent: whole number 0 to 100, or null');
-    r.seen = s.outcome === 'yes_no' ? { size: 'not_said', yes_percent: yes } : { size, yes_percent: null };
+    if (!Number.isInteger(yes) || yes < 0 || yes > 100) problems.push('seen.yes_percent: whole number 0 to 100, 0 if not said');
+    r.seen = s.outcome === 'yes_no' ? { size: 'not_said', yes_percent: yes } : { size, yes_percent: 0 };
   }
 
-  if (!Array.isArray(raw.guessed)) problems.push('guessed: must be a list of study field names');
-  else {
-    const names = new Set();
-    for (const g of raw.guessed) {
-      const k = match(g, Object.keys(SCHEMA));
-      if (!k) problems.push(`guessed: ${JSON.stringify(g)?.slice(0, 40)} is not a study field`); else names.add(k);
+  if (sameKeys(raw.from, SOURCED, 'from', problems)) {
+    r.from = {};
+    for (const k of SOURCED) {
+      const q = raw.from[k];
+      if (typeof q !== 'string') problems.push(`from.${k}: must be text`);
+      else if (q.length > LIMITS.quote) problems.push(`from.${k}: ${q.length} characters, quote only the few words that matter (at most ${LIMITS.quote})`);
+      else r.from[k] = findQuote(q, text);
     }
-    names.delete('rival');                               // always the reader's own pick, never a fact from the text
-    if (s.entry === 'everyone') names.delete('entry_percent');
-    if (s.outcome === 'score') names.delete('yes_percent');
-    if (typeof text === 'string' && Number.isInteger(s.n_per_group) && !sizeIsGrounded(s.n_per_group, text)) names.add('n_per_group');
-    r.guessed = GUESSABLE.filter(k => names.has(k));
+    if (s.entry === 'everyone') r.from.entry_percent = '';
+    if (s.outcome === 'score') r.from.yes_percent = '';
+    if (r.from.n_per_group && !holdsAmount(r.from.n_per_group)) r.from.n_per_group = ''; // "my class" does not say how many
+    if (r.seen && !r.from.seen) r.seen = { size: 'not_said', yes_percent: 0 };      // a result needs words behind it
+    if (r.seen && r.seen.size === 'not_said' && r.seen.yes_percent === 0) r.from.seen = '';
   }
   return done(r);
 }

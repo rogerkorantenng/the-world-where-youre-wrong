@@ -19,21 +19,21 @@ async function ask(client, messages, signal) {
   return reply.content;
 }
 
-function examine(content, text) {
+function examine(content, text, claim) {
   const answer = content.filter(b => b.type === 'text').map(b => b.text).join('');
   let raw; try { raw = JSON.parse(answer); } catch { return { ok: false, reading: null, problems: ['the answer was not valid JSON'] }; }
-  return check(raw, text);
+  return check(raw, text, claim);
 }
 
-export async function read(client, text, { totalMs = 45_000 } = {}) {
+export async function read(client, text, { claim, totalMs = 45_000 } = {}) {
   const signal = AbortSignal.timeout(totalMs);           // covers both attempts and the SDK's own retry
   try {
-    const messages = [{ role: 'user', content: userMessage(text) }];
+    const messages = [{ role: 'user', content: userMessage(text, claim) }];
     const first = await ask(client, messages, signal);
-    let result = examine(first, text);
+    let result = examine(first, text, claim);
     if (!result.ok) {
       messages.push({ role: 'assistant', content: first }, { role: 'user', content: repairMessage(result.problems) });
-      result = examine(await ask(client, messages, signal), text);
+      result = examine(await ask(client, messages, signal), text, claim);
     }
     if (!result.ok) throw new ReaderError('reader_confused');
     return result.reading;

@@ -11,7 +11,7 @@ import { memoryLimiter } from './limits.js';
 import { read, makeClient, ReaderError } from './reader.js';
 
 export const MIN = 20, MAX = 2500;
-const MAX_BYTES = 20_000;
+const MAX_CLAIM = 120, MAX_BYTES = 20_000;
 const STATUS = {
   bad_request: 400, too_short: 400, too_long: 413, wrong_origin: 403, not_found: 404, wrong_method: 405,
   slow_down: 429, site_limit: 429, reader_off: 503, reader_refused: 422, reader_cut_off: 502, reader_confused: 502,
@@ -39,21 +39,21 @@ export async function handle(request, env = {}) {
   if (!sameOrigin(request)) return fail('wrong_origin');
   if (Number(request.headers.get('content-length')) > MAX_BYTES) return fail('too_long');
 
-  let text;
-  try { text = (await request.json()).text; } catch { return fail('bad_request'); }
-  if (typeof text !== 'string') return fail('bad_request');
-  text = text.trim();
+  let text, claim;
+  try { ({ text, claim } = await request.json()); } catch { return fail('bad_request'); }
+  if (typeof text !== 'string' || !['string', 'undefined'].includes(typeof claim) || claim?.length > MAX_CLAIM) return fail('bad_request');
+  text = text.trim(); claim = claim?.trim() || undefined;  // claim: which of the claims in the text to read
   if (text.length < MIN) return fail('too_short');
   if (text.length > MAX) return fail('too_long');
 
   if (!isLive(env)) {
-    const saved = findSaved(text, env.SAVED), result = saved && check(saved.reading, saved.text);
+    const saved = findSaved(text, claim, env.SAVED), result = saved && check(saved.reading, saved.text, saved.claim);
     return result?.ok ? json({ ok: true, source: 'saved', model: saved.model, date: saved.date, reading: result.reading }) : fail('reader_off');
   }
   try {
     const turn = await (env.LIMITER ?? fallbackLimiter).take(env.ADDRESS ?? 'unknown');
     if (turn.code) return fail(turn.code, { 'retry-after': String(turn.retry) });
-    const reading = await read(env.CLIENT ?? makeClient(env.ANTHROPIC_API_KEY), text);
+    const reading = await read(env.CLIENT ?? makeClient(env.ANTHROPIC_API_KEY), text, { claim });
     return json({ ok: true, source: 'live', model: MODEL, reading });
   } catch (e) {
     const code = e instanceof ReaderError ? e.code : 'reader_error';
