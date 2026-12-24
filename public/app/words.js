@@ -184,7 +184,7 @@ export const changeHeadline = kind => ({
   no_test: 'With one class or team on each side, nobody can tell.',
 })[kind];
 
-// ---- the one question worth asking ----
+// ---- the follow-up questions ----
 export const ASK = {
   compare: { q: w => `Did you compare the ${w.people} with anyone?`, a: ['No, just before and after', 'Yes, with everyone else', 'Yes, with a similar group who didn’t get it', 'Yes, and chance decided who got it'] },
   assignment: { q: () => 'Who decided who got it?', a: ['They chose, or somebody chose for them', 'Chance, like a coin toss'] },

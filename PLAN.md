@@ -8,7 +8,7 @@
 - Nothing on the page may say or suggest that the AI spots flaws. (Our own test showed a fixed checklist does that better.)
 
 - **The AI's job is messy stories**: half-remembered numbers, missing details, two claims in one breath. It lists the claims it found; the visitor picks one.
-- **The engine picks the one question to ask** (`public/app/question.js`): for each thing the visitor didn't say, it tries every ordinary answer, reruns every rival and counts the cards that would change. Only the most telling question is asked.
+- **Questions come in a fixed order** (`ASK_ORDER` in `public/app/main.js`), starting with how many there were. In `eval/` that order did better than letting the engine choose.
 - Never "no rival explains your result". Say "none of the ones we simulate does".
 - Aim: simple class, clinic and workplace comparisons told in plain words, not pasted papers.
 
