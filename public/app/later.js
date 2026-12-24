@@ -7,19 +7,11 @@ let pitch = '';                                                                 
 export const leave = () => { location.hash = pitch || '#florida'; };
 export function stage(cls, stadium) {
   const late = !/\bscene\b/.test(cls), board = late && onBoard(cls), w = document.getElementById('words'), b = document.body.classList;
-  b.toggle('late', late); b.toggle('board', board); b.remove('menu'); document.querySelector('.menu-btn')?.setAttribute('aria-expanded', 'false');
+  b.toggle('late', late); b.toggle('board', board);
   if (board) w.prepend(h('button.out', { type: 'button', onclick: leave }, 'Back to the stands')); else if (!/\b(busy|check)\b/.test(cls)) pitch = location.hash || '#florida';
   stadium.dim(board ? .9 : 0); w.scrollTop = 0;
 }
 addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('board') && !document.querySelector('dialog[open]')) leave(); });
-
-// On a narrow screen the four links sit behind one button.
-const top = document.querySelector('.top'), nav = top?.querySelector('nav');
-if (nav && !top.querySelector('.menu-btn')) {
-  nav.id = 'nav'; const b = h('button.menu-btn', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'nav', onclick: () => b.setAttribute('aria-expanded', String(document.body.classList.toggle('menu'))) }, 'Menu');
-  nav.before(b); nav.addEventListener('click', () => { document.body.classList.remove('menu'); b.setAttribute('aria-expanded', 'false'); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu')) { document.body.classList.remove('menu'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
-}
 
 // Two little stands: lit up to the real count once you have seen it, dark until then.
 function mini(c) {
