@@ -1,0 +1,47 @@
+# Settings: Streptomycin 1948
+
+Written and committed before the engine was run on this case.
+
+```json
+{
+  "study": {
+    "n_per_group": 52,
+    "groups": "similar_people",
+    "assignment": "random_people",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": false,
+    "outcome": "yes_no",
+    "yes_percent": 71,
+    "marking": "objective",
+    "weeks": 26,
+    "population": "recovering",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0,
+    "rival": "confounding"
+  },
+  "seen": {
+    "yes_percent": 92.7,
+    "base_percent": 71.2
+  },
+  "strengths": null,
+  "effect": null,
+  "seed": 1
+}
+```
+
+## What each setting rests on
+| Setting | Rests on |
+|---|---|
+| n_per_group | 55 patients had streptomycin and 52 had bed rest alone. The smaller |
+| assignment | random_people: random numbers in sealed envelopes |
+| outcome, yes_percent | "Yes" means alive after six months. 15 of 52 died with bed rest, so 71.2% lived, rounded to 71 |
+| marking | objective: deaths |
+| weeks | Six months |
+| population | **Judgement.** Ill patients who may improve or worsen by themselves |
+| dropout_percent | 0. The source gives deaths out of everyone who started |
+| seen | 4 of 55 died with streptomycin, so 92.7% lived |
+| strengths | default ranges |
+| effect | the app's own rule: the size seen |
