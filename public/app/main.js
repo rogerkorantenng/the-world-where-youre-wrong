@@ -108,6 +108,13 @@ async function firstPair(c) {
   await kit(c.id); const L = await lines(c.study); c.rows = L.rows; c.rival ??= L.first; const res = await pair(L.first, c.study, c.dials[L.first], 0, c.size?.min);
   return { res, fill: !(L.rows[0].status === 'might' && res[0].count < 100), coin: res[0].count >= 100 && !c.study.assignment.startsWith('random') };
 }
+// On a wide window the coin itself is the button; on a phone the same button stands below it.
+function tossButton() {
+  const b = h('button.toss', { type: 'button', onclick: () => go('toss', { change: { compare: 'random' } }) }, h('span', 'Toss a coin for who gets it'));
+  for (const [e, v] of [['pointerenter', 1], ['focus', 1], ['pointerleave', 0], ['blur', 0]]) b.addEventListener(e, () => stadium.nudge(v));
+  return b;
+}
+function placeCoin() { const b = document.querySelector('.toss'), at = b && stadium.coinBox(); if (!b) return; b.classList.toggle('on-coin', Boolean(at)); if (at) for (const [k, v] of Object.entries(at)) b.style.setProperty(`--${k}`, `${v}px`); }
 const STEPS = {
   // 1. A true story, already loaded
   open() {
@@ -122,9 +129,9 @@ const STEPS = {
   // The floodlights come on and both stands answer
   async run() {
     const t = ++turn, { res, coin } = await first(st); if (t !== turn) return; st.coin = coin; st.change = {};
-    put('run scene', h('div.lead', h('h1', `Where it does nothing, ${num(res[0].count)} of 1,000 still saw ${st.size ? 'a change this big' : 'a clear improvement'}.`)),
-      h('div.acts', coin ? btn('Toss a coin for who gets it', () => go('toss', { change: { compare: 'random' } })) : null, btn('What this result means', () => go('worlds'), coin ? '.second' : '')));
-    focusTitle(); await stands(res, 'fill'); if (t === turn) { document.body.classList.add('ran'); say(document.querySelector('#words h1').textContent); }
+    put('run scene', h('div.lead', h('h1', `${num(res[0].count)} still looked like a success. Nothing had worked.`)),
+      h('div.acts', coin ? tossButton() : null, btn('What this result means', () => go('worlds'), coin ? '.second' : '')));
+    placeCoin(); focusTitle(); await stands(res, 'fill'); if (t === turn) { document.body.classList.add('ran'); say(`Where it does nothing, ${num(res[0].count)} of 1,000 still saw ${st.size ? 'a change this big' : 'a clear improvement'}. Where it works, ${num(res[1].count)} did.`); }
   },
   // The coin goes up, and the cards that only luck was holding come down
   async toss() {
@@ -531,9 +538,10 @@ cv.addEventListener('keydown', e => {
   if (STEP[e.key] && seats) { e.preventDefault(); look(stadium.move(look.at ?? { stand: 0, seat: st.you ?? 0 }, ...STEP[e.key])); say($('seat').textContent); }
 });
 addEventListener('keydown', e => { if (e.key !== 'Tab') stadium.skip(); });
-new ResizeObserver(() => stadium.resize()).observe($('ground'));
+new ResizeObserver(() => { stadium.resize(); placeCoin(); }).observe($('ground'));
 addEventListener('hashchange', route);
-$('nav-stories').onclick = openStories; $('nav-own').onclick = () => go('ask'); $('nav-paper').onclick = () => go('papers');
+$('nav-stories').onclick = openStories; $('nav-menu').onclick = () => $('menu').showModal();
+$('menu').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b && e.target !== $('menu')) return; $('menu').close(); if (b?.dataset.go) $(b.dataset.go).click(); }); $('nav-own').onclick = () => go('ask'); $('nav-paper').onclick = () => go('papers');
 document.querySelector('.name').addEventListener('click', e => { e.preventDefault(); next(stories[0].id); });
 
 document.fonts?.ready.then(() => stadium.resize());

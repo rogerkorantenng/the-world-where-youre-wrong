@@ -20,6 +20,7 @@
     <button type="button" id="nav-paper">Read a paper</button>
     <button type="button" id="nav-own">Your study</button>
     <a href="how.html">How it works</a>
+    <button type="button" id="nav-menu" aria-haspopup="dialog">Menu</button>
   </nav>
 </header>
 <main id="main">
@@ -32,6 +33,13 @@
 </main>
 <p id="live" class="sr" aria-live="polite"></p>
 <dialog id="stories" aria-labelledby="stories-h"></dialog>
+<dialog id="menu" aria-label="Menu">
+  <button type="button" data-go="nav-stories">True stories</button>
+  <button type="button" data-go="nav-paper">Read a paper</button>
+  <button type="button" data-go="nav-own">Your study</button>
+  <a href="how.html">How it works</a>
+  <button type="button" class="shut" data-go="">Close</button>
+</dialog>
 <noscript><p class="noscript">This page runs thousands of small studies in your browser, so it needs JavaScript.</p></noscript>
 <script type="module" src="app/main.js"></script>
 </body>

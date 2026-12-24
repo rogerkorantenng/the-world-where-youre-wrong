@@ -37,20 +37,23 @@ export function peopleAtlas() {
 // A scoreboard: steel case, name in lit letters, count in bulbs.
 export function boardPainter() {
   const k = canvas(2, 2), c = k.getContext('2d');
-  return (name, n, w, h, res, tall) => {
+  return (name, n, waiting, w, h, res, tall) => {
     const W = Math.round(w * res), H = Math.round(h * res); if (k.width !== W || k.height !== H) { k.width = W; k.height = H; }
     c.setTransform(res, 0, 0, res, 0, 0); c.clearRect(0, 0, w, h);
     const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#4a5b69'); g.addColorStop(.06, '#25323d'); g.addColorStop(1, '#0f171e'); c.fillStyle = g; c.beginPath(); c.roundRect(0, 0, w, h, tall ? 4 : 6); c.fill();
-    const pad = tall ? 4 : 9, title = tall ? 0 : h * .25, lx = tall ? w * .56 : pad, ly = tall ? pad : title + 2, lw = w - lx - pad, lh = h - ly - pad;
+    const pad = tall ? 4 : 9, title = tall ? 0 : h * .25, lx = tall ? w * .5 : pad, ly = tall ? pad : title + 2, lw = w - lx - pad, lh = h - ly - pad;
     c.fillStyle = '#04080b'; c.fillRect(lx, ly, lw, lh); if (tall) c.fillRect(pad, pad, lx - pad * 1.6, h - pad * 2);
     // the name
-    const text = name.toUpperCase(), max = tall ? lx - pad * 5 : w * .8; let px = tall ? h * .42 : title * .62; c.font = face(px); const tw = c.measureText(text).width; if (tw > max) { px *= max / tw; c.font = face(px); }
+    const text = name.toUpperCase(), max = tall ? lx - pad * 5 : w * .8; let px = tall ? h * .4 : title * .66; c.font = face(px); const tw = c.measureText(text).width; if (tw > max) { px *= max / tw; c.font = face(px); }
     c.textBaseline = 'middle'; c.textAlign = tall ? 'left' : 'center'; c.shadowColor = 'rgba(190,225,255,.75)'; c.shadowBlur = 9 * res; c.fillStyle = '#f4faff'; c.fillText(text, tall ? pad * 2.6 : w / 2, tall ? h / 2 + 1 : title * .55); c.shadowBlur = 0;
     // the count, drawn at full size and crossed by the fine gaps between the lamps
     const pitch = tall ? 3 : Math.max(3.4, h / 38), num = n == null ? '' : n.toLocaleString('en-GB');
     c.fillStyle = '#17242e'; for (let y = ly + pitch / 2; y < ly + lh; y += pitch) for (let x = lx + pitch / 2; x < lx + lw; x += pitch) c.fillRect(x - pitch * .2, y - pitch * .2, pitch * .4, pitch * .4);
     c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const fp = lh * 1.06, mx = lx + lw / 2, my = ly + lh / 2 + fp * .388; c.font = face(fp);
-    c.shadowColor = 'rgba(200,228,255,.7)'; c.shadowBlur = 12 * res; c.fillStyle = '#fbfdff'; c.fillText(num, mx, my); c.shadowBlur = 0;
+    const big = waiting ? '?' : num, of = 'of 1,000', small = `600 ${tall ? 12 : Math.max(15, h * .135)}px Archivo, sans-serif`, nw = c.measureText(big).width; c.font = small; const ow = c.measureText(of).width, gap = tall ? 7 : 14, x0 = mx - (nw + gap + ow) / 2 + ow * (tall ? .12 : .26);
+    c.textAlign = 'left'; c.fillStyle = waiting ? '#7f97a8' : '#c9d8e4'; c.fillText(of, x0 + nw + gap, my - (tall ? 1 : 3)); c.font = face(fp);
+    c.shadowColor = 'rgba(200,228,255,.7)'; c.shadowBlur = waiting ? 0 : 12 * res; c.fillStyle = waiting ? '#4d6677' : '#fbfdff'; c.fillText(big, x0, my); c.shadowBlur = 0;
+    if (!num && !waiting) return k;
     c.fillStyle = 'rgba(6,12,18,.34)'; const g2 = pitch * .2; for (let y = ly; y < ly + lh; y += pitch) c.fillRect(lx, y, lw, g2); for (let x = lx; x < lx + lw; x += pitch) c.fillRect(x, ly, g2, lh);
     return k;
   };
@@ -62,13 +65,13 @@ export function tagPicture(text) {
   c.shadowBlur = 0; c.fillStyle = '#0c1c28'; c.font = `800 ${px}px Archivo, sans-serif`; c.textAlign = 'center'; c.fillText(text, w / 2 + 6, 49); return k;
 }
 
-// Height map of the coin's two faces, side by side. Lighter stands higher.
+// Height map of the coin's faces, side by side: heads, tails, and heads before the toss. Lighter stands higher.
 export function coinPicture() {
-  const S = 512, k = canvas(S * 2, S), c = k.getContext('2d'); c.fillStyle = '#606060'; c.fillRect(0, 0, S * 2, S);
-  [['GETS', 'IT'], ['GOES', 'WITHOUT']].forEach((t, i) => {
+  const S = 512, k = canvas(S * 3, S), c = k.getContext('2d'); c.fillStyle = '#606060'; c.fillRect(0, 0, S * 3, S);
+  [['GETS', 'IT'], ['GOES', 'WITHOUT'], ['TOSS']].forEach((t, i) => {
     c.save(); c.translate(S * i + S / 2, S / 2); c.strokeStyle = '#e8e8e8'; c.lineWidth = 20; c.beginPath(); c.arc(0, 0, S * .455, 0, 7); c.stroke();
     c.fillStyle = '#d8d8d8'; for (let a = 0; a < 60; a++) { c.save(); c.rotate(a / 60 * Math.PI * 2); c.beginPath(); c.arc(0, -S * .405, 4.6, 0, 7); c.fill(); c.restore(); }
-    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; t.forEach((x, j) => { let px = 168; c.font = face(px); const w = c.measureText(x).width; px = Math.min(168, px * 330 / w); c.font = face(px); c.fillText(x, 0, j ? 76 : -66); }); c.restore();
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; t.forEach((x, j) => { let px = 168; c.font = face(px); const w = c.measureText(x).width; px = Math.min(168, px * 330 / w); c.font = face(px); c.fillText(x, 0, t.length < 2 ? 8 : j ? 76 : -66); }); c.restore();
   });
-  const o = canvas(S * 2, S), d = o.getContext('2d'); d.filter = 'blur(2.2px)'; d.drawImage(k, 0, 0); return o;
+  const o = canvas(S * 3, S), d = o.getContext('2d'); d.filter = 'blur(2.2px)'; d.drawImage(k, 0, 0); return o;
 }

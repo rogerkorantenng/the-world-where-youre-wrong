@@ -20,7 +20,10 @@ body:has(.scene) h1:focus{outline:0}
 #words.scene .lead{max-width:calc(50vw - clamp(60px,6.2vw,110px) - 84px);animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 #words.scene h1{font:800 clamp(40px,3.55vw,66px)/.98 "Big Shoulders",sans-serif;letter-spacing:-.003em;text-wrap:balance;text-shadow:0 2px 18px #03120acc}
 #words.scene .told{font:600 clamp(17px,1.3vw,24px)/1.35 Archivo,sans-serif;max-width:none;margin-bottom:10px;text-shadow:0 1px 10px #03120a}
-#words.open.scene h1{font-size:clamp(52px,5vw,92px);line-height:.94}
+#words.open.scene .lead{max-width:min(920px,calc(100vw - 460px))}
+#words.open.scene h1{font-size:clamp(48px,5vw,92px);line-height:.96}
+#words.run.scene h1{font-size:clamp(34px,2.9vw,56px);line-height:1.02;max-width:12em}
+#nav-menu{display:none}
 #words.scene .sub{font:500 17px/1.45 Archivo,sans-serif;margin-top:12px;max-width:44ch;text-shadow:0 1px 8px #03120a}
 #words.scene .acts{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;margin:0!important;width:310px;flex:none;animation:rise .5s .08s cubic-bezier(.2,.8,.2,1) both}
 #words.scene [hidden]{display:none}
@@ -37,22 +40,31 @@ body:has(.scene) #seat{bottom:auto;top:calc(76.5vh - 20px);background:var(--dark
   body:has(.scene) .top{padding:0 16px;height:50px;flex-flow:row nowrap}
   body:has(.scene) nav{width:auto;margin:0 -12px 0 0}
   body:has(.scene) .name{font-size:19px;white-space:nowrap}
-  body:has(.scene) nav :is(#nav-paper,#nav-own,a){display:none}
+  .top nav>:not(#nav-menu){display:none!important}
+  #nav-menu{display:block}
   body:has(.scene) nav button{font-size:14px;padding:17px 12px}
+  #words.scene h1{font-size:clamp(27px,7.6vw,44px);line-height:1}
   #words.scene .told{font-size:15px;max-width:none;margin-bottom:6px}
-  #words.open.scene h1{font-size:clamp(32px,9.2vw,60px)}
+  #words.open.scene h1{font-size:clamp(32px,9.3vw,60px)}
+  #words.open.scene .lead{max-width:none}
+  #words.run.scene h1{font-size:clamp(27px,7.4vw,46px)}
   #words.scene{flex-direction:column;align-items:stretch;gap:12px;padding:0 16px 8px}
   #words.scene .lead{max-width:none;padding-left:0}
-  #words.scene h1{font-size:clamp(27px,7.6vw,44px);line-height:1}
-  #words.scene .told{font:600 clamp(17px,1.3vw,24px)/1.35 Archivo,sans-serif;max-width:none;margin-bottom:10px;text-shadow:0 1px 10px #03120a}
-#words.open.scene h1{font-size:clamp(52px,5vw,92px);line-height:.94}
-#words.scene .sub{font-size:15px;line-height:1.35;margin-top:7px}
+  #words.scene .sub{font-size:15px;line-height:1.35;margin-top:7px}
   #words.scene .acts{width:auto;gap:8px}
   #words.scene .acts button{min-height:54px}
   #words.scene .acts .second{min-height:48px;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:5px;font-size:16px}
-  #words.run.scene .lead,#words.toss.scene h1{padding-right:96px}
-  #words.toss.scene .acts{flex-direction:row}
-  #words.toss.scene .acts button{flex:1;font-size:16px;padding:0 8px;min-height:56px;text-decoration:none}
-  #words.toss.scene .acts .second{box-shadow:inset 0 0 0 1.5px #b6c4d6;background:#0a1a16d9}
+  #words.run.scene .lead,#words.toss.scene h1{padding-right:104px}
 }
 @media (prefers-reduced-motion:reduce){#words.scene *{animation:none!important;transition:none!important}}
+
+/* the coin's own button: a real one, laid over the coin, with its caption on the grass */
+#words.scene .acts .toss.on-coin{position:fixed;left:calc(var(--x) - var(--r)*1.12);top:calc(var(--y) - var(--r)*.98);width:calc(var(--r)*2.24);height:calc(var(--r)*1.96);min-height:0;padding:0;background:none;box-shadow:none;border-radius:50%;transform:none}
+#words.scene .acts .toss.on-coin span{position:absolute;left:50%;top:calc(100% + 1px);translate:-50%;white-space:nowrap;font:600 17px/1.2 Archivo,sans-serif;color:var(--white);text-shadow:0 1px 8px #03120a}
+#words.scene .acts .toss.on-coin:hover span{text-decoration:underline;text-underline-offset:5px}
+#words.scene .acts:has(.on-coin){animation:none}
+#menu{border:0;padding:20px 16px;margin:0;width:100vw;max-width:none;background:#0b111b;color:var(--white);border-bottom:4px solid #2b4567}
+#menu::backdrop{background:#03070db3}
+#menu>*{display:block;width:100%;min-height:58px;padding:15px 4px;box-sizing:border-box;text-align:left;font:700 27px/1.05 "Big Shoulders",sans-serif;color:var(--white);background:none;border:0;border-bottom:1px solid #223650;text-decoration:none;cursor:pointer}
+#menu>.shut{border:0;font:600 17px/1.2 Archivo,sans-serif;color:var(--soft)}
+#menu :focus-visible{outline:3px solid var(--ring);outline-offset:-3px}
