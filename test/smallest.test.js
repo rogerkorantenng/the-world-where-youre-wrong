@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { plans, smallest, test as judge } from '../public/app/smallest.js';
+import { stand } from '../public/app/sim.js';
 import { searchFor } from '../scripts/smallest.js';
 import { doing } from '../public/app/words.js';
 import { BLANK } from '../public/app/form.js';
@@ -19,7 +20,7 @@ test('plans go from least to most effort, start with no change, and never shrink
 test('the answer passes its own test and everything cheaper failed', async () => {
   const s = base({ marking: 'judged_not_blind', n_per_group: 60 }), r = await smallest(s, { effect: .5 });
   assert.deepEqual([...r.answer].sort(), ['blind', 'random']); assert.ok(r.best.nothing <= 50 && r.best.works >= 800);
-  for (const p of plans(s).slice(0, r.tried - 1)) assert.equal((await judge(p.study, { effect: .5 })).apart, false, p.ids.join());
+  for (const p of plans(s).slice(0, r.tried - 1)) assert.equal((await judge(p.study, { effect: .5 }, stand)).apart, false, p.ids.join());
 });
 test('the counts shown are the cards in the stands', async () => {
   const { best } = await smallest(base({ n_per_group: 60 }), { effect: .5 }); assert.deepEqual(best.stands.map(x => x.up.reduce((a, b) => a + b, 0)), [best.nothing, best.works]);

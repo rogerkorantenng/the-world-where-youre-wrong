@@ -50,15 +50,17 @@ export async function test(study, { effect, strengths, rel, seed = 1 }, run, qui
 }
 // -> { answer: ids | null, best, tried, log }. `best` is the plan to show; when answer is null it is the nearest miss.
 export async function smallest(study, opt, run = stand, { onstep = () => {}, stop = () => false } = {}) {
-  const list = plans(study), log = []; let best = null;
-  const nearer = (a, b) => { const A = a.nothing <= CUT.survives * 2.4, B = b.nothing <= CUT.survives * 2.4; return A !== B ? A : A ? a.works > b.works : a.nothing < b.nothing; };
+  const list = plans(study), log = [], failed = [];
   for (let i = 0; i < list.length; i++) {
     if (stop()) return null;
     const p = list[i], q = await test(p.study, opt, run, true); log.push({ ids: p.ids, points: p.points, quick: [q.nothing, q.works] }); onstep(p, q, i + 1, list.length);
     if (q.unheld) continue;
     if (q.nothing <= 120 && q.works >= 700) { const full = await test(p.study, opt, run); log.at(-1).full = [full.nothing, full.works]; if (full.apart) return { answer: p.ids, best: { ...p, ...full }, tried: i + 1, of: list.length, log }; }
-    if (!best || nearer(q, best)) best = { ...p, ...q };
+    failed.push({ ...p, ...q });
   }
-  if (best) best = { ...best, ...await test(best.study, opt, run) };
+  // Nothing passed. Show the one with the most right among those that fool few, or else the one that fools fewest.
+  let best = null;
+  for (const p of failed.filter(p => p.nothing <= 120).sort((a, b) => b.works - a.works)) { const full = await test(p.study, opt, run); if (full.nothing <= CUT.survives) { best = { ...p, ...full }; break; } }
+  if (!best && failed.length) { const p = failed.reduce((a, b) => b.nothing < a.nothing ? b : a); best = { ...p, ...await test(p.study, opt, run) }; }
   return { answer: null, best, tried: list.length, of: list.length, log };
 }
