@@ -10,7 +10,7 @@ import { SCHEMA, validate } from '../public/app/engine.js';
 import { READING_SCHEMA, PAPER_SCHEMA, TURN_AWAY, PAPER_AWAY, FOUND, SIZES, WORDS, FIELDS, SOURCED as STORY } from './schema.js';
 
 // What we accept. The prompts ask for less (40, 90 and 120), but a model can't count its own letters, and a good reading is not refused over a few.
-export const LIMITS = { word: 60, claims: 3, claim: 120, retelling: 200, quote: 200 };
+export const LIMITS = { word: 60, claims: 3, claim: 120, retelling: 400, quote: 200 };
 const MARKUP = /[<>{}[\]`*_#|\\]|https?:|www\.|&\w+;|[\u0000-\u001f\u007f]/i;
 // The retelling repeats the story. These words would be a comment on it, unless the visitor used them first.
 const COMMENT = /\b(bias(ed|es)?|confound\w*|flaw\w*|unreliable|unproven|inconclusive|p-?values?|statistic\w*|significan\w*|correlat\w*|sample size)\b/i;

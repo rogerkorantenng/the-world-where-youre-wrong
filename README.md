@@ -16,7 +16,7 @@ It tells you whether a result could tell, not whether the treatment worked. The 
 
 ## How well Claude reads papers
 
-On 22 open-access papers, checked against an answer key written beforehand by an AI, Claude's form matched on 12 of 15 studies that fit, and it turned away 6 of 7 that didn't. The papers, the key, the pass marks and every answer are in [eval/papers](eval/papers), with the details in [RESULTS.md](eval/papers/RESULTS.md).
+On 22 open-access papers, checked against an answer key written beforehand by an AI, Claude's form matched on 12 of 15 studies that fit, and it turned away 6 of 7 that didn't. We have since made two of its instructions clearer, so that score belongs to the earlier wording. The papers, the key, the pass marks and every answer are in [eval/papers](eval/papers), with the details in [RESULTS.md](eval/papers/RESULTS.md).
 
 ## Run it
 

@@ -68,3 +68,10 @@ One AI helper screens each trial and copies the figures with the sentence they c
 ## Two points made clear, 24 December, before any case was accepted, seen by the build lead or run
 1. "The headline rule the page uses" includes the page's correction: `misses` becomes `survives` when at least 500 of 1,000 see any clear improvement where it works. A card here needs an improvement as big as the one seen, which luck alone misses about half the time even when the effect is real. Without the correction the answer would be a coin flip.
 2. For yes/no outcomes the shares are of the good result, so if fewer relapses is better, the share who did not relapse.
+
+## Settling two readers, written 24 December before any case was run
+1. A case is in only if both readers say it fits. If the first was unsure and the second says it fits, it is in. If either names a rule that fails, it is out and logged with that rule.
+2. A case the second reader calls unsure, but fitting, is in.
+3. Where figures differ, the source decides. If the source can be read both ways: `entry_percent` is 25 unless the paper gives the share scoring past the cut-off; the first study is taken at the end of treatment, as the trial is; dropout is people who started and were not analysed on this outcome.
+4. If the trial gives no test of this treatment alone against going without it, the result is "didn't hold up", as "anything else" says above.
+5. Every change from the first reader's figures is listed in `cases.json` under `settled`.

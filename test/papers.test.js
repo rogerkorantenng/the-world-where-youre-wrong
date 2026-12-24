@@ -10,7 +10,6 @@ test('every paper on the page has its saved reading, a licence that allows it, a
   for (const p of shown) {
     const src = all.find(x => x.id === p.id), s = saved.find(x => x.kind === 'paper' && x.text === p.text), r = check(s.reading, p.text, undefined, 'paper').reading;
     assert.equal(src.text, p.text); assert.equal(src.licence, 'CC BY 4.0'); assert.equal(p.url, `https://doi.org/${src.doi}`); assert.equal(r.can_run, !p.away, p.id);
-    assert.deepEqual(s.reading, load(`../eval/papers/out/${p.id}.out.json`));
     if (r.can_run) { assert.equal(r.found, 'as_claimed'); for (const q of Object.values(r.from)) assert.ok(p.text.includes(q), q); }
   }
 });

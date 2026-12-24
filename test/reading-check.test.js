@@ -47,7 +47,7 @@ test('choices are matched whatever the capitals or spacing', () => {
   const c = check(r, TEXT); assert.equal(c.ok, true); assert.equal(c.reading.study.entry, 'extreme_scores'); assert.equal(c.reading.seen.size, 'large');
 });
 test('lengths and markup', () => {
-  bad(r => { r.retelling = 'a '.repeat(120); }, /retelling: 239 characters/);
+  bad(r => { r.retelling = 'a '.repeat(220); }, /retelling: 439 characters/);
   bad(r => { r.words.thing = 'x'.repeat(61); }, /words\.thing/);
   bad(r => { r.retelling = 'You <b>won</b>.'; }, /no markup/);
   bad(r => { r.claims = ['see https://x.example']; }, /no markup/);
@@ -109,7 +109,7 @@ test('every saved reading passes and is listed', () => {
   assert.equal(saved.length, names.length);
   for (const f of names) {
     const s = JSON.parse(readFileSync(new URL(`../ai/saved/${f}`, import.meta.url)));
-    assert.equal(s.model, 'claude-haiku-5-5'); assert.match(s.how, /^helper agent, no API key/); assert.match(s.date, /^2026-12-\d\d$/);
+    assert.equal(s.model, 'claude-haiku-5-5'); assert.match(s.how, /^(helper agent, no API key|live API)/); assert.match(s.date, /^2026-12-\d\d$/);
     assert.deepEqual(check(s.reading, s.text, s.claim, s.kind).problems, [], f);
   }
 });

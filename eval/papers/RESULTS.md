@@ -25,3 +25,11 @@ First run, 24 December 2026, by the marks in `PASSMARKS.md`. Nothing was rerun, 
 - The papers were picked because they fit. When we went through 93 recent papers from this journal, 87 did not fit the form.
 
 `node eval/papers/score.mjs` prints every line above.
+
+## After this test: the instructions changed
+Later on 24 December we changed three lines of the paper instructions, so **the numbers above belong to the wording before that** (commit 3d4119a). We haven't scored the new wording.
+- **Who judged the result.** People rating their own pain, mood or skill, knowing what they had, now count as "someone who knew". Before, their own answers counted as objective, and the answer key follows that older rule.
+- **Picked at a bad moment.** People recruited during a flare-up or a crisis now count as picked for an unusual result.
+- **The retelling** is asked for in words, not characters.
+
+We also stopped refusing a reading because its one-line retelling was too long. That check had turned down good readings of real papers twice in 11 live requests.

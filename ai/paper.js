@@ -65,7 +65,7 @@ Plain everyday words, for a reader who knows nothing about the subject.
 - words.outcome: what was measured ("knowledge of newborn care").
 Each at most 40 characters.
 - claims: the one main claim, as one short plain phrase of at most 90 characters.
-- retelling: what was done and what was found, in one or two short plain sentences, never more than 120 characters, with no judgement added.
+- retelling: what was done and what was found, in one or two short plain sentences of about fifteen words in all, with no figures and no judgement added.
 - health: true if it concerns illness, injury, medicine, treatment, mental health or personal safety.
 When turning away, still fill in the words and the retelling, fill the study with ordinary values, set found to "not_said" and leave every quote empty.
 
