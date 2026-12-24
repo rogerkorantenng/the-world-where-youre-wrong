@@ -51,7 +51,7 @@ const PEOPLE = (() => {
   const r = random(7);
   return Array.from({ length: N }, () => ({
     coat: r() * 6 | 0, skin: r() * 5 | 0, hair: r() * 5 | 0,
-    tilt: r() * TILTS | 0, dx: (r() - .5) * 2.4, dy: (r() - .5) * 3,
+    tilt: r() * TILTS | 0, dx: (r() - .5) * 2.4, dy: r() - .5,
   }));
 })();
 const tiltOf = i => (i / (TILTS - 1) - .5) * .15;
@@ -66,7 +66,7 @@ function newCanvas(w, h) {
 
 /* Card and arms at height h (0 = lap, 1 = raised), in figure units. 28 units = one seat wide. */
 function cardShape(h, big) {
-  const w = lerp(14, big ? 34 : 25, h), ht = lerp(8, big ? 25 : 17.5, h);
+  const w = lerp(14, big ? 34 : 23.5, h), ht = lerp(8, big ? 25 : 17.5, h);
   return { w, ht, y: lerp(-3, big ? -39.5 : -36.5, h), hx: lerp(6, 10.5, h), hy: lerp(-3, -29, h) };
 }
 
@@ -96,7 +96,7 @@ function figure(c, x, y, s, o) {
         c.beginPath(); c.moveTo(-9, -9); c.lineTo(-k.hx, k.hy - 1); c.moveTo(9, -9); c.lineTo(k.hx, k.hy - 1); paint(o.coat, 5);
       }
       c.save(); c.rotate(o.tilt * (2 - h));
-      box(c, -k.w / 2, k.y - k.ht / 2, k.w, k.ht, .6); paint(mix(FADED, YELLOW, clamp(h * 1.6 - .3, 0, 1)));
+      box(c, -k.w / 2, k.y - k.ht / 2, k.w, k.ht, .6); paint(mix(FADED, YELLOW, clamp(h * 5 - .4, 0, 1)));
       if (!halo && h > .6 && s > .9) {
         c.globalAlpha = clamp((h - .6) * 4, 0, 1) * clamp((s - .9) * 3, 0, 1);
         c.fillStyle = INK; c.textAlign = 'center'; c.font = '800 100px Anybody, sans-serif';
@@ -140,15 +140,16 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     const pad = phone ? 4 : 10, pw = (b.w - pad * 2) / (cols + .5);
     const dip = phone ? 5 : 16, wall = phone ? 4 : 10;
     const font = phone ? clamp(H * .052, 18, 24) : clamp(H * .056, 24, 40), cloth = font * 1.55;
-    let s = pw / 25.5, py = 0, first = 0;
+    let s = pw / 25.8, py = 0, first = 0;
     const last = () => b.y + b.h - wall - 9 * s;
     for (let i = 0; i < 12; i++) {
-      first = b.y + 3 + cloth + 3 + 50 * s + dip * .45;
+      first = b.y + 6 + cloth + 3 + 50 * s + dip * .45;
       py = (last() - first) / (rows - 1);
-      s = lerp(s, Math.min(pw / 25.5, py / 19), .7);
+      s = lerp(s, Math.min(pw / 25.8, py / 19), .7);
     }
     py = Math.min(py, 31 * s); first = last() - py * (rows - 1);
-    return { ...b, cols, rows, pad, pw, py, s, first, dip, wall, font, cloth, clothY: first - 50 * s - dip * .45 - 3 - cloth };
+    const loose = clamp((py / s - 17) * .62, 2.5, 8);  // roomier rows can sit less evenly
+    return { ...b, cols, rows, loose, pad, pw, py, s, first, dip, wall, font, cloth, clothY: first - 50 * s - dip * .45 - 3 - cloth };
   }
 
   function layout() {
@@ -245,8 +246,11 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     const bw = Math.ceil(BODY.w * k) + 2, bh = Math.ceil(BODY.h * k) + 2;
     const aw = Math.ceil(ARMS.w * k) + 2, ah = Math.ceil(ARMS.h * k) + 2;
     const looks = COAT.length * SKIN.length * HAIR.length, bCols = 38;
-    const body = newCanvas(bCols * bw, Math.ceil((looks + 1) / bCols) * bh);
-    let c = body.getContext('2d');
+    const dress = COAT.length * SKIN.length, aRows = (dress + 1) * TILTS, wrap = 4;
+    // Everything goes on one sheet: a graphics card can then draw the whole crowd in one go.
+    const top = Math.ceil((looks + 1) / bCols) * bh;
+    const sheet = newCanvas(Math.max(bCols * bw, (FRAMES + 1) * wrap * aw), top + Math.ceil((aRows + TILTS) / wrap) * ah);
+    const c = sheet.getContext('2d');
     for (let i = 0; i <= looks; i++) {
       const you = i === looks;
       c.setTransform(k, 0, 0, k, (i % bCols) * bw + 1 - BODY.l * k, (i / bCols | 0) * bh + 1 - BODY.t * k);
@@ -256,48 +260,45 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     }
     // One row per coat, skin and angle; one column per card height. The last rows are your coat,
     // then a lowered card on its own.
-    const dress = COAT.length * SKIN.length, aRows = (dress + 1) * TILTS, wrap = 4;
-    const arms = newCanvas((FRAMES + 1) * wrap * aw, Math.ceil((aRows + TILTS) / wrap) * ah);
-    c = arms.getContext('2d');
-    const edge = Math.max(.9, .62 * dpr / k);
+    const edge = Math.max(.9, .8 * dpr / k);
     for (let row = 0; row < aRows + TILTS; row++) for (let f = 0; f <= FRAMES; f++) {
       const lapOnly = row >= aRows;
       if (lapOnly && f) break;
       const h = f / FRAMES, look = row / TILTS | 0, tilt = tiltOf(row % TILTS), you = look === dress, q = cardShape(h);
-      c.setTransform(k, 0, 0, k, (row % wrap * (FRAMES + 1) + f) * aw + 1 - ARMS.l * k, (row / wrap | 0) * ah + 1 - ARMS.t * k);
+      c.setTransform(k, 0, 0, k, (row % wrap * (FRAMES + 1) + f) * aw + 1 - ARMS.l * k, top + (row / wrap | 0) * ah + 1 - ARMS.t * k);
       c.lineCap = 'round';
       if (!lapOnly && f) {
         c.strokeStyle = you ? BERRY : COAT[look / 5 | 0]; c.lineWidth = 5;
         c.beginPath(); c.moveTo(-9, -9); c.lineTo(-q.hx, q.hy - 1); c.moveTo(9, -9); c.lineTo(q.hx, q.hy - 1); c.stroke();
       }
       c.save(); c.rotate(tilt * (2 - h));
-      const up = clamp(h * 1.6 - .3, 0, 1);
+      const up = clamp(h * 5 - .4, 0, 1);
       c.fillStyle = mix(FADED, YELLOW, up); c.strokeStyle = mix(FADED_EDGE, EDGE, up); c.lineWidth = edge;
       box(c, -q.w / 2, q.y - q.ht / 2, q.w, q.ht, .8); c.fill(); if (f) c.stroke();
       c.restore();
       if (!lapOnly && f) { c.fillStyle = you ? YOU_LOOK.skin : SKIN[look % 5]; for (const a of [-1, 1]) { c.beginPath(); c.arc(a * q.hx, q.hy, 2.4, 0, 7); c.fill(); } }
     }
-    return { k, body, bw, bh, bCols, looks, arms, aw, ah, aRows, dress, wrap };
+    return { k, sheet, top, bw, bh, bCols, looks, aw, ah, aRows, dress, wrap };
   }
 
   // Draw one seated person from sprites. ctx must be in device pixels. grow: 0..1 while sitting down.
   function person(c, st, seat, you, h, lap, grow, cut) {
     const p = PEOPLE[seat], q = L.sprites, k = q.k;
-    const X = Math.round((st.X[seat] + (you ? 0 : p.dx * st.s)) * dpr), Y = Math.round((st.Y[seat] + (you ? 0 : p.dy * st.s)) * dpr);
+    const X = Math.round((st.X[seat] + (you ? 0 : p.dx * st.s)) * dpr), Y = Math.round((st.Y[seat] + (you ? 0 : p.dy * st.loose * st.s)) * dpr);
     const i = you ? q.looks : p.coat * 25 + p.skin * 5 + p.hair;
     const ox = Math.round(BODY.l * k) - 1, oy = Math.round(BODY.t * k) - 1;
-    const room = cut || Math.round((st.y + st.h) * dpr) - Y - oy, bh = Math.min(q.bh, room);
+    const room = cut || Math.round((st.y + st.h) * dpr) - Y - oy, bh = Math.max(1, Math.min(q.bh, room));
     const sx = (i % q.bCols) * q.bw, sy = (i / q.bCols | 0) * q.bh;
     if (grow < 1) {
       const g = .45 + .55 * grow;
-      c.drawImage(q.body, sx, sy, q.bw, bh, X + ox * g, Y + oy * g, q.bw * g, bh * (cut ? g : 1));
+      c.drawImage(q.sheet, sx, sy, q.bw, bh, X + ox * g, Y + oy * g, q.bw * g, bh * (cut ? g : 1));
       return;
     }
-    c.drawImage(q.body, sx, sy, q.bw, bh, X + ox, Y + oy, q.bw, bh);
+    c.drawImage(q.sheet, sx, sy, q.bw, bh, X + ox, Y + oy, q.bw, bh);
     const f = Math.round(h * FRAMES);
     if (!f && !lap) return;
     const row = f ? (you ? q.dress : p.coat * 5 + p.skin) * TILTS + p.tilt : q.aRows + p.tilt;
-    c.drawImage(q.arms, (row % q.wrap * (FRAMES + 1) + f) * q.aw, (row / q.wrap | 0) * q.ah, q.aw, q.ah,
+    c.drawImage(q.sheet, (row % q.wrap * (FRAMES + 1) + f) * q.aw, q.top + (row / q.wrap | 0) * q.ah, q.aw, q.ah,
       X + Math.round(ARMS.l * k) - 1, Y + Math.round(ARMS.t * k) - 1, q.aw, q.ah);
   }
 
@@ -337,15 +338,17 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
   function drawPeople(c, i, at) {
     toDevice(c);
     const st = L.stands[i], me = you();
+    // Coats stop where the next row's heads begin, so the edge of a filling crowd sits in its seats.
+    const hem = Math.round((st.py / st.s - 5 - BODY.t) * L.sprites.k), front = N - L.cols;
     for (let slot = 0; slot < N; slot++) {
       const seat = L.seatAt[slot];
       if (seat === me) continue;
       at(i, seat);
-      if (P.grow > 0) person(c, st, seat, false, P.h, P.lap, P.grow, 0);
+      if (P.grow > 0) person(c, st, seat, false, P.h, P.lap, P.grow, slot < front ? hem : 0);
     }
     if (me >= 0 && me < N) {               // you, last, so that neither coat nor card is covered
       at(i, me);
-      if (P.grow > 0) person(c, st, me, true, P.h, P.lap, P.grow, Math.round((8 - BODY.t) * L.sprites.k));
+      if (P.grow > 0) person(c, st, me, true, P.h, P.lap, P.grow, Math.round(((P.h > .5 ? 8 : 18) - BODY.t) * L.sprites.k));
     }
   }
 
@@ -373,7 +376,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     if (!marked || !L || scene?.kind !== 'crowd') return;
     const { stand, seat } = marked, st = L.stands[stand], p = PEOPLE[seat], me = seat === you();
     const h = shown[stand].h[seat], lap = shown[stand].lap[seat];
-    const m = Math.max(st.s * 2.4, L.phone ? 1.25 : 1.9);
+    const m = Math.max(st.s * 2.4, L.phone ? 1.5 : 1.9);
     const top = (h > .5 ? 54 : 28) * m + (me ? L.tagPx * 2 : 0);
     const x = clamp(st.X[seat], 20 * m, W - 20 * m);
     const y = clamp(st.Y[seat] + 18.6 * (m - st.s), top + 3, H - 15 * m);
@@ -406,7 +409,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
       if (t > LEFT_AT) drawPeople(ctx, 0, at);
       toCss(ctx);
       const x = lerp(a.x, b.x, q), y = lerp(a.y, b.y, q);
-      figure(ctx, x, y, s, { ...YOU_LOOK, coat: mix(BERRY_CLOSE, BERRY, e), h, tilt: lerp(-.05, tiltOf(PEOPLE[me]?.tilt ?? 2), e), foot: lerp(74, 22, q ** 3) });
+      figure(ctx, x, y, s, { ...YOU_LOOK, coat: mix(BERRY_CLOSE, BERRY, e), h, tilt: lerp(-.05, tiltOf(PEOPLE[me]?.tilt ?? 2), e), foot: lerp(74, 22, q) });
       drawTag(ctx, data.tag, x, y - lerp(lerp(28, 53.5, h), lerp(28, 47, h), e) * s, lerp(L.bigTagPx, L.tagPx, e), W);
     } else paintCrowd(ctx, at, open);
   }

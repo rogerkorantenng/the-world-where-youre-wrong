@@ -111,29 +111,56 @@ export const TROUBLE = {
   off: 'We can’t read new studies right now. You can still fill in your study by hand, or open a true story.',
 };
 
-// ---- headlines over the two stands ----
-export function headline(kind, { w, n, rival, own }) {
-  const you = own ? 'You’d' : 'They’d';
+// ---- why a rival can't happen in this study ----
+export function blockedWhy(rival, s) {
   return {
-    survives: own ? 'We couldn’t build a believable world where you’re wrong.' : 'We couldn’t build a believable world where they’re wrong.',
+    regression_to_mean: s.entry === 'extreme_scores' ? 'Nothing was measured before it began, so our form can’t run this one.' : 'Nobody was picked for having an unusual result.',
+    selection: 'There is only one group, so nobody could start ahead of anyone.',
+    unblinded_marking: s.marking === 'judged_blind' ? 'Whoever judged the result didn’t know who had it.' : 'The result didn’t rest on anyone’s judgement.',
+    dropout: 'Nobody left.',
+    many_outcomes: 'Only one result was named.',
+    stopping_early: 'The results were looked at once, at the end.',
+    clustering: s.groups === 'one' ? 'There is only one group.' : 'People didn’t come in classes or teams.',
+  }[rival] ?? 'It can’t happen in this design.';
+}
+export const times = r => r >= 20 ? 'more than 20 times' : r >= 9.5 ? `about ${Math.round(r)} times` : `about ${Math.round(r)} times`;
+
+// ---- headlines over the two stands ----
+export function headline(kind, { w, n, own }) {
+  const them = own ? 'you’re' : 'they’re', you = own ? 'You’d' : 'They’d';
+  return {
+    survives: `We couldn’t build a believable world where ${them} wrong.`,
+    this_fails: 'This explanation isn’t strong enough.',
     misses: 'A study like this would often miss a real effect.',
     either: `${you} have seen this almost either way.`,
     unclear: 'This result can’t clearly tell the two worlds apart.',
-    depends: 'It depends on one thing nobody checked.',
-    leans: `A result like this is ${times(w / Math.max(1, n))} as common in the world where it works.`,
+    depends: 'It hangs on one thing we don’t know.',
+    leans: `A result like this is ${times(w / Math.max(1, n))} as common where it works.`,
     no_test: 'This study can’t answer the question.',
   }[kind];
 }
-export const times = r => r >= 20 ? 'more than 20 times' : `about ${Math.round(r)} times`;
-export function changeHeadline(kind) {
-  return {
-    start: 'Can you pull the two worlds apart?',
-    tells: 'Now the study can tell the two worlds apart.',
-    safe_but_misses: 'Few are fooled now, but many would miss a real effect.',
-    worse: 'That fooled more people, not fewer.',
-    same: 'That hardly changed who gets fooled.',
-    only_some: 'Better, but only if the flaw is mild.',
-    fewer: 'Fewer are fooled. Plenty still are.',
-    no_test: 'With one class on each side, nobody can tell.',
-  }[kind];
-}
+export const changeHeadline = kind => ({
+  start: 'Now change the study. Can you pull the two worlds apart?',
+  tells: 'This explanation no longer fools them.',
+  safe_but_misses: 'Few are fooled now, but many would miss a real effect.',
+  worse: 'That fooled more people, not fewer.',
+  same: 'That hardly changed who gets fooled.',
+  only_some: 'Better, but only if the flaw is mild.',
+  fewer: 'Fewer are fooled. Plenty still are.',
+  no_test: 'With one class on each side, nobody can tell.',
+})[kind];
+
+// ---- the one question worth asking ----
+export const ASK = {
+  compare: { q: w => `Did you compare the ${w.people} with anyone?`, a: ['No, just before and after', 'Yes, with everyone else', 'Yes, with a similar group who didn’t get it', 'Yes, and chance decided who got it'] },
+  assignment: { q: () => 'Who decided who got it?', a: ['They chose, or somebody chose for them', 'Chance, like a coin toss'] },
+  entry: { q: w => `Were the ${w.people} picked because they were doing unusually badly or well?`, a: ['No', 'Yes'] },
+  n: { q: (w, s) => `Roughly how many ${w.people} were there${s.groups === 'one' ? '' : ' in each group'}?`, a: ['About 10', 'About 30', 'About 100', '300 or more'] },
+  baseline: { q: w => `Did you check the ${w.outcome} before it began as well?`, a: ['Yes, before and after', 'No, only after'] },
+  marking: { q: w => `How was the ${w.outcome} worked out?`, a: ['By a test, a count or a machine', 'By someone who didn’t know who had it', 'By someone who knew'] },
+  dropout: { q: w => `Did any ${w.people} drop out along the way?`, a: ['No', 'About 1 in 5', 'About 2 in 5'] },
+  outcomes: { q: () => 'How many different things did you check for a change?', a: ['Just the one', 'Two or three', 'Lots'] },
+  looks: { q: () => 'When did you look at the results?', a: ['Once, at the end', 'Several times along the way'] },
+  weeks: { q: () => 'How long was it between the first look and the last?', a: ['A couple of weeks', 'About a term', 'About a year'] },
+  seen: { q: w => `How big was the change in ${w.outcome}?`, a: ['Small. You had to look for it', 'Medium. You’d notice', 'Large. Nobody could miss it'] },
+};
