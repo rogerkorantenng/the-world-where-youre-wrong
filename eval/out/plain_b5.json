@@ -1,0 +1,240 @@
+{
+  "S33": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Spreading problem-solving and presentation grading across courses, from the introductory ones on, made students' presentations and written solutions better.",
+      "Both the written solutions and the presentations got better.",
+      "Having an official list of what makes a good solution helped."
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 20,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 24,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 2,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "marking", "weeks", "population", "dropout_percent", "looks", "classes_per_group", "seen"],
+    "question": "How were the presentations and written solutions scored before and after the new scheme, and by how much did the scores actually change?",
+    "question_field": "seen"
+  },
+  "S34": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Running the daily scrum stand-up as an online meeting did not work at all.",
+      "Even one online stand-up every few days is more of a chore than a help."
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 5,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 52,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 3,
+      "classes_per_group": 0
+    },
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "marking", "weeks", "population", "dropout_percent", "looks", "classes_per_group", "seen"],
+    "question": "How did you judge that the online stand-ups were not working, and what did you compare them against, such as the face-to-face meetings or a rating from the team?",
+    "question_field": "marking"
+  },
+  "S35": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Silly video backgrounds get a smile from people on the wide team.",
+      "Themed stand-ups cheered people up now and then.",
+      "A quiz every two months lost attendance over time and was a lot of work to run."
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 40,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 8,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "marking", "weeks", "population", "dropout_percent", "looks", "classes_per_group", "seen"],
+    "question": "Did you count how often people smiled or joined in with and without the video backgrounds, or is this your general impression?",
+    "question_field": "marking"
+  },
+  "S36": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Keeping to material you understand about 95% of makes learning faster.",
+      "The 95% approach gave pretty fantastic results with the author's students."
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 20,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 12,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "marking", "weeks", "population", "dropout_percent", "looks", "classes_per_group", "seen"],
+    "question": "Did you compare these students with a group taught the same material without the 95% rule, and how did you measure the results?",
+    "question_field": "groups"
+  },
+  "S37": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Introducing the sigma sum notation with many worked examples did not make it easy for most students.",
+      "Explaining the sigma sum as a for loop did not seem to help either."
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 20,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 2,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "marking", "weeks", "population", "dropout_percent", "looks", "classes_per_group", "seen"],
+    "question": "What did the students actually do on a check afterwards, and how many of them could work out a sum correctly without help?",
+    "question_field": "seen"
+  },
+  "S38": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "The flipped classroom made students more confident in chemistry.",
+      "Students who went through it started telling friends it saves them studying at home.",
+      "Students and parents wanted into the flipped class more than the lecture class down the hall."
+    ],
+    "study": {
+      "groups": "similar_people",
+      "assignment": "chosen",
+      "n_per_group": 25,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 36,
+      "population": "age12_17",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 2,
+      "classes_per_group": 1
+    },
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "marking", "weeks", "dropout_percent", "outcomes_tested", "looks", "classes_per_group", "seen"],
+    "question": "How did you measure the students' confidence, and did the lecture class down the hall score the same way on the same chemistry test?",
+    "question_field": "seen"
+  },
+  "S39": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Paper and online course evaluations gave effectively the same scores for the same course.",
+      "Evaluations filled in late in the day were not significantly different from earlier ones.",
+      "The public rating site agreed closely with the official numbers once there were about ten ratings."
+    ],
+    "study": {
+      "groups": "similar_people",
+      "assignment": "chosen",
+      "n_per_group": 30,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 0,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 1
+    },
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "assignment", "entry", "entry_percent", "baseline", "marking", "weeks", "population", "dropout_percent", "outcomes_tested", "looks", "classes_per_group", "seen"],
+    "question": "How were students assigned to the paper or the online section, and how many students in each section filled in the evaluation?",
+    "question_field": "assignment"
+  },
+  "S40": {
+    "can_run": true,
+    "turn_away": "none",
+    "claims": [
+      "Aiming to get things finished, rather than keeping everyone busy, helps the team.",
+      "Running testers and developers at the same time, not one after the other, helps.",
+      "Pushing people to be cross-functional let the team do more, after they struggled at first.",
+      "The team enjoyed working this way."
+    ],
+    "study": {
+      "groups": "one",
+      "assignment": "none",
+      "n_per_group": 6,
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 12,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 2,
+      "looks": 1,
+      "classes_per_group": 0
+    },
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "not_stated": ["n_per_group", "entry", "entry_percent", "baseline", "marking", "weeks", "population", "dropout_percent", "looks", "classes_per_group", "seen"],
+    "question": "How much more work did the team get done after the change, and how did you measure it, such as tickets closed or story points?",
+    "question_field": "seen"
+  }
+}

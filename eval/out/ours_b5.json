@@ -1,0 +1,90 @@
+{
+  "S33": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "teachers", "people": "students", "thing": "the new grading scheme", "outcome": "writing and presentation quality"},
+    "claims": ["the new grading scheme improved student presentations", "the new grading scheme improved student writing"],
+    "retelling": "You added grading for presentations and written work, and students seemed to get better at both.",
+    "health": false,
+    "study": {"n_per_group": 30, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 2, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "In our experience both got better", "assignment": "", "entry": "", "entry_percent": "", "baseline": "In our experience both got better", "outcome": "their writing and their presentations", "yes_percent": "", "marking": "In our experience both got better", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "both got better, their writing and their presentations", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S34": {
+    "can_run": false,
+    "turn_away": "over_time",
+    "words": {"runners": "scrum team", "people": "team members", "thing": "online stand-ups", "outcome": "stand-up meetings held"},
+    "claims": ["online daily stand-ups kept failing for the team"],
+    "retelling": "You moved your daily stand-ups online during lockdown, and they never worked, even a year on.",
+    "health": false,
+    "study": {"n_per_group": 5, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 52, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S35": {
+    "can_run": false,
+    "turn_away": "over_time",
+    "words": {"runners": "small team inside a bigger one", "people": "team members", "thing": "the team quiz", "outcome": "quiz attendance"},
+    "claims": ["the team quiz lost attendance over time", "silly video backgrounds get a smile"],
+    "retelling": "You ran a team quiz every two months and attendance tailed off; silly video backgrounds get a smile.",
+    "health": false,
+    "study": {"n_per_group": 40, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S36": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "teacher", "people": "students", "thing": "the 95% rule for material", "outcome": "learning speed"},
+    "claims": ["keeping material at 95% understood gave fantastic results"],
+    "retelling": "You kept material at a level students understood 95% of, and the results were pretty fantastic.",
+    "health": false,
+    "study": {"n_per_group": 20, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "the results were pretty fantastic", "assignment": "", "entry": "", "entry_percent": "", "baseline": "the results were pretty fantastic", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S37": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "maths teacher", "people": "students", "thing": "the sigma sign for sums", "outcome": "understanding of sums"},
+    "claims": ["the sigma sign and a for-loop explanation did not seem to help"],
+    "retelling": "You taught the sigma sign with examples and as a loop, but it still didn't seem to help.",
+    "health": false,
+    "study": {"n_per_group": 25, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 4, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "for most of them it's still hard going", "assignment": "", "entry": "", "entry_percent": "", "baseline": "for most of them it's still hard going", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "", "seen": ""}
+  },
+  "S38": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "chemistry teacher", "people": "high school students", "thing": "the flipped classroom", "outcome": "confidence and demand for the class"},
+    "claims": ["the flipped classroom drew students and parents into the class", "practice in class made students more confident"],
+    "retelling": "You flipped your high school chemistry class, and by year two students and parents fought to join.",
+    "health": false,
+    "study": {"n_per_group": 30, "groups": "similar_people", "assignment": "chosen", "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 38, "population": "age12_17", "dropout_percent": 0, "outcomes_tested": 2, "looks": 1, "classes_per_group": 1},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "the one down the hall with the 30 year veteran", "assignment": "students, and parents, fighting to get into my class", "entry": "", "entry_percent": "", "baseline": "", "outcome": "", "yes_percent": "", "marking": "", "weeks": "by my second year", "population": "a poor public high school in the South", "dropout_percent": "", "outcomes_tested": "My students were more confident", "looks": "", "classes_per_group": "fighting to get into my class", "seen": ""}
+  },
+  "S39": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "evaluation team", "people": "students in one course", "thing": "online course evaluations", "outcome": "evaluation scores"},
+    "claims": ["switching course evaluations to online left scores unchanged"],
+    "retelling": "You moved one course's evaluations from paper to online over three semesters; the scores matched.",
+    "health": false,
+    "study": {"n_per_group": 30, "groups": "similar_people", "assignment": "chosen", "entry": "everyone", "entry_percent": 100, "baseline": false, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 45, "population": "adult", "dropout_percent": 0, "outcomes_tested": 1, "looks": 1, "classes_per_group": 1},
+    "seen": {"size": "small", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "two sections each semester", "assignment": "", "entry": "", "entry_percent": "", "baseline": "", "outcome": "The paper and online scores matched", "yes_percent": "", "marking": "", "weeks": "three semesters", "population": "at a university", "dropout_percent": "", "outcomes_tested": "", "looks": "", "classes_per_group": "two sections each semester", "seen": "The paper and online scores matched, effectively exactly"}
+  },
+  "S40": {
+    "can_run": true,
+    "turn_away": "none",
+    "words": {"runners": "sprint team", "people": "team members", "thing": "a cross-functional sprint", "outcome": "sprint output"},
+    "claims": ["cross-functional sprint work let the team get more done"],
+    "retelling": "You had testers and developers work at once and pitch in across tasks; the team got more done.",
+    "health": false,
+    "study": {"n_per_group": 8, "groups": "one", "assignment": "none", "entry": "everyone", "entry_percent": 100, "baseline": true, "outcome": "score", "yes_percent": 50, "marking": "judged_not_blind", "weeks": 12, "population": "adult", "dropout_percent": 0, "outcomes_tested": 2, "looks": 1, "classes_per_group": 0},
+    "seen": {"size": "not_said", "yes_percent": 0},
+    "from": {"n_per_group": "", "groups": "When we tried that", "assignment": "", "entry": "", "entry_percent": "", "baseline": "people struggled at first but in the end", "outcome": "", "yes_percent": "", "marking": "", "weeks": "", "population": "", "dropout_percent": "", "outcomes_tested": "And they enjoyed it.", "looks": "", "classes_per_group": "", "seen": ""}
+  }
+}
