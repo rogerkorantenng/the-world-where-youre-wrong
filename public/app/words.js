@@ -167,10 +167,14 @@ export function blockedWhy(rival, s) {
 export const times = r => r >= 20 ? 'more than 20 times' : r >= 9.5 ? `about ${Math.round(r)} times` : `about ${Math.round(r)} times`;
 
 // ---- headlines over the two stands ----
-export function headline(kind, { w, n, own, hinge }) {
+const lower = s => s[0].toLowerCase() + s.slice(1);
+export const names = xs => new Intl.ListFormat('en-GB').format(xs.map(r => `“${lower(RIVALS[r].name)}”`));
+export function headline(kind, { w, n, own, hinge, many }) {
   const them = own ? 'you’re' : 'they’re', you = own ? 'You’d' : 'They’d';
   return {
     survives: `We couldn’t build a believable world where ${them} wrong.`,
+    together: `No single explanation does this alone. Together, these ${many} can.`,
+    mixed: `On its own, this rarely does it. Together, ${many} explanations can.`,
     this_fails: 'This explanation isn’t strong enough.',
     misses: 'A study like this would often miss a real effect.',
     either: `${you} have seen this almost either way.`,
@@ -187,6 +191,7 @@ export const changeHeadline = kind => ({
   worse: 'That fooled more people, not fewer.',
   same: 'That hardly changed who gets fooled.',
   bigger: 'A bigger unfair study is still unfair.',
+  mixed_left: 'No single explanation fools them now. Together, they still could.',
   still_sound: 'Nothing we simulate fools this one either.',
   only_some: 'Better, but only if the flaw is mild.',
   fewer: 'Fewer are fooled. Plenty still are.',

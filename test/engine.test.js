@@ -56,8 +56,8 @@ test('line-up: a coin toss knocks out what it should, and leaves the marker', as
   const s = { ...base, groups: 'similar_people', assignment: 'chosen', baseline: false, marking: 'judged_not_blind', n_per_group: 60 }, before = await lineup(s, { effect: .5 }), after = await lineup(S.applyChange(s, { compare: 'random' }), { effect: .5 });
   const live = l => l.rows.filter(r => r.status === 'can' || r.status === 'might').map(r => r.rival).sort();
   assert.deepEqual(live(before), ['confounding', 'selection', 'unblinded_marking']); assert.deepEqual(live(after), ['unblinded_marking']);
-  assert.equal(before.sure, false); assert.equal(survives(after.rows), false);
-  assert.equal(survives((await lineup(fair, { effect: .5 })).rows), true);
+  assert.equal(before.sure, false); assert.equal(survives(after), false);
+  assert.equal(survives(await lineup(fair, { effect: .5 })), true);
 });
 test('plain-word verdicts', () => {
   assert.equal(status({ lo: 10, mid: 20, hi: 50 }), 'cannot'); assert.equal(status({ lo: 60, mid: 80, hi: 90 }), 'can'); assert.equal(status({ lo: 0, mid: 0, hi: 275 }), 'might');
