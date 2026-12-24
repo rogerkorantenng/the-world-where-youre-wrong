@@ -16,7 +16,7 @@
 | 1 | 4 | One failed the check: a single hand-picked group was given `assignment: chosen` | One group is always `none` |
 | 2 | 6 | One failed the check: retelling of 144 characters. The same story turned "way less pain" into a yes/no result | Shorter target for the retelling; yes/no only when people are counted |
 | 3 | 9 | All passed. Two judged the size of a change from two bare numbers with no idea of the usual spread | Two numbers alone are not grounds for a size |
-| 4 | 20 | All passed first time. These are the saved files | Prompt and schema frozen (commit 6dcc66b) |
+| 4 | 20 | All passed first time. These are the saved files | Prompt and schema frozen (commit 4b0d067) |
 
 An answer that fails twice would be recorded with `tries: 2`; none needed it in round 4. The failures in rounds 1 and 2 led to a prompt change and were run again fresh, not repaired.
 

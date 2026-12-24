@@ -43,7 +43,7 @@ Written and committed before the engine was run on this case.
 | effect | 0.5. **Judgement:** a middling real effect, because no size was reported |
 
 ## Output, unedited
-Run 2026-12-24T17:05Z, engine code at commit 2439bd7, 1,000 runs per cell, seed 1.
+Run 2026-12-24T17:05Z, engine code at commit 8d8775a, 1,000 runs per cell, seed 1.
 
 Reported size a card must reach: none given, so any clear improvement counts. True effect in the works world: 0.500 SD.
 

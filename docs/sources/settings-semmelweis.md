@@ -47,7 +47,7 @@
 | effect | the app's own rule: the size seen |
 
 ## Output, unedited
-Run 2026-12-24T17:05Z, engine code at commit 2439bd7, 1,000 runs per cell, seed 1.
+Run 2026-12-24T17:05Z, engine code at commit 8d8775a, 1,000 runs per cell, seed 1.
 
 Reported size a card must reach: 0.102 (share of people; 1.032 SD). True effect in the works world: 1.032 SD.
 
