@@ -53,6 +53,7 @@ const changed = () => st.step === 'change' || st.step === 'toss';
 const touched = () => changed() && JSON.stringify(S.applyChange(st.study, st.change)) !== JSON.stringify(st.study);
 const now = () => changed() ? S.applyChange(st.study, st.change) : st.study;
 const minNow = () => touched() ? undefined : st.size?.min;                 // a changed study is a plan for the next one: any clear improvement counts
+const ANY = -Infinity;                                                     // a card for any clear improvement, whatever its size
 const relOpt = () => st.study.baseline && st.rel !== 0.8 ? st.rel : undefined;
 const opts = () => ({ strengths: st.strengths, min: minNow(), effect: st.effect, rel: relOpt() });
 async function lines(study = now()) {
@@ -200,6 +201,8 @@ const STEPS = {
     } }).catch(e => { if (e.name !== 'AbortError') console.error(e); return null; });
     if (t !== turn) return;
     if (!r) return put('smallest', h('div.lead', h('h1', 'That search didn’t finish.'), h('div.acts', btn('Try again', () => go('smallest')), btn('Change the study yourself', () => go('change'), '.quiet'))));
+    // The stands show the same run as the coin toss and the change screen: the explanation being looked at. The search itself had to beat them all.
+    if (r.best) { if (!st.rival) await first(st); const res = await pair(st.rival, r.best.study, st.dials[st.rival], 0, ANY); if (t !== turn) return; r = { ...r, best: { ...r.best, stands: res } }; }
     drawSmallest(r); if (r.best) stands(r.best.stands, 'wave', seats); focusTitle(); say(document.querySelector('#words').innerText);
   },
 
@@ -328,6 +331,7 @@ function drawChange(base, L, [a, b], [a0, b0]) {
     a.noTest ? null : counts(a, b, !planned && Boolean(st.size)),
     !planned ? h('p', st.raised ? `We turned this explanation up to the most we find believable, so your change has something to beat.` : 'It still does nothing in the first world and still works in the second. Only the study changes.')
       : a.noTest ? null : h('p', st.size ? `This is a plan for the next study, so a card now means any clear improvement, big or small. By that test the study they ran would fool ${num(a0.count)}.` : `Before the change it was ${num(a0.count)} and ${num(b0.count)}.`),
+    planned && !waiting && !a.noTest ? h('p', row.status === 'blocked' ? `“${T.RIVALS[st.rival].name}” can’t happen in this study, so these are luck alone.` : `These counts test “${T.RIVALS[st.rival].name}”. The others have their own.`) : null,
     h('div.acts', btn('Find the smallest change that would tell', () => go('smallest')), st.own ? null : btn('What really happened', () => go('truth'), '.quiet'), planned && !standing.length && b.count >= CUT.sees ? copyPlan() : null, btn('Back to the result', () => go('worlds'), '.quiet')), NOT_SAY()),
   h('div.side',
     how.length ? radios('compare', 'Compare them with', how, c.compare ?? 'as_is', v => set({ compare: v })) : null,
@@ -348,6 +352,7 @@ function drawSmallest({ answer, best, tried, of, log }) {
   put('smallest', h('div.lead', h('h1', none ? 'One or two changes wouldn’t be enough.' : same ? 'Nothing needs changing.' : `The smallest change: ${T.doing(answer, people)}.`),
     none ? h('p.big', best.ids.length ? `The best we found was to ${T.doing(best.ids, people)}.` : 'None of them did better than the study as it was.') : null,
     counts(...best.stands, false),
+    best.stands[0].count === best.nothing && best.stands[1].count === best.works ? null : h('p', `Every explanation we simulate has to pass, not just this one. The worst we saw from any of them was ${num(best.nothing)} fooled and ${num(best.works)} right.`),
     h('p', `That’s with ${each}. Where it works, we let it help ${st.effectName === 'seen' ? 'as much as the result showed' : `by a ${T.sizeWords[st.effectName].toLowerCase()} amount`}. A card means any clear improvement.`),
     h('div.acts', back), NOT_SAY()),
   h('div.side', h('h2', 'How we chose'), h('p', `We tried ${none ? `all ${of} changes and pairs of changes` : tried === 1 ? 'the study as it was, and it passed' : `${tried} of ${of}, easiest first, and stopped at the first that passes`}. To pass, no explanation we simulate may fool more than ${CUT.survives} of 1,000, even at its strongest, and at least ${CUT.sees} must be right where it works. The order of effort is our own judgement.`),
