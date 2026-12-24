@@ -4,13 +4,14 @@ import { createStadium } from './stadium.js';
 import { createPool } from './pool.js';
 import { applies } from './engine.js';
 import * as S from './sim.js';
-import { lineup, survives } from './lineup.js';
+import { lineup, survives, byChance } from './lineup.js';
 import { judge, judgeChange, CUT } from './verdict.js';
 import { rankQuestions } from './question.js';
 import * as T from './words.js';
 import { ROWS, BLANK, settle } from './form.js';
 import { COPY } from './copy.js';
 import { dialView, range } from './dialview.js';
+import { keyOf, unpack } from './runs.js';
 
 const $ = id => document.getElementById(id), { num, cap } = T;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,19 +21,24 @@ let stories = [], st = null, turn = 0, seats = null;
 
 // ---------- running studies in the background, each one only once ----------
 function run(study, opt, rank = 1) {
-  const key = JSON.stringify([study, opt]);
+  const key = keyOf(study, opt);
   if (!memory.has(key)) {
     const p = pool.run(study, opt, { rank }); memory.set(key, p); p.catch(() => memory.delete(key));
     if (memory.size > 1500) memory.delete(memory.keys().next().value);
   }
   return memory.get(key);
 }
+// A true story comes with what the AI read and the runs for its first few screens. If they don't arrive, they are run here.
+const kits = new Map();
+const kit = id => kits.get(id) ?? kits.set(id, (async () => {
+  try { const k = await (await fetch(`data/ready/${id}.json`)).json(); for (const [key, r] of Object.entries(k.runs)) memory.set(key, Promise.resolve(unpack(r))); return k; } catch { return {}; }
+})()).get(id);
 
 // ---------- the case being looked at ----------
 function openCase(c) {
   const seen = S.seenSize(c.study, c.seen);
   st = { step: 'open', change: {}, dials: {}, effect: seen?.sd ?? S.SIZE.medium, rel: 0.8, rival: null, ...c, size: seen };
-  if (seen && seen.sd !== 0) st.effectName = 'seen'; else st.effectName = 'medium';
+  if (seen?.sd) st.effectName = 'seen'; else st.effectName = 'medium';
   return st;
 }
 const fromStory = x => openCase({
@@ -41,8 +47,9 @@ const fromStory = x => openCase({
 });
 const strip = ({ rival, ...s }) => s;
 const changed = () => st.step === 'change';
+const touched = () => changed() && JSON.stringify(S.applyChange(st.study, st.change)) !== JSON.stringify(st.study);
 const now = () => changed() ? S.applyChange(st.study, st.change) : st.study;
-const minNow = () => changed() ? undefined : st.size?.min;                 // planning the next study: any clear improvement counts
+const minNow = () => touched() ? undefined : st.size?.min;                 // a changed study is a plan for the next one: any clear improvement counts
 const relOpt = () => st.study.baseline && st.rel !== 0.8 ? st.rel : undefined;
 const opts = () => ({ strengths: st.strengths, min: minNow(), effect: st.effect, rel: relOpt() });
 async function lines(study = now()) {
@@ -52,10 +59,10 @@ async function lines(study = now()) {
   return { rows, live, first: rows[0].rival, sure: live.length > 0 && live.slice(1).every(r => live[0].lo > r.hi) };
 }
 const dialOf = (rival, study = now()) => S.dial({ ...study, rival }, st.strengths?.[rival]);
-async function pair(rival, study = now(), d = st.dials[rival], rank = 0) {
+async function pair(rival, study = now(), d = st.dials[rival], rank = 0, min = minNow()) {
   const s = { ...study, rival };
-  if (applies(s)) { const o = { strength: 0, min: minNow(), seed: 1, rel: relOpt() }; const t = { ...study, rival: 'confounding' }; return Promise.all([run(t, o, rank), run(t, { ...o, effect: st.effect }, rank)]); }
-  const D = dialOf(rival, study), o = { min: minNow(), rel: relOpt(), seed: 1, strength: D ? D.toStrength(d ?? D.mid) : 0 };
+  if (applies(s) || byChance(study, rival)) { const o = { strength: 0, min, seed: 1, rel: relOpt() }; const t = { ...study, rival: 'confounding' }; return Promise.all([run(t, o, rank), run(t, { ...o, effect: st.effect }, rank)]); }
+  const D = dialOf(rival, study), o = { min, rel: relOpt(), seed: 1, strength: D ? D.toStrength(d ?? D.mid) : 0 };
   return Promise.all([run(s, o, rank), run(s, { ...o, effect: st.effect }, rank)]);
 }
 
@@ -82,11 +89,11 @@ const go = (step, extra = {}) => { Object.assign(st, extra, { step }); return ST
 const STEPS = {
   // 1. A true story, already loaded
   open() {
-    turn++; stadium.one({ tag: st.tag }); seats = null;
+    const t = ++turn, c = st, facts = h('div.side.facts'); stadium.one({ tag: st.tag }); seats = null;
     $('stands').setAttribute('aria-label', 'One person holds up a yellow card that says It worked, in front of two empty stands.');
-    put('open', h('div.lead', h('h1', st.retelling), h('p.big', 'So did it work? We build two worlds: one where it does nothing, and one where it works. Then 1,000 people run the same study in each.'),
-      h('div.acts', btn('Run it in both worlds', () => go('worlds', { fresh: true })), btn('Try your own story', () => go('ask'), '.quiet'))));
-    if (!st.own) lines().then(l => pair(l.first)).catch(() => {});             // get ready while they read
+    put('open', h('div.lead', h('h1', st.retelling), h('p.big', `So did it work? We build two worlds: one where it does nothing, and one where it works. Then 1,000 ${st.words.runners} run the same study in each.`),
+      h('div.acts', btn('Run it in both worlds', () => go('worlds', { fresh: true })), btn('Try your own story', () => go('ask'), '.quiet'))), facts);
+    kit(c.id).then(k => { if (t !== turn) return; if (k.reading) facts.replaceChildren(...factList(c, k.reading)); return lines().then(l => pair(l.first)); }).catch(() => {});   // get ready while they read
   },
 
   // 2. The two worlds, one explanation at a time
@@ -96,10 +103,13 @@ const STEPS = {
       put('worlds busy', h('div.lead', h('h1', 'Building both worlds…'), h('p.big', 'Same people, same luck. Only one thing differs: whether it works.')), h('div.side'));
       focusTitle();
     }
+    if (st.raised) { st.dials[st.raised.rival] = st.raised.d; st.raised = null; }
+    if (!st.own) await kit(st.id);
     const L = await lines(); if (t !== turn) return;
     st.rows = L.rows; if (!st.rival || !L.rows.some(r => r.rival === st.rival && r.status !== 'blocked')) st.rival = L.first;
     const D = dialOf(st.rival); st.dials[st.rival] ??= D?.mid;
-    const res = await pair(st.rival); if (t !== turn) return;
+    const [res, any] = await Promise.all([pair(st.rival), st.size ? pair(st.rival, st.study, st.dials[st.rival], 0, -Infinity) : null]); if (t !== turn) return;
+    st.sees = any?.[1].count;                                                    // how many see any clear improvement, whatever its size
     if (fresh) { await stands(res, 'fill'); if (t !== turn) return; } else stands(res, 'wave');
     drawWorlds(L, res); if (fresh) focusTitle(); say(document.querySelector('#words h1').textContent + ' ' + document.querySelector('.counts').textContent);
   },
@@ -110,7 +120,7 @@ const STEPS = {
     const group = (title, rows) => rows.length ? h('section', h('h2', title), h('ul.bars', rows.map(r => bar(r)))) : null;
     const off = L.rows.filter(r => r.status === 'blocked'), by = s => L.rows.filter(r => s.includes(r.status));
     put('all', h('div.lead', h('h1', L.live.length ? `${L.live.length === 1 ? 'One explanation' : `${cap(small(L.live.length))} explanations`} could have done this without it.` : 'None of the ones we simulate does it.'),
-      h('p.big', 'We ran all nine explanations our simulator knows, each from its weakest believable setting to its strongest.'),
+      h('p.big', 'We tried all nine explanations our simulator knows. Each one this design allows was run from its weakest believable setting to its strongest.'),
       L.live.length > 1 && !L.sure ? h('p', 'Their ranges overlap, so we can’t say which is strongest. That depends on things nobody measured.') : null,
       h('div.acts', btn('Change the study', () => go('change')), btn('Back to the worlds', () => go('worlds'), '.quiet'))),
     h('div.side.wide', group('Could do it at any believable strength', by(['can', 'no_test'])), group('Could do it, if strong enough', by(['might'])), group('Couldn’t, even at its strongest', by(['cannot'])),
@@ -120,13 +130,15 @@ const STEPS = {
 
   // 4. Change the study and watch which explanations fall
   async change() {
-    const t = ++turn, study = now();
+    const t = ++turn, study = now(), entering = document.body.dataset.step !== 'change';
     const base = await lines(st.study); if (t !== turn) return;
     if (!st.rival || base.rows.find(r => r.rival === st.rival)?.status === 'blocked') st.rival = base.first;
-    const [L, res, first] = await Promise.all([lines(study), pair(st.rival, study, st.dials[st.rival]), pair(st.rival, st.study, st.dials[st.rival])]); if (t !== turn) return;
-    const entering = document.body.dataset.step !== 'change';
+    // An explanation that fools almost nobody at the middle setting is turned up first, so the change has something to beat.
+    const row = base.rows.find(r => r.rival === st.rival), D = dialOf(st.rival, st.study);
+    if (!touched() && !st.raised && D && (st.dials[st.rival] ?? D.mid) === D.mid && row.mid <= CUT.survives && row.hi > CUT.survives) { st.raised = { rival: st.rival, d: D.mid }; st.dials[st.rival] = D.high; }
+    const d = st.dials[st.rival], [L, res, first] = await Promise.all([lines(study), pair(st.rival, study, d), pair(st.rival, st.study, d)]); if (t !== turn) return;
     drawChange(base, L, res, first); if (entering) focusTitle();
-    await stands(res, entering && !Object.keys(st.change).length ? 'none' : 'wave', first); if (t === turn) say(document.querySelector('#words h1').textContent + ' ' + document.querySelector('.counts')?.textContent);
+    await stands(res, 'wave', seats ?? first); if (t === turn) say(document.querySelector('#words h1').textContent + ' ' + document.querySelector('.counts')?.textContent);
   },
 
   // 5. What better evidence found
@@ -152,6 +164,15 @@ const STEPS = {
     focusTitle();
   },
 };
+// What the AI read out of the story, with the words each fact came from. Where we changed one, it says so.
+function factList(c, r) {
+  const S0 = c.study, say = (row, s) => row.pick ? row.pick.find(([v]) => v === String(s[row.key]))?.[1] : `${num(s[row.key])}`;
+  const want = ['groups', 'n_per_group', 'entry', 'baseline', 'marking'].map(k => ROWS.find(x => x.key === k)).filter(x => (!x.show || x.show(S0)));
+  return [h('h2', 'What Claude got from the story'), h('dl', want.map(row => {
+    const same = String(S0[row.key]) === String(r.study[row.key]), from = r.from[row.key];
+    return h('div', h('dt', row.q(c.words, S0)), h('dd', h('b', say(row, S0)), same ? (from ? h('q', from) : null) : h('span', `Claude read “${say(row, r.study)}”. We corrected it from the report.`)));
+  })), h('details.why', h('summary', 'Read the whole story'), h('p', c.story.text))];
+}
 // Our world set beside the figure the real report worked out. Counted live from the stand, not typed in.
 function rebuilt({ rival, scale, text }) {
   const p = h('p.rebuilt'); lines().then(() => pair(rival, st.study, undefined)).then(([a]) => { p.textContent = text((a.size.reduce((x, y) => x + y, 0) / a.size.length * scale).toFixed(1)); }, () => {});
@@ -170,6 +191,7 @@ function drawWorlds(L, res) {
   const none = survives(L.rows), at = L.live.findIndex(r => r.rival === rival), title = h('h1'), cnt = h('div');
   const paint = ([a, b]) => {
     let kind = judge({ n: a.count, w: b.count, lo: row.lo, hi: row.hi, noTest: a.noTest });
+    if (kind === 'misses' && st.sees >= CUT.misses) kind = 'survives';             // a bar set at the true size is missed half the time by luck alone
     if (kind === 'survives' && !none) kind = 'this_fails';
     title.textContent = T.headline(kind, { n: a.count, w: b.count, own: st.own });
     cnt.replaceChildren(counts(a, b, kept));
@@ -180,8 +202,8 @@ function drawWorlds(L, res) {
   const next = L.live.length > 1 ? L.live[(at + 1) % L.live.length] : null;
   const max = Math.max(...L.rows.filter(r => r.hi != null).map(r => Math.max(r.lo, r.mid, r.hi)));
   put('worlds', h('div.lead', title, cnt,
-    none ? h('p', `None of the explanations we simulate gives more than ${num(max)} of 1,000 a result like this, even at its strongest. There may be others we can’t simulate.`)
-      : h('p', row.lo === row.hi ? null : `Across the settings we find believable, the first number runs from ${range(row)}.`),
+    none ? h('p', `None of the explanations we simulate gives more than ${num(max)} of 1,000 a result like this, even at its strongest. There may be others we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}`)
+      : row.lo === row.hi ? null : h('p', `The first number depends on ${T.RIVALS[rival].hinge}, and nobody knows that for sure. At the least we find believable it is ${num(Math.min(row.lo, row.hi))}. At the most it is ${num(Math.max(row.lo, row.hi))}. Slide it and see.`),
     h('div.acts', btn('Change the study', () => go('change')), btn('See all nine explanations', () => go('all'), '.quiet'), st.own ? null : btn('What really happened', () => go('truth'), '.quiet')), NOT_SAY(),
     st.health ? h('p.notsay', 'Don’t start or stop any treatment because of this.') : null),
   h('div.side',
@@ -193,7 +215,7 @@ function drawWorlds(L, res) {
 const lower = s => s[0].toLowerCase() + s.slice(1);
 
 function assumed() {
-  const sizes = [...(st.size ? [['seen', 'As much as the result showed', st.size.sd]] : []), ...['small', 'medium', 'large'].map(k => [k, `${T.sizeWords[k]}: ${T.sizeSays(k)}`, S.SIZE[k]])];
+  const sizes = [...(st.size?.sd ? [['seen', 'As much as the result showed', st.size.sd]] : []), ...['small', 'medium', 'large'].map(k => [k, `${T.sizeWords[k]}: ${T.sizeSays(k)}`, S.SIZE[k]])];
   const sel = (label, list, value, on) => h('label.pick', label, h('select', { onchange: e => on(e.target.value) }, list.map(([v, t]) => h('option', { value: v, selected: String(v) === String(value) }, t))));
   return h('details.why', h('summary', 'What else we assumed'),
     sel('Where it works, how much does it help?', sizes, st.effectName, v => { const z = sizes.find(x => x[0] === v); Object.assign(st, { effectName: v, effect: z[2] }); go(st.step); }),
@@ -202,17 +224,21 @@ function assumed() {
 }
 
 function drawChange(base, L, [a, b], [a0, b0]) {
-  const s = st.study, c = st.change, touched = JSON.stringify(now()) !== JSON.stringify(s), row = L.rows.find(r => r.rival === st.rival);
-  const kind = judgeChange({ n0: a0.count, w0: b0.count, n: a.count, w: b.count, hi: row.hi ?? a.count, noTest: a.noTest || row.noTest, touched });
+  const s = st.study, c = st.change, planned = touched(), row = L.rows.find(r => r.rival === st.rival);
+  const kind = judgeChange({ n0: a0.count, w0: b0.count, n: a.count, w: b.count, hi: row.hi ?? a.count, noTest: a.noTest || row.noTest, touched: planned });
+  const onlyBigger = planned && a.count > CUT.survives && JSON.stringify({ ...now(), n_per_group: 0 }) === JSON.stringify({ ...s, n_per_group: 0 });
   const set = patch => { st.change = { ...st.change, ...patch }; go('change'); };
-  const standing = L.live, was = base.live.map(r => r.rival), out = was.filter(r => !standing.some(x => x.rival === r)), came = standing.filter(r => !was.includes(r.rival));
+  if (!planned) st.listed = base.live.map(r => r.rival);
+  const standing = L.live, was = st.listed ?? base.live.map(r => r.rival), out = was.filter(r => !standing.some(x => x.rival === r)), came = standing.filter(r => !was.includes(r.rival));
   const radios = (name, legend, list, value, on) => h('fieldset', h('legend', legend), h('div.opts', list.map(([v, t]) => h('label.opt', h('input', { type: 'radio', name, value: v, checked: v === value, onchange: () => on(v) }), h('span', t)))));
   const how = S.compareOptions(s).map(k => [k, k === 'as_is' ? T.COMPARE.as_is[s.groups] : T.COMPARE[k]]), ns = S.sizeOptions(s);
   const key = document.activeElement?.closest('#words') ? [document.activeElement.name, document.activeElement.value] : null;
   const item = (r, cls, note) => h(`li${cls}`, h('button', { type: 'button', 'aria-pressed': String(r === st.rival), onclick: () => go('change', { rival: r }) }, T.RIVALS[r].name), h('span', note));
-  put('change', h('div.lead', h('h1', T.changeHeadline(kind)),
-    a.noTest ? null : counts(a, b), touched && !a.noTest ? h('p', `Before the change it was ${num(a0.count)} and ${num(b0.count)}.${kind === 'worse' ? ' A bigger unfair study is still unfair. It just makes people surer.' : ''}`) : h('p', st.size ? 'You’re planning the next study now, so a card means any clear improvement, big or small.' : 'It still does nothing in the first world and still works in the second. Only the study changes.'),
-    h('div.acts', st.own ? null : btn('What really happened', () => go('truth')), touched && !standing.length && b.count >= CUT.sees ? copyPlan() : null, btn('Back to the result', () => go('worlds'), '.quiet')), NOT_SAY()),
+  put('change', h('div.lead', h('h1', T.changeHeadline(onlyBigger ? 'bigger' : kind)),
+    a.noTest ? null : counts(a, b, !planned && Boolean(st.size)),
+    !planned ? h('p', st.raised ? `We turned this explanation up to the most we find believable, so your change has something to beat.` : 'It still does nothing in the first world and still works in the second. Only the study changes.')
+      : a.noTest ? null : h('p', st.size ? `This is a plan for the next study, so a card now means any clear improvement, big or small. By that test the study they ran would fool ${num(a0.count)}.` : `Before the change it was ${num(a0.count)} and ${num(b0.count)}.`),
+    h('div.acts', st.own ? null : btn('What really happened', () => go('truth')), planned && !standing.length && b.count >= CUT.sees ? copyPlan() : null, btn('Back to the result', () => go('worlds'), '.quiet')), NOT_SAY()),
   h('div.side',
     how.length ? radios('compare', 'Compare them with', how, c.compare ?? 'as_is', v => set({ compare: v })) : null,
     ns.length > 1 ? radios('n', now().groups === 'one' ? `How many ${st.words.people}` : `How many ${st.words.people} in each group`, ns.map(n => [String(n), num(n)]), String(c.n ?? s.n_per_group), v => set({ n: +v })) : null,

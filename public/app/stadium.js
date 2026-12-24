@@ -23,7 +23,7 @@ const HEAD_FONT = px => `800 semi-condensed ${px}px Anybody, sans-serif`;
 const TAG_FONT = px => `800 ${px}px Schibsted, sans-serif`;
 
 // Timing, in milliseconds.
-const PULL = 1200, FILL = 1850, SIT = 200, RISE = 320, WAVE = 1400, WAVE_CARD = 380;
+const PULL = 900, FILL = 1150, SIT = 200, RISE = 320, WAVE = 1400, WAVE_CARD = 380;
 const LEFT_AT = PULL - 80, RIGHT_AT = LEFT_AT + FILL + 60;
 
 const FRAMES = 10, TILTS = 5;            // sprite steps: card height, card angle

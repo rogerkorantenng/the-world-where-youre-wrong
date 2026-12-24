@@ -47,7 +47,9 @@ export function seenSize(study, seen) {
   if (study.outcome === 'yes_no') {
     const p = seen.yes_percent, base = seen.base_percent ?? study.yes_percent;
     if (p == null || p <= base) return null;
-    return { min: (p - base) / 100, sd: probit(p / 100) - probit(base / 100) };
+    // From 0 or 100 there is no spread to measure against, so the size has no meaning in standard deviations.
+    const sd = base < 1 || p > 99.9 ? undefined : probit(p / 100) - probit(base / 100);
+    return { min: (p - base) / 100, sd };
   }
   const sd = seen.sd ?? SIZE[seen.size];
   return sd > 0 ? { min: sd, sd } : null;
@@ -84,8 +86,8 @@ export function applyChange(study, change = {}) {
 }
 export function compareOptions(study) {
   if (study.assignment.startsWith('random')) return [];
-  if (study.groups === 'one') return ['as_is', 'everyone_else', 'similar_people', 'random'];
-  if (study.groups === 'everyone_else') return ['as_is', 'similar_people', 'random'];
+  if (study.groups === 'one') return ['as_is', 'random', 'similar_people', 'everyone_else'];
+  if (study.groups === 'everyone_else') return ['as_is', 'random', 'similar_people'];
   return ['as_is', 'random'];
 }
 export function sizeOptions(study) {

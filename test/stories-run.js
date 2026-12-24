@@ -19,7 +19,7 @@ export function table({ size, rows }, effect) {
   for (const r of rows) l.push(r.blocked ? `| ${r.rival} | cannot happen in this design | | | | blocked |` : `| ${r.rival} | ${r.lo} | ${r.mid} | ${r.hi} | ${r.works} | ${r.status} |`);
   return l.join('\n');
 }
-const study_unit = z => (z.min === z.sd ? 'SD' : `share of people; ${z.sd.toFixed(3)} SD`);
+const study_unit = z => (z.min === z.sd ? 'SD' : z.sd ? `share of people; ${z.sd.toFixed(3)} SD` : 'share of people');
 
 const id = process.argv[1]?.endsWith('stories-run.js') && process.argv[2];
 if (id) {

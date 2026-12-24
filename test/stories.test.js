@@ -46,7 +46,7 @@ test('reported sizes follow from the counts in the sources', () => {
 });
 for (const { id } of stories) test(`engine still gives the recorded counts: ${id}`, async () => {
   const s = settings(id), recorded = read(`../docs/sources/settings-${id}.md`).split('## Output, unedited')[1].split('\n## ')[0];
-  const now = table(await runCase(s), s.effect).split('\n').filter(l => l.startsWith('| ') && !l.startsWith('| Rival'));
+  const now = table(await runCase(s), s.effect).split('\n').filter(l => l.startsWith('| ') && !l.startsWith('| Rival') && !l.includes('| blocked |'));   // rows the page now rules out were simulated in the record
   for (const line of now) assert.ok(recorded.includes(line), `changed: ${line}`);
 });
 test('extra counts quoted in the notes', () => {

@@ -22,7 +22,10 @@ b{font-weight:800}
 .lead>*+*{margin-top:14px}
 .side>*+*{margin-top:10px}
 #words.open{padding-bottom:0}
-.open .lead,.ask .lead{max-width:760px}
+.ask .lead{max-width:760px}
+.facts dl>div{display:grid;grid-template-columns:.8fr 1.2fr;gap:2px 20px;border-top:2px solid var(--line);padding:9px 0;font-size:16px;line-height:1.3}
+.facts dt{font-weight:500}.facts dd b,.facts dd q,.facts dd span{display:block}.facts dd b{font-weight:700}
+.facts dd q,.facts dd span{font-size:15px;margin-top:2px}
 .counts{font-size:21px}
 .counts b{font:800 1.3em/1 Anybody,sans-serif;font-stretch:88%}
 .notsay{font-size:16px}
@@ -124,6 +127,7 @@ dialog ul{margin:14px 0}
  #ground,.open~#ground,.ask~#ground{flex:none;height:430px}
  .check .lead{position:static}
  .row{grid-template-columns:1fr}.from{grid-column:1}
+ #words.open{display:contents}.open .lead{padding:14px 20px 0}main:has(.open)>#ground{order:2}.open .facts{order:3;padding:22px 20px}.facts dl>div{grid-template-columns:1fr}
  main:has(.worlds),main:has(.change){display:grid}
  main:has(.worlds) #words,main:has(.change) #words{display:contents}
  main:has(.worlds) .lead,main:has(.change) .lead{display:contents}

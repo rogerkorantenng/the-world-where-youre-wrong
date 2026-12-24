@@ -6,12 +6,14 @@ import { CUT } from './verdict.js';
 // The runs needed for one rival: nothing-world at the weakest, middle and strongest believable setting, works-world at the middle.
 export function jobsFor(study, rival, { strengths, min, effect, rel, seed = 1 } = {}) {
   const s = { ...study, rival };
-  if (applies(s)) return null;
+  if (applies(s) || byChance(study, rival)) return null;
   const d = dial(s, strengths?.[rival]), at = x => (d ? d.toStrength(x) : 0), o = { min, rel, seed };
   return { study: s, dial: d,
     lo: { ...o, strength: at(d?.low) }, mid: { ...o, strength: at(d?.mid) }, hi: { ...o, strength: at(d?.high) },
     works: { ...o, strength: at(d?.mid), effect } };
 }
+// Where chance decided who got it, no hidden difference can favour one side. What luck is left is already in every run.
+export const byChance = (study, rival) => study.assignment.startsWith('random') && (rival === 'selection' || rival === 'confounding');
 // can: fools people even at its weakest believable setting. might: only if strong enough. cannot: not even at its strongest.
 export function status({ blocked, noTest, lo, mid, hi }) {
   if (blocked) return 'blocked';

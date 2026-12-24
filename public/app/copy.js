@@ -30,4 +30,22 @@ export const COPY = {
       maturation: 'People recover. Many of these patients may simply have got better with time.',
     },
   },
+  streptomycin: {
+    retelling: 'In 1948, doctors drew lots for a new tuberculosis drug. More of those who got it lived.',
+    words: { runners: 'medical teams', people: 'patients', thing: 'the drug', outcome: 'survival' },
+    truth_title: 'It did help. This trial became the model for a fair test.',
+    reasons: { maturation: 'Some patients get better without any drug. But that happens in both groups, so it can’t open a gap between them.' },
+  },
+  masked: {
+    retelling: 'Doctors tried a new treatment for multiple sclerosis. By their scores, it helped.',
+    words: { runners: 'medical teams', people: 'patients', thing: 'the treatment', outcome: 'scores' },
+    truth_title: 'A second doctor, who didn’t know who had what, saw no clear difference.',
+    reasons: { unblinded_marking: 'The doctor giving the scores knew who had been treated. People tend to score kindly when they hope for good news.' },
+  },
+  chocolate: {
+    retelling: 'People on a diet ate a bar of dark chocolate a day. They lost weight faster.',
+    words: { runners: 'research teams', people: 'people', thing: 'the chocolate', outcome: 'weight loss' },
+    truth_title: 'It was a trap, set by a journalist to see who would check.',
+    reasons: { many_outcomes: 'They measured 18 different things. Check enough of them and one will look better by luck.' },
+  },
 };

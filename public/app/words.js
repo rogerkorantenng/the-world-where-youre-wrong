@@ -9,6 +9,7 @@ export const RIVALS = {
   regression_to_mean: {
     name: 'They were picked on a bad day',
     reason: w => `The ${w.people} were picked because their ${w.outcome} stood out. Some were just having an unusual day, so they would have drifted back to normal anyway.`,
+    hinge: 'how much of an unusual result is just a bad day',
     ask: 'How much of an unusual result is just a bad day?', ends: ['Almost none', 'A lot'],
     say: d => `On average they drift ${pct(d)} of the way back to normal, with no help from anyone.`,
     source: 'Our assumption, set wide on purpose. How the drift works is described by Barnett and others (2005).', ours: true,
@@ -18,6 +19,7 @@ export const RIVALS = {
     reason: (w, s) => s.groups === 'one'
       ? `Something else changed for all the ${w.people} at the same time, and that could be what moved their ${w.outcome}.`
       : `The ${w.people} who got it may differ from the others in some way nobody measured, and that could be what moved their ${w.outcome}.`,
+    hinge: 'how strong that something else was',
     ask: 'How strong is that something else?', ends: ['No effect', 'Strong'],
     say: d => `On its own it lifts an average person past ${beats(d)} in 100 of the others. Past 50 would be no lift.`,
     source: 'Our assumption. Its middle and lower values follow the limits US education reviewers use for how unequal two groups may be.', ours: true,
@@ -25,6 +27,7 @@ export const RIVALS = {
   selection: {
     name: 'They started ahead',
     reason: w => `The ${w.people} who got it may have been doing better before it even began.`,
+    hinge: 'how far ahead they started',
     ask: 'How far ahead did they start?', ends: ['Level', 'Far ahead'],
     say: d => `Before anything happened, an average one of them already beat ${beats(d)} in 100 of the others. Level would be 50.`,
     source: 'Our assumption. Its middle and lower values follow the limits US education reviewers use for how unequal two groups may be.', ours: true,
@@ -32,6 +35,7 @@ export const RIVALS = {
   maturation: {
     name: 'They would have improved anyway',
     reason: w => `Time passed. The ${w.people} may simply have got better on their own, as most do.`,
+    hinge: 'how much they would have improved anyway',
     ask: 'How much would they have improved anyway?', ends: ['Not at all', 'A lot'],
     say: d => `With no help at all, an average one of them ends up past ${beats(d)} in 100 of where they all began.`,
     source: null,
@@ -39,6 +43,7 @@ export const RIVALS = {
   unblinded_marking: {
     name: 'The marker knew',
     reason: w => `Whoever judged the ${w.outcome} knew who had it. People tend to mark kindly when they hope for good news.`,
+    hinge: 'how kind the marker was',
     ask: 'How kind was the marker?', ends: ['Strictly fair', 'Very kind'],
     say: d => `Marks for the treated ${beats(d) > 50 ? `are nudged up enough to pass ${beats(d)} in 100 of the others` : 'are not nudged at all'}, though nothing real has changed.`,
     source: 'From 16 trials that had both kinds of marker (Hróbjartsson and others, 2013).',
@@ -46,6 +51,7 @@ export const RIVALS = {
   dropout: {
     name: 'The strugglers left',
     reason: w => `Some ${w.people} left before the end. If the ones doing badly left first, those who stayed look better than they should.`,
+    hinge: 'whether it was mostly the strugglers who left',
     ask: 'Was it mostly the strugglers who left?', ends: ['Left at random', 'Only strugglers'],
     say: d => d < 0.05 ? 'Anyone was as likely to leave as anyone else.' : d < 0.3 ? 'Strugglers were a little more likely to leave.' : d < 0.6 ? 'Strugglers were clearly more likely to leave.' : 'Nearly everyone who left was struggling.',
     source: 'Our assumption. How many left comes from your study.', ours: true,
@@ -53,6 +59,7 @@ export const RIVALS = {
   many_outcomes: {
     name: 'Enough tries and something works',
     reason: w => `Several things were measured. Check enough of them and one will look better by luck.`,
+    hinge: 'how different the things measured were',
     ask: 'How different are the things that were measured?', ends: ['All the same', 'Nothing alike'],
     say: d => d < 0.1 ? 'They all move together, so it is really one try.' : d < 0.4 ? 'They mostly move together.' : d < 0.7 ? 'They partly move together.' : 'Each one is nearly a fresh roll of the dice.',
     source: 'Our assumption. How many things were measured comes from your study.', ours: true,
@@ -64,6 +71,7 @@ export const RIVALS = {
   clustering: {
     name: 'It was the class, not the treatment',
     reason: w => `The ${w.people} came in classes. A class can have a good or bad year together, and that moves everyone in it at once.`,
+    hinge: 'how much whole classes differ',
     ask: 'How much do whole classes differ?', ends: ['Not at all', 'A lot'],
     say: d => `About ${pct(d)} of the spread in results comes from which class someone is in.`,
     source: 'Between published figures for GP surgeries (Adams and others, 2004) and for Texas schools. Yours may differ.',
@@ -115,7 +123,8 @@ export const TROUBLE = {
 export function blockedWhy(rival, s) {
   return {
     regression_to_mean: s.entry === 'extreme_scores' ? 'Nothing was measured before it began, so our form can’t run this one.' : 'Nobody was picked for having an unusual result.',
-    selection: 'There is only one group, so nobody could start ahead of anyone.',
+    selection: s.assignment.startsWith('random') ? 'Chance decided who got it, so nobody was picked to start ahead.' : 'There is only one group, so nobody could start ahead of anyone.',
+    confounding: 'Chance decided who got it, so any hidden difference was shared out between both groups.',
     unblinded_marking: s.marking === 'judged_blind' ? 'Whoever judged the result didn’t know who had it.' : 'The result didn’t rest on anyone’s judgement.',
     dropout: 'Nobody left.',
     many_outcomes: 'Only one result was named.',
@@ -145,6 +154,7 @@ export const changeHeadline = kind => ({
   safe_but_misses: 'Few are fooled now, but many would miss a real effect.',
   worse: 'That fooled more people, not fewer.',
   same: 'That hardly changed who gets fooled.',
+  bigger: 'A bigger unfair study is still unfair.',
   only_some: 'Better, but only if the flaw is mild.',
   fewer: 'Fewer are fooled. Plenty still are.',
   no_test: 'With one class on each side, nobody can tell.',
