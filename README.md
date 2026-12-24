@@ -40,7 +40,7 @@ The form runs studies with one group before and after, or two groups, with 4 to 
 
 If chance decided who got the treatment, a head start and a hidden difference are ruled out. If there are two groups, both grow alike, so "they'd have grown up anyway" is ruled out too.
 
-There is no build step and no framework. The page is plain modules in `public/`, and the simulation runs in background workers. Very big studies are shared between workers in ten seeded blocks, so the answer doesn't depend on the machine. The server runs in Node (`server/node.js`) or as a Cloudflare Worker (`server/worker.js`, `wrangler.toml`).
+There is no build step and no framework. The page is plain modules in `public/`, and the simulation runs in background workers. Very big studies are shared between workers in ten seeded blocks, so the answer doesn't depend on the machine. The site is set up for Vercel: static files from `public/` and two small functions in `api/`, configured in `vercel.json`. The same handler runs locally in Node (`server/node.js`). `server/worker.js` and `wrangler.toml` are there as an alternative for Cloudflare.
 
 The true stories come with their runs already worked out. After changing a story or the simulator, rebuild them with `node scripts/ready.js`.
 
