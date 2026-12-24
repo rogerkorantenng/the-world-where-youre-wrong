@@ -22,7 +22,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) return plain(canvas);
   let W = 0, H = 0, dpr = 1, quality = 1, L = null, scene = null, marked = null, raf = 0, dead = false, settle = null;
-  let startedAt = 0, lit = reducedMotion ? 1 : 0, slow = 0, last = 0, look = 0, lookTo = 0, lost = false, coinIn = 0, shade = 0, shadeTo = 0;
+  let startedAt = 0, lit = reducedMotion ? 1 : 0, slow = 0, last = 0, look = 0, lookTo = 0, lost = false, coinIn = 0, shade = 0, shadeTo = 0, beat = 0;
   const shown = [new Float32Array(N), new Float32Array(N)];
   let P, T, coinMesh, boards, tagTex, tagText = null;
 
@@ -68,9 +68,11 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
   }
 
   /* ---------- layout: a real bowl, fitted to the window ---------- */
+  // A little larger than the window, for clean edges. A slow machine gets fewer pixels, never fewer people.
+  function sharpen() { dpr = clamp(devicePixelRatio || 1, 1.25, W > 1500 ? 1.6 : 2) * quality; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
   function layout() {
     W = canvas.clientWidth; H = canvas.clientHeight; if (W < 80 || H < 140) { L = null; return; }
-    dpr = clamp(devicePixelRatio || 1, W > 1500 ? 1.25 : 1.5, W > 1500 ? 1.6 : 2) * quality; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    sharpen();
     const tall = W / H < .85, zc = 8, R0 = 44, deg = Math.PI / 180;
     const wide = tall ? 25 * deg : clamp(26 * W / H, 30, 44) * deg, gap = tall ? 0 : 2.1 * deg;
     const f = (W / 2 - (tall ? 5 : 10)) / (R0 * Math.sin(wide) / (R0 * Math.cos(wide) - zc));
@@ -213,18 +215,20 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     gl.uniform4f(p.u.uTime, t, time, power, scene?.moving ? 1 : 0); gl.uniform2f(p.u.uDur, RISE, FALL); const star = scene?.kind === 'one' && scene.you >= 0 ? { stand: 0, seat: scene.you } : marked; gl.uniform3f(p.u.uMark, star?.stand ?? -1, star?.seat ?? -1, star === marked ? (L.tall ? 2.3 : 1.9) : L.tall ? 2.7 : 2.3);
     gl.bindVertexArray(L.crowd.v); gl.uniform1i(p.u.uPass, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, L.count);
     if (scene?.moving && scene.how !== 'fill') { gl.uniform1i(p.u.uPass, 1); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, L.count); }
-    if (star) { gl.uniform1i(p.u.uPass, 2); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, L.count); }
 
-    drawBeams(cam, on, dim, time); drawBoards(cam, power); drawGlow(cam, power, on, dim, time, dark); if (coinIn > 0) drawCoin(cam, coin, power); drawTags(cam, t);
+    drawBeams(cam, on, dim, time); drawBoards(cam, power); drawGlow(cam, power, on, dim, time, dark);
+    if (star) { gl.useProgram(p.id); over(); gl.bindTexture(gl.TEXTURE_2D, T.people); gl.bindVertexArray(L.crowd.v); gl.uniform1i(p.u.uPass, 2); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, L.count); }
+    if (coinIn > 0) drawCoin(cam, coin, power); drawTags(cam, t);
   }
 
   function drawBoards(cam, power) {
+    beat++;                                                 // while counting, the boards are repainted in turn
     const names = scene?.kind === 'crowd' ? scene.data.stands.map(s => s.label) : ['It does nothing', 'It works'];
     boards ??= [0, 1].map(() => ({ paint: boardPainter(), tex: null, key: '' }));
     use(P.pic, cam); gl.uniform1f(P.pic.u.uAlpha, 1); gl.bindVertexArray(T.quad.v); over();
     L.boards.forEach((b, i) => {
       const n = tally(i), key = `${names[i]}|${n}|${b.w | 0}|${b.h | 0}`, m = boards[i];
-      if (m.key !== key) { m.tex = texture(m.paint(names[i], n, b.w, b.h, Math.max(2, dpr * 1.5), L.tall), true, m.tex); m.key = key; }
+      if (m.key !== key && (!scene?.moving || !m.key || beat % 2 === i)) { m.tex = texture(m.paint(names[i], n, b.w, b.h, Math.max(2, dpr * 1.5), L.tall), true, m.tex); m.key = key; }
       gl.bindTexture(gl.TEXTURE_2D, m.tex); gl.uniform4f(P.pic.u.uPos, ...b.p, 0); gl.uniform2f(P.pic.u.uSize, ...b.s); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     });
   }
@@ -267,8 +271,8 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     look += (lookTo - look) * Math.min(1, dt / 260);
     const want = scene?.kind === 'crowd' && scene.data.coin && !(scene.how === 'fill' && scene.moving) ? 1 : 0; coinIn = reducedMotion ? want : clamp(coinIn + (want ? dt : -dt) / 500, 0, 1);
     if (scene?.moving) { startedAt ||= now; scene.at = now - startedAt; if (scene.at >= length()) finish(); }
-    if (dt > 30) slow++; else if (slow > 0) slow -= .5;        // a slow machine gets fewer pixels, never fewer people
-    if (slow > 60 && quality > .75) { slow = 0; quality *= .8; layout(); }
+    if (dt > 30) slow++; else if (slow > 0) slow -= .5;
+    if (slow > 60 && quality > .75) { slow = 0; quality *= .8; sharpen(); }
     frame(now); if (!reducedMotion && !document.hidden) raf = requestAnimationFrame(tick);
   }
   const wake = () => { if (!raf && !dead) { last = 0; raf = requestAnimationFrame(tick); } };
