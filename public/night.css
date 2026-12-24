@@ -45,6 +45,7 @@ body:has(.scene) #seat{bottom:auto;top:calc(76.5vh - 20px);background:var(--dark
   #words.scene .lead{max-width:none;padding-left:0}
   #words.scene .sub{font-size:15px;line-height:1.35;margin-top:7px}
   #words.scene .acts{width:auto;gap:8px}
+  #words.toss.scene .sub:before{content:"";float:right;width:70px;height:1.35em}
   #words.run.scene .lead,#words.toss.scene h1{padding-right:104px}
 }
 @media (prefers-reduced-motion:reduce){#words.scene *{animation:none!important;transition:none!important}}
@@ -59,3 +60,4 @@ body:has(.scene) #seat{bottom:auto;top:calc(76.5vh - 20px);background:var(--dark
 #menu>*{display:block;width:100%;min-height:58px;padding:15px 4px;box-sizing:border-box;text-align:left;font:700 27px/1.05 "Big Shoulders",sans-serif;color:var(--white);background:none;border:0;border-bottom:1px solid #223650;text-decoration:none;cursor:pointer}
 #menu>.shut{border:0;font:600 17px/1.2 Archivo,sans-serif;color:var(--soft)}
 #menu :focus-visible{outline:3px solid var(--ring);outline-offset:-3px}
+#menu>[hidden]{display:none}

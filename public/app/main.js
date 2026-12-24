@@ -139,7 +139,7 @@ const STEPS = {
     first(c).then(({ res }) => { if (st !== c || st.step !== 'open') return; const i = res[0].up.indexOf(1); st.you ??= i >= 0 ? i : Math.max(0, res[1].up.indexOf(1)); stadium.one({ tag: st.tag, you: st.you }); }).catch(() => {});
   },
   // First results that later met a fair trial: the whole list, then one at a time (cases.js)
-  async cases() { const t = ++turn, d = await wait(loadCases()); if (t !== turn) return; put('cases', casesBoard(d, id => { caseId = id; go('case'); })); focusTitle(); },
+  async cases() { const t = ++turn, d = await wait(loadCases()); if (t !== turn) return; if (!d) { history.replaceState(null, '', `#${stories[0].id}`); return show(stories[0].id); } put('cases', casesBoard(d, id => { caseId = id; go('case'); })); focusTitle(); },
   async case() {
     const t = ++turn, d = await wait(loadCases()), i = d?.list.findIndex(c => c.id === caseId) ?? -1; if (t !== turn) return; if (i < 0) return go('cases', {}, true);
     const c = d.list[i]; seats = null; $('seat').hidden = true;
