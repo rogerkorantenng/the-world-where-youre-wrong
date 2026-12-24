@@ -6,6 +6,8 @@ Pick a true story, open a published paper or describe your own study, then press
 
 The opening story shows the point. Florida gave its 100 weakest schools an extra hour of reading, and scores rose. Count any clear improvement as a success, and the study Florida ran sees one in all 1,000 runs where the hour does nothing. Toss a coin for which schools get the hour and that falls to 26, while 992 still see one where the hour works.
 
+It only gives an all-clear after a fair comparison: two groups, chance deciding who gets it, and more than one class or team on each side if people came in classes or teams.
+
 It tells you whether a result could tell, not whether the treatment worked. The counts are not the chance that you're wrong.
 
 ## What you can do
@@ -22,7 +24,7 @@ On 22 open-access papers, checked against an answer key written beforehand by an
 
 ## Against later trials
 
-We took 23 early studies that a fair trial later tested. Our answer, "could tell" or "couldn't tell", matched what the trial found in 14 of 23. We had aimed for 70%. So don't use this to guess which results will hold up. That was before the app also ran the explanations together. The cases, the marks set beforehand and the results are in [eval/trials](eval/trials).
+We took 23 early studies that a fair trial later tested. Our answer, "could tell" or "couldn't tell", matched what the trial found in 14 of 23. We had aimed for 70%. So don't use this to guess which results will hold up. We've made the all-clear stricter twice since then. On the same cases, which we had already seen, the app now matches 13. The cases, the marks set beforehand and the results are in [eval/trials](eval/trials).
 
 ## Run it
 
