@@ -61,7 +61,7 @@ Turn rough amounts into one sensible whole number and quote the rough words:
 
 - n_per_group: how many in each group, 4 to 5000. With one group, all of them. With two, the number in each; if they differ, the average. If the text gives no number, write an ordinary one for such a story. If the number is above 5000, write 5000.
 - groups: "one" if they are compared only with themselves before. "similar_people" if there is a second group of much the same kind. "everyone_else" if a specially picked group is compared with all the rest.
-- assignment: who decided who got it. "none" with one group. "chosen" if people chose, or someone picked, or it was simply whichever class or team was handy. "random_people" only if the text says chance decided person by person. "random_classes" only if chance decided whole classes, teams or sites.
+- assignment: who decided who got it. Always "none" when groups is "one", even if someone picked who was in that group. With two groups: "chosen" if people chose, or someone picked, or it was simply whichever class or team was handy. "random_people" only if the text says chance decided person by person. "random_classes" only if chance decided whole classes, teams or sites.
 - entry: "extreme_scores" if people were picked because they were doing unusually badly or unusually well at the time (the weakest, the worst month, the most in pain). Otherwise "everyone". entry_percent: with extreme_scores, roughly what share of everyone would have been picked, 5 to 100. With everyone, 100.
 - baseline: true if the same people were also measured before. It must be true with one group. "They got better" or "scores rose" means there was a before.
 - outcome: "yes_no" if each person either did or did not (passed, turned up, stayed well, bought). "score" for anything measured on a scale. yes_percent: only for yes_no, 2 to 98.
@@ -72,7 +72,7 @@ Turn rough amounts into one sensible whole number and quote the rough words:
 - dropout_percent: the share who started but were not measured at the end, 0 to 70. Work it out if they give a count. If nothing is said, 0.
 - outcomes_tested: how many different results they looked at in the same people, 1 to 20, whether or not each one changed. If nothing suggests more than one, 1.
 - looks: how many times they checked with the option of stopping once it looked good, 1 to 20. Measuring once before and once after is 1. If nothing is said, 1.
-- classes_per_group: if whole classes, teams, wards or sites got it together and there are two groups, how many of them in each group (often 1). Otherwise 0. It can never be more than n_per_group.
+- classes_per_group: if whole classes, teams, wards or sites got it together and there are two groups, how many of them in each group (often 1). Quote the words that name the class, team or site. Otherwise 0. It can never be more than n_per_group.
 
 # 5. What they saw
 
