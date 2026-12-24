@@ -34,13 +34,13 @@ export function plans(study) {
 }
 const order = ids => ids.reduce((n, id) => n * 100 + IDS.indexOf(id) + 1, 0);
 
-// Worst case over every explanation the study leaves in play. A quick look at 200 runs throws out the hopeless ones.
+// Worst case over every explanation the study leaves in play. A quick look, 200 runs at the strongest setting, throws out the hopeless ones.
 const QUICK = 200;
 export async function test(study, { effect, strengths, rel, seed = 1 }, run, quick = false) {
   const runs = quick ? QUICK : 1000, k = 1000 / runs, o = { rel, seed: quick ? 5 : seed, ...(quick && { runs }) };
   if (picked(study)) return { nothing: null, works: null, unheld: true, apart: false };                 // the simulator can only run one of the explanations here
   const luck = { ...study, rival: 'confounding' }, rows = [{ rival: null, d: 0, study: luck, strengths: [0], mid: 0 }];
-  for (const rival of SCHEMA.rival) { const j = jobsFor(study, rival, { strengths, effect, rel }); if (j) rows.push({ rival, study: j.study, strengths: j.dial ? [j.hi, j.mid, j.lo].map(x => x.strength) : [0], mid: j.mid.strength, d: j.dial?.high }); }
+  for (const rival of SCHEMA.rival) { const j = jobsFor(study, rival, { strengths, effect, rel }); if (j) rows.push({ rival, study: j.study, strengths: !j.dial ? [0] : (quick ? [j.hi] : [j.hi, j.mid, j.lo]).map(x => x.strength), mid: j.mid.strength, d: j.dial?.high }); }
   const found = await Promise.all(rows.map(async r => {
     const off = await Promise.all(r.strengths.map(strength => run(r.study, { ...o, strength }))), on = await run(r.study, { ...o, strength: r.mid, effect });
     return { rival: r.rival, d: r.d, nothing: off.some(x => x.noTest) ? 1000 : Math.max(...off.map(x => x.count)) * k, works: on.noTest ? 0 : on.count * k, off: off.reduce((a, b) => b.count > a.count ? b : a), on };
