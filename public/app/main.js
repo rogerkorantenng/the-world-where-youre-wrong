@@ -55,10 +55,10 @@ const now = () => changed() ? S.applyChange(st.study, st.change) : st.study;
 const minNow = () => touched() ? undefined : st.size?.min;                 // a changed study is a plan for the next one: any clear improvement counts
 const ANY = -Infinity;                                                     // a card for any clear improvement, whatever its size
 const relOpt = () => st.study.baseline && st.rel !== 0.8 ? st.rel : undefined;
-const opts = () => ({ strengths: st.strengths, min: minNow(), effect: st.effect, rel: relOpt() });
-async function lines(study = now()) {
+const opts = min => ({ strengths: st.strengths, min, effect: st.effect, rel: relOpt() });
+async function lines(study = now(), min = minNow()) {
   if (!st.own) await kit(st.id);
-  const l = await lineup(study, opts(), run), rows = l.rows.map(r => st.ruledOut[r.rival] ? { rival: r.rival, status: 'blocked', why: st.ruledOut[r.rival] } : r.unheld ? { ...r, why: 'Our simulator can’t run this one when people were picked this way and the result is yes or no.' } : r);
+  const l = await lineup(study, opts(min), run), rows = l.rows.map(r => st.ruledOut[r.rival] ? { rival: r.rival, status: 'blocked', why: st.ruledOut[r.rival] } : r.unheld ? { ...r, why: 'Our simulator can’t run this one when people were picked this way and the result is yes or no.' } : r);
   rows.sort((a, b) => (a.status === 'blocked') - (b.status === 'blocked'));
   const live = rows.filter(r => r.status === 'can' || r.status === 'might');
   return { rows, live, first: rows[0].rival, sure: live.length > 0 && live.slice(1).every(r => live[0].lo > r.hi) };
@@ -102,8 +102,8 @@ const keepFocus = id => { const el = id && $(id); if (el) el.focus({ preventScro
 // The first pair of stands for a true story, whether the middle setting alone tells the story, and whether a coin has anything to beat.
 const first = c => c.first ??= firstPair(c).catch(e => { c.first = null; throw e; });
 async function firstPair(c) {
-  await kit(c.id); const L = await lines(c.study); c.rows = L.rows; c.rival ??= L.first; const res = await pair(L.first, c.study, c.dials[L.first], 0, c.size?.min);
-  return { res, fill: !(L.rows[0].status === 'might' && res[0].count < 100), coin: res[0].count >= 100 && !c.study.assignment.startsWith('random') };
+  if (!c.own) await kit(c.id); const min = c.size?.min ?? ANY, L = await lines(c.study, min); c.rows = L.rows; c.rival ??= L.first; const res = await pair(L.first, c.study, dialOf(L.first, c.study)?.mid, 0, min);
+  return { rows: L.rows, res, fill: !(L.rows[0].status === 'might' && res[0].count < 100), coin: res[0].count >= 100 && !c.study.assignment.startsWith('random') };
 }
 // On a wide window the coin itself is the button; on a phone the same button stands below it.
 function tossButton() {
@@ -112,6 +112,11 @@ function tossButton() {
   return b;
 }
 function placeCoin() { const b = document.querySelector('.toss'), at = b && stadium.coinBox(); if (!b) return; b.classList.toggle('on-coin', Boolean(at)); if (at) for (const [k, v] of Object.entries(at)) b.style.setProperty(`--${k}`, `${v}px`); }
+// An explanation that fools almost nobody at the middle setting is turned up first, so a change has something to beat.
+async function raise() {
+  const c = st, { rows } = await first(c), row = rows.find(r => r.rival === c.rival), D = c === st && dialOf(c.rival, c.study);
+  if (D && !c.raised && (c.dials[c.rival] ?? D.mid) === D.mid && row.mid <= CUT.survives && row.hi > CUT.survives) { c.raised = { rival: c.rival, d: D.mid }; c.dials[c.rival] = D.high; }
+}
 const STEPS = {
   // 1. A true story, already loaded
   open() {
@@ -132,7 +137,9 @@ const STEPS = {
   },
   // The coin goes up, and the cards that only luck was holding come down
   async toss() {
-    const t = ++turn; st.change = { compare: 'random' }; const f = await first(st), study = now(), d = st.dials[st.rival], [res, before] = await Promise.all([pair(st.rival, study, d), pair(st.rival, st.study, d, 0, st.size?.min)]); if (t !== turn) return;
+    const t = ++turn; st.change = { compare: 'random' }; const f = await first(st); if (t !== turn) return;
+    if (!f.coin) { st.step = 'change'; st.change = st.study.assignment.startsWith('random') ? {} : st.change; history.replaceState(null, '', `#${address()}`); return STEPS.change(); }        // nothing here for a coin to beat, so show the full screen
+    const study = now(), d = st.dials[st.rival], [res, before] = await Promise.all([pair(st.rival, study, d), pair(st.rival, st.study, d, 0, st.size?.min ?? ANY)]); if (t !== turn) return;
     const [a, b] = res, was = before[0].count, box = h('div.lead', { hidden: true }, h('h1', a.count < was ? `Toss a coin, and ${num(was)} falls to ${num(a.count)}.` : T.changeHeadline('same')), h('p.sub', `A card now means any clear improvement, big or small. Where it works, ${num(b.count)} still see one.`)),
       acts = h('div.acts', { hidden: true }, btn('What really happened', () => go('truth')), btn('Change something else', () => go('change'), '.second'));
     put('toss scene', box, acts); st.coin = f.coin; await stands(res, 'toss', before); if (t !== turn) return;
@@ -177,9 +184,7 @@ const STEPS = {
     const t = ++turn, study = now(), entering = document.body.dataset.step !== 'change';
     const base = await lines(st.study); if (t !== turn) return;
     if (!st.rival || (base.live.length && !base.live.some(r => r.rival === st.rival))) st.rival = base.first;
-    // An explanation that fools almost nobody at the middle setting is turned up first, so the change has something to beat.
-    const row = base.rows.find(r => r.rival === st.rival), D = dialOf(st.rival, st.study);
-    if (!touched() && !st.raised && D && (st.dials[st.rival] ?? D.mid) === D.mid && row.mid <= CUT.survives && row.hi > CUT.survives) { st.raised = { rival: st.rival, d: D.mid }; st.dials[st.rival] = D.high; }
+    await raise(); if (t !== turn) return;
     const d = st.dials[st.rival], list = lines(study), [res, first] = await wait(Promise.all([pair(st.rival, study, d), pair(st.rival, st.study, d)])); if (t !== turn) return;
     const L = await Promise.race([list, new Promise(ok => setTimeout(ok, 400))]); if (t !== turn) return;
     if (!L) { drawChange(base, null, res, first); stands(res, 'wave', seats ?? first); if (entering) focusTitle(); const late = await list; if (t !== turn) return; drawChange(base, late, res, first); say(document.querySelector('#words h1').textContent + ' ' + document.querySelector('.counts')?.textContent); return; }
@@ -202,7 +207,7 @@ const STEPS = {
     if (t !== turn) return;
     if (!r) return put('smallest', h('div.lead', h('h1', 'That search didn’t finish.'), h('div.acts', btn('Try again', () => go('smallest')), btn('Change the study yourself', () => go('change'), '.quiet'))));
     // The stands show the same run as the coin toss and the change screen: the explanation being looked at. The search itself had to beat them all.
-    if (r.best) { if (!st.rival) await first(st); const res = await pair(st.rival, r.best.study, st.dials[st.rival], 0, ANY); if (t !== turn) return; r = { ...r, best: { ...r.best, stands: res } }; }
+    if (r.best) { if (!st.rival) await first(st); await raise(); const res = await pair(st.rival, r.best.study, st.dials[st.rival], 0, ANY); if (t !== turn) return; r = { ...r, best: { ...r.best, stands: res } }; }
     drawSmallest(r); if (r.best) stands(r.best.stands, 'wave', seats); focusTitle(); say(document.querySelector('#words').innerText);
   },
 
