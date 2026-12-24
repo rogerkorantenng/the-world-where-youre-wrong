@@ -11,10 +11,10 @@ export const settings = id => JSON.parse(readFileSync(file(id), 'utf8').match(/`
 export async function runCase({ study, seen, strengths, effect, seed }) {
   const bad = validate(study); if (bad.length) throw new Error(bad.join('; '));
   const size = seenSize(study, seen);
-  return { size, ...await lineup(study, { min: size.min, strengths, effect: effect ?? size.sd, seed }) };
+  return { size, ...await lineup(study, { min: size?.min, strengths, effect: effect ?? size.sd, seed }) };
 }
 export function table({ size, rows }, effect) {
-  const l = [`Reported size a card must reach: ${size.min.toFixed(3)} (${study_unit(size)}). True effect in the works world: ${(effect ?? size.sd).toFixed(3)} SD.`, '',
+  const l = [`Reported size a card must reach: ${size ? `${size.min.toFixed(3)} (${study_unit(size)})` : 'none given, so any clear improvement counts'}. True effect in the works world: ${(effect ?? size.sd).toFixed(3)} SD.`, '',
     '| Rival explanation | Nothing-world, weakest | middle | strongest | Works-world, middle | Status |', '|---|---|---|---|---|---|'];
   for (const r of rows) l.push(r.blocked ? `| ${r.rival} | cannot happen in this design | | | | blocked |` : `| ${r.rival} | ${r.lo} | ${r.mid} | ${r.hi} | ${r.works} | ${r.status} |`);
   return l.join('\n');

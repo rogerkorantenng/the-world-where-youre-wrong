@@ -41,3 +41,20 @@ Written and committed before the engine was run on this case.
 | seen | Not given. "10 percent faster" is not a size we can turn into SDs, so any clear improvement counts |
 | strengths | default ranges |
 | effect | 0.5. **Judgement:** a middling real effect, because no size was reported |
+
+## Output, unedited
+Run 2026-12-24T17:05Z, engine code at commit 2439bd7, 1,000 runs per cell, seed 1.
+
+Reported size a card must reach: none given, so any clear improvement counts. True effect in the works world: 0.500 SD.
+
+| Rival explanation | Nothing-world, weakest | middle | strongest | Works-world, middle | Status |
+|---|---|---|---|---|---|
+| many_outcomes | 121 | 209 | 303 | 733 | can |
+| confounding | 29 | 28 | 29 | 196 | cannot |
+| selection | 22 | 22 | 22 | 183 | cannot |
+| maturation | 22 | 22 | 22 | 183 | cannot |
+| dropout | 22 | 22 | 22 | 183 | cannot |
+| regression_to_mean | cannot happen in this design | | | | blocked |
+| unblinded_marking | cannot happen in this design | | | | blocked |
+| stopping_early | cannot happen in this design | | | | blocked |
+| clustering | cannot happen in this design | | | | blocked |

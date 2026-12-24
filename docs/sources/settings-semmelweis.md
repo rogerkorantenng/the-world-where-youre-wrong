@@ -45,3 +45,20 @@
 | seen | 1848: 45 deaths in 3,556, so 98.73% survived |
 | strengths | default ranges |
 | effect | the app's own rule: the size seen |
+
+## Output, unedited
+Run 2026-12-24T17:05Z, engine code at commit 2439bd7, 1,000 runs per cell, seed 1.
+
+Reported size a card must reach: 0.102 (share of people; 1.032 SD). True effect in the works world: 1.032 SD.
+
+| Rival explanation | Nothing-world, weakest | middle | strongest | Works-world, middle | Status |
+|---|---|---|---|---|---|
+| confounding | 0 | 0 | 197 | 1000 | might |
+| selection | 0 | 0 | 0 | 634 | cannot |
+| maturation | 0 | 0 | 0 | 0 | cannot |
+| regression_to_mean | cannot happen in this design | | | | blocked |
+| unblinded_marking | cannot happen in this design | | | | blocked |
+| dropout | cannot happen in this design | | | | blocked |
+| many_outcomes | cannot happen in this design | | | | blocked |
+| stopping_early | cannot happen in this design | | | | blocked |
+| clustering | cannot happen in this design | | | | blocked |

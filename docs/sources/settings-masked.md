@@ -42,3 +42,20 @@ Written and committed before the engine was run on this case.
 | seen | Not given in the abstract, only "p < 0.05" |
 | strengths | default ranges |
 | effect | 0.5. **Judgement**, because no size was reported |
+
+## Output, unedited
+Run 2026-12-24T17:05Z, engine code at commit 2439bd7, 1,000 runs per cell, seed 1.
+
+Reported size a card must reach: none given, so any clear improvement counts. True effect in the works world: 0.500 SD.
+
+| Rival explanation | Nothing-world, weakest | middle | strongest | Works-world, middle | Status |
+|---|---|---|---|---|---|
+| unblinded_marking | 81 | 513 | 933 | 1000 | can |
+| selection | 28 | 28 | 28 | 991 | cannot |
+| maturation | 28 | 28 | 28 | 991 | cannot |
+| confounding | 29 | 25 | 27 | 986 | cannot |
+| regression_to_mean | cannot happen in this design | | | | blocked |
+| dropout | cannot happen in this design | | | | blocked |
+| many_outcomes | cannot happen in this design | | | | blocked |
+| stopping_early | cannot happen in this design | | | | blocked |
+| clustering | cannot happen in this design | | | | blocked |

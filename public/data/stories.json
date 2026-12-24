@@ -176,5 +176,216 @@
         "read": "full"
       }
     ]
+  },
+  {
+    "id": "semmelweis",
+    "tag": "Vienna",
+    "title": "Washing hands in Vienna",
+    "text": "In 1846, 4,010 women gave birth in our clinic in Vienna and 459 of them died. In 1847 the doctors and students had to start washing their hands in chlorinated lime before touching a patient. In 1848, 3,556 women gave birth there and 45 died. So 88.6% survived before the hand washing and 98.7% after.",
+    "reading": null,
+    "study_by_hand": {
+      "n_per_group": 3556,
+      "groups": "similar_people",
+      "assignment": "chosen",
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "yes_no",
+      "yes_percent": 89,
+      "marking": "objective",
+      "weeks": 104,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0,
+      "rival": "confounding"
+    },
+    "study_notes": {
+      "n_per_group": "4,010 and 3,556 births. The smaller, because the form has one number.",
+      "yes_percent": "'Yes' means the mother survived: 88.55% in 1846, rounded to 89.",
+      "assignment": "The calendar decided which women came before and after. Nobody chose by chance.",
+      "dropout_percent": "Some dying women were moved out and not counted. We have no figure for how many.",
+      "rival": "A placeholder. Every explanation is run."
+    },
+    "seen": {
+      "yes_percent": 98.73,
+      "base_percent": 88.55,
+      "why": "1846: 459 of 4,010 died, so 88.55% survived. 1848: 45 of 3,556 died, so 98.73% survived."
+    },
+    "happened": [
+      "The next-door clinic, where midwives trained and did not examine the dead, had long been safer. In 1848 the two clinics were almost level: 12.7 deaths for every 1,000 births in the first and 13.3 in the second.",
+      "At the time many doctors did not accept it. Germs were not yet understood. Hand washing is now ordinary care in every hospital."
+    ],
+    "fairness": "The numbers are from old records, and deaths in the second clinic also fell between 1846 and 1848, so hand washing may not explain every life saved.",
+    "sources": [
+      {
+        "label": "Loudon 2013, Ignaz Phillip Semmelweis' studies of death in childbirth (Journal of the Royal Society of Medicine)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3807776/",
+        "quote": "In 1848, the maternal mortality rate in the first clinic fell to 12.7 per 1000 births, comparable to the rate of 13.3 per 1000 births in the second (midwives) clinic.",
+        "read": "full"
+      },
+      {
+        "label": "Pioneering Hand Hygiene: Ignaz Semmelweis and the Fight Against Puerperal Fever, table 1 (1846 births and deaths)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568873/",
+        "quote": "Puerperal fever, yearly mortality rates of the First and the Second Clinic at the Vienna General Hospital, 1841-1846",
+        "read": "full"
+      },
+      {
+        "label": "Wikipedia, Historical mortality rates of puerperal fever (1848 births and deaths)",
+        "url": "https://en.wikipedia.org/wiki/Historical_mortality_rates_of_puerperal_fever",
+        "quote": "Semmelweis instituted a handwashing policy in the first clinic by mid-May 1847.",
+        "read": "full"
+      }
+    ]
+  },
+  {
+    "id": "streptomycin",
+    "tag": "1948",
+    "title": "The first fair test of streptomycin",
+    "text": "We treated 107 people who were very ill with tuberculosis of the lungs. Sealed envelopes with random numbers decided who got what. 55 had the new drug streptomycin and bed rest, and 52 had bed rest alone. Six months later 92.7% of the first group were alive, against 71.2% of the second.",
+    "reading": null,
+    "study_by_hand": {
+      "n_per_group": 52,
+      "groups": "similar_people",
+      "assignment": "random_people",
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": false,
+      "outcome": "yes_no",
+      "yes_percent": 71,
+      "marking": "objective",
+      "weeks": 26,
+      "population": "recovering",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0,
+      "rival": "confounding"
+    },
+    "study_notes": {
+      "n_per_group": "55 and 52. The smaller.",
+      "yes_percent": "'Yes' means alive after six months: 37 of 52 with bed rest alone, 71.2%, rounded to 71.",
+      "population": "They were ill and might improve or worsen by themselves. Our judgement.",
+      "rival": "A placeholder. Every explanation is run."
+    },
+    "seen": {
+      "yes_percent": 92.7,
+      "base_percent": 71.2,
+      "why": "4 of 55 died with streptomycin, so 92.7% lived. 15 of 52 died with bed rest alone, so 71.2% lived."
+    },
+    "happened": [
+      "Streptomycin did help, and this trial became a model for how to test a treatment fairly.",
+      "It was not a full cure on its own. In many patients the germs learned to resist the drug, and in the next six months the difference in deaths became smaller. Doctors went on to combine it with other drugs."
+    ],
+    "fairness": "A small trial with a big difference can still be strong when chance alone decides who gets the treatment.",
+    "sources": [
+      {
+        "label": "Crofton 2006, The MRC randomized trial of streptomycin and its legacy (Journal of the Royal Society of Medicine)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1592068/",
+        "quote": "there were four deaths among 55 patients who had been allocated streptomycin, compared with 15 among 52 patients allocated to bed rest alone",
+        "read": "full"
+      }
+    ]
+  },
+  {
+    "id": "chocolate",
+    "tag": "Chocolate",
+    "title": "Chocolate that helps you lose weight",
+    "text": "We put 15 people on three diets for 21 days, chosen at random, so about five people each. One group ate low-carb food, one ate the same plus a bar of dark chocolate a day, and one changed nothing. We measured 18 things, such as weight, cholesterol, sleep and well-being. The chocolate group lost weight 10% faster than the other low-carb group.",
+    "reading": null,
+    "study_by_hand": {
+      "n_per_group": 5,
+      "groups": "similar_people",
+      "assignment": "random_people",
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "objective",
+      "weeks": 3,
+      "population": "adult",
+      "dropout_percent": 6,
+      "outcomes_tested": 18,
+      "looks": 1,
+      "classes_per_group": 0,
+      "rival": "confounding"
+    },
+    "study_notes": {
+      "n_per_group": "15 people in three groups, so about 5 each. We compare the two low-carb groups.",
+      "marking": "Weight and blood tests are measured. Sleep and well-being were the people's own answers.",
+      "dropout_percent": "1 of 16 people was dropped.",
+      "rival": "A placeholder. Every explanation is run."
+    },
+    "seen": {
+      "why": "'10% faster' does not tell us how big the difference was next to the usual spread, so any clear improvement counts."
+    },
+    "happened": [
+      "The study was a trap, set by a journalist to see who would check. The people, the diets and the numbers were real, but it was built to find something by luck: 18 measurements on 15 people.",
+      "It was in newspapers in more than 20 countries before he explained. He called the results meaningless."
+    ],
+    "fairness": "This does not show that chocolate has no effect on weight, only that this study could not tell.",
+    "sources": [
+      {
+        "label": "John Bohannon 2015, I fooled millions into thinking chocolate helps weight loss. Here's how. (io9, now on Gizmodo)",
+        "url": "https://gizmodo.com/i-fooled-millions-into-thinking-chocolate-helps-weight-1707251800",
+        "quote": "If you measure a large number of things about a small number of people, you are almost guaranteed to get a “statistically significant” result.",
+        "read": "full"
+      }
+    ]
+  },
+  {
+    "id": "masked",
+    "tag": "Two doctors",
+    "title": "Two doctors, the same patients",
+    "text": "We compared two groups of people with multiple sclerosis, chosen at random. 57 had their blood plasma exchanged and took drugs, and 56 had a sham version. A doctor who knew who had what scored how well each person could move and manage, for two years. By those scores, the treated group did better.",
+    "reading": null,
+    "study_by_hand": {
+      "n_per_group": 56,
+      "groups": "similar_people",
+      "assignment": "random_people",
+      "entry": "everyone",
+      "entry_percent": 100,
+      "baseline": true,
+      "outcome": "score",
+      "yes_percent": 50,
+      "marking": "judged_not_blind",
+      "weeks": 104,
+      "population": "adult",
+      "dropout_percent": 0,
+      "outcomes_tested": 1,
+      "looks": 1,
+      "classes_per_group": 0,
+      "rival": "confounding"
+    },
+    "study_notes": {
+      "n_per_group": "57 and 56. The smaller. A third group in the trial is left out here.",
+      "dropout_percent": "The abstract does not say.",
+      "weeks": "24 months, the last date at which the better scores were reported.",
+      "rival": "A placeholder. Every explanation is run."
+    },
+    "seen": {
+      "why": "The summary we could read says the difference was clear but not how big it was, so any clear improvement counts."
+    },
+    "happened": [
+      "Every patient was also scored by a second doctor who did not know who had the real treatment. By those scores there was no clear difference between the groups.",
+      "The team had planned it that way, and the second doctor kept them from reporting a benefit that may not have been there."
+    ],
+    "fairness": "Nobody suggests the first doctors cheated. Knowing who was treated can tilt anyone who has to judge.",
+    "sources": [
+      {
+        "label": "Noseworthy and others 1994, The impact of blinding on the results of a randomized, placebo-controlled multiple sclerosis clinical trial (Neurology)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8290055/",
+        "quote": "The unblinded (but not the blinded) neurologists' scores demonstrated an apparent treatment benefit at 6, 12, and 24 months for the group II patients",
+        "read": "abstract"
+      },
+      {
+        "label": "Canadian Cooperative Multiple Sclerosis Study Group 1991 (Lancet)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1671468/",
+        "quote": "There were no significant differences among the groups in this primary analysis",
+        "read": "abstract"
+      }
+    ]
   }
 ]
