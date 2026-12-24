@@ -1,0 +1,46 @@
+/* First results that later met a fair trial. The list is the big screen's league table; one case is the stands with its two studies down the side. */
+.late[data-step=cases] #words{display:block!important;width:min(1160px,calc(100vw - 112px))!important}
+.table{padding:44px 48px 30px}
+.table h1{font-size:clamp(48px,4.4vw,72px)!important}
+.table>.big{margin-top:12px;max-width:66ch;color:#d3dce7}
+.table .head,.table li button{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1.15fr) minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center;text-align:left}
+.table .head{margin-top:26px;padding:0 14px 8px;font-size:14px;font-weight:600;color:#a9b8cc}
+.table li button{width:100%;min-height:60px;padding:10px 14px;color:#d3dce7;background:none;border:0;border-top:1px solid var(--rule);font:500 16px/1.3 Archivo,sans-serif;cursor:pointer;transition:background .15s}
+.table li button:hover{background:#1f2d42;box-shadow:inset 4px 0 0 var(--white)}
+.table li button:active{background:#2c3f5a}
+.table .what{font:700 23px/1.1 "Big Shoulders",sans-serif;letter-spacing:.01em;color:var(--white)}
+.table .found{display:flex;gap:11px;align-items:center;color:var(--white);font-weight:650}
+.table .rule{margin-top:20px;font-size:15px;color:#c3cedb;max-width:78ch}.table .rule b{color:var(--white)}
+.table .rule+.rule{margin-top:4px}.table .rule a{color:var(--white);display:inline-block;padding:12px 0}
+.card{flex:none;display:inline-block;width:17px;height:15px;border:2px solid #8b9db4;border-radius:1px}
+.card.up{background:var(--card);border-color:var(--card)}
+.time{position:relative;margin-top:22px!important}
+.time li{position:relative;padding:0 0 26px 28px}
+.time li:before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:50%;background:var(--white)}
+.time li:not(:last-child):after,.time li:only-child:after{content:"";position:absolute;left:5.5px;top:25px;bottom:-3px;width:2px;background:#4a6684}
+.time li:only-child:after{background:linear-gradient(#4a6684,#4a668400)}
+.time li>*+*{margin-top:8px}
+.time .when{font-size:15px;font-weight:600;color:#c3cedb}
+.time .when b{font:800 24px/1 "Big Shoulders",sans-serif;color:var(--white);margin-right:10px}
+.time .big{color:var(--white)}
+.time .who{font-size:15px}.time a{color:var(--white)}
+.time .result{display:flex;align-items:center;gap:14px;font:800 40px/1 "Big Shoulders",sans-serif;color:var(--white);outline:0}
+.time .result .card{width:32px;height:28px;border-width:3px;border-radius:2px}
+.time .match{font-weight:700;color:var(--white);padding-top:4px}
+.time .now{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.time .now .card{animation:raise .55s .25s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes raise{from{opacity:0;transform:translateY(24px) rotate(-14deg)}}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+ .late[data-step=cases] #words{width:auto!important}
+ .table{padding:0 0 32px}
+ .table h1{font-size:40px!important}
+ .table>.big{font-size:16px;margin-top:10px}
+ .table .head{display:none}
+ .table ol{margin-top:18px}
+ .table li button{grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;padding:14px 4px;font-size:15px}
+ .table .what{grid-column:1/-1;font-size:22px}
+ .table .said{display:none}
+ .table .match{text-align:right}
+ .time .result{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.time *{animation:none!important}}
