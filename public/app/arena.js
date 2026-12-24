@@ -251,12 +251,14 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
   function drawTags(cam, t) {
     const solo = scene?.kind === 'one', you = solo ? scene.you : scene?.data?.you, text = solo ? scene.tag : scene?.data?.tag;
     if (!(you >= 0) || !text) return;
-    if (tagText !== text) { tagText = text; const pic = tagPicture(tagText); T.tag = texture(pic, true, T.tag); T.tagShape = pic.width / pic.height; }
+    if (tagText !== text) { tagText = text; const pic = tagPicture(tagText); T.tag = texture(pic, true, T.tag); T.tagUnder = texture(tagPicture(tagText, true), true, T.tagUnder); T.tagShape = pic.width / pic.height; }
     use(P.pic, cam); const since = scene.moving ? 0 : performance.now() - (scene.done || 0), fade = solo || reducedMotion ? 1 : scene.moving ? (scene.how === 'fill' ? smooth(FILL_AT, FILL_AT + 500, t) : 0) : (scene.how === 'fill' ? 1 : smooth(0, 300, since)) * (1 - smooth(2600, 3300, since)); if (!fade) return;
     gl.uniform1f(P.pic.u.uAlpha, fade); gl.bindTexture(gl.TEXTURE_2D, T.tag); gl.bindVertexArray(T.quad.v); over();
     L.stands.forEach((st, i) => {
       if (solo && i) return;
-      const p = st.order[you], h = (L.tall ? 23 : solo ? 32 : 25) / p.k, y = p.y + st.S * (solo ? (L.tall ? 5 : 4.3) : 1.15 + .72 * cardAt(i, you, t));
+      const p = st.order[you], h = (L.tall ? 23 : solo ? 32 : 25) / p.k, above = p.y + st.S * (solo ? (L.tall ? 5 : 4.3) : 1.15 + .72 * cardAt(i, you, t)), b = L.boards[i];
+      const topPx = L.hor - p.k * (above + h - L.hc), px = p.px, half = h * T.tagShape * p.k / 2, under = topPx < b.y + b.h && px + half > b.x && px - half < b.x + b.w, y = under ? p.y - h : above;   // never over the scoreboard
+      gl.bindTexture(gl.TEXTURE_2D, under ? T.tagUnder : T.tag);
       gl.uniform4f(P.pic.u.uPos, p.x - h * T.tagShape / 2, y, p.z, 0); gl.uniform2f(P.pic.u.uSize, h * T.tagShape, h); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     });
   }

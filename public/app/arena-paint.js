@@ -59,10 +59,12 @@ export function boardPainter() {
   };
 }
 
-export function tagPicture(text) {
+// With `under`, the tag hangs below the person and points up.
+export function tagPicture(text, under) {
   const px = 44, m = canvas(4, 4).getContext('2d'); m.font = `800 ${px}px Archivo, sans-serif`; const w = m.measureText(text).width + 40, h = 84, k = canvas(w + 12, h), c = k.getContext('2d');
-  c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 8; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(6, 5, w, 58, 5); c.moveTo(w / 2 - 9, 62); c.lineTo(w / 2 + 21, 62); c.lineTo(w / 2 + 6, 80); c.fill();
-  c.shadowBlur = 0; c.fillStyle = '#0c1c28'; c.font = `800 ${px}px Archivo, sans-serif`; c.textAlign = 'center'; c.fillText(text, w / 2 + 6, 49); return k;
+  const top = under ? 21 : 5, base = under ? 22 : 62, tip = under ? 4 : 80;
+  c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 8; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(6, top, w, 58, 5); c.fill(); c.beginPath(); c.moveTo(w / 2 - 9, base); c.lineTo(w / 2 + 21, base); c.lineTo(w / 2 + 6, tip); c.fill();
+  c.shadowBlur = 0; c.fillStyle = '#0c1c28'; c.font = `800 ${px}px Archivo, sans-serif`; c.textAlign = 'center'; c.fillText(text, w / 2 + 6, top + 44); return k;
 }
 
 // Height map of the coin's faces, side by side: heads, tails, and heads before the toss. Lighter stands higher.
