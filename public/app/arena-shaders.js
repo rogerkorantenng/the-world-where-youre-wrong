@@ -57,8 +57,8 @@ export const CROWD = [PROJ + `layout(location=0) in vec2 a; layout(location=1) i
   vec3 coat(float s){ float i=floor(s*9.); return i<1.?vec3(.10,.19,.27):i<2.?vec3(.17,.27,.36):i<3.?vec3(.30,.34,.38):i<4.?vec3(.09,.10,.13):i<5.?vec3(.20,.17,.29):i<6.?vec3(.13,.27,.27):i<7.?vec3(.45,.47,.48):i<8.?vec3(.26,.14,.15):vec3(.12,.15,.32); }
   vec3 skin(float s){ float i=floor(s*5.); return i<1.?vec3(.86,.64,.50):i<2.?vec3(.66,.44,.30):i<3.?vec3(.42,.26,.17):i<4.?vec3(.27,.165,.11):vec3(.78,.55,.41); }
   vec3 hair(float s){ float i=floor(s*6.); return i<2.?vec3(.10,.075,.065):i<3.?vec3(.25,.155,.09):i<4.?vec3(.5,.36,.2):i<5.?vec3(.55,.56,.57):vec3(.16,.22,.36); }
-  void main(){ float P=uTime.z, li=max(L.x,S.y*1.15+S.z*1.2)*P; vec3 haze=vec3(.09,.15,.20)*P; vec3 c; float a;
-    if(S.x<.5){ vec4 t=texture(uTex,uv,-.9); a=t.a; vec3 co=S.y>.5?vec3(.62,.10,.22):coat(seed.y); c=(t.r*co+t.g*skin(seed.z)+t.b*hair(seed.w))*(li*1.35+.12*P)*vec3(1.1,1.16,1.2)*1.18; c=mix(c,haze*a,L.y*.24); }
+  void main(){ float P=uTime.z, li=max(L.x,S.y*.8+S.z*.35)*P; vec3 haze=vec3(.09,.15,.20)*P; vec3 c; float a;
+    if(S.x<.5){ vec4 t=texture(uTex,uv,-.9); a=t.a; vec3 co=S.y>.5?vec3(.60,.07,.15):coat(seed.y); c=(t.r*co+t.g*skin(seed.z)+t.b*hair(seed.w))*(li*1.35+.12*P)*vec3(1.1,1.16,1.2)*1.18; c=mix(c,haze*a,L.y*.24); }
     else { a=1.; vec2 e=min(uv,1.-uv); vec3 y=vec3(1.,.73,.09); float sh=.80+.26*uv.y+.10*smoothstep(.25,0.,abs(uv.x-uv.y*.5-.25-.2*sin(S.w*.7+seed.x*30.)));
       if(L.z<0.) y=vec3(.17,.23,.28); c=y*sh*mix(.5,1.12,clamp(li,0.,1.))*mix(.55,1.,abs(L.z)); c*=mix(.72,1.,smoothstep(0.,.09,min(e.x*1.4,e.y))); c=mix(c,haze,L.y*.10); c+=vec3(1.,.95,.7)*pow(abs(L.z),6.)*step(.001,1.-abs(L.z))*.25*P; }
     o=vec4(c*al,a*al); }`];
@@ -83,6 +83,6 @@ export const COIN = [PROJ + `layout(location=0) in vec3 a; layout(location=1) in
   void main(){ vec3 n=normalize(N); float h=.5;
     if(uv.z<1.5){ vec2 q=vec2((uv.x+floor(uv.z+.5))*.5,uv.y), d=vec2(1./512.,1./256.); h=texture(uTex,q).r; float hx=texture(uTex,q+vec2(d.x,0)).r-texture(uTex,q-vec2(d.x,0)).r, hy=texture(uTex,q+vec2(0,d.y)).r-texture(uTex,q-vec2(0,d.y)).r; n=normalize(n-.55*(hx*normalize(T)+hy*normalize(B))); }
     else n=normalize(n+.35*sin(atan(uv.x-.5,uv.y-.5)*110.)*normalize(cross(n,normalize(N.yzx+.01))));
-    vec3 v=normalize(w-uCam.xyz), r=reflect(v,n); vec3 key=normalize(vec3(-.35,.8,.45)); float df=max(0.,dot(n,key)); vec3 c=env(r)*vec3(.94,.98,1.)*.95+vec3(.30,.34,.37)*df+vec3(.36,.40,.44)*pow(max(0.,dot(n,-v)),1.5); c*=mix(.42,1.25,smoothstep(.36,.85,h)); c+=vec3(1.)*pow(max(0.,dot(r,key)),26.)*.8;
-    if(uv.z<1.5){ vec2 q=normalize(uv.xy-.5+1e-4); float a=uTurn.x*.9+.7; float s=dot(q,vec2(cos(a),sin(a))), s2=dot(q,vec2(-sin(a*.7),cos(a*.7))); c+=(vec3(.62,.70,.76)*pow(abs(s),9.)+vec3(.24,.28,.31)*pow(abs(s2),5.))*mix(.55,1.,h)*smoothstep(0.,.14,length(uv.xy-.5)); }
+    vec3 v=normalize(w-uCam.xyz), r=reflect(v,n); vec3 key=normalize(vec3(-.35,.8,.45)); float df=max(0.,dot(n,key)); vec3 c=env(r)*vec3(.94,.98,1.)*.95+vec3(.24,.27,.30)*df+vec3(.30,.34,.37)*pow(max(0.,dot(n,-v)),1.5); c*=mix(.40,1.05,smoothstep(.36,.85,h)); c+=vec3(1.)*pow(max(0.,dot(r,key)),40.)*.5;
+    if(uv.z<1.5){ vec2 q=normalize(uv.xy-.5+1e-4); float a=uTurn.x*.9+.7; float s=dot(q,vec2(cos(a),sin(a))), s2=dot(q,vec2(-sin(a*.7),cos(a*.7))); c+=(vec3(.34,.38,.41)*pow(abs(s),9.)+vec3(.10,.12,.13)*pow(abs(s2),5.))*mix(.7,1.,h)*smoothstep(0.,.14,length(uv.xy-.5)); }
     float g=.93+.1*noise(uv.xy*vec2(170.,30.)); o=vec4(c*g*mix(.72,1.,uTurn.z),1.); }`];

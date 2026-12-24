@@ -68,7 +68,7 @@ export function coinPicture() {
   [['GETS', 'IT'], ['GOES', 'WITHOUT']].forEach((t, i) => {
     c.save(); c.translate(S * i + S / 2, S / 2); c.strokeStyle = '#e8e8e8'; c.lineWidth = 20; c.beginPath(); c.arc(0, 0, S * .455, 0, 7); c.stroke();
     c.fillStyle = '#d8d8d8'; for (let a = 0; a < 60; a++) { c.save(); c.rotate(a / 60 * Math.PI * 2); c.beginPath(); c.arc(0, -S * .405, 4.6, 0, 7); c.fill(); c.restore(); }
-    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; t.forEach((x, j) => { let px = 210; c.font = face(px); const w = c.measureText(x).width; px = Math.min(210, px * 350 / w); c.font = face(px); c.fillText(x, 0, j ? 92 : -78); }); c.restore();
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; t.forEach((x, j) => { let px = 168; c.font = face(px); const w = c.measureText(x).width; px = Math.min(168, px * 330 / w); c.font = face(px); c.fillText(x, 0, j ? 76 : -66); }); c.restore();
   });
   const o = canvas(S * 2, S), d = o.getContext('2d'); d.filter = 'blur(2.2px)'; d.drawImage(k, 0, 0); return o;
 }

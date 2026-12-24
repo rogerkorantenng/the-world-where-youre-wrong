@@ -62,7 +62,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
         const y2 = y * .7; const A = o[0], B = o[1], nA = t(o[2], .8), nB = t(o[3], .8);
         p(rim, A, y, nA, f); p(1, A, y2, nA, f); p(1, B, y2, nB, f); p(rim, A, y, nA, f); p(1, B, y2, nB, f); p(rim, B, y, nB, f);
       }
-      const e = th * .7; p(1, b, e, nb, 2); p(1, a, -e, na, 2); p(1, b, -e, nb, 2); p(1, b, e, nb, 2); p(1, a, e, na, 2); p(1, a, -e, na, 2);
+      const e = th * .7; p(1, b, e, nb, 2); p(1, b, -e, nb, 2); p(1, a, -e, na, 2); p(1, b, e, nb, 2); p(1, a, -e, na, 2); p(1, a, e, na, 2);
     }
     return { ...vao([[new Float32Array(d), [3, 3, 3]]]), n: d.length / 9 };
   }
@@ -70,13 +70,13 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
   /* ---------- layout: a real bowl, fitted to the window ---------- */
   function layout() {
     W = canvas.clientWidth; H = canvas.clientHeight; if (W < 80 || H < 140) { L = null; return; }
-    dpr = clamp(devicePixelRatio || 1, W > 1500 ? 1.25 : 1.5, W > 1500 ? 1.6 : 2) * quality;   // drawn a little larger than the window, for clean edges canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    dpr = clamp(devicePixelRatio || 1, W > 1500 ? 1.25 : 1.5, W > 1500 ? 1.6 : 2) * quality; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     const tall = W / H < .85, zc = 8, R0 = 44, deg = Math.PI / 180;
     const wide = tall ? 25 * deg : clamp(26 * W / H, 30, 44) * deg, gap = tall ? 0 : 2.1 * deg;
     const f = (W / 2 - (tall ? 5 : 10)) / (R0 * Math.sin(wide) / (R0 * Math.cos(wide) - zc));
     const hor = H * (tall ? .56 : .585), top = tall ? 54 : 66;
-    const wall = tall ? H * .725 : H * .765, hc = (wall - hor) * (R0 - .6 - zc) / f;
-    const spots = tall ? [{ a: -wide, b: wide, R: R0 + 13, front: .372, back: .172, rows: 22, dR: .42 }, { a: -wide, b: wide, R: R0, front: .7, back: .485, rows: 22, dR: .5 }]
+    const wall = tall ? H * .698 : H * .765, hc = (wall - hor) * (R0 - .6 - zc) / f;
+    const spots = tall ? [{ a: -wide, b: wide, R: R0 + 13, front: .362, back: .172, rows: 22, dR: .42 }, { a: -wide, b: wide, R: R0, front: .672, back: .468, rows: 22, dR: .5 }]
       : [{ a: -wide, b: -gap, R: R0, front: .735, back: .372, rows: 23, dR: .82 }, { a: gap, b: wide, R: R0, front: .735, back: .372, rows: 23, dR: .82 }];
     const yAt = (px, depth) => hc + (hor - px) * depth / f, r = random(3);
     const stands = spots.map((q, si) => {
@@ -137,10 +137,10 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     }
     L.mesh = { ...vao([[new Float32Array(d), [3, 2, 1, 1]]]), n: d.length / 7 }; L.lamps = lamps; L.beams = beams;
     // scoreboards, given in pixels at the depth where they hang
-    const box = tall ? [[8, L.top + 4, W - 16, H * .06], [8, H * .392, W - 16, H * .06]] : stands.map(st => { const w = clamp(W * .3, 300, 520), h = w * .315; return [st.cx - w / 2, L.top + H * .062, w, h]; });
+    const box = tall ? [[8, L.top + 4, W - 16, H * .06], [8, H * .378, W - 16, H * .06]] : stands.map(st => { const w = clamp(W * .3, 300, 520), h = w * .315; return [st.cx - w / 2, L.top + H * .062, w, h]; });
     L.boards = box.map(([x, y, w, h], i) => { const z = tall ? (i ? 44 : 38) : 38, k = z / f; return { x, y, w, h, z, p: [(x - W / 2) * k, hc + (hor - y - h) * k, -z], s: [w * k, h * k] }; });
     // the coin's spot on the grass
-    const spot = tall ? [.83, .79] : [.5, .885], cz = hc * f / (spot[1] * H - hor); L.coin = { x: (spot[0] - .5) * W * cz / f, z: cz, r: (tall ? 33 : clamp(W * .062, 60, 110)) * cz / f };
+    const spot = tall ? [.83, .775] : [.5, .885], cz = hc * f / (spot[1] * H - hor); L.coin = { x: (spot[0] - .5) * W * cz / f, z: cz, r: (tall ? 33 : clamp(W * .062, 60, 110)) * cz / f };
   }
 
   /* ---------- the crowd ---------- */
@@ -169,7 +169,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     const p = L.stands[i].order[s], q = PEOPLE[s][2];
     if (scene.how === 'fill') return FILL_AT + FILL * (.12 * q + .88 * (L.tall ? Math.abs(p.u - .5) * 1.2 + p.v * .4 : i ? p.u * .8 + p.v * .2 : (1 - p.u) * .8 + p.v * .2));
     // out from where the coin landed
-    const w = L.tall ? clamp(Math.hypot(p.u - .8, (1 - p.v) * .2 + (p.v) * .8 + (i ? 0 : .5)) / 1.5, 0, 1) : (i ? p.u : 1 - p.u) * .85 + p.v * .15;
+    const w = L.tall ? clamp(Math.hypot(p.u - .8, (1 - p.v) * .2 + (p.v) * .8) / 1.15, 0, 1) : (i ? p.u : 1 - p.u) * .85 + p.v * .15;
     return scene.how === 'toss' ? TOSS_WAVE + TOSS_SPREAD * (.94 * w + .06 * q) : WAVE * (.9 * w + .1 * q);
   }
   const dur = (a, b) => b > a ? RISE : FALL;
@@ -199,7 +199,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     if (!L || lost) return; const t = scene?.at ?? 0, toss = scene?.kind === 'crowd' && scene.how === 'toss' && scene.moving, time = reducedMotion ? 3 : now / 1000;
     const k = toss ? smooth(UP_AT - 200, UP_AT + 500, t) * (1 - smooth(LAND - 100, LAND + 500, t)) : 0, dim = (1 - .32 * k) * (1 - .72 * shade);
     const push = toss ? smooth(0, 1100, t) * (1 - smooth(LAND + 700, length(), t)) : 0;
-    const cam = { x: look * .8, y: 0, zoom: 1 + .05 * push, cy: -.1 }, coin = coinState(t);
+    const cam = { x: look * .8, y: 0, zoom: 1 + .035 * push, cy: -.1 }, coin = coinState(t);
     const dark = scene?.kind !== 'crowd', on = i => { if (dark) return .5; const a = lit * LIGHTS * 1.25 - i * 150; return a < 0 ? 0 : a < 70 ? .8 : a < 130 ? .25 : smooth(130, 330, a) * .8 + .2; };
     const power = dark ? .8 : lerp(.2, 1, [0, 1, 2, 3].reduce((s, i) => s + on(i), 0) / 4) * dim;
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -210,10 +210,10 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
 
     // people and cards, back row first; then the falling cards over everyone
     const p = P.crowd; use(p, cam); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.people);
-    gl.uniform4f(p.u.uTime, t, time, power, scene?.moving ? 1 : 0); gl.uniform2f(p.u.uDur, RISE, FALL); gl.uniform3f(p.u.uMark, marked?.stand ?? -1, marked?.seat ?? -1, L.tall ? 2.3 : 1.9);
+    gl.uniform4f(p.u.uTime, t, time, power, scene?.moving ? 1 : 0); gl.uniform2f(p.u.uDur, RISE, FALL); const star = scene?.kind === 'one' && scene.you >= 0 ? { stand: 0, seat: scene.you } : marked; gl.uniform3f(p.u.uMark, star?.stand ?? -1, star?.seat ?? -1, star === marked ? (L.tall ? 2.3 : 1.9) : L.tall ? 2.7 : 2.3);
     gl.bindVertexArray(L.crowd.v); gl.uniform1i(p.u.uPass, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, L.count);
     if (scene?.moving && scene.how !== 'fill') { gl.uniform1i(p.u.uPass, 1); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, L.count); }
-    if (marked) { gl.uniform1i(p.u.uPass, 2); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, L.count); }
+    if (star) { gl.uniform1i(p.u.uPass, 2); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, L.count); }
 
     drawBeams(cam, on, dim, time); drawBoards(cam, power); drawGlow(cam, power, on, dim, time, dark); if (coinIn > 0) drawCoin(cam, coin, power); drawTags(cam, t);
   }
@@ -236,7 +236,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
     gl.uniform1f(P.pic.u.uAlpha, fade); gl.bindTexture(gl.TEXTURE_2D, T.tag); gl.bindVertexArray(T.quad.v); over();
     L.stands.forEach((st, i) => {
       if (solo && i) return;
-      const p = st.order[you], h = (L.tall ? 23 : solo ? 32 : 25) / p.k, y = p.y + st.S * (1.15 + .72 * (solo ? 1 : cardAt(i, you, t)));
+      const p = st.order[you], h = (L.tall ? 23 : solo ? 32 : 25) / p.k, y = p.y + st.S * (solo ? (L.tall ? 5 : 4.3) : 1.15 + .72 * cardAt(i, you, t));
       gl.uniform4f(P.pic.u.uPos, p.x - h * T.tagShape / 2, y, p.z, 0); gl.uniform2f(P.pic.u.uSize, h * T.tagShape, h); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     });
   }
@@ -249,7 +249,7 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
       put(1, p, [R * Math.sin(th), s.yF + s.rise * 3, L.zc - R * Math.cos(th)], [.5, L.tall ? 5 : 8.5], .15 * on(i % 4) * dim * (1 + .12 * Math.sin(time * .5 + i * 2)), [.62, .8, 1]);
     }); return; }
     L.lamps.forEach(([x, y, z, s], i) => { const a = on(i % 4) * lerp(.75, 1, dim); put(2, [x, y, z], [0, 0, 0], [s * 1.5, s * .8], a, [1, 1, 1]); put(0, [x, y, z], [0, 0, 0], [s * 7, s * 7], .42 * a, [.6, .8, 1]); put(3, [x, y, z], [0, 0, 0], [s * 13, s * .5], .22 * a, [.6, .82, 1]); });
-    if (dark && scene?.you >= 0) { const st = L.stands[0], p = st.order[scene.you], l = L.lamps[L.tall ? 1 : 3], w = st.S * (L.tall ? 2.4 : 3); put(4, l, [p.x, p.y - st.S * .4, p.z], [.3, w], .85, [.8, .9, 1]); put(0, [p.x, p.y + st.S, p.z], [0, 0, 0], [w * 4.2, w * 2.8], .55, [.75, .86, 1]); put(0, [p.x, p.y + st.S * 1.5, p.z], [0, 0, 0], [st.S * 4, st.S * 3], .5, [1, .72, .2]); put(0, l, [0, 0, 0], [7, 7], .8, [.8, .9, 1]); }
+    if (dark && scene?.you >= 0) { const st = L.stands[0], p = st.order[scene.you], l = L.lamps[L.tall ? 1 : 3], w = st.S * (L.tall ? 2.4 : 3); put(4, l, [p.x, p.y - st.S * .4, p.z], [.3, w], .5, [.8, .9, 1]); put(0, [p.x, p.y + st.S, p.z], [0, 0, 0], [w * 5, w * 3], .2, [.75, .86, 1]); put(0, [p.x, p.y + st.S * 1.5, p.z], [0, 0, 0], [st.S * 9, st.S * 7], .16, [1, .72, .2]); put(0, l, [0, 0, 0], [7, 7], .8, [.8, .9, 1]); }
     if (scene?.kind === 'crowd') L.stands.forEach((st, i) => { const c = tally(i) / N, m = st.order[0]; put(0, [m.x, m.y, m.z], [0, 0, 0], [(L.tall ? 26 : 27), 13], .1 * c * power, [1, .72, .2]); });
   }
   function drawCoin(cam, c, power) {
