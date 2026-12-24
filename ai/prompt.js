@@ -76,7 +76,7 @@ Turn rough amounts into one sensible whole number and quote the rough words:
 
 # 5. What they saw
 
-- seen.size: only for a score, and only if the text gives real grounds to judge how big the change was compared with how much people ordinarily differ: before and after numbers on a scale you understand, or a plain statement such as "barely moved". Words such as "better", "improved" or "really helped" are not grounds. Without grounds, "not_said". Small is hard to notice, medium is noticeable, large is plain to anyone, huge means almost everyone changed beyond the usual range.
+- seen.size: only for a score, and only if the text gives real grounds to judge how big the change was compared with how much people ordinarily differ: before and after numbers on a scale you understand, or a plain statement such as "barely moved". Words such as "better", "improved" or "really helped" are not grounds, and neither are two numbers when nothing tells you how much people ordinarily differ on that scale. Without grounds, "not_said". Small is hard to notice, medium is noticeable, large is plain to anyone, huge means almost everyone changed beyond the usual range.
 - seen.yes_percent: only for yes_no, the share of the treated who got the hoped-for result, 0 to 100, counted the same way round as study.yes_percent. 0 if not stated, and 0 for a score.
 
 # 6. Where each answer came from
