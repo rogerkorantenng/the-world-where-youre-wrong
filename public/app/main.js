@@ -124,7 +124,7 @@ const STEPS = {
   // The floodlights come on and both stands answer
   async run() {
     const t = ++turn, { res, coin } = await first(st); if (t !== turn) return; st.coin = coin; st.change = {};
-    put('run scene', h('div.lead', h('h1', `Where it does nothing, this many still saw ${st.size ? 'a change this big' : 'a clear improvement'}.`)),
+    put('run scene', h('div.lead', h('h1', `${num(res[0].count)} still looked like a success. Nothing had worked.`)),
       h('div.acts', coin ? tossButton() : null, btn('What this result means', () => go('worlds'), coin ? '.second' : '')));
     placeCoin(); focusTitle(); await stands(res, 'fill'); if (t === turn) { document.body.classList.add('ran'); say(`Where it does nothing, ${num(res[0].count)} of 1,000 still saw ${st.size ? 'a change this big' : 'a clear improvement'}. Where it works, ${num(res[1].count)} did.`); }
   },

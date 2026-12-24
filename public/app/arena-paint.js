@@ -50,7 +50,7 @@ export function boardPainter() {
     const pitch = tall ? 3 : Math.max(3.4, h / 38), num = n == null ? '' : n.toLocaleString('en-GB');
     c.fillStyle = '#17242e'; for (let y = ly + pitch / 2; y < ly + lh; y += pitch) for (let x = lx + pitch / 2; x < lx + lw; x += pitch) c.fillRect(x - pitch * .2, y - pitch * .2, pitch * .4, pitch * .4);
     c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const fp = lh * 1.06, mx = lx + lw / 2, my = ly + lh / 2 + fp * .388; c.font = face(fp);
-    const big = waiting ? '?' : num, of = 'of 1,000', small = `600 ${tall ? 12 : Math.max(15, h * .135)}px Archivo, sans-serif`, nw = c.measureText(big).width; c.font = small; const ow = c.measureText(of).width, gap = tall ? 7 : 14, x0 = mx - (nw + gap + ow) / 2;
+    const big = waiting ? '?' : num, of = 'of 1,000', small = `600 ${tall ? 12 : Math.max(15, h * .135)}px Archivo, sans-serif`, nw = c.measureText(big).width; c.font = small; const ow = c.measureText(of).width, gap = tall ? 7 : 14, x0 = mx - (nw + gap + ow) / 2 + ow * (tall ? .12 : .26);
     c.textAlign = 'left'; c.fillStyle = waiting ? '#7f97a8' : '#c9d8e4'; c.fillText(of, x0 + nw + gap, my - (tall ? 1 : 3)); c.font = face(fp);
     c.shadowColor = 'rgba(200,228,255,.7)'; c.shadowBlur = waiting ? 0 : 12 * res; c.fillStyle = waiting ? '#4d6677' : '#fbfdff'; c.fillText(big, x0, my); c.shadowBlur = 0;
     if (!num && !waiting) return k;
