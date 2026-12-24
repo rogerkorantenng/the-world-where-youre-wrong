@@ -5,7 +5,7 @@ import { RIVALS, sourceOf, num } from './words.js';
 
 // `count(d, world)` returns a promise of a card count. onmove(d) runs while dragging, onset(d) when released.
 export function dialView({ study, dial, value, source, count, onmove, onset }) {
-  const R = RIVALS[study.rival], W = 400, H = 84, x = d => (d - dial.min) / (dial.max - dial.min) * W, y = n => H - 4 - n / 1000 * (H - 10);
+  const R = RIVALS[study.rival], W = 400, H = 84, x = d => (d - dial.min) / (dial.max - dial.min) * W, y = n => H - n / 1000 * (H - 6);
   const area = svg('path', { class: 'fooled' }), top = svg('path', { class: 'works' }), here = svg('line', { class: 'here', y1: 0, y2: H });
   const art = svg('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' },
     svg('rect', { class: 'band', x: x(dial.low), width: x(dial.high) - x(dial.low), y: 0, height: H }), area, top, here);

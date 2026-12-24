@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works. The World Where You're Wrong</title>
+<meta name="theme-color" content="#c3dcec">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.how{padding:30px 56px 80px;display:block}
+.how section{display:grid;grid-template-columns:minmax(200px,.45fr) 1fr;gap:10px 56px;padding:30px 0;border-top:3px solid var(--ink)}
+.how h1{padding-bottom:34px;max-width:18ch}
+.how h2{font:800 28px/1.1 Anybody,sans-serif;font-stretch:88%}
+.how section>div>*+*{margin-top:12px}
+.how li{padding:9px 0;border-top:2px solid var(--line);max-width:70ch}
+.how table{border-collapse:collapse;width:100%;font-size:16px}
+.how th,.how td{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-top:2px solid var(--line)}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.how{padding:20px 20px 60px}.how section{grid-template-columns:minmax(0,1fr)}.how table{min-width:640px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="name" href="./">The World Where You’re Wrong</a><nav aria-label="Main"><a href="./">Back to the stands</a></nav></header>
+<main class="how">
+<h1>How it works, with the proper names for things</h1>
+<section><h2>The idea</h2><div>
+<p>You ran a study once and saw one result. We can’t rerun your study, but we can simulate it: 1,000 times in a world where the treatment has no effect, and 1,000 times in a world where it has. If your result turns up about as often in both, it couldn’t tell you which world you live in.</p>
+<p>Researchers call the first one a null simulation, and the whole habit “declare, diagnose, redesign”. It isn’t ours. The main sources are at the end.</p>
+<p>This is not the chance that you are wrong. The counts say how often a result like yours appears <em>if</em> there is no effect <em>and</em> one particular flaw is present. They can’t say how likely either of those is.</p></div></section>
+<section><h2>What the AI does, and doesn’t</h2><div>
+<p>Claude Haiku 5.5 reads your story and fills in a form of 15 facts, such as how many people there were and who they were compared with. Beside each one we show the words it came from. Code checks that those words really are in your story. If not, the page says “you didn’t say”, and you can change any answer.</p>
+<p>The AI does not look for flaws, pick an explanation, set a strength or see a count. Ordinary, tested code does all of that.</p>
+<p>We checked the form filling on 15 published studies, written up in formal methods sections. The form matched on 14. Nine of the 15 were old enough that the model may have seen them in training, and one AI-assisted reader made the answer key. Everyday stories are harder.</p>
+<p>The one question we ask comes from the simulator. It tries every ordinary answer to everything you left out, reruns all the explanations, and asks about the one that moves the most cards.</p></div></section>
+<section><h2>What puts a card up</h2><div>
+<p>A run counts as “it worked” when the improvement passes the usual cut-off, p &lt; 0.05 on a t test, or a two-proportion test for yes or no results, in the hoped-for direction. If we know how big your improvement was, the run must also be at least that big. That second rule matters: a big enough study will find something “significant” from a tiny flaw, but a tiny flaw can’t fake a big result.</p>
+<p>In a sound study with no effect, about 25 cards in 1,000 still go up by luck.</p>
+<p>When you change the study you are planning the next one, so there a card means any clear improvement.</p>
+<p>Both stands use the same simulated people and the same random draws. The only difference is the true effect: exactly zero in the first, and in the second the size you saw, or half a standard deviation if you didn’t say. You can change it under “What else we assumed”.</p></div></section>
+<section><h2>The nine explanations</h2><div>
+<p>Each runs from its weakest to its strongest believable setting. Sizes are in standard deviations of one score unless it says otherwise. The ranges are fixed in the code before any result is seen.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table of the nine explanations"><table id="nine"><thead><tr><th>On the page</th><th>Proper name</th><th>Weakest, middle, strongest</th><th>Where the range comes from</th></tr></thead><tbody></tbody></table></div>
+<p>Where we write “our assumption”, we found no source that settles it. That is why the slider is there.</p></div></section>
+<section><h2>How the headline is chosen</h2><div><ul id="cuts"></ul>
+<p>We only call an explanation the strongest when its weakest believable setting beats every other one’s strongest. Otherwise the order depends on things nobody measured, and the page says so.</p></div></section>
+<section><h2>How we checked the simulator</h2><div><ul>
+<li>No effect means none. We ran the same people twice, once with everyone forced to have the treatment and once with nobody. Their true results matched exactly in all 162 settings tried. When we planted an effect on purpose, the check caught it.</li>
+<li>Fair studies are fooled about 5 times in 100, counting both directions, as they should be.</li>
+<li>Drift back to normal, several outcomes, repeated looks, classes and kind marking all match textbook formulas or published tables.</li>
+<li>The Florida case, rebuilt from the official report’s own figures, gives a rise close to the 7.1 points the report expected. We already knew the answer, so that is a reconstruction and not a prediction.</li></ul>
+<p>Anyone can rerun these with <code>node --test</code> in the project folder.</p></div></section>
+<section><h2>What it can’t do</h2><div><ul>
+<li>It runs one explanation at a time. Real studies can have several at once.</li>
+<li>It can’t hold surveys that link two things, three or more groups, changes followed over many dates, or studies that adjust for other factors. It says so and stops.</li>
+<li>It only knows nine explanations. When none of them can do it, there may be a tenth.</li>
+<li>Scores are assumed to follow a bell curve, and the two groups to be the same size.</li>
+<li>Groups can have up to 5,000 people each.</li></ul></div></section>
+<section><h2>Built on</h2><div><ul>
+<li><a href="https://declaredesign.org/">DeclareDesign</a> by Graeme Blair, Jasper Cooper, Alexander Coppock and Macartan Humphreys: “<a href="https://doi.org/10.1017/S0003055419000194">Declaring and Diagnosing Research Designs</a>”, 2019. The idea of simulating a design to see what it can tell you, then changing it.</li>
+<li>Dorothy Bishop and Paul Thompson, <em>Evaluating What Works</em>. Teaches this lesson with simulated data where the treatment does nothing.</li>
+<li>Typefaces: Anybody and Schibsted Grotesk, both under the SIL Open Font Licence.</li></ul></div></section>
+<section><h2>Your words</h2><div><p>When the live reader is on, your story is sent to our server and on to Anthropic, the company that makes Claude. We don’t store it or log it. The simulation runs in your own browser. Please leave out names.</p></div></section>
+</main>
+<script type="module" src="app/how.js"></script>
+</body>
+</html>

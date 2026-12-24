@@ -1,0 +1,21 @@
+// Fills the tables on the How it works page from the code that does the work, so the two can't disagree.
+import { SCHEMA, sizes } from './engine.js';
+import { CUT } from './verdict.js';
+import { RIVALS, sourceOf } from './words.js';
+import { h } from './dom.js';
+const PROPER = {
+  regression_to_mean: ['Regression to the mean', 'Test-retest reliability'], selection: ['Selection', ''], confounding: ['Confounding, or another event at the same time', ''],
+  maturation: ['Maturation, practice or natural recovery', 'For ages 8 to 11 over a year'], unblinded_marking: ['Unblinded assessment', ''], dropout: ['Attrition', 'Correlation between leaving and doing badly'],
+  many_outcomes: ['Multiple testing', 'Correlation between outcomes'], stopping_early: ['Optional stopping', ''], clustering: ['Ignored clustering', 'Share of variation between classes'],
+};
+const s = { weeks: 52, population: 'age8_11' };
+document.querySelector('#nine tbody').append(...SCHEMA.rival.map(rival => h('tr', h('td', h('b', RIVALS[rival].name)), h('td', PROPER[rival][0]),
+  h('td', rival === 'stopping_early' ? 'No setting. The number of looks is a fact about the study' : `${sizes({ ...s, rival }).join(', ')}${PROPER[rival][1] ? `. ${PROPER[rival][1]}` : ''}`), h('td', sourceOf({ ...s, rival }) ?? 'Nothing to assume'))));
+document.querySelector('#cuts').append(...[
+  `“Couldn’t”: no more than ${CUT.survives} of 1,000 fooled, even at the strongest believable setting. If that is true of all nine, we couldn’t build a believable world where you’re wrong.`,
+  `“Almost either way”: fooled at least ${CUT.either * 100}% as often as the study is right.`,
+  `“Can’t clearly tell”: fooled between ${CUT.unclear * 100}% and ${CUT.either * 100}% as often.`,
+  `“Hangs on one thing we don’t know”: below that at the middle setting, but above it at the strongest.`,
+  `“Would often miss a real effect”: fewer than ${CUT.misses} of 1,000 see it in the world where it works.`,
+  `When you change the study, a shift of ${CUT.same} cards or fewer is called hardly any change.`,
+].map(t => h('li', t)));

@@ -3,7 +3,8 @@ export const COPY = {
   florida: {
     retelling: 'Florida gave its 100 weakest schools an extra hour of reading. Scores rose.',
     words: { runners: 'states', people: 'schools', thing: 'the extra hour', outcome: 'reading scores' },
-    truth_title: 'The real answer was “can’t tell”. Then someone looked harder.',
+    truth_title: 'The honest answer was “can’t tell”.',
+    rebuild: { rival: 'regression_to_mean', scale: 22.31, text: n => `In our world where the extra hour does nothing, schools picked this way rise ${n} points on average. The report expected 7.1 and saw 7.7. We built this after reading the report, using its own figures, so it is a reconstruction and not a prediction.` },
     reasons: {
       regression_to_mean: 'Florida picked the schools with the lowest scores in one year. Some of them were just having a bad year, so their scores would have come back up anyway.',
       confounding: 'Something else changed for all 100 schools that year, like a new head teacher or an easier test, and that is what moved the scores.',

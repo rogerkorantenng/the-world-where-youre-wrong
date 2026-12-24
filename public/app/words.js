@@ -2,7 +2,7 @@
 import { beats, SIZE } from './sim.js';
 export const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 export const num = n => n.toLocaleString('en-GB');
-const inTen = x => { const t = Math.round(x * 100); return t < 1 ? 'almost none' : `${t} in 100`; };
+const pct = x => `${Math.round(x * 100)}%`;
 
 // ---- the rival explanations. `reason` is used when the AI has not written one for this story. ----
 export const RIVALS = {
@@ -10,7 +10,7 @@ export const RIVALS = {
     name: 'They were picked on a bad day',
     reason: w => `The ${w.people} were picked because their ${w.outcome} stood out. Some were just having an unusual day, so they would have drifted back to normal anyway.`,
     ask: 'How much of an unusual result is just a bad day?', ends: ['Almost none', 'A lot'],
-    say: d => `On average they drift ${inTen(d)} parts of the way back to normal, with no help from anyone.`,
+    say: d => `On average they drift ${pct(d)} of the way back to normal, with no help from anyone.`,
     source: 'Our assumption, set wide on purpose. How the drift works is described by Barnett and others (2005).', ours: true,
   },
   confounding: {
@@ -65,7 +65,7 @@ export const RIVALS = {
     name: 'It was the class, not the treatment',
     reason: w => `The ${w.people} came in classes. A class can have a good or bad year together, and that moves everyone in it at once.`,
     ask: 'How much do whole classes differ?', ends: ['Not at all', 'A lot'],
-    say: d => `About ${inTen(d)} parts of the spread in results is down to which class someone is in.`,
+    say: d => `About ${pct(d)} of the spread in results comes from which class someone is in.`,
     source: 'Between published figures for GP surgeries (Adams and others, 2004) and for Texas schools. Yours may differ.',
   },
 };
@@ -140,7 +140,7 @@ export function headline(kind, { w, n, own }) {
   }[kind];
 }
 export const changeHeadline = kind => ({
-  start: 'Now change the study. Can you pull the two worlds apart?',
+  start: 'Can you pull the two worlds apart?',
   tells: 'This explanation no longer fools them.',
   safe_but_misses: 'Few are fooled now, but many would miss a real effect.',
   worse: 'That fooled more people, not fewer.',

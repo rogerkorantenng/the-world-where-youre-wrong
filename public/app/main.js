@@ -134,7 +134,7 @@ const STEPS = {
     turn++; const x = st.story;
     put('truth', h('div.lead', h('h1', x.truth_title ?? 'What really happened'), x.happened.map(p => h('p.big', p)), h('p', x.fairness),
       h('div.acts', btn('Now try your own story', () => go('ask')), btn('Another true story', openStories, '.quiet'))),
-    h('div.side', x.rebuilt ? h('p', x.rebuilt) : null, h('h2', 'Where this comes from'), h('ul.src', x.sources.map(s => h('li', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.label), h('q', s.quote), s.read === 'abstract' ? h('span', ' (summary only)') : null)))));
+    h('div.side', x.rebuild ? rebuilt(x.rebuild) : null, h('h2', 'Where this comes from'), h('ul.src', x.sources.map(s => h('li', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.label), h('q', s.quote), s.read === 'abstract' ? h('span', ' (summary only)') : null)))));
     focusTitle();
   },
 
@@ -152,6 +152,11 @@ const STEPS = {
     focusTitle();
   },
 };
+// Our world set beside the figure the real report worked out. Counted live from the stand, not typed in.
+function rebuilt({ rival, scale, text }) {
+  const p = h('p.rebuilt'); lines().then(() => pair(rival, st.study, undefined)).then(([a]) => { p.textContent = text((a.size.reduce((x, y) => x + y, 0) / a.size.length * scale).toFixed(1)); }, () => {});
+  return h('div', h('h2', 'How close was our world?'), p);
+}
 const small = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? n;
 
 function bar(r) {
