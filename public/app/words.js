@@ -98,6 +98,15 @@ export const SWITCH = {
   fixed_end: 'Set the end date before starting',
   by_class: 'Compare group with group, not person with person',
 };
+// The same changes as short instructions, for the smallest change that would have told you.
+export const DO = {
+  one_outcome: () => 'name one result in advance', fixed_end: () => 'set the end date before starting', blind: () => 'hide who got it from the person judging',
+  by_class: () => 'compare group with group', measure_twice: () => 'measure twice before starting, and count from the second', before_too: () => 'measure before as well as after',
+  trace: () => 'track down everyone who left', n2: p => `have twice as many ${p}`, n4: p => `have four times as many ${p}`, n10: p => `have ten times as many ${p}`,
+  similar: () => 'add a similar group that doesn’t get it', random: () => 'toss a coin for who gets it',
+};
+const BIG_FIRST = ['random', 'similar'];                                      // the main change is said first, the number of people after it
+export const doing = (ids, people) => [...ids].sort((a, b) => BIG_FIRST.includes(b) - BIG_FIRST.includes(a)).map(id => DO[id](people)).join(', and ');
 export const sizeWords = { small: 'Small', medium: 'Medium', large: 'Large', huge: 'Huge' };
 export const sizeSays = k => `an average one now passes ${beats(SIZE[k])} in 100`;
 
