@@ -18,7 +18,6 @@ const source = s => h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s
 const lower = t => /^([A-Z][a-z]|A )/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
 
 export function casesBoard(d, open) {
-  if (!d) return [h('div.lead', h('h1', 'The cases didn’t load.'), h('p.big', 'Please refresh to try again.'))];
   return [h('div.table',
     h('h1', `${num(d.held)} of ${num(d.list.length)} held up.`),
     h('p.big', 'Each of these looked like it worked. Later, a fair trial let chance decide who got it. Our stands only saw the first study.'),
@@ -35,7 +34,7 @@ export function caseScreen(c, { at, of, next, all, say }) {
   const wait = h('li.wait', h('p.when', h('b', c.trial.year), 'The fair trial'), h('p.result', '?'));
   const trial = quick => {
     shown.add(c.id);
-    wait.remove(); line.append(h(`li.trial${quick ? '' : '.now'}`, h('p.when', h('b', c.trial.year), 'The fair trial'), h('p.result', { tabIndex: -1 }, card(held(c)), FOUND(c)), h('p.big', c.trial.found), h('p.who', `${num(c.trial.n)} ${c.trial.people ?? c.people}, against ${lower(c.trial.against)}. `, source(c.trial)), h('p.match', `${MATCH(c)}.`)));
+    wait.remove(); line.append(h(`li.trial${quick ? '' : '.fresh'}`, h('p.when', h('b', c.trial.year), 'The fair trial'), h('p.result', { tabIndex: -1 }, card(held(c)), FOUND(c)), h('p.big', c.trial.found), h('p.who', `${num(c.trial.n)} ${c.trial.people ?? c.people}, against ${lower(c.trial.against)}. `, source(c.trial)), h('p.match', `${MATCH(c)}.`)));
     acts.replaceChildren(h('button', { type: 'button', onclick: next }, 'Next case'), h('button.quiet', { type: 'button', onclick: all }, `All ${num(of)} cases`));
     if (!quick) { const r = line.querySelector('.result'); r.focus({ preventScroll: true }); r.parentNode.scrollIntoView({ block: matchMedia('(max-width:900px),(max-aspect-ratio:1/1)').matches ? 'start' : 'nearest' }); say(`${FOUND(c)}. ${c.trial.found} ${MATCH(c)}.`); }
   };

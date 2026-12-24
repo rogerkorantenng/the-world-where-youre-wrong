@@ -45,6 +45,7 @@ body:has(.scene) #seat{bottom:auto;top:calc(76.5vh - 20px);background:var(--dark
   #words.scene .lead{max-width:none;padding-left:0}
   #words.scene .sub{font-size:15px;line-height:1.35;margin-top:7px}
   #words.scene .acts{width:auto;gap:8px}
+  #words.toss.scene .sub:before{content:"";float:right;width:92px;height:1.35em}
   #words.run.scene .lead,#words.toss.scene h1{padding-right:104px}
 }
 @media (prefers-reduced-motion:reduce){#words.scene *{animation:none!important;transition:none!important}}
