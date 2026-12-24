@@ -1,5 +1,6 @@
 // Every sentence the page builds from a study. No statistics words here; those live on the How it works page.
 import { beats, SIZE } from './sim.js';
+import { CUT } from './verdict.js';
 export const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 export const num = n => n.toLocaleString('en-GB');
 const pct = x => `${Math.round(x * 100)}%`;
@@ -177,6 +178,9 @@ export const unfair = (missing, people) => ({
     one_class: 'Anything special about one class or team would look just like a result.',
   }[missing],
 });
+// Too few reach a change this big by mistake, but the study would not pass the test we set for any change to it.
+export const gap = ({ gap, nothing, works, rival }) => gap === 'misses' ? `Where it works, only ${works.toLocaleString('en-GB')} of 1,000 see any clear improvement. We ask for at least ${CUT.sees}.`
+  : `Count any clear improvement, big or small, and up to ${nothing.toLocaleString('en-GB')} of 1,000 see one where it does nothing.${RIVALS[rival] ? ` The strongest reason is “${lower(RIVALS[rival].name)}”.` : ''}`;
 export const allOf = n => n === 2 ? 'both' : `all ${['', '', '', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n]}`;
 const lower = s => s[0].toLowerCase() + s.slice(1);
 export const names = xs => new Intl.ListFormat('en-GB').format(xs.map(r => `“${lower(RIVALS[r].name)}”`));
@@ -186,6 +190,7 @@ export function headline(kind, { w, n, own, hinge, many }) {
     survives: `We couldn’t build a believable world where ${them} wrong.`,
     together: `No single explanation does this alone. Together, these ${many} can.`,
     mixed: `On its own, this rarely does it. Together, ${many} explanations can.`,
+    smaller: 'A change this big rarely comes from nothing. A smaller one can.',
     this_fails: 'This explanation isn’t strong enough.',
     misses: 'A study like this would often miss a real effect.',
     either: `${you} have seen this almost either way.`,
@@ -212,6 +217,7 @@ export const changeHeadline = kind => ({
 // ---- the follow-up questions ----
 export const ASK = {
   compare: { q: w => `Did you compare the ${w.people} with anyone?`, a: ['No, just before and after', 'Yes, with everyone else', 'Yes, with a similar group who didn’t get it', 'Yes, and chance decided who got it'] },
+  classes: { q: () => 'How many classes or teams were in each group?', a: ['One', 'About three', 'About five', 'Ten or more'] },
   assignment: { q: () => 'Who decided who got it?', a: ['They chose, or somebody chose for them', 'Chance, like a coin toss'] },
   entry: { q: w => `Were the ${w.people} picked because they were doing unusually badly or well?`, a: ['No', 'Yes'] },
   n: { q: (w, s) => `Roughly how many ${w.people} were there${s.groups === 'one' ? '' : ' in each group'}?`, a: ['About 10', 'About 30', 'About 100', '300 or more'] },

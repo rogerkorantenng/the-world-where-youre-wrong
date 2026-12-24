@@ -19,7 +19,7 @@ export const ROWS = [
   { key: 'dropout_percent', q: () => 'Out of 100, how many dropped out before the end?', min: 0, max: 70 },
   { key: 'outcomes_tested', q: () => 'How many different results were checked?', min: 1, max: 20 },
   { key: 'looks', q: () => 'How many times were the results looked at?', min: 1, max: 20 },
-  { key: 'classes_per_group', show: s => s.groups !== 'one', q: () => 'How many classes or teams in each group? (0 if none)', min: 0, max: 500 },
+  { key: 'classes_per_group', show: s => s.groups !== 'one', q: (w, s) => `How many classes or teams in each group?${s.assignment === 'random_classes' ? '' : ' (0 if none)'}`, min: 0, max: 500 },
 ];
 export const BLANK = {
   can_run: true, turn_away: 'none', health: false, retelling: '', claims: [],
@@ -27,13 +27,15 @@ export const BLANK = {
   study: { n_per_group: 30, groups: 'one', assignment: 'none', entry: 'everyone', entry_percent: 100, baseline: true, outcome: 'score', yes_percent: 50, marking: 'objective', weeks: 6, population: 'adult', dropout_percent: 0, outcomes_tested: 1, looks: 1, classes_per_group: 0 },
   seen: { size: 'not_said', yes_percent: 0 }, from: {},
 };
+// When chance picked whole classes, how many there were decides whether the comparison is fair, so it is never assumed.
+export const needsClasses = s => s.assignment === 'random_classes';
 // Keep the answers consistent with each other after one is changed.
 export function settle(s) {
   s = { ...s };
   if (s.groups === 'one') { s.assignment = 'none'; s.baseline = true; s.classes_per_group = 0; }
   else if (s.groups === 'everyone_else') s.assignment = 'chosen';
   else if (s.assignment === 'none') s.assignment = 'chosen';
-  if (s.assignment === 'random_classes' && s.classes_per_group < 1) s.classes_per_group = 2;
+  if (s.assignment === 'random_classes' && s.classes_per_group < 1) s.classes_per_group = 1;      // nobody has said, so take the least: no fair test
   if (s.entry === 'everyone') s.entry_percent = 100; else if (s.entry_percent === 100) s.entry_percent = 25;
   s.classes_per_group = Math.min(s.classes_per_group, s.n_per_group);
   if (s.looks > 1) s.looks = Math.max(1, Math.min(s.looks, Math.floor(s.n_per_group / 3)));

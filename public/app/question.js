@@ -8,6 +8,7 @@ const two = { groups: 'similar_people' };
 export const QUESTIONS = [
   { id: 'compare', asks: ['groups'], answers: [{ groups: 'one', assignment: 'none', baseline: true }, { groups: 'everyone_else', assignment: 'chosen' }, { ...two, assignment: 'chosen' }, { ...two, assignment: 'random_people' }] },
   { id: 'assignment', asks: ['assignment'], only: s => s.groups === 'similar_people', answers: [{ assignment: 'chosen' }, { assignment: 'random_people' }] },
+  { id: 'classes', asks: ['classes_per_group'], only: s => s.assignment === 'random_classes', answers: [1, 3, 5, 10].map(n => ({ classes_per_group: n })) },
   { id: 'entry', asks: ['entry'], answers: [{ entry: 'everyone', entry_percent: 100 }, { entry: 'extreme_scores', entry_percent: 25 }] },
   { id: 'n', asks: ['n_per_group'], answers: [10, 30, 100, 300].map(n => ({ n_per_group: n })) },
   { id: 'baseline', asks: ['baseline'], only: s => s.groups !== 'one', answers: [{ baseline: true }, { baseline: false }] },
