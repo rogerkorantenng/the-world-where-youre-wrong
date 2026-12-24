@@ -106,6 +106,11 @@ select{appearance:none;background-image:linear-gradient(45deg,#0000 50%,#d3dce7 
 .ln{grid-column:1/-1;position:relative;height:12px;background:#2b4567;border-radius:1px}
 .ln i{position:absolute;top:0;bottom:0;background:var(--card)}
 .ln u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--white);box-shadow:0 0 0 2px var(--board)}
+@media (min-width:901px) and (min-aspect-ratio:1/1){
+ .late[data-step=all] .side{display:flex;flex-direction:column}.late[data-step=all] .side>*{flex:none}
+ .late[data-step=all] .bar{padding:20px 0 24px;gap:14px 16px}.late[data-step=all] .nm{font:800 25px/1.05 "Big Shoulders",sans-serif}.late[data-step=all] .rg{font-size:18px;align-self:end}
+ .late[data-step=all] .ln{height:clamp(24px,4vh,44px)}.late[data-step=all] h2{font-size:22px;color:#c3cedb}.late[data-step=all] .side>details{margin-top:auto}
+}
 .off li{padding:12px 0;border-top:1px solid var(--rule);color:#d3dce7}.off b{color:var(--white);display:block}
 /* changing the study */
 .late legend{font:800 22px/1.1 "Big Shoulders",sans-serif;padding:0 0 10px}
@@ -133,7 +138,7 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
 @keyframes fell{from{transform:translateY(-10px);background:#31455f}}
 /* the big screen: what really happened, and pasting a paper */
 .late:is(.onscreen,[data-step=open]) #ground{right:0}
-.late:is(.onscreen,[data-step=open]) #words{position:fixed;left:50%;top:104px;translate:-50%;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);width:min(1200px,calc(100vw - 112px));height:min(860px,calc(100dvh - 132px));overflow:auto;scrollbar-width:thin;scrollbar-color:#4a607c transparent;align-content:start;background:radial-gradient(120% 70% at 50% -10%,#24384f 0,#24384f00 70%),radial-gradient(circle at 2px 2px,#172336 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;border:7px solid;border-color:#4a6684 #2c435d #1c2d41 #2c435d;outline:2px solid #05080d;box-shadow:inset 0 2px 14px #000c,0 34px 90px #000d;padding:0;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.late:is(.onscreen,[data-step=open]) #words{position:fixed;left:50%;top:104px;translate:-50%;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);width:min(1660px,84vw);height:min(940px,calc(100dvh - 132px));overflow:auto;scrollbar-width:thin;scrollbar-color:#4a607c transparent;align-content:start;background:radial-gradient(120% 70% at 50% -10%,#24384f 0,#24384f00 70%),radial-gradient(circle at 2px 2px,#172336 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;border:7px solid;border-color:#4a6684 #2c435d #1c2d41 #2c435d;outline:2px solid #05080d;box-shadow:inset 0 2px 14px #000c,0 34px 90px #000d;padding:0;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .late:is(.onscreen,[data-step=open]) :is(.lead,.side){position:static;display:block;width:auto;padding:38px 44px;animation:none;pointer-events:auto;overflow:visible;background:none;border:0;outline:0;box-shadow:none}
 .late:is(.onscreen,[data-step=open]) .lead>*{text-shadow:none}
 .late:is(.onscreen,[data-step=open]) .lead>*+*{margin-top:18px}
@@ -143,14 +148,15 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
  .late.onscreen.late .lead>*{align-self:stretch}
  .hand .rows .row{grid-template-rows:1fr auto;padding:11px 0}
  .late.onscreen .lead{display:flex!important;flex-direction:column;align-items:stretch}.late.onscreen .lead>*{flex:none}
- .late.onscreen .lead>.acts{margin-top:auto!important;padding:22px 0 6px;align-self:flex-start!important}
+ .late.onscreen .lead>.acts{margin-top:28px!important;padding:0;align-self:flex-start!important}
  .late[data-step=truth] .big{font-size:20px;line-height:1.5}.late[data-step=truth] .fair{font-size:18px}
  .late[data-step=truth] .src a,.late[data-step=truth] .side p{font-size:17px}
  .hand:not(.rest) .lead>h1{font-size:clamp(60px,5.6vw,100px);line-height:.94;margin-top:14px}
- .hand .acts{margin-right:-44px!important}
+ .late .hand .acts{flex-wrap:nowrap;width:max-content;max-width:none}
  .hand:not(.rest) .answers,.late input.answer{max-width:none}.late input.answer{min-height:92px;font-size:48px}.late input.answer[type=text]{font-size:28px}
  .hand:not(.rest) .answers:has(:nth-child(4)){grid-template-columns:1fr 1fr}
- .hand .lamps{margin-top:20px!important}
+ .hand .lamps{margin-top:auto!important;padding-top:24px}
+ .late[data-step=ask] .lead{padding-bottom:44px}.late[data-step=ask] .lead textarea{max-height:none}
  .hand.rest .lead>h1{font-size:44px}.hand.rest .lead>*+*{margin-top:12px}.hand.rest .rows .row{padding:9px 0}
  .hand .past div{grid-template-columns:1fr 1fr;gap:14px;align-items:center;padding:4px 0}.hand .past button{text-align:right}.late[data-step=ask] textarea{flex:1 1 200px!important;max-height:340px}
 }
@@ -217,7 +223,7 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
 .one{background:#1b273a;padding:18px 20px}.one legend{float:left;width:100%}.one .opts{margin-top:12px;clear:both}.one .quiet{text-align:left!important}
 .claims{display:grid;gap:8px}
 /* true stories: the match board */
-#stories{margin:auto;border:7px solid;border-color:#4a6684 #2c435d #1c2d41 #2c435d;outline:2px solid #05080d;border-radius:0;padding:28px 36px 20px;background:radial-gradient(120% 70% at 50% -10%,#24384f 0,#24384f00 70%),radial-gradient(circle at 2px 2px,#172336 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;color:#f4f1e6;width:min(1200px,calc(100vw - 112px));height:min(860px,calc(100dvh - 132px));max-width:none;max-height:none;margin:104px auto 0;overflow:auto;box-shadow:0 30px 80px #000c;font:400 16px/1.4 Archivo,sans-serif}
+#stories{margin:auto;border:7px solid;border-color:#4a6684 #2c435d #1c2d41 #2c435d;outline:2px solid #05080d;border-radius:0;padding:28px 36px 20px;background:radial-gradient(120% 70% at 50% -10%,#24384f 0,#24384f00 70%),radial-gradient(circle at 2px 2px,#172336 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;color:#f4f1e6;width:min(1660px,84vw);height:min(940px,calc(100dvh - 132px));max-width:none;max-height:none;margin:104px auto 0;overflow:auto;box-shadow:0 30px 80px #000c;font:400 16px/1.4 Archivo,sans-serif}
 body:has(#stories[open]) #words{visibility:hidden}
 #stories ul{flex:1;display:grid;grid-auto-rows:1fr}#stories li{display:grid}
 #stories[open]{display:flex;flex-direction:column;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
@@ -244,7 +250,7 @@ body:has(#stories[open]) #words{visibility:hidden}
 #stories li button:hover .go{translate:6px 0;border-color:#fff}
 /* how it works */
 .late[data-step=how] #ground{right:0}
-.late[data-step=how] #words{position:fixed;left:50%;top:88px;bottom:0;translate:-50%;z-index:1;display:block;width:min(1200px,calc(100vw - 112px));overflow:auto;background:radial-gradient(120% 70% at 50% -10%,#24384f 0,#24384f00 70%),radial-gradient(circle at 2px 2px,#172336 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;border:7px solid;border-color:#4a6684 #2c435d #1c2d41 #2c435d;border-bottom:0;outline:1px solid #05080d;box-shadow:0 40px 120px #0009;padding:38px 48px 64px;scrollbar-color:#4a607c transparent}
+.late[data-step=how] #words{position:fixed;left:50%;top:88px;bottom:0;translate:-50%;z-index:1;display:block;width:min(1660px,84vw);overflow:auto;background:radial-gradient(120% 70% at 50% -10%,#24384f 0,#24384f00 70%),radial-gradient(circle at 2px 2px,#172336 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;border:7px solid;border-color:#4a6684 #2c435d #1c2d41 #2c435d;border-bottom:0;outline:1px solid #05080d;box-shadow:0 40px 120px #0009;padding:38px 48px 64px;scrollbar-color:#4a607c transparent}
 .how h1{margin-bottom:26px;max-width:20ch}
 .how .part>div{padding:4px 0 26px}.how .part>div>*+*{margin-top:12px}
 .how p,.how li{font-size:18px;line-height:1.55;color:#d3dce7;max-width:68ch}
@@ -318,3 +324,5 @@ body.busy.late #stands{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){.late *,#stories{animation:none!important;transition:none!important}}
 @media (max-width:379px){.late .name{font-size:17px}}
+/* a large screen: the board is wider, so what's on it grows too */
+@media (min-width:1800px) and (min-height:980px){.late.onscreen :is(.lead,.side)>:not(h1),.how.tabs>:not(h1){zoom:1.22}}
