@@ -30,8 +30,8 @@
 .late .side .wait .result{color:#6f88a5}
 .time .result .card{width:32px;height:28px;border-width:3px;border-radius:2px}
 .late .side .time .match{font-weight:700;color:var(--white);padding-top:4px}
-.time .now{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
-.time .now .card{animation:raise .55s .25s cubic-bezier(.2,1.5,.4,1) both}
+.time .fresh{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.time .fresh .card{animation:raise .55s .25s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes raise{from{opacity:0;transform:translateY(24px) rotate(-14deg)}}
 @media (max-width:900px),(max-aspect-ratio:1/1){
  .late[data-step=cases] #words{width:auto!important}

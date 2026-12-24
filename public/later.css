@@ -176,7 +176,7 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
 .late .hand .acts button{min-width:150px}
 .late.onscreen main:before{content:"";position:fixed;z-index:1;left:calc(50% - 400px);width:800px;top:0;height:104px;border:solid #16202e;border-width:0 4px;pointer-events:none}
 /* one question at a time */
-.lamps{list-style:none;padding:0;margin:0;display:flex;gap:14px;align-items:center}
+.lamps{list-style:none;padding:0;display:flex;gap:14px;align-items:center}
 .lamps li{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#2b3d55,#121c2a 70%);box-shadow:inset 0 0 0 2px #4a6684,inset 0 -3px 5px #0008}
 .lamps .lit{background:radial-gradient(circle at 45% 40%,#fff 0 30%,#dfeaf7 60%,#a9c2de);box-shadow:0 0 22px 5px #bcd8ff66,0 0 0 2px #dfeaf7}
 .lamps .at{box-shadow:inset 0 0 0 3px var(--white)}
