@@ -39,6 +39,8 @@
 .late :is(.acts,.claims,.one) .quiet:active,#stories .shut:active{background:#31455f;transform:translateY(1px)}
 .late .link{font:600 16px/1.3 Archivo,sans-serif;color:inherit;background:none;border:0;min-height:48px;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .late .link:hover{text-decoration-thickness:2px}
+.late .acts button{text-wrap:balance}
+#menu [hidden],.top nav [hidden]{display:none!important}
 /* the board at the pitch side */
 .late .side{position:fixed;right:24px;top:74px;bottom:24px;width:calc(var(--panel) - 24px);z-index:2;overflow:auto;overscroll-behavior:contain;background:radial-gradient(120% 340px at 50% -40px,#24384f 0,#24384f00 100%),radial-gradient(circle at 2px 2px,#172336 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;border:7px solid;border-color:#4a6684 #2c435d #1c2d41 #2c435d;outline:2px solid #05080d;box-shadow:inset 0 2px 14px #000c,-26px 0 90px #8fb8e638,0 18px 50px #000b;padding:26px 30px 30px;scrollbar-color:#4a607c transparent;scrollbar-width:thin}
 .late .side:empty{display:none}
@@ -124,6 +126,7 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
 .stand{border-top:1px solid var(--rule);padding-top:16px}
 .who li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;color:#d3dce7;font-size:15px}
 .who button{font:600 16px/1.25 Archivo,sans-serif;color:var(--white);background:none;border:0;min-height:48px;padding:4px 0 4px 14px;text-align:left;cursor:pointer;border-left:3px solid transparent}
+.late .who button{font-size:15px;padding-left:10px}.late .who li{font-size:14px;gap:10px}
 .who button:hover{text-decoration:underline;text-underline-offset:4px}
 .who [aria-pressed=true]{border-color:var(--white)}
 .who .out{animation:fell .4s both}.who .out button{text-decoration:line-through;color:#a9b8cc;font-weight:500}
@@ -143,7 +146,8 @@ fieldset:has([name=n]) .opt input{position:absolute;opacity:0}
  .late.onscreen .lead>.acts{margin-top:auto!important;padding:22px 0 6px;align-self:flex-start!important}
  .late[data-step=truth] .big{font-size:20px;line-height:1.5}.late[data-step=truth] .fair{font-size:18px}
  .late[data-step=truth] .src a,.late[data-step=truth] .side p{font-size:17px}
- .hand:not(.rest) .lead>h1{font-size:clamp(64px,6.6vw,112px);line-height:.94;margin-top:14px}
+ .hand:not(.rest) .lead>h1{font-size:clamp(60px,5.6vw,100px);line-height:.94;margin-top:14px}
+ .hand .acts{margin-right:-44px!important}
  .hand:not(.rest) .answers,.late input.answer{max-width:none}.late input.answer{min-height:92px;font-size:48px}.late input.answer[type=text]{font-size:28px}
  .hand:not(.rest) .answers:has(:nth-child(4)){grid-template-columns:1fr 1fr}
  .hand .lamps{margin-top:20px!important}
@@ -221,6 +225,7 @@ body:has(#stories[open]) #words{visibility:hidden}
 #stories :focus-visible{outline:3px solid #7fd4ff;outline-offset:-3px}
 #stories button{font:inherit}
 .bill{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.bill .textlink{font-size:16px;color:#d3dce7;text-decoration:none;min-height:48px;padding:0 12px;margin-right:-12px}.bill .textlink:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
 .bill h2{font:800 44px/1 "Big Shoulders",sans-serif}
 #stories li button{display:grid;grid-template-columns:220px 1fr 210px;gap:28px;align-items:center;width:100%;min-height:88px;padding:12px 16px;margin:0;background:none;border:0;border-top:1px solid #2a3a50;color:inherit;text-align:left;cursor:pointer;transition:background .15s}
 #stories li button:hover{background:#1f2d42}#stories li button:active{background:#2c3f5a}
@@ -270,7 +275,8 @@ body.busy.late #stands{opacity:1}
  .late .top{padding:0 4px 0 16px;height:50px;flex-flow:row nowrap;align-items:center;background:linear-gradient(#070b14,#070b1400)}
  .late .name{font-size:19px;white-space:nowrap}
  .late nav{width:auto;margin:0}.late nav :is(a,button){font-size:15px;padding:17px 12px}
- .late[data-step=how] .top nav>:first-child:not(#_){display:block!important;white-space:nowrap}.late[data-step=how] .top nav>:not(:first-child){display:none!important}
+ .late[data-step=how] .top nav>:first-child:not(#_){display:block!important;white-space:nowrap;font-size:14px;padding:17px 8px}
+ .late form.lead .acts button,.late form.lead .acts button:not(.quiet){order:1}.late form.lead .acts button:not(.quiet){margin-bottom:6px}.late[data-step=ask] textarea{min-height:120px}.late[data-step=how] .top nav>:not(:first-child){display:none!important}
  .late #ground{inset:0 0 auto;height:60dvh;min-height:460px}
  .late #seat{top:38dvh}
  .late #words{position:fixed;inset:max(44.5dvh,342px) 0 0;z-index:1;display:flex;flex-direction:column;overflow:hidden auto;overscroll-behavior:contain;background:radial-gradient(120% 340px at 50% -40px,#24384f 0,#24384f00 100%),radial-gradient(circle at 2px 2px,#172336 1px,#0000 1.4px) 0 0/5px 5px,#0a1019;border:0 solid;border-top-width:6px;border-color:#4a6684 #2c435d #1c2d41 #2c435d;box-shadow:0 -16px 60px #8fb8e62e;padding:20px 16px 0;gap:0}
@@ -294,7 +300,8 @@ body.busy.late #stands{opacity:1}
  .late.onscreen h1{font-size:33px}
  .late .both{display:grid;grid-template-columns:1fr 1fr;gap:10px;order:0;margin:10px 0 18px!important}
  .both span{display:flex;justify-content:space-between;align-items:center;background:#04070d;border:2px solid #2c435d;padding:6px 10px;font:700 15px/1 "Big Shoulders",sans-serif;text-transform:uppercase;letter-spacing:.02em}.both b{font-size:27px}
- .now b{font-size:64px}.late .more{order:7}.late .more .link{display:block}
+ .late[data-step=worlds] .cnt{order:1}.late[data-step=worlds] .notsay{order:2}.late[data-step=worlds] .lead h1{order:0}
+ .side .now{margin-top:4px}.now b{font-size:64px}.late .more{order:7}.late .more .link{display:block}
  .hand .rows{grid-template-columns:1fr}
  .late .lamps{order:0;margin:14px 0 4px!important;gap:10px}.lamps li{width:20px;height:20px}
  .late.onscreen .hand:not(.rest) h1{font-size:44px;line-height:.98}
@@ -310,3 +317,4 @@ body.busy.late #stands{opacity:1}
  .tag{font-size:27px}#stories .told{grid-column:1;font-size:15px;line-height:1.35}.mini{grid-column:2;grid-row:1/span 2}
 }
 @media (prefers-reduced-motion:reduce){.late *,#stories{animation:none!important;transition:none!important}}
+@media (max-width:379px){.late .name{font-size:17px}}
