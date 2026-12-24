@@ -133,7 +133,7 @@ dialog ul{margin:14px 0}
  main:has(.worlds) .side,main:has(.change) .side{order:4;padding:22px 20px 0}
  main:has(.change) .side{order:3}
  main:has(.change) .lead>.acts,main:has(.change) .lead>.notsay{order:4}
- main{padding-bottom:24px}
+ main{padding-bottom:24px;align-content:start}
  fieldset:has([name=n]) .opts{grid-auto-flow:row;grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
