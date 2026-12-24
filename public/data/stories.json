@@ -1,391 +1,400 @@
 [
-  {
-    "id": "wellness",
-    "tag": "Illinois",
-    "title": "A wellness programme at work",
-    "text": "We offered 3,300 university staff a wellness programme with a health check, a health questionnaire and activities. 1,848 took part and 1,452 did not. The next spring, 9.2% of those who took part ran in the local race, against 3.3% of those who did not. The race results are public, so we could look up who ran.",
-    "reading": null,
-    "study_by_hand": {
-      "n_per_group": 1452,
-      "groups": "everyone_else",
-      "assignment": "chosen",
-      "entry": "everyone",
-      "entry_percent": 100,
-      "baseline": false,
-      "outcome": "yes_no",
-      "yes_percent": 3,
-      "marking": "objective",
-      "weeks": 33,
-      "population": "adult",
-      "dropout_percent": 0,
-      "outcomes_tested": 1,
-      "looks": 1,
-      "classes_per_group": 0,
-      "rival": "selection"
-    },
-    "study_notes": {
-      "n_per_group": "The groups were 1,848 and 1,452. The form has one number for both, so this is the smaller.",
-      "yes_percent": "3.31% of those who did not take part ran, rounded to 3.",
-      "weeks": "From the health checks in August and September 2016 to the race in April 2017. Our estimate.",
-      "outcomes_tested": "This story is about one result. The full study looked at 42.",
-      "rival": "A placeholder. Every explanation is run."
-    },
-    "seen": {
-      "yes_percent": 9.2,
-      "base_percent": 3.3,
-      "why": "170 of the 1,848 who took part ran the race (9.2%). 48 of the 1,452 who did not take part ran it (3.3%)."
-    },
-    "happened": [
-      "The same study also had a fair test built in. Staff had been put by chance into two groups: 3,300 were offered the programme and 1,534 were not. In the race, 6.6% of the first group ran and 6.5% of the second. That is almost no difference.",
-      "So why did people who took part run more? Many were runners already. Before the programme began, 15.7% of them had run that race in recent years, against 6.8% of those who stayed out."
-    ],
-    "fairness": "The programme did get more people to have a health check, and this was one university, so it does not tell us about every wellness programme.",
-    "sources": [
-      {
-        "label": "Jones, Molitor and Reif 2019, What do workplace wellness programs do? (Quarterly Journal of Economics)",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6756192/",
-        "quote": "the share of screening participants who had previously participated in one of the Illinois Marathon/5K/10K running events is 8.9 percentage points larger than the share among nonparticipants",
-        "read": "full"
-      },
-      {
-        "label": "The authors' public data, where we counted the runners",
-        "url": "https://github.com/reifjulian/illinois-wellness-data",
-        "quote": "IL Marathon participant in 2017",
-        "read": "full"
-      }
-    ]
+ {
+  "id": "wellness",
+  "tag": "Illinois",
+  "title": "A wellness programme at work",
+  "text": "We offered 3,300 university staff a wellness programme with a health check, a health questionnaire and activities. 1,848 took part and 1,452 did not. The next spring, 9.2% of those who took part ran in the local race, against 3.3% of those who did not. The race results are public, so we could look up who ran.",
+  "reading": null,
+  "study_by_hand": {
+   "n_per_group": 1452,
+   "groups": "everyone_else",
+   "assignment": "chosen",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": false,
+   "outcome": "yes_no",
+   "yes_percent": 3,
+   "marking": "objective",
+   "weeks": 33,
+   "population": "adult",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0,
+   "rival": "selection"
   },
-  {
-    "id": "camden",
-    "tag": "Camden",
-    "title": "Extra care for frequent hospital patients",
-    "text": "In Camden, New Jersey, a team gave extra care to 393 patients who had all been in hospital in the past six months, many of them several times. Nurses and social workers visited them at home. Over the next six months, 38% of them stayed out of hospital. We are looking at those patients only, before and after, using hospital records.",
-    "reading": null,
-    "study_by_hand": {
-      "n_per_group": 393,
-      "groups": "one",
-      "assignment": "none",
-      "entry": "extreme_scores",
-      "entry_percent": 5,
-      "baseline": true,
-      "outcome": "yes_no",
-      "yes_percent": 90,
-      "marking": "objective",
-      "weeks": 26,
-      "population": "recovering",
-      "dropout_percent": 2,
-      "outcomes_tested": 1,
-      "looks": 1,
-      "classes_per_group": 0,
-      "rival": "regression_to_mean"
-    },
-    "study_notes": {
-      "entry_percent": "Our estimate, and the lowest the form allows. The paper does not say what share of the city these patients were.",
-      "yes_percent": "'Yes' means no hospital stay in six months. Ordinary Camden adults averaged less than 0.1 stays, so at least 90% had none.",
-      "population": "All had just left hospital, so we treat them as recovering. Our judgement.",
-      "dropout_percent": "400 were assigned and 393 were analysed.",
-      "rival": "A placeholder. Every explanation is run."
-    },
-    "seen": {
-      "yes_percent": 37.7,
-      "base_percent": 0,
-      "why": "Everyone had been in hospital in the six months before, so 0% had stayed out. Afterwards 62.3% went back in and 37.7% did not."
-    },
-    "happened": [
-      "The team had agreed to a fair test. 800 patients were put by chance into two groups, and only one group got the extra care. In the group that got it, 62.3% were back in hospital within six months. In the group that did not, it was 61.7%.",
-      "Both groups had been picked at a very bad time in their lives. Most of the improvement would have come anyway."
-    ],
-    "fairness": "The team helped to test its own programme, which takes courage, and the trial could not rule out a small benefit or judge things like trust and comfort.",
-    "sources": [
-      {
-        "label": "Finkelstein and others 2020, Health care hotspotting, a randomized controlled trial (New England Journal of Medicine)",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046127/",
-        "quote": "The 180-day readmission rate was 61.7 percent in the control group and 62.3 percent in the intervention group.",
-        "read": "full"
-      }
-    ]
+  "study_notes": {
+   "n_per_group": "The groups were 1,848 and 1,452. The form has one number for both, so this is the smaller.",
+   "yes_percent": "3.31% of those who did not take part ran, rounded to 3.",
+   "weeks": "From the health checks in August and September 2016 to the race in April 2017. Our estimate.",
+   "outcomes_tested": "This story is about one result. The full study looked at 42.",
+   "rival": "A placeholder. Every explanation is run."
   },
-  {
-    "id": "florida",
-    "tag": "Florida",
-    "title": "An extra hour of reading in Florida",
-    "text": "Florida told its 100 lowest-scoring elementary schools, out of about 1,700, to add an extra hour of reading every day. A year later their reading scores were up by 7.7 points. For scale, school scores usually spread about 22 points either side of the average. We are looking at those schools only, before and after, on the state reading test.",
-    "reading": null,
-    "study_by_hand": {
-      "n_per_group": 100,
-      "groups": "one",
-      "assignment": "none",
-      "entry": "extreme_scores",
-      "entry_percent": 6,
-      "baseline": true,
-      "outcome": "score",
-      "yes_percent": 50,
-      "marking": "objective",
-      "weeks": 52,
-      "population": "age8_11",
-      "dropout_percent": 0,
-      "outcomes_tested": 1,
-      "looks": 1,
-      "classes_per_group": 0,
-      "rival": "regression_to_mean"
-    },
-    "study_notes": {
-      "n_per_group": "The units are schools, not pupils. The law named 100 schools a year. After closures, 93 ran the extra hour in 2012/13 and 91 in 2013/14.",
-      "entry_percent": "100 of the 1,737 schools studied is 5.8%, rounded to 6. The report says '5th percentile or below'.",
-      "yes_percent": "Not used, because the outcome is a score.",
-      "weeks": "One school year to the next.",
-      "population": "The test covers grades 3 to 5. Each year's score comes from that year's pupils, so children growing older is not a rival here.",
-      "dropout_percent": "Schools that closed are left out of the report. We set this to 0 because closing is not modelled in this story."
-    },
-    "strengths": {
-      "regression_to_mean": {
-        "low": 0.9,
-        "mid": 0.84,
-        "high": 0.77,
-        "why": "This is how closely a school's score one year matches its score the next. The report measured 0.84 across Florida's schools. The two ends are our own allowance: 0.90 if schools are steadier than that, and 0.77 if the lowest-scoring schools wobble more because they are smaller.",
-        "source": "Folsom and others 2016, tables A1 and A2 and page C-7. https://files.eric.ed.gov/fulltext/ED566657.pdf"
-      },
-      "maturation": {
-        "low": 0,
-        "mid": 0.07,
-        "high": 0.14,
-        "why": "School scores are not one child's scores. Each year has new pupils, so they do not climb as children grow. Across all Florida schools the average fell by 4.6 points one year and rose by 3.2 the next. We allow for nothing up to that rise (3.2 / 22.31 = 0.14). The middle is our own halfway point.",
-        "source": "Folsom and others 2016, table A1. https://files.eric.ed.gov/fulltext/ED566657.pdf"
-      }
-    },
-    "seen": {
-      "sd": 0.345,
-      "why": "The rise was 7.7 points. The spread of school scores (one standard deviation) was 22.31 points. 7.7 / 22.31 = 0.345."
-    },
-    "happened": [
-      "The people who studied it worked out that schools picked for very low scores would be expected to rise by about 7.1 points anyway. The rise was 7.7, so they said it was no more than you would expect without the extra hour.",
-      "Two years later, other researchers compared schools that had just missed the list with schools that had just made it. This time the extra hour did seem to help a little in its first year. How long that lasted was hard to say."
-    ],
-    "fairness": "The rise on its own could not tell you whether the extra hour helped, and better evidence later suggested that it did, by a small amount.",
-    "sources": [
-      {
-        "label": "Folsom and others 2016, School reading performance and the extended school day policy in Florida (REL 2016-141)",
-        "url": "https://files.eric.ed.gov/fulltext/ED566657.pdf",
-        "quote": "The expected change in school reading performance among the lowest performing schools was 7.1 points, with a plausible range of 6.4–7.7 points",
-        "read": "full"
-      },
-      {
-        "label": "Figlio, Holden and Ozek 2018, Do students benefit from longer school days? (CALDER Working Paper 201-0818-1)",
-        "url": "https://files.eric.ed.gov/fulltext/ED591819.pdf",
-        "quote": "we find effects of 0.05 standard deviations of improvement in reading test scores for program assignment in the first year, though long-run effects are difficult to assess.",
-        "read": "full"
-      }
-    ]
+  "seen": {
+   "yes_percent": 9.2,
+   "base_percent": 3.3,
+   "why": "170 of the 1,848 who took part ran the race (9.2%). 48 of the 1,452 who did not take part ran it (3.3%)."
   },
-  {
-    "id": "semmelweis",
-    "tag": "Vienna",
-    "title": "Washing hands in Vienna",
-    "text": "In 1846, 4,010 women gave birth in our clinic in Vienna and 459 of them died. In 1847 the doctors and students had to start washing their hands in chlorinated lime before touching a patient. In 1848, 3,556 women gave birth there and 45 died. So 88.6% survived before the hand washing and 98.7% after.",
-    "reading": null,
-    "study_by_hand": {
-      "n_per_group": 3556,
-      "groups": "similar_people",
-      "assignment": "chosen",
-      "entry": "everyone",
-      "entry_percent": 100,
-      "baseline": false,
-      "outcome": "yes_no",
-      "yes_percent": 89,
-      "marking": "objective",
-      "weeks": 104,
-      "population": "adult",
-      "dropout_percent": 0,
-      "outcomes_tested": 1,
-      "looks": 1,
-      "classes_per_group": 0,
-      "rival": "confounding"
-    },
-    "study_notes": {
-      "n_per_group": "4,010 and 3,556 births. The smaller, because the form has one number.",
-      "yes_percent": "'Yes' means the mother survived: 88.55% in 1846, rounded to 89.",
-      "assignment": "The calendar decided which women came before and after. Nobody chose by chance.",
-      "dropout_percent": "Some dying women were moved out and not counted. We have no figure for how many.",
-      "rival": "A placeholder. Every explanation is run."
-    },
-    "seen": {
-      "yes_percent": 98.73,
-      "base_percent": 88.55,
-      "why": "1846: 459 of 4,010 died, so 88.55% survived. 1848: 45 of 3,556 died, so 98.73% survived."
-    },
-    "happened": [
-      "The next-door clinic, where midwives trained and did not examine the dead, had long been safer. In 1848 the two clinics were almost level: 12.7 deaths for every 1,000 births in the first and 13.3 in the second.",
-      "At the time many doctors did not accept it. Germs were not yet understood. Hand washing is now ordinary care in every hospital."
-    ],
-    "fairness": "The numbers are from old records, and deaths in the second clinic also fell between 1846 and 1848, so hand washing may not explain every life saved.",
-    "sources": [
-      {
-        "label": "Loudon 2013, Ignaz Phillip Semmelweis' studies of death in childbirth (Journal of the Royal Society of Medicine)",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3807776/",
-        "quote": "In 1848, the maternal mortality rate in the first clinic fell to 12.7 per 1000 births, comparable to the rate of 13.3 per 1000 births in the second (midwives) clinic.",
-        "read": "full"
-      },
-      {
-        "label": "Pioneering Hand Hygiene: Ignaz Semmelweis and the Fight Against Puerperal Fever, table 1 (1846 births and deaths)",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568873/",
-        "quote": "Puerperal fever, yearly mortality rates of the First and the Second Clinic at the Vienna General Hospital, 1841-1846",
-        "read": "full"
-      },
-      {
-        "label": "Wikipedia, Historical mortality rates of puerperal fever (1848 births and deaths)",
-        "url": "https://en.wikipedia.org/wiki/Historical_mortality_rates_of_puerperal_fever",
-        "quote": "Semmelweis instituted a handwashing policy in the first clinic by mid-May 1847.",
-        "read": "full"
-      }
-    ]
-  },
-  {
-    "id": "streptomycin",
-    "tag": "1948",
-    "title": "The first fair test of streptomycin",
-    "text": "We treated 107 people who were very ill with tuberculosis of the lungs. Sealed envelopes with random numbers decided who got what. 55 had the new drug streptomycin and bed rest, and 52 had bed rest alone. Six months later 92.7% of the first group were alive, against 71.2% of the second.",
-    "reading": null,
-    "study_by_hand": {
-      "n_per_group": 52,
-      "groups": "similar_people",
-      "assignment": "random_people",
-      "entry": "everyone",
-      "entry_percent": 100,
-      "baseline": false,
-      "outcome": "yes_no",
-      "yes_percent": 71,
-      "marking": "objective",
-      "weeks": 26,
-      "population": "recovering",
-      "dropout_percent": 0,
-      "outcomes_tested": 1,
-      "looks": 1,
-      "classes_per_group": 0,
-      "rival": "confounding"
-    },
-    "study_notes": {
-      "n_per_group": "55 and 52. The smaller.",
-      "yes_percent": "'Yes' means alive after six months: 37 of 52 with bed rest alone, 71.2%, rounded to 71.",
-      "population": "They were ill and might improve or worsen by themselves. Our judgement.",
-      "rival": "A placeholder. Every explanation is run."
-    },
-    "seen": {
-      "yes_percent": 92.7,
-      "base_percent": 71.2,
-      "why": "4 of 55 died with streptomycin, so 92.7% lived. 15 of 52 died with bed rest alone, so 71.2% lived."
-    },
-    "happened": [
-      "Streptomycin did help, and this trial became a model for how to test a treatment fairly.",
-      "It was not a full cure on its own. In many patients the germs learned to resist the drug, and in the next six months the difference in deaths became smaller. Doctors went on to combine it with other drugs."
-    ],
-    "fairness": "A small trial with a big difference can still be strong when chance alone decides who gets the treatment.",
-    "sources": [
-      {
-        "label": "Crofton 2006, The MRC randomized trial of streptomycin and its legacy (Journal of the Royal Society of Medicine)",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1592068/",
-        "quote": "there were four deaths among 55 patients who had been allocated streptomycin, compared with 15 among 52 patients allocated to bed rest alone",
-        "read": "full"
-      }
-    ]
-  },
-  {
-    "id": "chocolate",
-    "tag": "Chocolate",
-    "title": "Chocolate that helps you lose weight",
-    "text": "We put 15 people on three diets for 21 days, chosen at random, so about five people each. One group ate low-carb food, one ate the same plus a bar of dark chocolate a day, and one changed nothing. We measured 18 things, such as weight, cholesterol, sleep and well-being. The chocolate group lost weight 10% faster than the other low-carb group.",
-    "reading": null,
-    "study_by_hand": {
-      "n_per_group": 5,
-      "groups": "similar_people",
-      "assignment": "random_people",
-      "entry": "everyone",
-      "entry_percent": 100,
-      "baseline": true,
-      "outcome": "score",
-      "yes_percent": 50,
-      "marking": "objective",
-      "weeks": 3,
-      "population": "adult",
-      "dropout_percent": 6,
-      "outcomes_tested": 18,
-      "looks": 1,
-      "classes_per_group": 0,
-      "rival": "confounding"
-    },
-    "study_notes": {
-      "n_per_group": "15 people in three groups, so about 5 each. We compare the two low-carb groups.",
-      "marking": "Weight and blood tests are measured. Sleep and well-being were the people's own answers.",
-      "dropout_percent": "1 of 16 people was dropped.",
-      "rival": "A placeholder. Every explanation is run."
-    },
-    "seen": {
-      "why": "'10% faster' does not tell us how big the difference was next to the usual spread, so any clear improvement counts."
-    },
-    "happened": [
-      "The study was a trap, set by a journalist to see who would check. The people, the diets and the numbers were real, but it was built to find something by luck: 18 measurements on 15 people.",
-      "It was in newspapers in more than 20 countries before he explained. He called the results meaningless."
-    ],
-    "fairness": "This does not show that chocolate has no effect on weight, only that this study could not tell.",
-    "sources": [
-      {
-        "label": "John Bohannon 2015, I fooled millions into thinking chocolate helps weight loss. Here's how. (io9, now on Gizmodo)",
-        "url": "https://gizmodo.com/i-fooled-millions-into-thinking-chocolate-helps-weight-1707251800",
-        "quote": "If you measure a large number of things about a small number of people, you are almost guaranteed to get a “statistically significant” result.",
-        "read": "full"
-      }
-    ]
-  },
-  {
-    "id": "masked",
-    "tag": "Two doctors",
-    "title": "Two doctors, the same patients",
-    "text": "We compared two groups of people with multiple sclerosis, chosen at random. 57 had their blood plasma exchanged and took drugs, and 56 had a sham version. A doctor who knew who had what scored how well each person could move and manage, for two years. By those scores, the treated group did better.",
-    "reading": null,
-    "study_by_hand": {
-      "n_per_group": 56,
-      "groups": "similar_people",
-      "assignment": "random_people",
-      "entry": "everyone",
-      "entry_percent": 100,
-      "baseline": true,
-      "outcome": "score",
-      "yes_percent": 50,
-      "marking": "judged_not_blind",
-      "weeks": 104,
-      "population": "adult",
-      "dropout_percent": 0,
-      "outcomes_tested": 1,
-      "looks": 1,
-      "classes_per_group": 0,
-      "rival": "confounding"
-    },
-    "study_notes": {
-      "n_per_group": "57 and 56. The smaller. A third group in the trial is left out here.",
-      "dropout_percent": "The abstract does not say.",
-      "weeks": "24 months, the last date at which the better scores were reported.",
-      "rival": "A placeholder. Every explanation is run."
-    },
-    "seen": {
-      "why": "The summary we could read says the difference was clear but not how big it was, so any clear improvement counts."
-    },
-    "happened": [
-      "Every patient was also scored by a second doctor who did not know who had the real treatment. By those scores there was no clear difference between the groups.",
-      "The team had planned it that way, and the second doctor kept them from reporting a benefit that may not have been there."
-    ],
-    "fairness": "Nobody suggests the first doctors cheated. Knowing who was treated can tilt anyone who has to judge.",
-    "sources": [
-      {
-        "label": "Noseworthy and others 1994, The impact of blinding on the results of a randomized, placebo-controlled multiple sclerosis clinical trial (Neurology)",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/8290055/",
-        "quote": "The unblinded (but not the blinded) neurologists' scores demonstrated an apparent treatment benefit at 6, 12, and 24 months for the group II patients",
-        "read": "abstract"
-      },
-      {
-        "label": "Canadian Cooperative Multiple Sclerosis Study Group 1991 (Lancet)",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/1671468/",
-        "quote": "There were no significant differences among the groups in this primary analysis",
-        "read": "abstract"
-      }
-    ]
+  "happened": [
+   "The same study also had a fair test built in. Staff had been put by chance into two groups: 3,300 were offered the programme and 1,534 were not. In the race, 6.6% of the first group ran and 6.5% of the second. That is almost no difference.",
+   "So why did people who took part run more? Many were runners already. Before the programme began, 15.7% of them had run that race in recent years, against 6.8% of those who stayed out."
+  ],
+  "fairness": "The programme did get more people to have a health check, and this was one university, so it does not tell us about every wellness programme.",
+  "sources": [
+   {
+    "label": "Jones, Molitor and Reif 2019, What do workplace wellness programs do? (Quarterly Journal of Economics)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6756192/",
+    "quote": "the share of screening participants who had previously participated in one of the Illinois Marathon/5K/10K running events is 8.9 percentage points larger than the share among nonparticipants",
+    "read": "full"
+   },
+   {
+    "label": "The authors' public data, where we counted the runners",
+    "url": "https://github.com/reifjulian/illinois-wellness-data",
+    "quote": "IL Marathon participant in 2017",
+    "read": "full"
+   }
+  ],
+  "strengths": {
+   "selection": {
+    "low": 0.36,
+    "mid": 0.48,
+    "high": 0.6,
+    "why": "This one was measured. Before the programme began, 15.7% of the staff who later took part had run the race in recent years, against 6.8% of those who stayed out. That puts them 0.48 ahead on our scale. The two ends, 0.36 and 0.60, are how far off that figure could be by luck.",
+    "source": "Jones, Molitor and Reif 2019, section IV.B, and the authors’ public data. https://pmc.ncbi.nlm.nih.gov/articles/PMC6756192/"
+   }
   }
+ },
+ {
+  "id": "camden",
+  "tag": "Camden",
+  "title": "Extra care for frequent hospital patients",
+  "text": "In Camden, New Jersey, a team gave extra care to 393 patients who had all been in hospital in the past six months, many of them several times. Nurses and social workers visited them at home. Over the next six months, 38% of them stayed out of hospital. We are looking at those patients only, before and after, using hospital records.",
+  "reading": null,
+  "study_by_hand": {
+   "n_per_group": 393,
+   "groups": "one",
+   "assignment": "none",
+   "entry": "extreme_scores",
+   "entry_percent": 5,
+   "baseline": true,
+   "outcome": "yes_no",
+   "yes_percent": 90,
+   "marking": "objective",
+   "weeks": 26,
+   "population": "recovering",
+   "dropout_percent": 2,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0,
+   "rival": "regression_to_mean"
+  },
+  "study_notes": {
+   "entry_percent": "Our estimate, and the lowest the form allows. The paper does not say what share of the city these patients were.",
+   "yes_percent": "'Yes' means no hospital stay in six months. Ordinary Camden adults averaged less than 0.1 stays, so at least 90% had none.",
+   "population": "All had just left hospital, so we treat them as recovering. Our judgement.",
+   "dropout_percent": "400 were assigned and 393 were analysed.",
+   "rival": "A placeholder. Every explanation is run."
+  },
+  "seen": {
+   "yes_percent": 37.7,
+   "base_percent": 0,
+   "why": "Everyone had been in hospital in the six months before, so 0% had stayed out. Afterwards 62.3% went back in and 37.7% did not."
+  },
+  "happened": [
+   "The team had agreed to a fair test. 800 patients were put by chance into two groups, and only one group got the extra care. In the group that got it, 62.3% were back in hospital within six months. In the group that did not, it was 61.7%.",
+   "Both groups had been picked at a very bad time in their lives. Most of the improvement would have come anyway."
+  ],
+  "fairness": "The team helped to test its own programme, which takes courage, and the trial could not rule out a small benefit or judge things like trust and comfort.",
+  "sources": [
+   {
+    "label": "Finkelstein and others 2020, Health care hotspotting, a randomized controlled trial (New England Journal of Medicine)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046127/",
+    "quote": "The 180-day readmission rate was 61.7 percent in the control group and 62.3 percent in the intervention group.",
+    "read": "full"
+   }
+  ]
+ },
+ {
+  "id": "florida",
+  "tag": "Florida",
+  "title": "An extra hour of reading in Florida",
+  "text": "Florida told its 100 lowest-scoring elementary schools, out of about 1,700, to add an extra hour of reading every day. A year later their reading scores were up by 7.7 points. For scale, school scores usually spread about 22 points either side of the average. We are looking at those schools only, before and after, on the state reading test.",
+  "reading": null,
+  "study_by_hand": {
+   "n_per_group": 100,
+   "groups": "one",
+   "assignment": "none",
+   "entry": "extreme_scores",
+   "entry_percent": 6,
+   "baseline": true,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 52,
+   "population": "age8_11",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0,
+   "rival": "regression_to_mean"
+  },
+  "study_notes": {
+   "n_per_group": "The units are schools, not pupils. The law named 100 schools a year. After closures, 93 ran the extra hour in 2012/13 and 91 in 2013/14.",
+   "entry_percent": "100 of the 1,737 schools studied is 5.8%, rounded to 6. The report says '5th percentile or below'.",
+   "yes_percent": "Not used, because the outcome is a score.",
+   "weeks": "One school year to the next.",
+   "population": "The test covers grades 3 to 5. Each year's score comes from that year's pupils, so children growing older is not a rival here.",
+   "dropout_percent": "Schools that closed are left out of the report. We set this to 0 because closing is not modelled in this story."
+  },
+  "strengths": {
+   "regression_to_mean": {
+    "low": 0.9,
+    "mid": 0.84,
+    "high": 0.77,
+    "why": "This is how closely a school's score one year matches its score the next. The report measured 0.84 across Florida's schools. The two ends are our own allowance: 0.90 if schools are steadier than that, and 0.77 if the lowest-scoring schools wobble more because they are smaller.",
+    "source": "Folsom and others 2016, tables A1 and A2 and page C-7. https://files.eric.ed.gov/fulltext/ED566657.pdf"
+   },
+   "maturation": {
+    "low": 0,
+    "mid": 0.07,
+    "high": 0.14,
+    "why": "School scores are not one child's scores. Each year has new pupils, so they do not climb as children grow. Across all Florida schools the average fell by 4.6 points one year and rose by 3.2 the next. We allow for nothing up to that rise (3.2 / 22.31 = 0.14). The middle is our own halfway point.",
+    "source": "Folsom and others 2016, table A1. https://files.eric.ed.gov/fulltext/ED566657.pdf"
+   }
+  },
+  "seen": {
+   "sd": 0.345,
+   "why": "The rise was 7.7 points. The spread of school scores (one standard deviation) was 22.31 points. 7.7 / 22.31 = 0.345."
+  },
+  "happened": [
+   "The people who studied it worked out that schools picked for very low scores would be expected to rise by about 7.1 points anyway. The rise was 7.7, so they said it was no more than you would expect without the extra hour.",
+   "Two years later, other researchers compared schools that had just missed the list with schools that had just made it. This time the extra hour did seem to help a little in its first year. How long that lasted was hard to say."
+  ],
+  "fairness": "The rise on its own could not tell you whether the extra hour helped, and better evidence later suggested that it did, by a small amount.",
+  "sources": [
+   {
+    "label": "Folsom and others 2016, School reading performance and the extended school day policy in Florida (REL 2016-141)",
+    "url": "https://files.eric.ed.gov/fulltext/ED566657.pdf",
+    "quote": "The expected change in school reading performance among the lowest performing schools was 7.1 points, with a plausible range of 6.4–7.7 points",
+    "read": "full"
+   },
+   {
+    "label": "Figlio, Holden and Ozek 2018, Do students benefit from longer school days? (CALDER Working Paper 201-0818-1)",
+    "url": "https://files.eric.ed.gov/fulltext/ED591819.pdf",
+    "quote": "we find effects of 0.05 standard deviations of improvement in reading test scores for program assignment in the first year, though long-run effects are difficult to assess.",
+    "read": "full"
+   }
+  ]
+ },
+ {
+  "id": "semmelweis",
+  "tag": "Vienna",
+  "title": "Washing hands in Vienna",
+  "text": "In 1846, 4,010 women gave birth in our clinic in Vienna and 459 of them died. In 1847 the doctors and students had to start washing their hands in chlorinated lime before touching a patient. In 1848, 3,556 women gave birth there and 45 died. So 88.6% survived before the hand washing and 98.7% after.",
+  "reading": null,
+  "study_by_hand": {
+   "n_per_group": 3556,
+   "groups": "similar_people",
+   "assignment": "chosen",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": false,
+   "outcome": "yes_no",
+   "yes_percent": 89,
+   "marking": "objective",
+   "weeks": 104,
+   "population": "adult",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0,
+   "rival": "confounding"
+  },
+  "study_notes": {
+   "n_per_group": "4,010 and 3,556 births. The smaller, because the form has one number.",
+   "yes_percent": "'Yes' means the mother survived: 88.55% in 1846, rounded to 89.",
+   "assignment": "The calendar decided which women came before and after. Nobody chose by chance.",
+   "dropout_percent": "Some dying women were moved out and not counted. We have no figure for how many.",
+   "rival": "A placeholder. Every explanation is run."
+  },
+  "seen": {
+   "yes_percent": 98.73,
+   "base_percent": 88.55,
+   "why": "1846: 459 of 4,010 died, so 88.55% survived. 1848: 45 of 3,556 died, so 98.73% survived."
+  },
+  "happened": [
+   "The next-door clinic, where midwives trained and did not examine the dead, had long been safer. In 1848 the two clinics were almost level: 12.7 deaths for every 1,000 births in the first and 13.3 in the second.",
+   "At the time many doctors did not accept it. Germs were not yet understood. Hand washing is now ordinary care in every hospital."
+  ],
+  "fairness": "The numbers are from old records, and deaths in the second clinic also fell between 1846 and 1848, so hand washing may not explain every life saved.",
+  "sources": [
+   {
+    "label": "Loudon 2013, Ignaz Phillip Semmelweis' studies of death in childbirth (Journal of the Royal Society of Medicine)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3807776/",
+    "quote": "In 1848, the maternal mortality rate in the first clinic fell to 12.7 per 1000 births, comparable to the rate of 13.3 per 1000 births in the second (midwives) clinic.",
+    "read": "full"
+   },
+   {
+    "label": "Pioneering Hand Hygiene: Ignaz Semmelweis and the Fight Against Puerperal Fever, table 1 (1846 births and deaths)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568873/",
+    "quote": "Puerperal fever, yearly mortality rates of the First and the Second Clinic at the Vienna General Hospital, 1841-1846",
+    "read": "full"
+   },
+   {
+    "label": "Wikipedia, Historical mortality rates of puerperal fever (1848 births and deaths)",
+    "url": "https://en.wikipedia.org/wiki/Historical_mortality_rates_of_puerperal_fever",
+    "quote": "Semmelweis instituted a handwashing policy in the first clinic by mid-May 1847.",
+    "read": "full"
+   }
+  ]
+ },
+ {
+  "id": "streptomycin",
+  "tag": "1948",
+  "title": "The first fair test of streptomycin",
+  "text": "We treated 107 people who were very ill with tuberculosis of the lungs. Sealed envelopes with random numbers decided who got what. 55 had the new drug streptomycin and bed rest, and 52 had bed rest alone. Six months later 92.7% of the first group were alive, against 71.2% of the second.",
+  "reading": null,
+  "study_by_hand": {
+   "n_per_group": 52,
+   "groups": "similar_people",
+   "assignment": "random_people",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": false,
+   "outcome": "yes_no",
+   "yes_percent": 71,
+   "marking": "objective",
+   "weeks": 26,
+   "population": "recovering",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0,
+   "rival": "confounding"
+  },
+  "study_notes": {
+   "n_per_group": "55 and 52. The smaller.",
+   "yes_percent": "'Yes' means alive after six months: 37 of 52 with bed rest alone, 71.2%, rounded to 71.",
+   "population": "They were ill and might improve or worsen by themselves. Our judgement.",
+   "rival": "A placeholder. Every explanation is run."
+  },
+  "seen": {
+   "yes_percent": 92.7,
+   "base_percent": 71.2,
+   "why": "4 of 55 died with streptomycin, so 92.7% lived. 15 of 52 died with bed rest alone, so 71.2% lived."
+  },
+  "happened": [
+   "Streptomycin did help, and this trial became a model for how to test a treatment fairly.",
+   "It was not a full cure on its own. In many patients the germs learned to resist the drug, and in the next six months the difference in deaths became smaller. Doctors went on to combine it with other drugs."
+  ],
+  "fairness": "A small trial with a big difference can still be strong when chance alone decides who gets the treatment.",
+  "sources": [
+   {
+    "label": "Crofton 2006, The MRC randomized trial of streptomycin and its legacy (Journal of the Royal Society of Medicine)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1592068/",
+    "quote": "there were four deaths among 55 patients who had been allocated streptomycin, compared with 15 among 52 patients allocated to bed rest alone",
+    "read": "full"
+   }
+  ]
+ },
+ {
+  "id": "chocolate",
+  "tag": "Chocolate",
+  "title": "Chocolate that helps you lose weight",
+  "text": "We put 15 people on three diets for 21 days, chosen at random, so about five people each. One group ate low-carb food, one ate the same plus a bar of dark chocolate a day, and one changed nothing. We measured 18 things, such as weight, cholesterol, sleep and well-being. The chocolate group lost weight 10% faster than the other low-carb group.",
+  "reading": null,
+  "study_by_hand": {
+   "n_per_group": 5,
+   "groups": "similar_people",
+   "assignment": "random_people",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": true,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "objective",
+   "weeks": 3,
+   "population": "adult",
+   "dropout_percent": 6,
+   "outcomes_tested": 18,
+   "looks": 1,
+   "classes_per_group": 0,
+   "rival": "confounding"
+  },
+  "study_notes": {
+   "n_per_group": "15 people in three groups, so about 5 each. We compare the two low-carb groups.",
+   "marking": "Weight and blood tests are measured. Sleep and well-being were the people's own answers.",
+   "dropout_percent": "1 of 16 people was dropped.",
+   "rival": "A placeholder. Every explanation is run."
+  },
+  "seen": {
+   "why": "'10% faster' does not tell us how big the difference was next to the usual spread, so any clear improvement counts."
+  },
+  "happened": [
+   "The study was a trap, set by a journalist to see who would check. The people, the diets and the numbers were real, but it was built to find something by luck: 18 measurements on 15 people.",
+   "It was in newspapers in more than 20 countries before he explained. He called the results meaningless."
+  ],
+  "fairness": "This does not show that chocolate has no effect on weight, only that this study could not tell.",
+  "sources": [
+   {
+    "label": "John Bohannon 2015, I fooled millions into thinking chocolate helps weight loss. Here's how. (io9, now on Gizmodo)",
+    "url": "https://gizmodo.com/i-fooled-millions-into-thinking-chocolate-helps-weight-1707251800",
+    "quote": "If you measure a large number of things about a small number of people, you are almost guaranteed to get a “statistically significant” result.",
+    "read": "full"
+   }
+  ]
+ },
+ {
+  "id": "masked",
+  "tag": "Two doctors",
+  "title": "Two doctors, the same patients",
+  "text": "We compared two groups of people with multiple sclerosis, chosen at random. 57 had their blood plasma exchanged and took drugs, and 56 had a sham version. A doctor who knew who had what scored how well each person could move and manage, for two years. By those scores, the treated group did better.",
+  "reading": null,
+  "study_by_hand": {
+   "n_per_group": 56,
+   "groups": "similar_people",
+   "assignment": "random_people",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": true,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "judged_not_blind",
+   "weeks": 104,
+   "population": "adult",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0,
+   "rival": "confounding"
+  },
+  "study_notes": {
+   "n_per_group": "57 and 56. The smaller. A third group in the trial is left out here.",
+   "dropout_percent": "The abstract does not say.",
+   "weeks": "24 months, the last date at which the better scores were reported.",
+   "rival": "A placeholder. Every explanation is run."
+  },
+  "seen": {
+   "why": "The summary we could read says the difference was clear but not how big it was, so any clear improvement counts."
+  },
+  "happened": [
+   "Every patient was also scored by a second doctor who did not know who had the real treatment. By those scores there was no clear difference between the groups.",
+   "The team had planned it that way, and the second doctor kept them from reporting a benefit that may not have been there."
+  ],
+  "fairness": "Nobody suggests the first doctors cheated. Knowing who was treated can tilt anyone who has to judge.",
+  "sources": [
+   {
+    "label": "Noseworthy and others 1994, The impact of blinding on the results of a randomized, placebo-controlled multiple sclerosis clinical trial (Neurology)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8290055/",
+    "quote": "The unblinded (but not the blinded) neurologists' scores demonstrated an apparent treatment benefit at 6, 12, and 24 months for the group II patients",
+    "read": "abstract"
+   },
+   {
+    "label": "Canadian Cooperative Multiple Sclerosis Study Group 1991 (Lancet)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1671468/",
+    "quote": "There were no significant differences among the groups in this primary analysis",
+    "read": "abstract"
+   }
+  ]
+ }
 ]
