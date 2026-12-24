@@ -2,12 +2,18 @@
 
 **One line.** Say what you tried and what you saw. We build the world where it does nothing beside the world where it works, run your study 1,000 times in each, and show whether your result could tell them apart.
 
+## Who does what
+- **The AI only fills in the form.** It turns the visitor's story into the engine's fields and shows which of their words each value came from. Every value can be edited, and says "you didn't say" where the text is silent. It does not look for flaws, choose an explanation, or see a result.
+- **Code runs every rival explanation** in its fixed list of nine that the design allows, across each one's believable range, and shows which could produce a result as big as the visitor's and which could not.
+- Nothing on the page may say or suggest that the AI spots flaws. (Our own test showed a fixed checklist does that better.)
+
 ## Screens (one page, no login)
 1. **Open.** A real case, already loaded: Florida's lowest-scoring schools got an extra hour of reading and scores rose. One big figure holds an "It worked" card in front of empty stands. One button runs it. "Use my own study" sits beside it.
-2. **Own study.** One box. The AI returns a filled form. "Is this your study?" shows it as an editable sentence; anything the AI had to guess is marked and must be seen before running. Studies the form cannot hold are turned away in plain words.
-3. **Both worlds.** Two stands of 1,000: "It does nothing" and "It works". Same people, same luck. The headline compares the two. Under it: the rival explanation, and the assumption that drives it on a slider, with the believable range, its source, and the card counts drawn along the track. If the size the visitor saw is known, a card needs a result at least that big. If no believable setting fools many people: "We couldn't build a believable world where you're wrong."
-4. **Change the study.** Who you compare with, how many people (never fewer), who marks, and so on. Fixes can fail. Missed real effects sit beside false alarms. "Other explanations" lets the visitor try the next rival on the changed study.
-5. **What really happened** (real cases), **How it works** (method, cut-offs, sources, credits to DeclareDesign and Dorothy Bishop).
+2. **Own study.** One box. "Is this your study?" lists the form as plain questions, each with the visitor's own words it came from, or "you didn't say". All editable. Studies the form cannot hold are turned away in plain words. With no AI available, the same form can be filled in by hand.
+3. **Both worlds.** Two stands of 1,000: "It does nothing" and "It works". Same people, same luck. One rival explanation at a time, strongest first, with its assumption on a slider: believable range, source, card counts along the track. If the believable ranges overlap so that the order could change, the page says so and does not claim a strongest. If the size the visitor saw is known, a card needs a result at least that big. If no explanation fools many people at any believable setting: "We couldn't build a believable world where you're wrong."
+4. **All explanations.** Each as a bar from its weakest to strongest believable setting, in three groups: could do it, could if strong enough, couldn't. Plus the ones the design already rules out, and why.
+5. **Change the study.** Who you compare with, how many (never fewer), who marks, and so on. Each change knocks out some explanations and leaves others standing. Missed real effects sit beside false alarms.
+6. **What really happened** (real cases), **How it works** (method, cut-offs, sources, credits to DeclareDesign and Dorothy Bishop).
 
 ## Files and owners
 | Files | Owner |
@@ -27,14 +33,14 @@ No build step: plain ES modules in `public/`. One server route, `POST /api/descr
   turn_away: 'none'|'nothing_tried'|'no_result'|'link_only'|'too_many_groups'|'one_person'|'over_time'|'too_few'|'other',
   words: { runners:'teachers', people:'pupils', thing:'the app', outcome:'reading scores' },   // short lower-case noun phrases
   retelling: 'You gave your weakest readers a new app. Their scores rose.',                    // max 120 chars
-  reason: 'one or two plain sentences: the rival explanation in this story',                    // max 220 chars, no numbers
   health: bool,                                   // medical or personal-safety topic
-  study: { the 16 engine fields in public/app/engine.js SCHEMA },
-  seen: { size:'not_said'|'small'|'medium'|'large'|'huge', yes_percent: 0..100 or null },       // size for scores, yes_percent for yes/no
-  guessed: [ names of study fields the text did not settle ] }
+  study: { the engine's SCHEMA fields WITHOUT `rival` },
+  seen: { size:'not_said'|'small'|'medium'|'large'|'huge', yes_percent: 0..100 (0 = not said) },
+  from: { one entry per study field, plus `seen`: the visitor's exact words it came from, or '' if they didn't say } }
 ```
+Code checks every `from` against the text; words that are not really there are treated as "you didn't say".
 For yes/no outcomes "yes" is always the hoped-for result, and `study.yes_percent` is how common it is WITHOUT the treatment.
-Code owns every strength and count. The AI never sees a result.
+There is no rival, no reason and no criticism in a reading.
 
 ## Contract 2: stadium
 ```
@@ -46,7 +52,7 @@ createStadium(canvas, { reducedMotion }) ->
 Seat N is run N in both stands. Every one of the 2,000 is always drawn.
 
 ## Contract 3: stories.json
-`[{ id, tag, title, text, reading, strength?:{low,mid,high,why,source}, seen?:{sd?,yes_percent?,why}, happened:[paragraphs], fairness, sources:[{label,url,quote,read:'full'|'abstract'}] }]`
+`[{ id, tag, title, text, reading, strengths?:{ [rival]: {low,mid,high,why,source} }, seen?:{sd?,yes_percent?,why}, happened:[paragraphs], fairness, sources:[{label,url,quote,read:'full'|'abstract'}] }]`
 
 ## Order
 engine for two worlds and size matching -> stand with real runs -> screens 3 and 4 on Florida -> screen 1 -> own studies -> turn-aways -> phone, keyboard, reduced motion -> browser faults -> README.
