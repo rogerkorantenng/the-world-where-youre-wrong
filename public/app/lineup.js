@@ -1,0 +1,40 @@
+// Runs every rival explanation the design allows and sorts them by what they can do. No AI and no hand-picking.
+import { SCHEMA, applies } from './engine.js';
+import { dial, stand } from './sim.js';
+import { CUT } from './verdict.js';
+
+// The runs needed for one rival: nothing-world at the weakest, middle and strongest believable setting, works-world at the middle.
+export function jobsFor(study, rival, { strengths, min, effect, rel, seed = 1 } = {}) {
+  const s = { ...study, rival };
+  if (applies(s)) return null;
+  const d = dial(s, strengths?.[rival]), at = x => (d ? d.toStrength(x) : 0), o = { min, rel, seed };
+  return { study: s, dial: d,
+    lo: { ...o, strength: at(d?.low) }, mid: { ...o, strength: at(d?.mid) }, hi: { ...o, strength: at(d?.high) },
+    works: { ...o, strength: at(d?.mid), effect } };
+}
+// can: fools people even at its weakest believable setting. might: only if strong enough. cannot: not even at its strongest.
+export function status({ blocked, noTest, lo, mid, hi }) {
+  if (blocked) return 'blocked';
+  if (noTest) return 'no_test';
+  const top = Math.max(lo, mid, hi), low = Math.min(lo, mid, hi);
+  return top <= CUT.survives ? 'cannot' : low > CUT.survives ? 'can' : 'might';
+}
+const RANK = { no_test: 0, can: 1, might: 1, cannot: 2, blocked: 3 };
+// `run(study, opt)` returns a stand or a promise of one, so the page can use its workers and the tests can run directly.
+export async function lineup(study, opt, run = stand) {
+  const rows = await Promise.all(SCHEMA.rival.map(async rival => {
+    const j = jobsFor(study, rival, opt);
+    if (!j) return { rival, blocked: true, status: 'blocked' };
+    const same = !j.dial, lo = run(j.study, j.lo), [a, b, c, w] = await Promise.all([lo, same ? lo : run(j.study, j.mid), same ? lo : run(j.study, j.hi), run(j.study, j.works)]);
+    const row = { rival, noTest: a.noTest, lo: a.count, mid: b.count, hi: c.count, works: w.count, dial: j.dial };
+    return { ...row, status: status(row) };
+  }));
+  rows.sort((a, b) => RANK[a.status] - RANK[b.status] || (b.mid ?? 0) - (a.mid ?? 0) || (b.hi ?? 0) - (a.hi ?? 0));
+  return { rows, first: rows[0].rival, sure: sureFirst(rows) };
+}
+// The first row is only called the strongest if its weakest setting beats every other row's strongest one.
+export function sureFirst(rows) {
+  const live = rows.filter(r => r.status === 'can' || r.status === 'might');
+  return live.length > 0 && live.slice(1).every(r => live[0].lo > r.hi);
+}
+export const survives = rows => rows.every(r => r.status === 'cannot' || r.status === 'blocked');

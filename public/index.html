@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The World Where You're Wrong</title>
+<meta name="description" content="Say what you tried and what you saw. We build a world where it does nothing beside a world where it works, and show whether your result could tell them apart.">
+<meta name="theme-color" content="#c3dcec">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="#florida">The World Where You’re Wrong</a>
+  <nav aria-label="Main">
+    <button type="button" id="nav-stories">True stories</button>
+    <button type="button" id="nav-own">Your own study</button>
+    <a href="how.html">How it works</a>
+  </nav>
+</header>
+<main id="main">
+  <div id="words"></div>
+  <div id="ground">
+    <canvas id="stands" tabindex="0" role="application" aria-label="Two empty stands of 1,000 seats."></canvas>
+    <p id="seat" hidden></p>
+  </div>
+</main>
+<p id="live" class="sr" aria-live="polite"></p>
+<dialog id="stories" aria-labelledby="stories-h"></dialog>
+<noscript><p class="noscript">This page runs thousands of small studies in your browser, so it needs JavaScript.</p></noscript>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>
