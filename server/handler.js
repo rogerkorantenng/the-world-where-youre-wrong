@@ -41,13 +41,13 @@ export async function handle(request, env = {}) {
 
   let text, claim, kind;
   try { ({ text, claim, kind = 'story' } = await request.json()); } catch { return fail('bad_request'); }
-  if (typeof text !== 'string' || !['string', 'undefined'].includes(typeof claim) || claim?.length > MAX_CLAIM || !['story', 'paper'].includes(kind)) return fail('bad_request');
+  if (typeof text !== 'string' || !['string', 'undefined'].includes(typeof claim) || claim?.length > MAX_CLAIM || !['story', 'paper', 'tell'].includes(kind)) return fail('bad_request');
   text = text.trim(); claim = claim?.trim() || undefined;  // claim: which of the claims in the text to read
   if (text.length < MIN) return fail('too_short');
   if (text.length > (kind === 'paper' ? MAX_PAPER : MAX)) return fail('too_long');
 
   // The papers listed on the page have been read already, by the same model. They open at once, live or not. Stories are only answered this way when the live reader is off.
-  const live = isLive(env), saved = (!live || kind === 'paper') && findSaved(text, claim, env.SAVED, kind), result = saved && check(saved.reading, saved.text, saved.claim, kind);
+  const live = isLive(env), saved = (!live || kind !== 'story') && findSaved(text, claim, env.SAVED, kind), result = saved && check(saved.reading, saved.text, saved.claim, kind);
   if (result?.ok) return json({ ok: true, source: 'saved', model: saved.model, date: saved.date, reading: result.reading });
   if (!live) return fail('reader_off');
   try {

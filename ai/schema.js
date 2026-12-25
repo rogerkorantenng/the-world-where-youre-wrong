@@ -28,5 +28,8 @@ const build = (away, extra, sourced) => object({
   ...extra,
   from: object(Object.fromEntries(sourced.map(k => [k, string]))),
 });
+export const RIVALS = ['none', ...SCHEMA.rival];
+// A sentence or two from a visitor: the same form, plus one other explanation for code to test.
+export const TELL_SCHEMA = build(TURN_AWAY, { found: pick(FOUND), rival: object({ name: pick(RIVALS), because: string, say: string }) }, [...SOURCED, 'found']);
 export const READING_SCHEMA = build(TURN_AWAY, {}, SOURCED);
 export const PAPER_SCHEMA = build(PAPER_AWAY, { found: pick(FOUND) }, [...SOURCED, 'found']);   // for a published study

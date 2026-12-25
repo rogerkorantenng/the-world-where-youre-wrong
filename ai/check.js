@@ -6,11 +6,12 @@
 //              not really in the text becomes '' ("you didn't say"). A study that was turned away has study: null.
 //   problems : plain sentences that can be sent back to the model.
 // Quotes in `from` are the visitor's own characters: show them with textContent, never as HTML.
-import { SCHEMA, validate } from '../public/app/engine.js';
-import { READING_SCHEMA, PAPER_SCHEMA, TURN_AWAY, PAPER_AWAY, FOUND, SIZES, WORDS, FIELDS, SOURCED as STORY } from './schema.js';
+import { SCHEMA, validate, applies } from '../public/app/engine.js';
+import { cancelled } from '../public/app/lineup.js';
+import { READING_SCHEMA, PAPER_SCHEMA, TELL_SCHEMA, RIVALS, TURN_AWAY, PAPER_AWAY, FOUND, SIZES, WORDS, FIELDS, SOURCED as STORY } from './schema.js';
 
 // What we accept. The prompts ask for less (40, 90 and 120), but a model can't count its own letters, and a good reading is not refused over a few.
-export const LIMITS = { word: 60, claims: 3, claim: 120, retelling: 400, quote: 200 };
+export const LIMITS = { word: 60, claims: 3, claim: 120, retelling: 400, quote: 200, say: 200 };
 const MARKUP = /[<>{}[\]`*_#|\\]|https?:|www\.|&\w+;|[\u0000-\u001f\u007f]/i;
 // The retelling repeats the story. These words would be a comment on it, unless the visitor used them first.
 const COMMENT = /\b(bias(ed|es)?|confound\w*|flaw\w*|unreliable|unproven|inconclusive|p-?values?|statistic\w*|significan\w*|correlat\w*|sample size)\b/i;
@@ -78,7 +79,7 @@ export function checkName(problem) {
 const plain = s => s.trim().toLowerCase().replace(/[\s.]+/g, ' ').trim();
 
 export function check(raw, text, claim, kind = 'story') {
-  const paper = kind === 'paper', TOP = Object.keys((paper ? PAPER_SCHEMA : READING_SCHEMA).properties), AWAY = paper ? PAPER_AWAY : TURN_AWAY, SOURCED = paper ? [...STORY, 'found'] : STORY;
+  const paper = kind === 'paper', tell = kind === 'tell', TOP = Object.keys((paper ? PAPER_SCHEMA : tell ? TELL_SCHEMA : READING_SCHEMA).properties), AWAY = paper ? PAPER_AWAY : TURN_AWAY, SOURCED = paper || tell ? [...STORY, 'found'] : STORY;
   if (typeof text !== 'string') throw new TypeError('check(reading, text): the text is needed to look up the quotes');
   const problems = [], done = r => ({ ok: problems.length === 0, reading: problems.length ? null : r, problems });
   if (!sameKeys(raw, TOP, 'the answer', problems)) return done();
@@ -109,10 +110,10 @@ export function check(raw, text, claim, kind = 'story') {
   const term = r.retelling.match(COMMENT)?.[0];
   if (term && !text.toLowerCase().includes(term.toLowerCase())) problems.push(`retelling: only repeat what they told you, without the word "${term}"`);
   r.health = raw.health;
-  if (paper && !(r.found = match(raw.found, FOUND))) problems.push(`found: must be one of ${FOUND.join('|')}`);
+  if ((paper || tell) && !(r.found = match(raw.found, FOUND))) problems.push(`found: must be one of ${FOUND.join('|')}`);
 
   if (r.can_run === false) {                             // nothing to run, so nothing about a study is kept
-    r.study = null; r.seen = { size: 'not_said', yes_percent: 0 }; r.from = Object.fromEntries(SOURCED.map(k => [k, '']));
+    r.study = null; if (tell) r.rival = null; r.seen = { size: 'not_said', yes_percent: 0 }; r.from = Object.fromEntries(SOURCED.map(k => [k, '']));
     return done(r);
   }
 
@@ -148,8 +149,15 @@ export function check(raw, text, claim, kind = 'story') {
     if (r.seen && !r.from.seen) r.seen = { size: 'not_said', yes_percent: 0 };      // a result needs words behind it
     // How big the change was is for the visitor to say. A paper often gives several, and the quoted one may be for only some of the people.
     if (paper && r.seen) r.seen.size = 'not_said';
-    if (paper && r.found !== 'not_said' && !r.from.found) r.found = 'not_said';
+    if ((paper || tell) && r.found !== 'not_said' && !r.from.found) r.found = 'not_said';
     if (r.seen && r.seen.size === 'not_said' && r.seen.yes_percent === 0) r.from.seen = '';
+  }
+  if (tell && sameKeys(raw.rival, ['name', 'because', 'say'], 'rival', problems)) {
+    const name = match(raw.rival.name, RIVALS), quoted = typeof raw.rival.because === 'string' ? findQuote(raw.rival.because, text) : '';
+    if (!name) problems.push(`rival.name: must be one of ${RIVALS.join('|')}`);
+    const say = name === 'none' || !name ? '' : phrase(raw.rival.say, 'rival.say', LIMITS.say, problems);
+    // Kept only if the words are really theirs and the study leaves it open. Otherwise the page shows the one code finds strongest.
+    r.rival = name && name !== 'none' && quoted && problems.length === 0 && !applies({ ...s, rival: name }) && !cancelled(s, name) ? { name, because: quoted, say } : null;
   }
   return done(r);
 }

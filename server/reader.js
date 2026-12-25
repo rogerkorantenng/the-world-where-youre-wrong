@@ -2,14 +2,15 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { MODEL, SYSTEM, userMessage, repairMessage } from '../ai/prompt.js';
 import { PAPER_SYSTEM } from '../ai/paper.js';
-import { READING_SCHEMA, PAPER_SCHEMA } from '../ai/schema.js';
+import { TELL_SYSTEM } from '../ai/tell.js';
+import { READING_SCHEMA, PAPER_SCHEMA, TELL_SCHEMA } from '../ai/schema.js';
 import { check, checkName } from '../ai/check.js';
 
 export class ReaderError extends Error { constructor(code) { super(code); this.code = code; } }
 
 export const makeClient = apiKey => new Anthropic({ apiKey, authToken: null, timeout: 20_000, maxRetries: 1 });
 
-const TELL = { story: [SYSTEM, READING_SCHEMA], paper: [PAPER_SYSTEM, PAPER_SCHEMA] };
+const TELL = { story: [SYSTEM, READING_SCHEMA], paper: [PAPER_SYSTEM, PAPER_SCHEMA], tell: [TELL_SYSTEM, TELL_SCHEMA] };
 async function ask(client, messages, signal, kind) {
   const [system, schema] = TELL[kind];
   const reply = await client.messages.create({
