@@ -323,3 +323,15 @@ body.busy.late #stands{opacity:1}
 /* the explanations that only do it together: each line is a button, so the line needs no room of its own */
 .late .side ul.off.names li{padding:0;margin:0}
 .late .now .rg{display:block;font-weight:500;font-size:14px;line-height:1.35;color:#b9c6d4;margin-top:4px}
+/* told in their own words */
+#words.open.scene .mine{display:grid;gap:3px;justify-items:center;--face:#f4f1e6;--top:#fff;--base:#b9b4a2;--ink:#10151e;--wash:#fff;--bolt:#a8a390;--spill:#f4f1e638}
+#words.open.scene .mine small{font:600 14px/1 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:#3f4a5c}
+#words.result.scene h1{font-size:clamp(30px,2.75vw,54px);line-height:1.02}
+#words.result.scene .sub q{font-style:italic}
+.said{margin:0;padding-left:16px;border-left:2px solid #8b9db4;font-size:18px;line-height:1.6;color:#d3dce7;overflow-wrap:anywhere}
+.said mark{background:none;color:var(--white);text-decoration:underline;text-decoration-color:#8b9db4;text-decoration-thickness:1px;text-underline-offset:5px}
+.said .key{font-weight:700;text-decoration-color:#7fd4ff;text-decoration-thickness:3px}
+.late .other{border-top:1px solid var(--rule);padding-top:16px}.late .other>*{margin:0}.late .other>p:first-child{font-size:15px;color:#c3cedb}.late .other h2{margin:4px 0 6px;font-size:34px}
+.late ol.steps{padding:0;list-style:none;counter-reset:s}
+.late ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:11px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.4}
+.late ol.steps li:before{content:counter(s);font:800 26px/1 "Big Shoulders",sans-serif}

@@ -1,0 +1,1615 @@
+[
+ {
+  "id": "T31",
+  "source": "https://news.ycombinator.com/item?id=32937447",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": "skip",
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": "skip",
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding",
+   "unblinded_marking"
+  ],
+  "rivals_note": "Other things may have changed with the switch, and the department is speaking about itself."
+ },
+ {
+  "id": "T32",
+  "source": "https://pm.stackexchange.com/a/6144",
+  "author": "Zsolt",
+  "licence": "CC BY-SA 3.0",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "objective"
+    ]
+   },
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding"
+  ],
+  "rivals_note": "The writer names it: the team was also set up differently at the time."
+ },
+ {
+  "id": "T33",
+  "source": "https://pm.stackexchange.com/q/24394",
+  "author": "sigy",
+  "licence": "CC BY-SA 4.0",
+  "runnable": false,
+  "why_not": "nothing tried yet, no result",
+  "found": "not_said",
+  "fields": {},
+  "rivals": [],
+  "rivals_note": "Not runnable, so none keyed."
+ },
+ {
+  "id": "T34",
+  "source": "https://ux.stackexchange.com/a/89382",
+  "author": "adamsoh",
+  "licence": "CC BY-SA 3.0",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": "skip",
+   "marking": "skip",
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": "skip",
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "unblinded_marking",
+   "confounding"
+  ],
+  "rivals_note": "The designer who made the change is rating it, and other parts of the page may have changed too."
+ },
+ {
+  "id": "T35",
+  "source": "https://homebrew.stackexchange.com/a/13394",
+  "author": "Sir_Lagsalot",
+  "licence": "CC BY-SA 3.0",
+  "runnable": true,
+  "why_not": null,
+  "found": "no_difference",
+  "fields": {
+   "n_per_group": "skip",
+   "groups": {
+    "said": true,
+    "ok": [
+     "similar_people"
+    ]
+   },
+   "assignment": {
+    "said": false,
+    "ok": [
+     "chosen"
+    ]
+   },
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "judged_not_blind"
+    ]
+   },
+   "baseline": {
+    "said": false,
+    "ok": [
+     false
+    ]
+   },
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "unblinded_marking"
+  ],
+  "rivals_note": "The brewer knew which bottle was which and never tasted them together, so a real difference could be missed."
+ },
+ {
+  "id": "T36",
+  "source": "https://news.ycombinator.com/item?id=18559685",
+  "runnable": true,
+  "why_not": null,
+  "found": "opposite",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "similar_people"
+    ]
+   },
+   "assignment": {
+    "said": true,
+    "ok": [
+     "chosen"
+    ]
+   },
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "judged_not_blind"
+    ]
+   },
+   "baseline": {
+    "said": false,
+    "ok": [
+     false
+    ]
+   },
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding",
+   "clustering"
+  ],
+  "rivals_note": "Different classes in different terms had different students, and a whole class can like or dislike a course together."
+ },
+ {
+  "id": "T37",
+  "source": "https://music.stackexchange.com/a/41270",
+  "author": "Josiah",
+  "licence": "CC BY-SA 3.0",
+  "runnable": false,
+  "why_not": "one person",
+  "found": "as_claimed",
+  "fields": {},
+  "rivals": [],
+  "rivals_note": "Not runnable, so none keyed."
+ },
+ {
+  "id": "T38",
+  "source": "https://news.ycombinator.com/item?id=22626333",
+  "runnable": true,
+  "why_not": null,
+  "found": "opposite",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "judged_not_blind"
+    ]
+   },
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": "skip",
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding",
+   "unblinded_marking"
+  ],
+  "rivals_note": "Whatever pushed the company to go remote may itself have made people less happy."
+ },
+ {
+  "id": "T39",
+  "source": "https://news.ycombinator.com/item?id=33189037",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": "skip",
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "judged_not_blind"
+    ]
+   },
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "unblinded_marking",
+   "regression_to_mean"
+  ],
+  "rivals_note": "The boss who made the decision is the one rating morale, and it was made at a low point."
+ },
+ {
+  "id": "T40",
+  "source": "https://news.ycombinator.com/item?id=30599896",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": "skip",
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": "skip",
+   "marking": "skip",
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": "skip",
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding",
+   "unblinded_marking"
+  ],
+  "rivals_note": "The two hiring routes may have drawn different applicants, and the people rating the results chose the change."
+ },
+ {
+  "id": "T41",
+  "source": "https://news.ycombinator.com/item?id=39789862",
+  "runnable": false,
+  "why_not": "no result yet",
+  "found": "not_said",
+  "fields": {},
+  "rivals": [],
+  "rivals_note": "Not runnable, so none keyed."
+ },
+ {
+  "id": "T42",
+  "source": "https://news.ycombinator.com/item?id=46816149",
+  "runnable": true,
+  "why_not": null,
+  "found": "no_difference",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": "skip",
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "judged_not_blind"
+    ]
+   },
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": true,
+    "ok": {
+     "min": 6,
+     "max": 14
+    }
+   }
+  },
+  "rivals": [
+   "unblinded_marking",
+   "confounding"
+  ],
+  "rivals_note": "People were rating their own mood, and some changed another medicine at the same time."
+ },
+ {
+  "id": "T43",
+  "source": "https://news.ycombinator.com/item?id=43470821",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": true,
+    "ok": {
+     "min": 4,
+     "max": 10
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "similar_people"
+    ]
+   },
+   "assignment": {
+    "said": false,
+    "ok": [
+     "chosen"
+    ]
+   },
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "judged_not_blind"
+    ]
+   },
+   "baseline": {
+    "said": false,
+    "ok": [
+     false
+    ]
+   },
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": true,
+    "ok": {
+     "min": 12,
+     "max": 60
+    }
+   }
+  },
+  "rivals": [
+   "unblinded_marking",
+   "confounding"
+  ],
+  "rivals_note": "The owner rated the trees by eye knowing which had mulch, and may have mulched trees in better spots."
+ },
+ {
+  "id": "T44",
+  "source": "https://homebrew.stackexchange.com/a/5005",
+  "author": "Nathan Koop",
+  "licence": "CC BY-SA 3.0",
+  "runnable": false,
+  "why_not": "five groups compared, no comparison result",
+  "found": "not_said",
+  "fields": {},
+  "rivals": [],
+  "rivals_note": "Not runnable, so none keyed."
+ },
+ {
+  "id": "T45",
+  "source": "https://news.ycombinator.com/item?id=25706610",
+  "runnable": true,
+  "why_not": null,
+  "found": "no_difference",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": "skip",
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": "skip",
+   "marking": "skip",
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding"
+  ],
+  "rivals_note": "The patients given it may have been the sicker ones, which could hide an effect."
+ },
+ {
+  "id": "T46",
+  "source": "https://parenting.stackexchange.com/a/44439",
+  "author": "WaterMolecule",
+  "licence": "CC BY-SA 4.0",
+  "runnable": false,
+  "why_not": "one child",
+  "found": "as_claimed",
+  "fields": {},
+  "rivals": [],
+  "rivals_note": "Not runnable, so none keyed."
+ },
+ {
+  "id": "T47",
+  "source": "https://news.ycombinator.com/item?id=35378795",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "similar_people"
+    ]
+   },
+   "assignment": {
+    "said": true,
+    "ok": [
+     "chosen"
+    ]
+   },
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "yes_no"
+    ]
+   },
+   "marking": "skip",
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding"
+  ],
+  "rivals_note": "The cheap bulbs went in earlier and had longer to fail, so age and not brand could be the reason."
+ },
+ {
+  "id": "T48",
+  "source": "https://news.ycombinator.com/item?id=4463696",
+  "runnable": false,
+  "why_not": "one person, and no result yet",
+  "found": "not_said",
+  "fields": {},
+  "rivals": [],
+  "rivals_note": "Not runnable, so none keyed."
+ },
+ {
+  "id": "T49",
+  "source": "https://cseducators.stackexchange.com/a/6020",
+  "author": "Ben I.",
+  "licence": "CC BY-SA 4.0",
+  "runnable": true,
+  "why_not": null,
+  "found": "opposite",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": "skip",
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": "skip",
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding"
+  ],
+  "rivals_note": "It was one very large lab, so its size or difficulty could have caused the poor marks."
+ },
+ {
+  "id": "T50",
+  "source": "https://news.ycombinator.com/item?id=33965792",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": "skip",
+   "marking": {
+    "said": true,
+    "ok": [
+     "objective"
+    ]
+   },
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding"
+  ],
+  "rivals_note": "Demand for the app may have been changing anyway around the time of the price rise."
+ },
+ {
+  "id": "T51",
+  "source": "https://news.ycombinator.com/item?id=33094843",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "judged_not_blind"
+    ]
+   },
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": true,
+    "ok": {
+     "min": 1,
+     "max": 9
+    }
+   }
+  },
+  "rivals": [
+   "unblinded_marking"
+  ],
+  "rivals_note": "The team is rating its own choice by feel, only a month in."
+ },
+ {
+  "id": "T52",
+  "source": "https://news.ycombinator.com/item?id=3185999",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": "skip",
+   "marking": "skip",
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding"
+  ],
+  "rivals_note": "Fewer people may have been asking at all after the price rise, so there would be fewer nasty ones too."
+ },
+ {
+  "id": "T53",
+  "source": "https://news.ycombinator.com/item?id=12833778",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": "skip",
+   "assignment": "skip",
+   "entry": "skip",
+   "outcome": "skip",
+   "marking": {
+    "said": true,
+    "ok": [
+     "judged_not_blind"
+    ]
+   },
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "regression_to_mean",
+   "unblinded_marking"
+  ],
+  "rivals_note": "People looked at after a terrible interview would often do better on a second try of any kind."
+ },
+ {
+  "id": "T54",
+  "source": "https://news.ycombinator.com/item?id=43060440",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "judged_not_blind"
+    ]
+   },
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": "skip",
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "unblinded_marking",
+   "confounding"
+  ],
+  "rivals_note": "The team sets its own points and knows about the change, as the writer says."
+ },
+ {
+  "id": "T55",
+  "source": "https://news.ycombinator.com/item?id=19665282",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": "skip",
+   "outcome": "skip",
+   "marking": "skip",
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "regression_to_mean",
+   "confounding"
+  ],
+  "rivals_note": "They acted when the backlog was bad, so some easing was likely, and people knew it was being watched."
+ },
+ {
+  "id": "T56",
+  "source": "https://news.ycombinator.com/item?id=41182843",
+  "runnable": false,
+  "why_not": "one person",
+  "found": "no_difference",
+  "fields": {},
+  "rivals": [],
+  "rivals_note": "Not runnable, so none keyed."
+ },
+ {
+  "id": "T57",
+  "source": "https://news.ycombinator.com/item?id=21704031",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": "skip",
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "yes_no"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "objective"
+    ]
+   },
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding"
+  ],
+  "rivals_note": "The second batch went out later and perhaps to different jobs, so more than the name may have differed."
+ },
+ {
+  "id": "T58",
+  "source": "https://news.ycombinator.com/item?id=13219816",
+  "runnable": true,
+  "why_not": null,
+  "found": "opposite",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": "skip",
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": "skip",
+   "weeks": {
+    "said": true,
+    "ok": {
+     "min": 24,
+     "max": 30
+    }
+   }
+  },
+  "rivals": [
+   "confounding"
+  ],
+  "rivals_note": "The work itself may have become harder around the time the two people joined."
+ },
+ {
+  "id": "T59",
+  "source": "https://gardening.stackexchange.com/a/44158",
+  "author": "Jugnu",
+  "licence": "CC BY-SA 4.0",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "similar_people"
+    ]
+   },
+   "assignment": {
+    "said": false,
+    "ok": [
+     "chosen"
+    ]
+   },
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "yes_no"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "objective"
+    ]
+   },
+   "baseline": {
+    "said": false,
+    "ok": [
+     false
+    ]
+   },
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "confounding",
+   "clustering"
+  ],
+  "rivals_note": "All the garden plants shared one bed, so weather or pests there could have hit them together."
+ },
+ {
+  "id": "T60",
+  "source": "https://news.ycombinator.com/item?id=32673438",
+  "runnable": true,
+  "why_not": null,
+  "found": "as_claimed",
+  "fields": {
+   "n_per_group": {
+    "said": false,
+    "ok": {
+     "min": 4,
+     "max": 5000
+    }
+   },
+   "groups": {
+    "said": true,
+    "ok": [
+     "one"
+    ]
+   },
+   "assignment": "skip",
+   "entry": {
+    "said": false,
+    "ok": [
+     "everyone"
+    ]
+   },
+   "outcome": {
+    "said": true,
+    "ok": [
+     "score"
+    ]
+   },
+   "marking": {
+    "said": true,
+    "ok": [
+     "judged_not_blind"
+    ]
+   },
+   "baseline": "skip",
+   "dropout_percent": {
+    "said": false,
+    "ok": [
+     0
+    ]
+   },
+   "outcomes_tested": "skip",
+   "looks": {
+    "said": false,
+    "ok": [
+     1
+    ]
+   },
+   "weeks": {
+    "said": false,
+    "ok": {
+     "min": 0,
+     "max": 260
+    }
+   }
+  },
+  "rivals": [
+   "unblinded_marking",
+   "maturation"
+  ],
+  "rivals_note": "The manager who ran it is the one rating, and teams tend to grow closer with time."
+ }
+]

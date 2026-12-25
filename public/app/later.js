@@ -8,7 +8,7 @@ export const leave = () => { location.hash = pitch || '#florida'; };
 export function stage(cls, stadium) {
   const late = !/\bscene\b/.test(cls), board = late && onBoard(cls), w = document.getElementById('words'), b = document.body.classList;
   b.toggle('late', late); b.toggle('onscreen', board);
-  if (board) w.prepend(h('button.leave', { type: 'button', onclick: leave }, 'Back to the stands')); else if (!/\b(busy|check)\b/.test(cls) && !/^#(own|paper|cases)$|\/(truth|draft|check)$|^#cases\//.test(location.hash)) pitch = location.hash || '#florida';
+  if (board) w.prepend(h('button.leave', { type: 'button', onclick: leave }, 'Back to the stands')); else if (!/\b(busy|check)\b/.test(cls) && !/^#(own|paper|cases)$|\/(truth|form|check)$|^#cases\//.test(location.hash)) pitch = location.hash || '#florida';
   stadium.dim(board ? .45 : 0); w.scrollTop = 0;
 }
 addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('onscreen') && !e.defaultPrevented && !document.querySelector('dialog[open]')) leave(); });

@@ -22,3 +22,5 @@ Written on 25 December 2026, before any text in this test was sent to a model.
 For **e**, the page asks about any main fact with no words behind it, and the person answers as the key does. If the key doesn't know either, both sides use the same ordinary value. The person corrects nothing, so this is the worst case.
 
 **The rule.** All six pass: it goes on the first screen beside Florida. Any miss on B as well: it stays behind the form.
+
+**A note on d, added before any run.** The key accepts "something else made the difference" for most of these texts, so a reader that always gave that answer would do well on the first half of **d**. The result is reported beside that score.
