@@ -153,7 +153,7 @@ const STEPS = {
     const t = ++turn; st.change = { compare: 'random' }; const f = await first(st); if (t !== turn) return;
     if (!f.coin) { st.step = 'change'; st.change = st.study.assignment.startsWith('random') ? {} : st.change; history.replaceState(null, '', `#${address()}`); return STEPS.change(); }        // nothing here for a coin to beat, so show the full screen
     const study = now(), d = st.dials[st.rival], [res, before] = await Promise.all([pair(st.rival, study, d), pair(st.rival, st.study, d, 0, st.size?.min ?? ANY)]); if (t !== turn) return;
-    const [a, b] = res, was = before[0].count, box = h('div.lead', { hidden: true }, h('h1', a.count < was ? `Toss a coin, and ${num(was)} falls to ${num(a.count)}.` : T.changeHeadline('same')), h('p.sub', `A card now means any clear improvement, big or small. Where it works, ${num(b.count)} still see one.`)),
+    const [a, b] = res, was = before[0].count, box = h('div.lead', { hidden: true }, h('h1', a.count < was ? `Toss a coin, and ${num(was)} falls to ${num(a.count)}.` : T.changeHeadline('same')), h('p.sub', `A card now means any clear improvement, big or small. ${mine() && b.count < CUT.sees ? `Where it works, only ${num(b.count)} see one. That’s not enough yet.` : `Where it works, ${num(b.count)} still see one.`}`)),
       acts = h('div.acts', { hidden: true }, mine() ? btn('Get my plan', () => go('smallest')) : st.own ? btn(FIND, () => go('smallest')) : btn('What really happened', () => go('truth')), btn('Change something else', () => go('change'), '.second'));
     put('toss scene', box, acts); st.coin = f.coin; await stands(res, 'toss', before); if (t !== turn) return;
     document.body.classList.add('ran'); box.hidden = acts.hidden = false; focusTitle(); say(box.textContent);
@@ -168,13 +168,13 @@ const STEPS = {
       const row = L.rows.find(r => r.rival === rival), out = row.status === 'blocked', mid = out ? undefined : dialOf(rival)?.mid, [res, any] = await Promise.all([pair(rival, st.study, mid), st.size ? pair(rival, st.study, mid, 0, ANY) : null]), n = res[0].count;
       return { rival, res, kind: verdict(L, { n, w: res[1].count, lo: out ? n : row.lo, hi: out ? n : row.hi, noTest: res[0].noTest }, any?.[1].count) };
     };
-    const mix = onlyTogether(L), g = st.guess; let v = mix ? { kind: 'together', rival: L.first, res: (await mixed(L)).res } : await at(L.first);
+    const mix = onlyTogether(L), g = st.guess; let lost = false, v = mix ? { kind: 'together', rival: L.first, res: (await mixed(L)).res } : await at(L.first);
     // Claude's idea is the one shown when it leads to the very same verdict as the strongest one the code found. Otherwise the strongest is shown.
-    if (!mix && g && g.name !== L.first && L.live.some(r => r.rival === g.name)) { const own = await at(g.name); if (own.kind === v.kind) v = own; }
+    if (!mix && g && g.name !== L.first && L.live.some(r => r.rival === g.name)) { const own = await at(g.name); if (own.kind === v.kind) v = own; else lost = own.res[0].count < v.res[0].count; }
     const f = await first(st); if (t !== turn) return;
     st.rival = v.rival; delete st.dials[v.rival];
     const open = !['survives', 'unfair', 'misses', 'no_test', 'together', 'mixed'].includes(v.kind), shown = g && g.name === v.rival && open, step = nextStep(st.study, { ...v, missing: L.missing }), coin = step.to === 'toss' && f.coin; st.coin = coin;
-    const why = shown ? g.say : v.kind === 'survives' ? 'There may be other ways that we can’t test.' : mix ? `Here it’s ${T.names(L.together.names)}.` : open ? st.story?.reasons?.[v.rival] ?? T.RIVALS[v.rival].reason(st.words, st.study) : null;
+    const why = shown ? g.say : v.kind === 'survives' ? 'There may be other ways that we can’t test.' : mix ? `Here it’s ${T.names(L.together.names)}.` : lost && open ? `“${T.RIVALS[v.rival].name}” does this more often than Claude’s guess, so we used that one.` : open ? st.story?.reasons?.[v.rival] ?? T.RIVALS[v.rival].reason(st.words, st.study) : null;
     put('result scene', h('div.lead', h('h1', verdictLine(v.kind, { missing: L.missing, hinge: T.RIVALS[v.rival].hinge, people: st.words.people, study: st.study })), h('p.sub', why, why ? ' ' : '', h('span.not', 'This can’t tell you whether it worked.')), st.health ? h('p.sub', 'Don’t start or stop any treatment because of this.') : null),
       h('div.acts', coin ? tossButton() : step.to === 'done' && !st.own ? btn('What really happened', () => go('truth')) : step.change ? btn(step.label, () => go('change', { change: step.change })) : btn(mine() ? 'Get my plan' : FIND, () => go('smallest')), btn('See why', () => go('worlds'), '.second')));
     placeCoin(); focusTitle(); await stands(v.res, fresh ? 'fill' : 'wave'); if (t === turn) { document.body.classList.add('ran'); say(`${document.querySelector('#words h1').textContent} ${num(v.res[0].count)} of 1,000 where it does nothing, ${num(v.res[1].count)} where it works.`); }
@@ -476,10 +476,10 @@ const blank = () => ({ ...structuredClone(BLANK), kind: 'hand', done: [], found:
 const alone = () => { stadium.one({ tag: 'You' }); seats = null; $('seat').hidden = true; $('stands').setAttribute('aria-label', 'You, holding up a yellow card that says It worked, in front of two empty stands.'); };
 
 // Reading takes 10 to 20 seconds. Says what is happening, counts the seconds and can be stopped. It never guesses how far along it is.
-function waiting(paper) {
-  const from = Date.now(), clock = h('p.sub'), tick = () => { const s = Math.round((Date.now() - from) / 1000); clock.textContent = s < 25 ? `${s} second${s === 1 ? '' : 's'}. It usually takes 10 to 20.` : `${s} seconds. This one is taking longer than usual.`; };
+function waiting(paper, text) {
+  const from = Date.now(), clock = h('p.sub'), tick = () => { const s = Math.round((Date.now() - from) / 1000); clock.textContent = s < 25 ? `${s} second${s === 1 ? '' : 's'}. It usually takes ${paper ? '10 to 20' : 'under 10'}.` : `${s} seconds. This one is taking longer than usual.`; };
   alone(); tick();
-  put('reading scene busy', h('div.lead', h('p.told', paper ? 'Looking for how many people there were, who they were compared with, and who judged the result.' : 'Looking for how many there were, who they were compared with, and what changed.'), h('h1', paper ? 'Claude is reading the study.' : 'Claude is reading your story.'), clock),
+  put('reading scene busy', h('div.lead', h('p.told', paper ? 'Looking for how many people there were, who they were compared with, and who judged the result.' : `“${text.length > 150 ? `${text.slice(0, 150).replace(/\s+\S*$/, '')}…` : text}”`), h('h1', paper ? 'Claude is reading the study.' : 'Claude is looking for what else could explain it.'), clock),
     h('div.acts', btn('Stop', () => { turn++; clearInterval(id); go(paper ? 'papers' : 'tell', {}, true); }, '.second')));
   const id = setInterval(tick, 1000); focusTitle(); return id;
 }
@@ -487,7 +487,7 @@ async function read(doc, box, trouble, send, claim) {
   const text = box.value.trim(), t = claim ? turn : ++turn, paper = doc === 'paper', stop = (...x) => { trouble.replaceChildren(...x); trouble.focus?.(); trouble.scrollIntoView?.({ block: 'nearest' }); };
   if (text.length < (paper ? 200 : 20)) { trouble.textContent = paper ? T.TROUBLE.empty_paper : T.TROUBLE.empty; box.focus(); return; }
   const was = send.textContent; send.disabled = box.readOnly = true; send.textContent = 'Reading…'; trouble.textContent = '';
-  let slow = null; const hold = setTimeout(() => { slow = waiting(paper); }, 300);                         // a saved reading is back before this
+  let slow = null; const hold = setTimeout(() => { slow = waiting(paper, text); }, 300);                         // a saved reading is back before this
   let r; try { r = await (await fetch('/api/describe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, claim, kind: paper ? 'paper' : 'tell' }) })).json(); } catch { r = { code: 'offline' }; }
   clearTimeout(hold); clearInterval(slow); if (t !== turn) return;
   send.disabled = box.readOnly = false; send.textContent = was;
@@ -508,7 +508,7 @@ const noRun = r => r.found === 'no_difference' ? T.NOT_WORKED.no_difference : r.
 // The study in the form, as a case the stands can run. Keeps the same person marked as you.
 function caseOf(r) {
   const s = r.study, paper = r.kind === 'paper', id = paper ? 'paper' : 'own', seen = s.outcome === 'yes_no' ? (r.seen.yes_percent ? { yes_percent: r.seen.yes_percent } : null) : r.seen, clean = x => x.trim().replace(/^(the|a|an|my|our) /i, '');
-  openCase({ id, own: true, paper, tag: paper ? 'The study' : 'You', words: { ...r.words, people: clean(r.words.people) || 'people', outcome: /^(how|whether|what|if)\b/i.test(r.words.outcome) ? 'result' : clean(r.words.outcome) || 'result', runners: paper ? 'research teams' : 'people' }, retelling: r.retelling, study: { ...s }, seen, ruledOut: {}, health: r.health, you: st?.id === id ? st.you : undefined });
+  openCase({ id, own: true, paper, tag: paper ? 'The study' : 'You', words: { ...r.words, thing: r.words.thing.replace(/^an? /i, 'the '), people: clean(r.words.people) || 'people', outcome: /^(how|whether|what|if)\b/i.test(r.words.outcome) ? 'result' : clean(r.words.outcome) || 'result', runners: paper ? 'research teams' : 'people' }, retelling: r.retelling, study: { ...s }, seen, ruledOut: {}, health: r.health, you: st?.id === id ? st.you : undefined });
 }
 const backToForm = () => { const p = st.paper; if (!p && st.guess !== undefined) return go('heard'); reading = docs[p ? 'paper' : 'own'] ?? reading; return go(p ? (reading ? 'check' : 'papers') : 'ask'); };
 

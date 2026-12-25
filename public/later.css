@@ -341,8 +341,9 @@ body.busy.late #stands{opacity:1}
  .late.late.onscreen .tell textarea,.late.late #words.tell textarea{flex:0 0 auto!important;height:190px;font-size:20px}
  .late #words.tell{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
  .late #words.tell .told button{font-size:16px;line-height:1.45;padding:16px 0}.late #words.tell .told button b{font:800 26px/1.1 "Big Shoulders",sans-serif;margin-bottom:5px}
+ .late #words.heard{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
  .late #words.heard .rows{grid-template-columns:minmax(0,1fr)}
- .late #words.heard .rows .row{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto;gap:4px 18px;align-items:center;padding:11px 0}
+ .late #words.heard .rows .row{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);grid-template-rows:auto auto;gap:4px 18px;align-items:center;padding:11px 0}
  .late #words.heard .rows .from{grid-column:2;font-size:15px}
  .late #words.heard .lead>h1{font-size:clamp(44px,3.9vw,72px);margin-top:0}
 }
