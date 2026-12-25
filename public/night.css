@@ -50,6 +50,14 @@ body:has(.scene) #seat{bottom:auto;top:calc(76.5vh - 20px);background:var(--dark
   #words.run.scene .lead,#words.toss.scene h1{padding-right:104px}
   @media (max-width:389px){#words.toss.scene .sub:before{width:84px;height:4.2em}}
 }
+/* once cards are up, the words stand on their own dark board, never on the cards */
+#words:is(.toss,.result).scene .lead{position:relative;isolation:isolate}
+#words:is(.toss,.result).scene .lead:before{content:"";position:absolute;z-index:-1;inset:-22px -26px -20px;background:#0a1019f2;border-top:5px solid #4a6684;box-shadow:0 6px 30px #03070db3}
+@media (max-width:700px),(max-aspect-ratio:17/20){
+  #words.result.scene .lead:before{inset:-14px -16px -300px}
+  #words.run.scene .lead{position:relative;isolation:isolate}
+  #words:is(.run,.toss).scene .lead:before{content:"";position:absolute;z-index:-1;inset:-14px -16px -8px;border:0;box-shadow:none;background:linear-gradient(90deg,#0a1019f2 58%,#0a101900 78%)}
+}
 @media (prefers-reduced-motion:reduce){#words.scene *{animation:none!important;transition:none!important}}
 
 /* the coin's own button: a real one, laid over the coin, with its caption on the grass */
