@@ -138,7 +138,7 @@ const STEPS = {
     $('stands').setAttribute('aria-label', `A dark stadium. One person, ${st.tag}, stands in a spotlight holding up a yellow card that says it worked.`);
     const run = btn('Run it in both worlds', async e => { const b = e.currentTarget; b.disabled = true; const t = turn; const r = await first(c).catch(() => null); if (t !== turn) return; go(r?.fill ? 'run' : 'result', { fresh: true }); });
     const cut = st.retelling.lastIndexOf('. ', st.retelling.length - 3) + 1;
-    put(`open scene${st.retelling.length - cut > 20 ? ' long' : ''}`, h('div.lead', h('p.told', st.retelling.slice(0, cut)), h('h1', `${st.retelling.slice(cut).trim()} Did it work?`)), h('div.acts', run, h('button.mine', { type: 'button', onclick: () => go('tell') }, 'Tell us what you tried', h('small', 'My own study'))));
+    put(`open scene${st.retelling.length - cut > 20 ? ' long' : ''}`, h('div.lead', h('p.told', st.retelling.slice(0, cut)), h('h1', `${st.retelling.slice(cut).trim()} Did it work?`), h('p.sub.what', 'We run a study 1,000 times in a world where the idea does nothing, and 1,000 times where it works.')), h('div.acts', run, h('button.mine', { type: 'button', onclick: () => go('tell') }, 'Tell us what you tried', h('small', 'My own study'))));
     stadium.one({ tag: st.tag, you: 0 });
     first(c).then(({ res }) => { if (st !== c || st.step !== 'open') return; const i = res[0].up.indexOf(1); st.you ??= i >= 0 ? i : Math.max(0, res[1].up.indexOf(1)); stadium.one({ tag: st.tag, you: st.you }); }).catch(() => {});
   },
