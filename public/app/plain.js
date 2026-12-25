@@ -27,6 +27,13 @@ export function verdictLine(kind, { missing, people, study } = {}) {
 // The likeliest reason, when Claude has not put one in words for this study.
 export const maybe = (rival, kind) => kind === 'depends' ? `It hangs on ${RIVALS[rival].hinge}.` : rival === 'many_outcomes' ? 'Maybe it was one lucky result out of several.' : `Maybe ${RIVALS[rival].name[0].toLowerCase()}${RIVALS[rival].name.slice(1)}.`;
 
+// Under the headline after the coin toss. A true story counts results as big as the real one before the toss and any clear improvement after it.
+// So `same`, the count before the toss by the later yardstick, goes right beside that headline. Without a size the yardstick never changed.
+export const tossWords = ({ now, same, works, weak }) => [
+  same == null ? null : ['like', `Like for like: ${num(same)} to ${num(now)}, counting any clear improvement both times.`],
+  ['sub', `${same == null ? 'A card means any clear improvement, before and after.' : 'A card now means any clear improvement, big or small.'} Where it works, ${weak ? `only ${num(works)} see one. Not enough yet.` : `${num(works)} still see one.`}`],
+].filter(Boolean);
+
 const FIX = { unblinded_marking: 'blind', dropout: 'trace', many_outcomes: 'one_outcome', stopping_early: 'fixed_end' };
 const CURE = { knew: 'blind', left: 'trace', many: 'one_outcome', looks: 'fixed_end' };
 // What to try next, aimed at whatever spoiled this result. `change` is what the change screen understands; none of these ever makes a study smaller.

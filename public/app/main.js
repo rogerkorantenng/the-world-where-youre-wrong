@@ -13,7 +13,7 @@ import { ROWS, BLANK, settle, needsClasses } from './form.js';
 import { COPY } from './copy.js';
 import { dialView, range } from './dialview.js';
 import { keyOf, unpack } from './runs.js';
-import { verdictLine, maybe, nextStep, planSteps } from './plain.js';
+import { verdictLine, maybe, nextStep, planSteps, tossWords } from './plain.js';
 import { stage, fixtures } from './later.js';
 
 const $ = id => document.getElementById(id), { num, cap } = T;
@@ -153,8 +153,8 @@ const STEPS = {
   async toss() {
     const t = ++turn; st.change = { compare: 'random' }; const f = await first(st); if (t !== turn) return;
     if (!f.coin) { st.step = 'change'; st.change = st.study.assignment.startsWith('random') ? {} : st.change; history.replaceState(null, '', `#${address()}`); return STEPS.change(); }        // nothing here for a coin to beat, so show the full screen
-    const study = now(), d = st.dials[st.rival], [res, before] = await Promise.all([pair(st.rival, study, d), pair(st.rival, st.study, d, 0, st.size?.min ?? ANY)]); if (t !== turn) return;
-    const [a, b] = res, was = before[0].count, box = h('div.lead', { hidden: true }, h('h1', a.count < was ? `Toss a coin, and ${num(was)} falls to ${num(a.count)}.` : T.changeHeadline('same')), h('p.sub', mine() && b.count < CUT.sees ? `A card now means any clear improvement. Where it works, only ${num(b.count)} see one. Not enough yet.` : `A card now means any clear improvement, big or small. Where it works, ${num(b.count)} still see one.`)),
+    const study = now(), d = st.dials[st.rival], [res, before, same] = await Promise.all([pair(st.rival, study, d), pair(st.rival, st.study, d, 0, st.size?.min ?? ANY), st.size ? pair(st.rival, st.study, d, 0, ANY) : null]); if (t !== turn) return;
+    const [a, b] = res, was = before[0].count, box = h('div.lead', { hidden: true }, h('h1', a.count < was ? `Toss a coin, and ${num(was)} falls to ${num(a.count)}.` : T.changeHeadline('same')), tossWords({ now: a.count, same: same?.[0].count, works: b.count, weak: mine() && b.count < CUT.sees }).map(([cls, t]) => h(`p.${cls}`, t))),
       acts = h('div.acts', { hidden: true }, mine() ? btn('Get my plan', () => go('smallest')) : st.own ? btn(FIND, () => go('smallest')) : btn('What really happened', () => go('truth')), btn('Change something else', () => go('change'), '.second'));
     put('toss scene', box, acts); st.coin = f.coin; await stands(res, 'toss', before); if (t !== turn) return;
     document.body.classList.add('ran'); box.hidden = acts.hidden = false; focusTitle(); say(box.textContent);

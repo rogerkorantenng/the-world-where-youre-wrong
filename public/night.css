@@ -26,6 +26,7 @@ body:has(.scene) h1:focus{outline:0}
 #words.run.scene h1{font-size:clamp(34px,2.9vw,56px);line-height:1.02;max-width:12em}
 #nav-menu{display:none}
 #words.scene .sub{font:500 17px/1.45 Archivo,sans-serif;margin-top:12px;max-width:44ch;text-shadow:0 1px 8px #03120a}
+#words.scene .like{font:700 19px/1.35 Archivo,sans-serif;margin-top:12px;max-width:40ch}#words.scene .like+.sub{margin-top:6px}
 #words.open.scene .what{max-width:none;text-wrap:balance}
 #words.scene .acts{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;margin:0!important;width:310px;flex:none;animation:rise .5s .08s cubic-bezier(.2,.8,.2,1) both}
 #words.scene [hidden]{display:none}
@@ -46,18 +47,18 @@ body:has(.scene) #seat{bottom:auto;top:calc(76.5vh - 20px);background:var(--dark
   #words.scene{flex-direction:column;align-items:stretch;gap:12px;padding:0 16px 8px}
   #words.scene .lead{max-width:none;padding-left:0}
   #words.scene .sub{font-size:15px;line-height:1.35;margin-top:7px}
+  #words.scene .like{font-size:15px;margin-top:7px}
   #words.scene .acts{width:auto;gap:8px}
-  #words.toss.scene .sub:before{content:"";float:right;width:70px;height:1.35em}
+  #words.toss.scene p{padding-right:88px}
   #words.run.scene .lead,#words.toss.scene h1{padding-right:104px}
-  @media (max-width:389px){#words.toss.scene .sub:before{width:84px;height:4.2em}}
 }
 /* once cards are up, the words stand on their own dark board, never on the cards */
 #words:is(.toss,.result).scene .lead{position:relative;isolation:isolate}
-#words:is(.toss,.result).scene .lead:before{content:"";position:absolute;z-index:-1;inset:-22px -26px -20px;background:#0a1019f2;border-top:5px solid #4a6684;box-shadow:0 6px 30px #03070db3}
+#words:is(.toss,.result).scene .lead:before{content:"";position:absolute;z-index:-1;inset:-22px -8px -20px -26px;background:#0a1019f2;border-top:5px solid #4a6684;box-shadow:0 6px 30px #03070db3}
 @media (max-width:700px),(max-aspect-ratio:17/20){
   #words.result.scene .lead:before{inset:-14px -16px -300px}
   #words.run.scene .lead{position:relative;isolation:isolate}
-  #words:is(.run,.toss).scene .lead:before{content:"";position:absolute;z-index:-1;inset:-14px -16px -8px;border:0;box-shadow:none;background:linear-gradient(90deg,#0a1019f2 58%,#0a101900 78%)}
+  #words:is(.run,.toss).scene .lead:before{content:"";position:absolute;z-index:-1;inset:-14px -16px -8px;border:0;box-shadow:none;background:linear-gradient(90deg,#0a1019f2 68%,#0a101900 80%)}
 }
 @media (prefers-reduced-motion:reduce){#words.scene *{animation:none!important;transition:none!important}}
 
