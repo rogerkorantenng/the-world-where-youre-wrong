@@ -7,6 +7,6 @@ for (const { id, text } of JSON.parse(readFileSync(at('examples.json'), 'utf8'))
   const began = Date.now(), make = client.messages.create.bind(client.messages); let raw;
   const spy = { messages: { create: async (...a) => { const r = await make(...a); raw = r; return r; } } };
   const reading = await read(spy, text, { kind: 'tell' });
-  writeFileSync(at(`saved/${id}.json`), `${JSON.stringify({ kind: 'tell', text, model: MODEL, how: 'live', date: new Date().toISOString().slice(0, 10), reading: JSON.parse(raw.content.filter(b => b.type === 'text').map(b => b.text).join('')) }, null, 1)}\n`);
+  writeFileSync(at(`saved/${id}.json`), `${JSON.stringify({ kind: 'tell', text, model: MODEL, how: 'live API', date: new Date().toISOString().slice(0, 10), reading: JSON.parse(raw.content.filter(b => b.type === 'text').map(b => b.text).join('')) }, null, 1)}\n`);
   console.log(id, (Date.now() - began) / 1000, 's', JSON.stringify(reading, null, 1));
 }

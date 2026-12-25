@@ -5,7 +5,7 @@ import { createPool } from './pool.js';
 import { applies, TOGETHER } from './engine.js';
 import * as S from './sim.js';
 import { lineup, survives, seeing, alone as noneAlone, verdict, togetherJobs, missing, cancelled } from './lineup.js';
-import { smallest } from './smallest.js';
+import { smallest, enough } from './smallest.js';
 import { judgeChange, CUT } from './verdict.js';
 import { QUESTIONS } from './question.js';
 import * as T from './words.js';
@@ -174,7 +174,7 @@ const STEPS = {
     const f = await first(st); if (t !== turn) return;
     st.rival = v.rival; delete st.dials[v.rival];
     const open = !['survives', 'unfair', 'misses', 'no_test', 'together', 'mixed'].includes(v.kind), shown = g && g.name === v.rival && open, step = nextStep(st.study, { ...v, missing: L.missing }), coin = step.to === 'toss' && f.coin; st.coin = coin;
-    const why = shown ? ['You said ', h('q', g.because), '. ', g.say] : v.kind === 'survives' ? 'There may be other ways that we can’t test.' : mix ? `Here it’s ${T.names(L.together.names)}.` : open ? st.story?.reasons?.[v.rival] ?? T.RIVALS[v.rival].reason(st.words, st.study) : null;
+    const why = shown ? g.say : v.kind === 'survives' ? 'There may be other ways that we can’t test.' : mix ? `Here it’s ${T.names(L.together.names)}.` : open ? st.story?.reasons?.[v.rival] ?? T.RIVALS[v.rival].reason(st.words, st.study) : null;
     put('result scene', h('div.lead', h('h1', verdictLine(v.kind, { missing: L.missing, hinge: T.RIVALS[v.rival].hinge, people: st.words.people, study: st.study })), h('p.sub', why, why ? ' ' : '', h('span.not', 'This can’t tell you whether it worked.')), st.health ? h('p.sub', 'Don’t start or stop any treatment because of this.') : null),
       h('div.acts', coin ? tossButton() : step.to === 'done' && !st.own ? btn('What really happened', () => go('truth')) : step.change ? btn(step.label, () => go('change', { change: step.change })) : btn(mine() ? 'Get my plan' : FIND, () => go('smallest')), btn('See why', () => go('worlds'), '.second')));
     placeCoin(); focusTitle(); await stands(v.res, fresh ? 'fill' : 'wave'); if (t === turn) { document.body.classList.add('ran'); say(`${document.querySelector('#words h1').textContent} ${num(v.res[0].count)} of 1,000 where it does nothing, ${num(v.res[1].count)} where it works.`); }
@@ -244,6 +244,7 @@ const STEPS = {
     } }).catch(e => { if (e.name !== 'AbortError') console.error(e); return null; });
     if (t !== turn) return;
     if (!r) return put('smallest', h('div.lead', h('h1', 'That search didn’t finish.'), h('div.acts', btn('Try again', () => go('smallest')), btn('Change the study yourself', () => go('change'), '.quiet'))));
+    if (mine() && r.best && r.answer === null) { const more = await enough(st.study, { effect: st.effect, strengths: st.strengths, rel: relOpt() }, (s, o) => run(s, o, 0), () => t !== turn); if (t !== turn) return; if (more) r = { ...r, best: more, more: true }; }
     // The stands show the same run as the coin toss and the change screen: the explanation being looked at. The search itself had to beat them all.
     if (r.best && !r.sized) { if (!st.rival) await first(st); await raise(); const res = await pair(st.rival, r.best.study, st.dials[st.rival], 0, ANY); if (t !== turn) return; r = { ...r, best: { ...r.best, stands: res } }; }
     drawSmallest(r); if (r.best) stands(r.best.stands, 'wave', seats); focusTitle(); say(document.querySelector('#words').innerText);
@@ -346,11 +347,12 @@ function bar(r) {
 
 function drawWorlds(L, res) {
   const s = st.study, rival = st.rival, found = L.rows.find(r => r.rival === rival), out = found.status === 'blocked', row = out ? { ...found, lo: res[0].count, mid: res[0].count, hi: res[0].count } : found, D = out ? null : dialOf(rival), kept = Boolean(st.size), note = h('p'), short = h('p');
-  const none = survives(L), at = L.live.findIndex(r => r.rival === rival), title = h('h1'), cnt = h('div.cnt'), ends = h('div');
+  const none = survives(L), at = L.live.findIndex(r => r.rival === rival), title = h('h1'), cnt = h('div.cnt'), ends = h('div'), plain = h('p.big.plainly');
   const paint = ([a, b]) => {
     let kind = verdict(L, { n: a.count, w: b.count, lo: row.lo, hi: row.hi, noTest: a.noTest }, st.sees);
     if (kind === 'together') kind = 'this_fails';                                 // they asked to see this one by itself
     title.textContent = kind === 'unfair' ? T.unfair(L.missing, st.words.people, s).title : T.headline(kind, { n: a.count, w: b.count, own: st.own && !st.paper, hinge: T.RIVALS[rival].hinge, many: small(L.together?.names.length) });
+    plain.textContent = kind === 'unfair' ? '' : verdictLine(kind, { hinge: T.RIVALS[rival].hinge });
     short.textContent = !none && kept && b.count < 700 && st.sees >= b.count + 200 ? `Where it works, luck leaves many just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : '';
     const d = st.dials[rival], middle = D && Math.abs(d - D.mid) < 1e-9, pairs = row.lo !== row.hi && st.works;
     cnt.replaceChildren(...(D ? now2([a.count, b.count], !middle ? 'at your setting' : st.strengths?.[rival] ? 'as measured' : 'at our middle guess', kept) : [counts(a, b, kept, out && st.own ? null : row)])); ends.replaceChildren(...(pairs ? [spread(row, st.works)] : []));
@@ -363,13 +365,12 @@ function drawWorlds(L, res) {
   const max = Math.max(...L.rows.filter(r => r.hi != null).map(r => Math.max(r.lo, r.mid, r.hi)));
   const why = none ? h('p', out ? `Every explanation we simulate is ruled out by how this study was done. The ${num(res[0].count)} are just luck. There may be other explanations we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}` : `None of the explanations we simulate gives more than ${num(max)} of 1,000 a result like this, even at its strongest.${L.together ? ` ${cap(T.allOf(L.together.names.length))} at once, at their strongest, fool ${num(L.together.hi)}.` : ''} There may be others we can’t simulate.${st.sees > res[1].count ? ` Where it works, luck leaves some just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : ''}`) : [note, short];
   const more = () => h('div.more', onlyTogether(L) ? btn('Back to all of them together', () => go('worlds', { mixed: true }), '.link') : null, btn('See all nine explanations', () => go('all'), '.link'), st.own ? btn('Back to the form', () => backToForm(), '.link') : btn('What really happened', () => go('truth'), '.link'));
-  put('worlds', h('div.lead', title, none && L.missing ? h('p', T.unfair(L.missing, st.words.people).why) : null, none && L.works < CUT.sees ? h('p', T.weak(L.works)) : null, NOT_SAY(), st.health ? h('p.notsay', 'Don’t start or stop any treatment because of this.') : null,
+  put('worlds', h('div.lead', title, none && L.missing ? h('p', T.unfair(L.missing, st.words.people).why) : null, none && L.works < CUT.sees ? h('p', T.weak(L.works)) : null, plain, NOT_SAY(), st.health ? h('p.notsay', 'Don’t start or stop any treatment because of this.') : null,
     h('div.acts', btn('Find the smallest change that would tell', () => go('smallest')), btn('Change the study', () => go('change'), '.quiet'))),
   out ? h('div.side', cnt, why, h('h2', 'Why none of them works here'), h('ul.off', L.rows.map(r => h('li', h('b', T.RIVALS[r.rival].name), ' ', r.why ?? T.blockedWhy(r.rival, s)))), assumed(), more()) : h('div.side',
     h('h2', T.RIVALS[rival].name), h('p', st.story?.reasons?.[rival] ?? T.RIVALS[rival].reason(st.words, s)), cnt,
     D ? dialView({ study: { ...s, rival }, dial: D, value: st.dials[rival] ?? D.mid, source: st.strengths?.[rival]?.why, count: async (d, w) => (await pair(rival, s, d, 5))[w === 'works' ? 1 : 0].count, onmove: d => move(d, 'none'), onset: d => move(d, 'none') }) : null, ends, why,
-    next ? h('p.next', L.sure && at === 0 ? 'This is the strongest one here. ' : at === 0 ? 'We start with this one, but its range overlaps with others, so it may not be the strongest. ' : '', btn(`Next: ${lower(T.RIVALS[next.rival].name)}`, () => go('worlds', { rival: next.rival }), '.link')) : null,
-    assumed(), more()));
+    h('details.why.rest', { open: Boolean(st.restOpen), ontoggle: e => { if (e.target === e.currentTarget) st.restOpen = e.currentTarget.open; } }, h('summary', 'More about this'), next ? h('p.next', L.sure && at === 0 ? 'This is the strongest one here. ' : at === 0 ? 'We start with this one, but its range overlaps with others, so it may not be the strongest. ' : '', btn(`Next: ${lower(T.RIVALS[next.rival].name)}`, () => go('worlds', { rival: next.rival }), '.link')) : null, assumed(), more())));
   keepFocus(st.refocus); st.refocus = null;
 }
 // The range goes beside the big number, so one setting is never read as the answer.
@@ -424,6 +425,7 @@ function drawChange(base, L, [a, b], [a0, b0]) {
     !planned ? h('p', st.raised ? `We turned this explanation up to the most we find believable, so your change has something to beat.` : 'It still does nothing in the first world and still works in the second. Only the study changes.')
       : a.noTest ? null : h('p', st.size ? `This is a plan for the next study, so a card now means any clear improvement, big or small. By that test the study they ran would fool ${num(a0.count)}.` : `Before the change it was ${num(a0.count)} and ${num(b0.count)}.`),
     !planned && mix ? h('p', `These counts test “${T.RIVALS[st.rival].name}” alone.`) : null,
+    planned && standing.length && !row.noTest && row.status !== 'can' && row.status !== 'might' ? h('p.big', `${cap(small(standing.length))} other${standing.length > 1 ? 's' : ''} still could.`) : null,
     planned && !waiting && !a.noTest ? h('p', row.status === 'blocked' ? `“${T.RIVALS[st.rival].name}” can’t happen in this study, so these are luck alone.` : `These counts test “${T.RIVALS[st.rival].name}”. The others have their own.`) : null,
     h('div.acts', btn(mine() ? 'Get my plan' : FIND, () => go('smallest')), btn('Back to the result', back, '.quiet'))),
   h('div.side',
@@ -438,18 +440,18 @@ function drawChange(base, L, [a, b], [a0, b0]) {
   if (key) document.querySelector(`#words [name="${key[0]}"][value="${key[1]}"]`)?.focus({ preventScroll: true });
 }
 const savedSmallest = async id => { try { const r = (await (await fetch('data/smallest.json')).json())[id]; return r.best ? { ...r, best: { ...r.best, stands: r.best.stands.map(x => unpack(x)) } } : r; } catch { return null; } };
-function drawSmallest({ answer, best, tried, of, log, sized }) {
+function drawSmallest({ answer, best, tried, of, log, sized, more }) {
   const people = st.words.people, acts = [btn('Change the study yourself', () => go('change')), btn('Back to the result', back, '.quiet')];
   if (!best) return put('smallest', h('div.lead', h('h1', 'We can’t search this one.'), h('p.big', 'Our simulator can’t run every explanation when people were picked this way and the result is yes or no.'), h('div.acts', acts)));
   const none = answer === null, same = answer?.length === 0, s = best.study, each = `${num(s.n_per_group)} ${people}${s.groups === 'one' ? '' : ' in each group'}`;
   const line = x => h('li', h('b', x.ids.length ? cap(T.doing(x.ids, people)) : 'The study as it was'), ' ', h('span', x.full ? `${num(x.full[0])} of 1,000 fooled, ${num(x.full[1])} right` : `${num(x.quick[0] / 5)} of the first 200 fooled, ${num(x.quick[1] / 5)} right${x.unfair ? T.STILL[missing(st.study)] ?? ', but still not a fair comparison' : ''}`));
   const before = log.filter(x => x.quick[0] !== null && x.ids.join() !== best.ids.join());
   if (mine() && (same || best.ids.length)) {
-    const steps = planSteps(s, st.words), title = none ? `The best we found: ${T.doing(best.ids, people)}.` : same ? 'Run it again, the same way.' : `The smallest change: ${T.doing(answer, people)}.`;
-    put('smallest plan', h('div.lead', h('h1', title), none ? h('p', 'It’s fairer, but still not enough to settle it.') : null, h('div.acts', btn('Copy my plan', e => copyText(e.currentTarget, `A fairer test of ${st.words.thing || 'what I tried'}\n\n${steps.map((x, i) => `${i + 1}. ${x}`).join('\n')}`)), btn('Try another', () => { words.tell = ''; go('tell'); }, '.quiet'))),
+    const steps = planSteps(s, st.words), title = more ? `This would tell: ${T.doing(best.ids, people)}.` : none ? `The best we found: ${T.doing(best.ids, people)}.` : same ? 'Run it again, the same way.' : `The smallest change: ${T.doing(answer, people)}.`;
+    put('smallest plan', h('div.lead', h('h1', title), none && !more ? h('p', 'It’s fairer, but still not enough to settle it.') : null, h('div.acts', btn('Copy my plan', e => copyText(e.currentTarget, `A fairer test of ${st.words.thing || 'what I tried'}\n\n${steps.map((x, i) => `${i + 1}. ${x}`).join('\n')}`)), btn('Try another', () => { words.tell = ''; go('tell'); }, '.quiet'))),
       h('div.side', h('h2', `A fairer test of ${st.words.thing || 'what you tried'}`), h('ol.steps', steps.map(x => h('li', x))),
         h('p', `Run like this, ${num(best.stands[0].count)} of 1,000 would still be fooled if it does nothing. If it helps by a ${T.sizeWords[st.effectName]?.toLowerCase() ?? 'similar'} amount, ${num(best.stands[1].count)} would see it.`),
-        h('details.why', h('summary', 'How we chose'), h('p', `${none ? `We tried all ${of} changes and pairs of changes` : tried === 1 ? 'We tried the study as it was, and it passed' : `We tried ${tried} of ${of} changes, easiest first, and stopped at the first that passes`}. To pass, no explanation we simulate may fool more than ${CUT.survives} of 1,000, even at its strongest, and at least ${CUT.sees} must be right where it works. The worst we saw was ${num(best.nothing)} fooled and ${num(best.works)} right. The order of effort is our own judgement.`), before.length ? h('ul.off', before.map(line)) : null), btn('Change it yourself', () => go('change'), '.link')));
+        h('details.why', h('summary', 'How we chose'), h('p', `${more ? `None of the ${of} changes and pairs of changes was enough, so we put the fair ones together and added people until it passed` : none ? `We tried all ${of} changes and pairs of changes` : tried === 1 ? 'We tried the study as it was, and it passed' : `We tried ${tried} of ${of} changes, easiest first, and stopped at the first that passes`}. To pass, no explanation we simulate may fool more than ${CUT.survives} of 1,000, even at its strongest, and at least ${CUT.sees} must be right where it works. The worst we saw was ${num(best.nothing)} fooled and ${num(best.works)} right. The order of effort is our own judgement.`), before.length ? h('ul.off', before.map(line)) : null), btn('Change it yourself', () => go('change'), '.link')));
     $('cap').textContent = `${num(best.stands[0].count)} fooled, ${num(best.stands[1].count)} right`; return;
   }
   put('smallest', h('div.lead', h('h1', none ? 'One or two changes wouldn’t be enough.' : same ? 'Nothing needs changing.' : `The smallest change: ${T.doing(answer, people)}.`),
@@ -506,7 +508,7 @@ const noRun = r => r.found === 'no_difference' ? T.NOT_WORKED.no_difference : r.
 // The study in the form, as a case the stands can run. Keeps the same person marked as you.
 function caseOf(r) {
   const s = r.study, paper = r.kind === 'paper', id = paper ? 'paper' : 'own', seen = s.outcome === 'yes_no' ? (r.seen.yes_percent ? { yes_percent: r.seen.yes_percent } : null) : r.seen, clean = x => x.trim().replace(/^(the|a|an|my|our) /i, '');
-  openCase({ id, own: true, paper, tag: paper ? 'The study' : 'You', words: { ...r.words, people: clean(r.words.people) || 'people', outcome: clean(r.words.outcome) || 'result', runners: paper ? 'research teams' : 'people' }, retelling: r.retelling, study: { ...s }, seen, ruledOut: {}, health: r.health, you: st?.id === id ? st.you : undefined });
+  openCase({ id, own: true, paper, tag: paper ? 'The study' : 'You', words: { ...r.words, people: clean(r.words.people) || 'people', outcome: /^(how|whether|what|if)\b/i.test(r.words.outcome) ? 'result' : clean(r.words.outcome) || 'result', runners: paper ? 'research teams' : 'people' }, retelling: r.retelling, study: { ...s }, seen, ruledOut: {}, health: r.health, you: st?.id === id ? st.you : undefined });
 }
 const backToForm = () => { const p = st.paper; if (!p && st.guess !== undefined) return go('heard'); reading = docs[p ? 'paper' : 'own'] ?? reading; return go(p ? (reading ? 'check' : 'papers') : 'ask'); };
 

@@ -70,3 +70,14 @@ export async function smallest(study, opt, run = stand, { onstep = () => {}, sto
   if (!best && pool.length) { const p = pool.reduce((a, b) => b.nothing < a.nothing ? b : a); best = { ...p, ...await test(p.study, opt, run) }; }
   return { answer: null, best, tried: list.length, of: list.length, log };
 }
+// One or two changes weren't enough. Makes every fair-test change the study still needs, then adds people until it passes. Not called the smallest, because it isn't searched for.
+export async function enough(study, opt, run = stand, stop = () => false) {
+  let s = study; const ids = [];
+  for (const id of ['random', 'before_too', 'blind', 'one_outcome', 'fixed_end', 'trace']) if (CHANGES[id].can(s) && (id !== 'before_too' || s.outcome === 'score')) { s = CHANGES[id].make(s); ids.push(id); }
+  for (const id of [null, 'n2', 'n4', 'n10', 'classes5', 'classes10']) {
+    if (stop()) return null; if (id && !CHANGES[id].can(s)) continue;
+    const p = { ids: id ? [...ids, id] : ids, study: id ? CHANGES[id].make(s) : s }; if (missing(p.study) || picked(p.study)) continue;
+    const full = await test(p.study, opt, run); if (full.apart) return { ...p, ...full };
+  }
+  return null;
+}

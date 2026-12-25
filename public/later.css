@@ -346,3 +346,5 @@ body.busy.late #stands{opacity:1}
  .late #words.heard .rows .from{grid-column:2;font-size:15px}
  .late #words.heard .lead>h1{font-size:clamp(44px,3.9vw,72px);margin-top:0}
 }
+.plainly:empty{display:none}
+.late .rest>div,.late .rest>details{margin-top:10px}

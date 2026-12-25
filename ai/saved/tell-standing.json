@@ -2,7 +2,7 @@
  "kind": "tell",
  "text": "Our team of 20 switched to standing meetings. A month later most people told me they felt more awake.",
  "model": "claude-haiku-5-5",
- "how": "live",
+ "how": "live API",
  "date": "2026-12-25",
  "reading": {
   "can_run": true,

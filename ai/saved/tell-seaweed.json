@@ -2,7 +2,7 @@
  "kind": "tell",
  "text": "I fed the tomatoes nearest the greenhouse door with seaweed and left the rest alone. When I measured them in July the fed ones were taller.",
  "model": "claude-haiku-5-5",
- "how": "live",
+ "how": "live API",
  "date": "2026-12-25",
  "reading": {
   "can_run": true,

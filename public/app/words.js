@@ -108,7 +108,7 @@ export const DO = {
   similar: () => 'add a similar group that doesn’t get it', random: () => 'toss a coin for who gets it',
 };
 const BIG_FIRST = ['random', 'similar'];                                      // the main change is said first, the number of people after it
-export const doing = (ids, people) => [...ids].sort((a, b) => BIG_FIRST.includes(b) - BIG_FIRST.includes(a)).map(id => DO[id](people)).join(', and ');
+export const doing = (ids, people) => [...ids].sort((a, b) => BIG_FIRST.includes(b) - BIG_FIRST.includes(a)).map(id => DO[id](people)).reduce((a, x, i, all) => a + (i === 0 ? '' : i < all.length - 1 ? ', ' : ', and ') + x, '');
 export const sizeWords = { small: 'Small', medium: 'Medium', large: 'Large', huge: 'Huge' };
 export const sizeSays = k => `an average one now passes ${beats(SIZE[k])} in 100`;
 

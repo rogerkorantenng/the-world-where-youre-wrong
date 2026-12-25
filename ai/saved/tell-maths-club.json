@@ -2,7 +2,7 @@
  "kind": "tell",
  "text": "I ran an extra maths club for the 12 pupils with the worst marks last autumn. By spring their marks had gone up.",
  "model": "claude-haiku-5-5",
- "how": "live",
+ "how": "live API",
  "date": "2026-12-25",
  "reading": {
   "can_run": true,
