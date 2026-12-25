@@ -71,4 +71,4 @@ Claude was used to write the code and to help find sources.
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The texts of the 22 papers and the fonts keep their own licences, listed in [CREDITS.md](CREDITS.md).
+The code is under the [MIT licence](LICENSE). The texts of the 46 test papers and the fonts keep their own licences, listed in [CREDITS.md](CREDITS.md).
