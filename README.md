@@ -24,7 +24,7 @@ We tried it once on 30 real descriptions it had never seen, with the pass marks 
 
 ## How well Claude reads papers
 
-On 24 open-access papers it had never seen, checked against an answer key written beforehand by an AI, Claude got every fact right on 9 of 17 studies that fit, and turned away 6 of 7 that didn't. We had aimed for 12. Fact by fact, 143 of 152 were right on the forms it filled in. On an earlier set of 22 papers, with older wording, it got 9 of 15 and 6 of 7. That's why each line shows the paper's own words, and why you check it before the stands count. The papers, the key, the pass marks and every answer are in [eval/papers](eval/papers), with the details in [RESULTS.md](eval/papers/RESULTS.md).
+On 24 open-access papers it had never seen, checked against an answer key written beforehand by an AI, Claude got every fact right on 9 of 17 studies that fit, and turned away 6 of 7 that didn't. We had aimed for 12. Fact by fact, 143 of 152 were right on the forms it filled in. On an earlier set of 22 papers, with older wording, it got 9 of 15 and 6 of 7. That's why each line shows the paper's own words, and why you check it before the stands count. The 24 papers, the key, the pass marks and every answer are in [eval/papers2](eval/papers2), with the details in [RESULTS.md](eval/papers2/RESULTS.md). The earlier set is in [eval/papers](eval/papers).
 
 ## Against later trials
 
