@@ -142,6 +142,7 @@ export function check(raw, text, claim, kind = 'story') {
       else if (q.length > LIMITS.quote) problems.push(`from.${k}: ${q.length} characters, quote only the few words that matter (at most ${LIMITS.quote})`);
       else r.from[k] = findQuote(q, text);
     }
+    if (tell && !['groups', 'entry', 'outcome', 'marking', 'baseline'].some(k => r.from[k])) problems.push('from: nearly every quote is empty. Go through the fields again and copy out the words that settle groups, entry, outcome, marking and baseline');
     if (s.entry === 'everyone') r.from.entry_percent = '';
     if (s.outcome === 'score') r.from.yes_percent = '';
     for (const k of unsaid) r.from[k] = '';

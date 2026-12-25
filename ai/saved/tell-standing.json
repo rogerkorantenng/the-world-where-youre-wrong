@@ -1,0 +1,68 @@
+{
+ "kind": "tell",
+ "text": "Our team of 20 switched to standing meetings. A month later most people told me they felt more awake.",
+ "model": "claude-haiku-5-5",
+ "how": "live",
+ "date": "2026-12-25",
+ "reading": {
+  "can_run": true,
+  "turn_away": "none",
+  "from": {
+   "n_per_group": "Our team of 20",
+   "groups": "switched to standing meetings",
+   "assignment": "",
+   "entry": "Our team of 20",
+   "entry_percent": "",
+   "baseline": "switched to standing meetings",
+   "outcome": "felt more awake",
+   "yes_percent": "",
+   "marking": "felt more awake",
+   "weeks": "A month later",
+   "population": "",
+   "dropout_percent": "",
+   "outcomes_tested": "",
+   "looks": "",
+   "classes_per_group": "",
+   "seen": "",
+   "found": "felt more awake"
+  },
+  "found": "as_claimed",
+  "study": {
+   "n_per_group": 20,
+   "groups": "one",
+   "assignment": "none",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": true,
+   "outcome": "score",
+   "yes_percent": 50,
+   "marking": "judged_not_blind",
+   "weeks": 4,
+   "population": "adult",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "rival": {
+   "name": "unblinded_marking",
+   "because": "most people told me they felt more awake",
+   "say": "People rated their own alertness and may have wanted it to work, so the result could be partly hope."
+  },
+  "words": {
+   "runners": "teams",
+   "people": "team members",
+   "thing": "standing meetings",
+   "outcome": "how awake people feel"
+  },
+  "claims": [
+   "Standing meetings made people feel more awake."
+  ],
+  "retelling": "You say your team of 20 switched to standing meetings, and a month later most people felt more awake.",
+  "health": false
+ }
+}

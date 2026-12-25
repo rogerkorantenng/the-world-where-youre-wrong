@@ -1,0 +1,68 @@
+{
+ "kind": "tell",
+ "text": "I fed the tomatoes nearest the greenhouse door with seaweed and left the rest alone. When I measured them in July the fed ones were taller.",
+ "model": "claude-haiku-5-5",
+ "how": "live",
+ "date": "2026-12-25",
+ "reading": {
+  "can_run": true,
+  "turn_away": "none",
+  "from": {
+   "n_per_group": "",
+   "groups": "left the rest alone",
+   "assignment": "I fed the tomatoes nearest the greenhouse door",
+   "entry": "",
+   "entry_percent": "",
+   "baseline": "",
+   "outcome": "the fed ones were taller",
+   "yes_percent": "",
+   "marking": "When I measured them",
+   "weeks": "",
+   "population": "",
+   "dropout_percent": "",
+   "outcomes_tested": "",
+   "looks": "",
+   "classes_per_group": "",
+   "seen": "",
+   "found": "the fed ones were taller"
+  },
+  "found": "as_claimed",
+  "study": {
+   "n_per_group": 30,
+   "groups": "similar_people",
+   "assignment": "chosen",
+   "entry": "everyone",
+   "entry_percent": 100,
+   "baseline": false,
+   "outcome": "score",
+   "yes_percent": 0,
+   "marking": "objective",
+   "weeks": 6,
+   "population": "adult",
+   "dropout_percent": 0,
+   "outcomes_tested": 1,
+   "looks": 1,
+   "classes_per_group": 0
+  },
+  "seen": {
+   "size": "not_said",
+   "yes_percent": 0
+  },
+  "rival": {
+   "name": "confounding",
+   "because": "nearest the greenhouse door",
+   "say": "The plants by the door may get more warmth or light, so the door could explain the extra height, not the seaweed."
+  },
+  "words": {
+   "runners": "gardeners",
+   "people": "tomato plants",
+   "thing": "the seaweed feed",
+   "outcome": "plant height"
+  },
+  "claims": [
+   "Seaweed feed made the tomatoes taller"
+  ],
+  "retelling": "You fed the tomatoes by the greenhouse door seaweed and left the rest alone. In July the fed ones were taller.",
+  "health": false
+ }
+}

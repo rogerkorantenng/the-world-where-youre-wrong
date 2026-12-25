@@ -49,7 +49,7 @@ Rough amounts become one whole number: "40ish" 40, "thirty-odd" 33, "a couple of
 - assignment: "none" when groups is "one". With two: "chosen" if they chose, somebody chose, or it was whichever was handy. "random_people" only if chance decided one by one. "random_classes" only if chance decided whole classes, teams or beds.
 - entry: "extreme_scores" if they were picked, or the thing was started, BECAUSE things were unusually bad (or good) just then: the weakest, the worst month, the ones who kept failing, a crisis, plants that looked sick. Otherwise "everyone". entry_percent: rough share that would qualify, 25 if not said; 100 with "everyone".
 - baseline: true if the same ones were measured or known about before. Always true with one group.
-- outcome: "yes_no" only if the text counts how many did or did not (passed, turned up, survived). Otherwise "score".
+- outcome: "yes_no" only if the text counts how many did or did not do something definite (passed, turned up, survived). "Most of them felt better" is a "score".
 - yes_percent: only for yes_no, 2 to 98: how common the hoped-for result is WITHOUT it. Write 50 for a score.
 - marking: "objective" if a clock, scale, count, test, machine or record gives the result. "judged_blind" if someone judged it not knowing who had it. "judged_not_blind" if they judged it by eye, taste, feel or impression and knew, or if people rated themselves.
 - weeks: 0 to 260, start to last measurement. 6 if not said.
