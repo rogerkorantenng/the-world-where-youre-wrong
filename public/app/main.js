@@ -13,12 +13,13 @@ import { ROWS, BLANK, settle, needsClasses } from './form.js';
 import { COPY } from './copy.js';
 import { dialView, range } from './dialview.js';
 import { keyOf, unpack } from './runs.js';
-import { verdictLine, nextStep, planSteps } from './plain.js';
+import { verdictLine, maybe, nextStep, planSteps } from './plain.js';
 import { stage, fixtures } from './later.js';
 
 const $ = id => document.getElementById(id), { num, cap } = T;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stadium = createStadium($('stands'), { reducedMotion: still });
+const narrow = matchMedia('(max-width:700px),(max-aspect-ratio:17/20)');
 const pool = createPool(), memory = new Map();
 const work = { asked: 0, done: 0 };
 let stories = [], papers = null, examples = null, st = null, turn = 0, seats = null;
@@ -173,9 +174,9 @@ const STEPS = {
     if (!mix && g && g.name !== L.first && L.live.some(r => r.rival === g.name)) { const own = await at(g.name); if (own.kind === v.kind) v = own; else lost = own.res[0].count < v.res[0].count; }
     const f = await first(st); if (t !== turn) return;
     st.rival = v.rival; delete st.dials[v.rival];
-    const open = !['survives', 'unfair', 'misses', 'no_test', 'together', 'mixed'].includes(v.kind), shown = g && g.name === v.rival && open, step = nextStep(st.study, { ...v, missing: L.missing }), coin = step.to === 'toss' && f.coin; st.coin = coin;
-    const why = shown ? g.say : v.kind === 'survives' ? 'There may be other ways that we can’t test.' : mix ? `Here it’s ${T.names(L.together.names)}.` : lost && open ? `“${T.RIVALS[v.rival].name}” does this more often than Claude’s guess, so we used that one.` : open ? st.story?.reasons?.[v.rival] ?? T.RIVALS[v.rival].reason(st.words, st.study) : null;
-    put('result scene', h('div.lead', h('h1', verdictLine(v.kind, { missing: L.missing, hinge: T.RIVALS[v.rival].hinge, people: st.words.people, study: st.study })), h('p.sub', why, why ? ' ' : '', h('span.not', 'This can’t tell you whether it worked.')), st.health ? h('p.sub', 'Don’t start or stop any treatment because of this.') : null),
+    const open = !['survives', 'unfair', 'misses', 'no_test', 'together', 'mixed'].includes(v.kind), shown = g && g.name === v.rival && open, step = nextStep(st.study, { ...v, missing: L.missing }), coin = step.to === 'toss' && f.coin; st.coin = coin && !narrow.matches;
+    const why = shown ? g.say : v.kind === 'survives' ? 'There may be other ways that we can’t test.' : mix ? `Here it’s ${T.names(L.together.names)}.` : lost && open ? `“${T.RIVALS[v.rival].name}” does this more often than Claude’s guess, so we used that one.` : open ? maybe(v.rival, v.kind) : null;
+    put('result scene', h('div.lead', h('h1', verdictLine(v.kind, { missing: L.missing, people: st.words.people, study: st.study })), h('p.sub', why, why ? ' ' : '', h('span.not', 'This can’t tell you whether it worked.')), st.health ? h('p.sub', 'Don’t start or stop any treatment because of this.') : null),
       h('div.acts', coin ? tossButton() : step.to === 'done' && !st.own ? btn('What really happened', () => go('truth')) : step.change ? btn(step.label, () => go('change', { change: step.change })) : btn(mine() ? 'Get my plan' : FIND, () => go('smallest')), btn('See why', () => go('worlds'), '.second')));
     placeCoin(); focusTitle(); await stands(v.res, fresh ? 'fill' : 'wave'); if (t === turn) { document.body.classList.add('ran'); say(`${document.querySelector('#words h1').textContent} ${num(v.res[0].count)} of 1,000 where it does nothing, ${num(v.res[1].count)} where it works.`); }
   },
@@ -261,7 +262,7 @@ const STEPS = {
     focusTitle();
   },
 
-  // 7. The visitor's own study: a short form, or a draft of it by Claude
+  // 7. The visitor's own study: one or two sentences read by Claude, or a short form
   ask() { reading = docs.own ??= blank(); return check(); },
   // A sentence or two, read by Claude. Three ready ones open at once.
   async tell() {
@@ -352,7 +353,7 @@ function drawWorlds(L, res) {
     let kind = verdict(L, { n: a.count, w: b.count, lo: row.lo, hi: row.hi, noTest: a.noTest }, st.sees);
     if (kind === 'together') kind = 'this_fails';                                 // they asked to see this one by itself
     title.textContent = kind === 'unfair' ? T.unfair(L.missing, st.words.people, s).title : T.headline(kind, { n: a.count, w: b.count, own: st.own && !st.paper, hinge: T.RIVALS[rival].hinge, many: small(L.together?.names.length) });
-    plain.textContent = kind === 'unfair' ? '' : verdictLine(kind, { hinge: T.RIVALS[rival].hinge });
+    plain.textContent = kind === 'unfair' ? '' : verdictLine(kind);
     short.textContent = !none && kept && b.count < 700 && st.sees >= b.count + 200 ? `Where it works, luck leaves many just short of a change this big. ${num(st.sees)} saw a clear improvement of some size.` : '';
     const d = st.dials[rival], middle = D && Math.abs(d - D.mid) < 1e-9, pairs = row.lo !== row.hi && st.works;
     cnt.replaceChildren(...(D ? now2([a.count, b.count], !middle ? 'at your setting' : st.strengths?.[rival] ? 'as measured' : 'at our middle guess', kept) : [counts(a, b, kept, out && st.own ? null : row)])); ends.replaceChildren(...(pairs ? [spread(row, st.works)] : []));
@@ -447,7 +448,7 @@ function drawSmallest({ answer, best, tried, of, log, sized, more }) {
   const line = x => h('li', h('b', x.ids.length ? cap(T.doing(x.ids, people)) : 'The study as it was'), ' ', h('span', x.full ? `${num(x.full[0])} of 1,000 fooled, ${num(x.full[1])} right` : `${num(x.quick[0] / 5)} of the first 200 fooled, ${num(x.quick[1] / 5)} right${x.unfair ? T.STILL[missing(st.study)] ?? ', but still not a fair comparison' : ''}`));
   const before = log.filter(x => x.quick[0] !== null && x.ids.join() !== best.ids.join());
   if (mine() && (same || best.ids.length)) {
-    const steps = planSteps(s, st.words), title = more ? `This would tell: ${T.doing(best.ids, people)}.` : none ? `The best we found: ${T.doing(best.ids, people)}.` : same ? 'Run it again, the same way.' : `The smallest change: ${T.doing(answer, people)}.`;
+    const steps = planSteps(s, st.words), title = more ? `These ${small(best.ids.length)} changes would tell.` : none ? `The best we found: ${T.doing(best.ids, people)}.` : same ? 'Run it again, the same way.' : `The smallest change: ${T.doing(answer, people)}.`;
     put('smallest plan', h('div.lead', h('h1', title), none && !more ? h('p', 'It’s fairer, but still not enough to settle it.') : null, h('div.acts', btn('Copy my plan', e => copyText(e.currentTarget, `A fairer test of ${st.words.thing || 'what I tried'}\n\n${steps.map((x, i) => `${i + 1}. ${x}`).join('\n')}`)), btn('Try another', () => { words.tell = ''; go('tell'); }, '.quiet'))),
       h('div.side', h('h2', `A fairer test of ${st.words.thing || 'what you tried'}`), h('ol.steps', steps.map(x => h('li', x))),
         h('p', `Run like this, ${num(best.stands[0].count)} of 1,000 would still be fooled if it does nothing. If it helps by a ${T.sizeWords[st.effectName]?.toLowerCase() ?? 'similar'} amount, ${num(best.stands[1].count)} would see it.`),
@@ -483,16 +484,16 @@ function waiting(paper, text) {
     h('div.acts', btn('Stop', () => { turn++; clearInterval(id); go(paper ? 'papers' : 'tell', {}, true); }, '.second')));
   const id = setInterval(tick, 1000); focusTitle(); return id;
 }
-async function read(doc, box, trouble, send, claim) {
-  const text = box.value.trim(), t = claim ? turn : ++turn, paper = doc === 'paper', stop = (...x) => { trouble.replaceChildren(...x); trouble.focus?.(); trouble.scrollIntoView?.({ block: 'nearest' }); };
+async function read(doc, box, trouble, send) {
+  const text = box.value.trim(), t = ++turn, paper = doc === 'paper', stop = (...x) => { trouble.replaceChildren(...x); trouble.focus?.(); trouble.scrollIntoView?.({ block: 'nearest' }); };
   if (text.length < (paper ? 200 : 20)) { trouble.textContent = paper ? T.TROUBLE.empty_paper : T.TROUBLE.empty; box.focus(); return; }
   const was = send.textContent; send.disabled = box.readOnly = true; send.textContent = 'Reading…'; trouble.textContent = '';
   let slow = null; const hold = setTimeout(() => { slow = waiting(paper, text); }, 300);                         // a saved reading is back before this
-  let r; try { r = await (await fetch('/api/describe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, claim, kind: paper ? 'paper' : 'tell' }) })).json(); } catch { r = { code: 'offline' }; }
+  let r; try { r = await (await fetch('/api/describe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, kind: paper ? 'paper' : 'tell' }) })).json(); } catch { r = { code: 'offline' }; }
   clearTimeout(hold); clearInterval(slow); if (t !== turn) return;
   send.disabled = box.readOnly = false; send.textContent = was;
   if (slow && !(r.ok && r.reading.can_run)) { await STEPS[paper ? 'papers' : 'tell'](); trouble = $('trouble'); }      // back to their text, with the reason
-  if (!r.ok) { stop(claim ? 'We can’t read that one right now. You can change the form by hand.' : ({ too_short: T.TROUBLE.empty, too_long: T.TROUBLE.long, slow_down: T.TROUBLE.busy, site_limit: T.TROUBLE.busy, reader_busy: T.TROUBLE.busy })[r.code] ?? (paper ? T.TROUBLE.off_paper : T.TROUBLE.off)); return; }
+  if (!r.ok) { stop(({ too_short: T.TROUBLE.empty, too_long: T.TROUBLE.long, slow_down: T.TROUBLE.busy, site_limit: T.TROUBLE.busy, reader_busy: T.TROUBLE.busy })[r.code] ?? (paper ? T.TROUBLE.off_paper : T.TROUBLE.off)); return; }
   if (!r.reading.can_run) { const [a, b] = (paper ? T.PAPER_AWAY : T.AWAY)[r.reading.turn_away] ?? T.AWAY.other; stop(h('b', a), ' ', b); return; }
   const got = docs[doc] = { ...r.reading, text, kind: doc, done: [], found: r.reading.found === 'not_said' ? null : r.reading.found, cite: paper ? words.cite : null };
   if (paper) reading = got; go(paper ? 'check' : 'heard');
@@ -513,7 +514,7 @@ function caseOf(r) {
 const backToForm = () => { const p = st.paper; if (!p && st.guess !== undefined) return go('heard'); reading = docs[p ? 'paper' : 'own'] ?? reading; return go(p ? (reading ? 'check' : 'papers') : 'ask'); };
 
 async function check() {
-  const t = ++turn, r = reading, paper = r.kind === 'paper', draft = r.kind === 'draft', first = document.body.dataset.step !== 'check' || check.last !== r; check.last = r; if (needsClasses(r.study) && r.study.classes_per_group < 1) r.done = r.done.filter(k => k !== 'classes_per_group'); if (paper && needsClasses(r.study) && !r.from.classes_per_group && !r.done.includes('classes_per_group')) r.study.classes_per_group = 1; r.study = settle(r.study);
+  const t = ++turn, r = reading, paper = r.kind === 'paper', first = document.body.dataset.step !== 'check' || check.last !== r; check.last = r; if (needsClasses(r.study) && r.study.classes_per_group < 1) r.done = r.done.filter(k => k !== 'classes_per_group'); if (paper && needsClasses(r.study) && !r.from.classes_per_group && !r.done.includes('classes_per_group')) r.study.classes_per_group = 1; r.study = settle(r.study);
   const { study: s, words: w } = r, isDone = k => r.done.includes(k), said = k => r.from[k === 'seen_yes' ? 'seen' : k] || '';
   const again = id => setTimeout(() => { if (reading !== r || document.body.dataset.step !== 'check') return; const at = document.activeElement?.id; check(); $(at && at !== 'words' && $(at) ? at : id)?.focus({ preventScroll: true }); });
   const set = (k, v) => {
@@ -533,12 +534,9 @@ async function check() {
       : h('input', { id, type: 'number', min: x.min, max: x.max, value: empty ? '' : val(k), inputMode: 'numeric', onchange: e => { if (e.target.value !== '') set(k, Math.round(Math.min(x.max, Math.max(x.min, +e.target.value || x.min)))); } });
     const quote = from ? [paper ? 'The paper says ' : 'You said ', h('q', from)] : '';
     const note = paper ? (isDone(k) ? 'You set this.' : quote || (k === 'seen' || k === 'seen_yes' ? 'No size found, so any clear improvement counts.' : 'Claude found no words for this, so it’s a guess.')) : quote;
-    const tick = draft && from ? h('label.tick', h('input', { type: 'checkbox', id: `t-${k}`, checked: isDone(k), onchange: e => { if (e.target.checked) r.done.push(k); else r.done = r.done.filter(y => y !== k); left(); } }), 'That’s right') : null;
-    return h(`div.row${paper && !from && !isDone(k) ? '.gap' : ''}`, h('label', { htmlFor: id }, x.q(w, s)), ctl, h('p.from', note), tick);
+    return h(`div.row${paper && !from && !isDone(k) ? '.gap' : ''}`, h('label', { htmlFor: id }, x.q(w, s)), ctl, h('p.from', note));
   };
-  const word = (k, label) => h('div.row', h('label', { htmlFor: `w-${k}` }, label), h('input', { type: 'text', id: `w-${k}`, value: draft || isDone(`w-${k}`) ? w[k] : '', placeholder: k === 'people' ? 'tomato plants, year 9s, customers' : 'height, test marks, orders', maxLength: 40, onchange: e => { w[k] = e.target.value.trim() || BLANK.words[k]; r.done.push(`w-${k}`); again(`w-${k}`); } }));
-  const slot = h('div.one'), cnt = h('div.sofar'), trouble = h('p.trouble', { role: 'alert' }), togo = h('p.togo', { 'aria-live': 'polite' });
-  const left = () => { const n = shown.filter(open).length + (r.rest ? 0 : 1); togo.textContent = paper || noRun(r) ? '' : n ? `${n} ${n === 1 ? 'line' : 'lines'} to go.` : 'All set.'; };
+  const slot = h('div.one'), cnt = h('div.sofar'), trouble = h('p.trouble', { role: 'alert' });
   const start = () => {
     if (noRun(r)) { (document.querySelector('#words .trouble') ?? trouble).replaceChildren(...T.NOT_WORKED.parts(noRun(r))); return; }
     if (paper) { if (!r.found) { trouble.textContent = 'First pick what they found. We can only test a result that looked good.'; $('f-found').focus(); return; } if (needsClasses(s) && !said('classes_per_group') && !isDone('classes_per_group')) { trouble.textContent = 'First say how many classes or teams were in each group. If the paper doesn’t say, put 1.'; $('f-classes_per_group').focus(); return; } if (!st.rows) caseOf(r); go('result'); return; }
@@ -547,22 +545,12 @@ async function check() {
     if (!r.rest) { document.querySelector('.trouble').textContent = 'Look over these lines, then tick the box.'; $('t-rest').focus(); return; }
     caseOf(r); go('result', { fresh: true });
   };
-  if (!paper) return wizard({ r, s, w, draft, shown, must, single, open, said, isDone, val, again, start, row, first });
-  const other = draft ? (r.claims ?? []).slice(1) : [], top = shown.filter(single), rest = shown.filter(x => !single(x)), gaps = top.filter(x => !said(x.key)), drafted = top.filter(x => said(x.key));
-  put(`check${paper ? '' : ' hand'}`, h('div.lead',
-    h('h1', paper ? 'Is this the study?' : draft ? 'Check Claude’s draft.' : 'What did you try?'),
-    h('p.big', paper ? r.retelling : draft ? 'Claude filled in what it could from your words. It can be wrong, so tick each line or change it.' : 'Answer a few questions and we’ll run your study 1,000 times in a world where it does nothing, and 1,000 times in a world where it works.'),
-    trouble, togo, h('div.acts', btn(paper ? 'See what this means' : 'Run it in both worlds', start),
-      paper ? btn('Read another study', () => go('papers'), '.quiet') : btn('Tell us in your own words', () => go('tell'), '.quiet'),
-      paper ? null : btn('Clear the form', () => { docs.own = null; go('ask'); }, '.quiet')),
-    r.cite ? h('p.cite', h('a', { href: r.cite.url, target: '_blank', rel: 'noopener' }, r.cite.cite), ' CC BY 4.0, shortened.') : null,
-    other.length ? h('div.claims', h('p', 'You told us more than one thing. We can run one at a time:'), other.map(c => btn(c, () => reread(c), '.quiet'))) : null),
-  paper ? h('div.side', slot, cnt, h('h2', 'What Claude found in the paper'), h('div.rows', shown.filter(x => said(x.key)).map(row)), h('h2.not', 'What it found no words for'), h('div.rows', shown.filter(x => !said(x.key)).map(row)))
-    : h('div.side', h('div.rows', word('people', 'Who or what did you try it on?'), word('outcome', 'What did you measure?'), gaps.map(row)), draft ? [h('h2.not', 'What Claude took from your words'), h('div.rows', drafted.map(row))] : null,
-      h('h2.not', 'We’ve assumed the rest'), h('div.rows', rest.map(row)), h('label.tick', h('input', { type: 'checkbox', id: 't-rest', checked: Boolean(r.rest), onchange: e => { r.rest = e.target.checked; left(); } }), 'I’ve looked at these and they’re right')));
-  if (first) focusTitle(); left();
+  if (!paper) return wizard({ r, s, w, shown, must, single, open, said, isDone, val, again, start, row, first });
+  put('check', h('div.lead', h('h1', 'Is this the study?'), h('p.big', r.retelling), trouble, h('div.acts', btn('See what this means', start), btn('Read another study', () => go('papers'), '.quiet')),
+    r.cite ? h('p.cite', h('a', { href: r.cite.url, target: '_blank', rel: 'noopener' }, r.cite.cite), ' CC BY 4.0, shortened.') : null),
+  h('div.side', slot, cnt, h('h2', 'What Claude found in the paper'), h('div.rows', shown.filter(x => said(x.key)).map(row)), h('h2.not', 'What it found no words for'), h('div.rows', shown.filter(x => !said(x.key)).map(row))));
+  if (first) focusTitle();
   if (noRun(r)) trouble.replaceChildren(...T.NOT_WORKED.parts(noRun(r)));
-  if (!paper) return;
 
   // The stands show the study as it now reads, and move with every answer.
   caseOf(r); st.step = 'check';
@@ -578,12 +566,12 @@ async function check() {
   }, '.quiet')))));
 }
 // Your study on the big screen: one question, big answers, and what you have said so far beside it.
-function wizard({ r, s, w, draft, shown, must, single, open, said, isDone, val, again, start, row, first }) {
+function wizard({ r, s, w, shown, must, single, open, said, isDone, val, again, start, row, first }) {
   const names = [['people', 'Who or what did you try it on?', 'tomato plants, year 9s, customers'], ['outcome', 'What did you measure?', 'height, test marks, orders']].map(([k, q, hint]) => ({ key: `w-${k}`, word: k, q: () => q, hint }));
   const steps = [...names, ...shown.filter(single), { key: 'rest', q: () => 'We’ve assumed the rest. Is it right?' }];
   if (r.after) { r.at = steps[steps.findIndex(x => x.key === r.after) + 1]?.key; r.after = null; }
   const i = Math.max(0, steps.findIndex(x => x.key === r.at)), x = steps[i], k = x.key, from = said(k), rest = k === 'rest', trouble = h('p.trouble', { role: 'alert' });
-  const blankOne = x.word ? !(draft || isDone(k)) : k === 'found' ? !r.found : must(k) && !from && !isDone(k);
+  const blankOne = x.word ? !isDone(k) : k === 'found' ? !r.found : must(k) && !from && !isDone(k);
   const jump = key => { r.at = key; check(); focusTitle(); };
   const put_ = v => {                                                            // keep this answer and go on to the next question
     if (x.word) w[x.word] = v.trim() || BLANK.words[x.word]; else if (k === 'found') r.found = v; else if (k === 'seen') r.seen.size = v; else if (k === 'seen_yes') r.seen.yes_percent = v; else r.study[k] = v === 'true' ? true : v === 'false' ? false : v;
@@ -599,16 +587,15 @@ function wizard({ r, s, w, draft, shown, must, single, open, said, isDone, val, 
   };
   const answers = x.pick ? h('div.answers', { role: 'group', 'aria-labelledby': 'q' }, x.pick.map(([v, l]) => h('button', { type: 'button', 'aria-pressed': String(!blankOne && String(val(k)) === v), onclick: () => put_(v) }, l))) : null;
   const show = y => y.word ? w[y.word] : y.pick ? y.pick.find(([v]) => v === String(val(y.key)))?.[1] : num(val(y.key));
-  const past = steps.filter((y, n) => !y.key.startsWith('rest') && isDone(y.key) && n !== i), others = draft && i === 0 ? (r.claims ?? []).slice(1) : [];
+  const past = steps.filter((y, n) => !y.key.startsWith('rest') && isDone(y.key) && n !== i);
   if (noRun(r)) trouble.replaceChildren(...T.NOT_WORKED.parts(noRun(r)));
   const lamps = h('ol.lamps', { 'aria-hidden': 'true' }, steps.map((y, n) => h(`li${n === i ? '.at' : isDone(y.key) ? '.lit' : ''}`)));
   const tick = h('label.tick', h('input', { type: 'checkbox', id: 't-rest', checked: Boolean(r.rest), onchange: e => { r.rest = e.target.checked; } }), 'I’ve looked at these and they’re right');
   put(`check hand${rest ? ' rest' : ''}`, h('div.lead', h('p.step', { 'aria-label': `Question ${i + 1} of ${steps.length}` }, h('b', num(i + 1)), ` of ${steps.length}`), h('h1', { id: 'q' }, x.q(w, s)),
     from ? h('p.from', 'You said ', h('q', from)) : null, answers, field, rest ? [h('div.rows', shown.filter(y => !single(y)).map(row)), tick] : null, trouble,
-    others.length ? h('div.claims', h('p', 'You told us more than one thing. We can run one at a time:'), others.map(c => btn(c, () => reread(c), '.quiet'))) : null,
     h('div.acts', btn(rest ? 'Run it in both worlds' : from && !isDone(k) ? 'That’s right' : 'Next', next), i ? btn('Back', () => jump(steps[i - 1].key), '.quiet') : btn('Tell us in your own words', () => go('tell'), '.quiet')), lamps),
   h('div.side', past.length ? [h('h2', 'So far'), h('dl.past', past.map(y => h('div', h('dt', y.q(w, s)), h('dd', h('button', { type: 'button', onclick: () => jump(y.key), 'aria-label': `Change: ${show(y)}` }, show(y)))))), btn('Clear the form', () => { docs.own = null; go('ask'); }, '.link')]
-    : h('p.big', draft ? 'Claude filled in what it could from your words. It can be wrong, so check each answer.' : 'Answer a few questions and we’ll run your study 1,000 times in a world where it does nothing, and 1,000 times in a world where it works.'),
+    : h('p.big', 'Answer a few questions and we’ll run your study 1,000 times in a world where it does nothing, and 1,000 times in a world where it works.'),
     st?.id === 'own' && st.rows ? h('section.small', h('h2', 'The smallest change that would tell'), btn('Find it', () => go('smallest'), '.quiet')) : null));
   if (first) { focusTitle(); alone(); }
 }
@@ -619,14 +606,13 @@ function marks(text, quotes, main) {
   for (let i = 0; i < text.length;) { let j = i; while (j < text.length && on[j] === on[i]) j++; out.push(on[i] ? h(`mark${on[i] === 2 ? '.key' : ''}`, text.slice(i, j)) : text.slice(i, j)); i = j; }
   return out;
 }
-async function reread(claim) { const tr = h('p.trouble', { role: 'alert' }), b = h('button'); document.querySelector('.claims')?.append(tr); await read('own', { value: words.own, focus() {} }, tr, b, claim); }
 
 // ---------- true stories ----------
 const next = id => { if (st?.id === id && st.step === 'open') return; history.pushState(null, '', `#${id}`); show(id); };
 const played = new Map();                                                      // counts already seen on this visit, for the little stands beside each story
 function openStories() { fixtures($('stories'), { stories: stories.map(x => ({ id: x.id, tag: x.tag, title: x.title, told: COPY[x.id].retelling })), played, now: st?.own ? null : st?.id, pick: next }); }
 function show(id) { const x = stories.find(s => s.id === id) ?? stories[0]; fromStory(x); go('open', {}, true); }
-// Follows the address bar: #florida, #florida/change, #own, #own/draft, #paper, #paper/check
+// Follows the address bar: #florida, #florida/change, #own, #own/check, #own/form, #paper, #paper/check
 function route() {
   const [id, step = 'open'] = location.hash.slice(1).split('/'), later = ['run', 'result', 'toss', 'worlds', 'all', 'change', 'smallest'].includes(step);
   if (id === 'own' || id === 'paper') {

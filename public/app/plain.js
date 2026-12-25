@@ -1,14 +1,14 @@
 // The one sentence shown after a run, the one thing to do next, and the plan to take away. Pure: a study and its verdict in, words out.
 // The sentence is never softer than the rule behind it (verdict.js), and never says whether the thing worked.
 import { switchOptions, classOptions } from './sim.js';
-import { SWITCH, unfair, num } from './words.js';
+import { SWITCH, RIVALS, unfair, num } from './words.js';
 
 const LACKS = {
   nobody: 'With nobody to compare with, you can’t tell.',
   chose: 'The two groups may have been different from the start, so you can’t tell.',
   one_class: 'One class or team on each side can’t settle it.',
 };
-export function verdictLine(kind, { missing, hinge, people, study }) {
+export function verdictLine(kind, { missing, people, study } = {}) {
   if (kind === 'unfair') return LACKS[missing] ?? unfair(missing, people, study).title;
   return {
     survives: 'We tried nine ways to fake this result. None could do it often.',
@@ -18,11 +18,14 @@ export function verdictLine(kind, { missing, hinge, people, study }) {
     misses: 'A study like this would often miss something that works.',
     either: 'You’d see this almost as often if it did nothing.',
     unclear: 'This turns up too often by itself to count as proof.',
-    depends: `This could be a false alarm. It hangs on ${hinge}.`,
+    depends: 'This could be a false alarm.',
     leans: 'You’d see this more often if it worked, but it can still happen by itself.',
     no_test: LACKS.one_class,
   }[kind];
 }
+
+// The likeliest reason, when Claude has not put one in words for this study.
+export const maybe = (rival, kind) => kind === 'depends' ? `It hangs on ${RIVALS[rival].hinge}.` : rival === 'many_outcomes' ? 'Maybe it was one lucky result out of several.' : `Maybe ${RIVALS[rival].name[0].toLowerCase()}${RIVALS[rival].name.slice(1)}.`;
 
 const FIX = { unblinded_marking: 'blind', dropout: 'trace', many_outcomes: 'one_outcome', stopping_early: 'fixed_end' };
 const CURE = { knew: 'blind', left: 'trace', many: 'one_outcome', looks: 'fixed_end' };

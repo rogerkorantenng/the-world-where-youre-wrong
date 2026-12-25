@@ -1,6 +1,8 @@
 # Reading published studies: results
 
-## The instructions we ship
+**Newer:** the wording changed again on 25 December and was tested on 24 new papers. See `eval/papers2/RESULTS.md`. Everything below is about the earlier wordings.
+
+## The second wording
 
 One run, 24 December 2026, by the second set of marks in `PASSMARKS.md`. All 22 papers went through the running server and the live API. Nothing was rerun or edited, and the server never needed its retry.
 

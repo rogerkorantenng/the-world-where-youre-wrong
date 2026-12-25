@@ -30,7 +30,7 @@ test('a reading with hardly any quotes is sent back', () => {
   assert.match(check(bare, text, undefined, 'tell').problems.join(), /nearly every quote is empty/);
 });
 test('every verdict has one plain sentence that never says whether it worked', () => {
-  for (const kind of ['survives', 'together', 'mixed', 'this_fails', 'misses', 'either', 'unclear', 'depends', 'leans', 'no_test']) { const s = verdictLine(kind, { hinge: 'how kind the marker was' }); assert.ok(s && s.length < 90, kind); assert.doesNotMatch(s, /it worked\b(?!,)|did work|didn’t work|proves|chance/i); }
+  for (const kind of ['survives', 'together', 'mixed', 'this_fails', 'misses', 'either', 'unclear', 'depends', 'leans', 'no_test']) { const s = verdictLine(kind); assert.ok(s && s.length < 90, kind); assert.doesNotMatch(s, /it worked\b(?!,)|did work|didn’t work|proves|chance/i); }
   for (const m of ['nobody', 'chose', 'one_class', 'few_classes', 'knew', 'left', 'many', 'looks']) assert.match(verdictLine('unfair', { missing: m, people: 'pupils', study: study({}) }), /tell|settle/);
 });
 test('the next step goes at what spoiled the result', () => {
