@@ -53,7 +53,7 @@ First run, 24 December 2026, by the marks in `PASSMARKS.md`. Nothing was rerun, 
 `node eval/papers/score.mjs out` prints every line of this run, and `node eval/papers/score.mjs` the one at the top.
 
 ## After this test: the instructions changed
-Later on 24 December we changed three lines of the paper instructions, so **the numbers in this section belong to the wording before that** (commit 3d4119a). The new wording has its own score at the top.
+Later on 24 December we changed three lines of the paper instructions, so **the numbers in this section belong to the wording before that** (commit a57f9ec). The new wording has its own score at the top.
 - **Who judged the result.** People rating their own pain, mood or skill, knowing what they had, now count as "someone who knew". Before, their own answers counted as objective. The answer key leaves this open for every paper that used people's own ratings, so it doesn't favour either wording.
 - **Picked at a bad moment.** People recruited during a flare-up or a crisis now count as picked for an unusual result.
 - **The retelling** is asked for in words, not characters.

@@ -1,6 +1,6 @@
 # What the rule changed
 
-Run by the rule in PASSMARKS.md, 24 and 25 December 2026. "Before" is commit e6dacf8. No strength and no earlier cut-off changed.
+Run by the rule in PASSMARKS.md, 24 and 25 December 2026. "Before" is commit bbd7689. No strength and no earlier cut-off changed.
 
 ## The weak studies
 None gets an all-clear now. Counts are for a change as big as the one seen, where it does nothing and where it works. They haven't changed.
