@@ -1,6 +1,6 @@
 # An all-clear needs a fair comparison: results
 
-Run by the rule in PASSMARKS.md, 24 December 2026. "Before" is commit 20d1116. Counts are out of 1,000, where the treatment does nothing and where it works.
+Run by the rule in PASSMARKS.md, 24 December 2026. "Before" is commit c3d6f4b. Counts are out of 1,000, where the treatment does nothing and where it works.
 
 ## The three weak studies, each with a large change
 | Study | Counts | Before | Now | Smallest change now |
