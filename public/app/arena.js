@@ -337,8 +337,8 @@ export function createStadium(canvas, { reducedMotion = false } = {}) {
   function seek(ms) { lit = 1; if (scene?.moving) { scene.at = Math.min(ms, length() - 1); scene.frozen = true; frame(performance.now()); } }
   const onHide = () => { if (document.hidden) finish(); else wake(); }, onPoint = e => { if (e.pointerType === 'mouse') lookTo = (e.clientX / innerWidth - .5) * 2; };
   document.addEventListener('visibilitychange', onHide); addEventListener('pointermove', onPoint, { passive: true });
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
-  canvas.addEventListener('webglcontextrestored', () => { lost = false; L = null; setup(); layout(); wake(); });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; canvas.style.visibility = 'hidden'; });
+  canvas.addEventListener('webglcontextrestored', () => { lost = false; canvas.style.visibility = ''; L = null; setup(); layout(); wake(); });
   setup();
   Promise.all(['900 80px "Big Shoulders"', '700 20px Archivo'].map(f => document.fonts.load(f))).catch(() => {}).then(() => { if (dead) return; if (boards) boards.forEach(b => { b.key = ''; }); T.coin = texture(coinPicture(), true, T.coin); tagText = null; wake(); });
   function destroy() { dead = true; cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', onHide); removeEventListener('pointermove', onPoint); settle?.(); }

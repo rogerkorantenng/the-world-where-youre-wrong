@@ -2,6 +2,11 @@
  {
   "id": "N01",
   "title": "Group-based corrective movement training is associated with improved sit-and-reach performance in school-aged children",
+  "authors": [
+   "Yan Bu",
+   "Junhui Zhu",
+   "Lin Zhu"
+  ],
   "doi": "10.1371/journal.pone.0364433",
   "pmcid": "PMC13893095",
   "journal": "PLOS One",
@@ -13,6 +18,10 @@
  {
   "id": "N02",
   "title": "Mindfulness-based physical education, test anxiety, and academic achievement in Chinese vocational college students: a cluster quasi-experimental and longitudinal mediation study",
+  "authors": [
+   "Lu-Hong Dun",
+   "Yang-Yang Zhao"
+  ],
   "doi": "10.3389/fpsyg.2026.2015127",
   "pmcid": "PMC13864790",
   "journal": "Frontiers in Psychology",
@@ -24,6 +33,11 @@
  {
   "id": "N03",
   "title": "Smartphone-Based Mental Health App for Psychological Resource Enhancement in University Students: Pilot Pre-Post Study",
+  "authors": [
+   "Ryu Kobayashi",
+   "Naotoshi Kimura",
+   "Takamichi Taniguchi"
+  ],
   "doi": "10.2196/96974",
   "pmcid": "PMC13882730",
   "journal": "JMIR Formative Research",
@@ -35,6 +49,17 @@
  {
   "id": "N04",
   "title": "Efficacy of a Brief Bullying Bystander Intervention App (STAC-T) Among Students Trained to Defend Targets of Bullying: Group-Randomized Controlled Trial",
+  "authors": [
+   "Aida Midgett",
+   "Diana M Doumas",
+   "Amanda Winburn",
+   "Robin Hausheer",
+   "Mary K Buller",
+   "Laura Bond",
+   "Jennalyn Shelton",
+   "Taylor Perron",
+   "Brandon Herbeck"
+  ],
   "doi": "10.2196/89332",
   "pmcid": "PMC13898772",
   "journal": "JMIR mHealth and uHealth",
@@ -46,6 +71,12 @@
  {
   "id": "N05",
   "title": "Effect of a Tele-Assisted Home Exercise Program on Balance, Functional Mobility, and Quality of Life in Persons with Parkinson’s Disease (TELEPORT-PD): A Randomized Controlled Trial",
+  "authors": [
+   "Arnold Fredrick D’Souza",
+   "Manikandan Natarajan",
+   "Divyani Garg",
+   "Dushyanth Babu Jasti"
+  ],
   "doi": "10.63144/ijt.2026.6784",
   "pmcid": "PMC13893059",
   "journal": "International Journal of Telerehabilitation",
@@ -57,6 +88,22 @@
  {
   "id": "N06",
   "title": "High-intensity interval training to improve symptoms and exercise capacity in deployment-related respiratory disease: a pilot study of feasibility",
+  "authors": [
+   "Lindsay M. Forbes",
+   "Justin Cillay",
+   "Mary B. Brown",
+   "Todd M. Bull",
+   "Sheena Kamineni",
+   "Shelanna Kreye",
+   "Stephanie Laing",
+   "Karen E. Rawlinson",
+   "Benjamin Sandrin",
+   "Eric Spanier",
+   "Lauren Zell-Baran",
+   "Tim Lahm",
+   "Silpa D. Krefft",
+   "William K. Cornwell"
+  ],
   "doi": "10.1080/07853890.2026.2776742",
   "pmcid": "PMC13872663",
   "journal": "Annals of Medicine",
@@ -68,6 +115,14 @@
  {
   "id": "N07",
   "title": "Brief EMDR intervention for secondary traumatic stress among refugee care workers: a pilot study",
+  "authors": [
+   "Irja Rzepka-Marot",
+   "Nadja Gebhardt",
+   "Svenja Hummel",
+   "Benedikt Russe",
+   "Hans-Christoph Friederich",
+   "Christoph Nikendei"
+  ],
   "doi": "10.3389/fpsyg.2026.2038984",
   "pmcid": "PMC13864648",
   "journal": "Frontiers in Psychology",
@@ -79,6 +134,10 @@
  {
   "id": "N08",
   "title": "Gratitude journaling and wellbeing in working adults: A pilot repeated-measures intervention study",
+  "authors": [
+   "Kate R. Moran",
+   "David J. Reynolds"
+  ],
   "doi": "10.1371/journal.pone.0362937",
   "pmcid": "PMC13895684",
   "journal": "PLOS One",
@@ -90,6 +149,13 @@
  {
   "id": "N09",
   "title": "Repeated-sprint training in normobaric hypoxia improves aerobic and anaerobic capacity without altering hematological parameters in athletes",
+  "authors": [
+   "Ercüment Erdoğan",
+   "Erdal Arı",
+   "Yasemin Kaya",
+   "Ayhan Dever",
+   "Alparslan İnce"
+  ],
   "doi": "10.1186/s13102-026-02134-5",
   "pmcid": "PMC13894575",
   "journal": "BMC Sports Science, Medicine and Rehabilitation",
@@ -101,6 +167,13 @@
  {
   "id": "N10",
   "title": "Effects of BlazePod Visual Stimulus Training on Reaction Time, Agility, and Shooting in Youth Basketball Players: Randomized Controlled Trial",
+  "authors": [
+   "Ahmed K Hassan",
+   "Maryam Khalifah Arab",
+   "Mohammed S Alibrahim",
+   "Albujulaya Naif",
+   "Hala Kamel Kassem"
+  ],
   "doi": "10.2196/98655",
   "pmcid": "PMC13849036",
   "journal": "JMIR Serious Games",
@@ -112,6 +185,26 @@
  {
   "id": "N11",
   "title": "Children Learning About Second-hand Smoke (CLASS III): Cluster randomised controlled trial of a school-based smoke-free intervention in Bangladesh and Pakistan",
+  "authors": [
+   "Rumana Huque",
+   "Charlie Welch",
+   "Romaina Iqbal",
+   "Jinshuo Li",
+   "Mona Kanaan",
+   "Steve Parrott",
+   "Catherine Hewitt",
+   "Samina Huque",
+   "Maira Mubashir",
+   "Md. Faisal Kabir",
+   "Umber Khan",
+   "Shakhawat Hossain",
+   "Ghazala Akhlaque",
+   "Sabahat Naz",
+   "Silwa Lina",
+   "Cath Jackson",
+   "Aziz Sheikh",
+   "Kamran Siddiqi"
+  ],
   "doi": "10.1038/s41467-026-77902-5",
   "pmcid": "PMC13870293",
   "journal": "Nature Communications",
@@ -123,6 +216,17 @@
  {
   "id": "N12",
   "title": "Effects of promoting in‐person watching of professional football matches on workers' mental health: A cluster‐randomized controlled trial",
+  "authors": [
+   "Ryoko Kawakami",
+   "Kaori Yoshiba",
+   "Natsumi Yoshioka",
+   "Naruki Kitano",
+   "Yuya Fujii",
+   "Reo Hirayama",
+   "Yuko Kai",
+   "Takashi Arao",
+   "Susumu S. Sawada"
+  ],
   "doi": "10.1111/aphw.70268",
   "pmcid": "PMC13832450",
   "journal": "Applied Psychology. Health and Well-Being",
@@ -134,6 +238,16 @@
  {
   "id": "N13",
   "title": "Effect of Dietary L-Citrulline Supplementation on the Growth Performance, Rumen Fermentation Parameters, and Rumen Microbiota of Lambs",
+  "authors": [
+   "Wen Zhao",
+   "Hanjie Xiao",
+   "Ao Li",
+   "Jiaxin Chen",
+   "Xiaona Liu",
+   "Yueqin Liu",
+   "Yingjie Zhang",
+   "Chunhui Duan"
+  ],
   "doi": "10.3390/ani16233893",
   "pmcid": "PMC13858183",
   "journal": "Animals : an Open Access Journal from MDPI",
@@ -145,6 +259,19 @@
  {
   "id": "N14",
   "title": "Effects of supplementation of dietary β-carotene on artificial insemination services efficiency, blood antioxidative parameters, and estrus activity in dairy heifers",
+  "authors": [
+   "J Oh",
+   "S Y Kim",
+   "J Lee",
+   "K K T N Ranaweera",
+   "J W Jeong",
+   "S Y Im",
+   "S H Lee",
+   "J S Kyung",
+   "H J Kim",
+   "M H Kim",
+   "M Baik"
+  ],
   "doi": "10.1093/tas/txag197",
   "pmcid": "PMC13859801",
   "journal": "Translational Animal Science",
@@ -156,6 +283,18 @@
  {
   "id": "N15",
   "title": "Lactiplantibacillus plantarum Probio87 supplementation improves functional constipation and is associated with peripheral gene-expression responses related to inflammation and the gut–brain axis: a randomized, double-blind, placebo-controlled trial",
+  "authors": [
+   "Fan Zheng",
+   "Yong Yang",
+   "Yu Zhan",
+   "Zhe Wen Zhang",
+   "Guanting Lu",
+   "Daoyuan Xie",
+   "Si-Ming Zhang",
+   "Uma Mageswary",
+   "Yeong-Yeh Lee",
+   "Min-Tze Liong"
+  ],
   "doi": "10.3389/fnut.2026.1876944",
   "pmcid": "PMC13426275",
   "journal": "Frontiers in Nutrition",
@@ -167,6 +306,11 @@
  {
   "id": "N16",
   "title": "The effect of a Dutch early language intervention on children's oral language skills: a cluster randomized controlled trial",
+  "authors": [
+   "Sharisse van Driel",
+   "Martijn Meeter",
+   "Femke van der Wilt"
+  ],
   "doi": "10.1111/jcpp.70242",
   "pmcid": "PMC13873149",
   "journal": "Journal of Child Psychology and Psychiatry, and Allied Disciplines",
@@ -178,6 +322,12 @@
  {
   "id": "N17",
   "title": "The impact of health education intervention on knowledge, attitude, and practice of office workers about office ergonomics: a randomized controlled trial",
+  "authors": [
+   "Faten Ezzelarab Younis",
+   "Sally Abdelwanees",
+   "Amira Mohamed Abdel-Monaem",
+   "Shaimaa Yaihya Abdel-Raouf"
+  ],
   "doi": "10.1186/s12889-026-29505-4",
   "pmcid": "PMC13644184",
   "journal": "BMC Public Health",
@@ -189,6 +339,13 @@
  {
   "id": "N18",
   "title": "Distributed stair-climbing exercise snacks versus task-matched concentrated stair climbing in office workers: a 12-week three-arm randomized controlled trial",
+  "authors": [
+   "Lizhong Luo",
+   "KaiLin Mao",
+   "Xin Huang",
+   "Jiawen Zeng",
+   "Jineng Chen"
+  ],
   "doi": "10.3389/fpubh.2026.1971838",
   "pmcid": "PMC13778025",
   "journal": "Frontiers in Public Health",
@@ -200,6 +357,23 @@
  {
   "id": "N19",
   "title": "Activating Primary Care COPD Patients with Multimorbidity (APCOM): protocol for a cluster randomised controlled trial",
+  "authors": [
+   "Sameera Ansari",
+   "Hassan Hosseinzadeh",
+   "Sarah Dennis",
+   "Elizabeth J Halcomb",
+   "Helen K Reddel",
+   "Marijka Batterham",
+   "Glenn Salkeld",
+   "Ian Yang",
+   "Alexandra R Davidson",
+   "Amanda Tauber",
+   "Darryn Marks",
+   "Mark Morgan",
+   "Lisa Collison",
+   "Harry Patsamanis",
+   "Nicholas Zwar"
+  ],
   "doi": "10.1136/bmjopen-2025-114682",
   "pmcid": "PMC13896150",
   "journal": "BMJ Open",
@@ -211,6 +385,12 @@
  {
   "id": "N20",
   "title": "Knowledge, Attitudes, and Practices of Medical Students Toward AI in Health Care: Cross-Sectional Survey at a Bulgarian Medical University",
+  "authors": [
+   "Meri Hristamyan",
+   "Mitko Shopov",
+   "Borislav Mateev",
+   "Galidiya Petrova"
+  ],
   "doi": "10.2196/101144",
   "pmcid": "PMC13898604",
   "journal": "JMIR Human Factors",
@@ -222,6 +402,11 @@
  {
   "id": "N21",
   "title": "Immersive Virtual Reality as an Adjunct to Hand Rehabilitation After Resection of a Post-traumatic Median Nerve Neuroma: A Case Report",
+  "authors": [
+   "Asma Elhanafi",
+   "M. Mehdi Naciri",
+   "Younes Abdelfettah"
+  ],
   "doi": "10.7759/cureus.120124",
   "pmcid": "PMC13898242",
   "journal": "Cureus",
@@ -233,6 +418,17 @@
  {
   "id": "N22",
   "title": "Implementation of a rule-based decision support antimicrobial stewardship program: interrupted time series analysis of antimicrobial use and time-lag dynamics between antimicrobial use and multidrug-resistant organism incidence trends",
+  "authors": [
+   "Edwin Kwan-Yeung Chiu",
+   "Shuk-Ching Wong",
+   "Simon Yung-Chun So",
+   "Edward Hoi-Wai Cheung",
+   "Anthony Raymond Tam",
+   "Edmond Siu-Keung Ma",
+   "Kwok-Yung Yuen",
+   "Kelvin Hei-Yeung Chiu",
+   "Vincent Chi-Chung Cheng"
+  ],
   "doi": "10.1017/ash.2026.10799",
   "pmcid": "PMC13870445",
   "journal": "Antimicrobial Stewardship & Healthcare Epidemiology : ASHE",
@@ -244,6 +440,13 @@
  {
   "id": "N23",
   "title": "Augmented Reality Board Game for Adolescent Well-Being: Qualitative Study of Engagement and Perceived Psychological Mechanisms of Change",
+  "authors": [
+   "Luisa Rubio",
+   "Ashley Lee",
+   "Hollie Clark",
+   "Sarah Campbell",
+   "Helen Pote"
+  ],
   "doi": "10.2196/94441",
   "pmcid": "PMC13898995",
   "journal": "JMIR XR and Spatial Computing",
@@ -255,6 +458,14 @@
  {
   "id": "N24",
   "title": "Low Job Control Predicts Incident Insomnia: A Prospective Study Among Municipal Employees",
+  "authors": [
+   "Chie Omichi",
+   "Kojiro Ishii",
+   "Takaaki Mori",
+   "Yuji Ozeki",
+   "Uyanga Tsovoosed",
+   "Hiroshi Kadotani"
+  ],
   "doi": "10.1016/j.shaw.2026.09.002",
   "pmcid": "PMC13896296",
   "journal": "Safety and Health at Work",
