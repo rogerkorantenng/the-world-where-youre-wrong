@@ -1,6 +1,6 @@
 {
  "kind": "tell",
- "text": "I ran an extra maths club for the 12 pupils with the worst marks in the autumn test. By the spring test their marks had gone up.",
+ "text": "I ran an extra maths club for the 12 pupils with the worst marks last autumn. By spring their marks had gone up.",
  "model": "claude-haiku-5-5",
  "how": "live",
  "date": "2026-12-25",
@@ -8,23 +8,23 @@
   "can_run": true,
   "turn_away": "none",
   "from": {
-   "n_per_group": "the 12 pupils with the worst marks",
-   "groups": "By the spring test their marks had gone up.",
+   "n_per_group": "the 12 pupils",
+   "groups": "By spring their marks had gone up",
    "assignment": "",
-   "entry": "the 12 pupils with the worst marks in the autumn test",
-   "entry_percent": "25",
-   "baseline": "By the spring test their marks had gone up.",
-   "outcome": "their marks had gone up",
+   "entry": "the 12 pupils with the worst marks",
+   "entry_percent": "",
+   "baseline": "their marks had gone up",
+   "outcome": "marks had gone up",
    "yes_percent": "",
-   "marking": "worst marks in the autumn test",
-   "weeks": "",
+   "marking": "marks",
+   "weeks": "last autumn",
    "population": "",
    "dropout_percent": "",
    "outcomes_tested": "",
    "looks": "",
    "classes_per_group": "",
    "seen": "",
-   "found": "their marks had gone up"
+   "found": "had gone up"
   },
   "found": "as_claimed",
   "study": {
@@ -37,7 +37,7 @@
    "outcome": "score",
    "yes_percent": 50,
    "marking": "objective",
-   "weeks": 6,
+   "weeks": 20,
    "population": "age12_17",
    "dropout_percent": 0,
    "outcomes_tested": 1,
@@ -50,19 +50,19 @@
   },
   "rival": {
    "name": "regression_to_mean",
-   "because": "the 12 pupils with the worst marks in the autumn test",
-   "say": "You picked the lowest scorers, so their marks may have risen back toward average anyway."
+   "because": "the 12 pupils with the worst marks",
+   "say": "You picked the weakest pupils, so their marks may have risen anyway as they moved back toward normal."
   },
   "words": {
    "runners": "teachers",
    "people": "pupils",
-   "thing": "the extra maths club",
-   "outcome": "spring test marks"
+   "thing": "an extra maths club",
+   "outcome": "maths marks"
   },
   "claims": [
-   "Extra maths club raised the worst pupils' marks"
+   "The extra maths club raised the marks of the weakest pupils."
   ],
-  "retelling": "You ran an extra maths club for the 12 pupils with the worst autumn marks. By spring their marks had gone up.",
+  "retelling": "You ran an extra maths club for the 12 weakest pupils. By spring their marks had gone up.",
   "health": false
  }
 }

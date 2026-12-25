@@ -324,8 +324,8 @@ body.busy.late #stands{opacity:1}
 .late .side ul.off.names li{padding:0;margin:0}
 .late .now .rg{display:block;font-weight:500;font-size:14px;line-height:1.35;color:#b9c6d4;margin-top:4px}
 /* told in their own words */
-#words.open.scene .mine{display:grid;gap:3px;justify-items:center;--face:#f4f1e6;--top:#fff;--base:#b9b4a2;--ink:#10151e;--wash:#fff;--bolt:#a8a390;--spill:#f4f1e638}
-#words.open.scene .mine small{font:600 14px/1 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:#3f4a5c}
+#words.open.scene .mine{display:grid;gap:2px;place-content:center}
+#words.open.scene .mine small{font:600 14px/1.1 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:#3f4a5c}
 #words.result.scene h1{font-size:clamp(30px,2.75vw,54px);line-height:1.02}
 #words.result.scene .sub q{font-style:italic}
 .said{margin:0;padding-left:16px;border-left:2px solid #8b9db4;font-size:18px;line-height:1.6;color:#d3dce7;overflow-wrap:anywhere}
@@ -335,3 +335,14 @@ body.busy.late #stands{opacity:1}
 .late ol.steps{padding:0;list-style:none;counter-reset:s}
 .late ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:11px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.4}
 .late ol.steps li:before{content:counter(s);font:800 26px/1 "Big Shoulders",sans-serif}
+.late .heard .rows .row{grid-template-columns:minmax(0,1fr)}
+.late .tell .help{margin-top:10px}
+@media (min-width:901px) and (min-aspect-ratio:1/1){
+ .late.late.onscreen .tell textarea,.late.late #words.tell textarea{flex:0 0 auto!important;height:190px;font-size:20px}
+ .late #words.tell{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ .late #words.tell .told button{font-size:16px;line-height:1.45;padding:16px 0}.late #words.tell .told button b{font:800 26px/1.1 "Big Shoulders",sans-serif;margin-bottom:5px}
+ .late #words.heard .rows{grid-template-columns:minmax(0,1fr)}
+ .late #words.heard .rows .row{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto;gap:4px 18px;align-items:center;padding:11px 0}
+ .late #words.heard .rows .from{grid-column:2;font-size:15px}
+ .late #words.heard .lead>h1{font-size:clamp(44px,3.9vw,72px);margin-top:0}
+}
