@@ -1,0 +1,764 @@
+{
+ "runs": {
+  "N01": {
+   "n_per_group": 597,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "weeks": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "population": [
+    "age8_11"
+   ],
+   "outcomes_tested": [
+    1,
+    2,
+    3
+   ]
+  },
+  "N02": {
+   "n_per_group": 210,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "chosen"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "weeks": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "population": [
+    "adult"
+   ],
+   "outcomes_tested": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "classes_per_group": [
+    6
+   ]
+  },
+  "N03": {
+   "n_per_group": 33,
+   "groups": [
+    "one"
+   ],
+   "assignment": [
+    "none"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": [
+    4
+   ],
+   "population": [
+    "adult"
+   ],
+   "outcomes_tested": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "N04": {
+   "n_per_group": 306.5,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_classes"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": [
+    4,
+    5,
+    6
+   ],
+   "population": [
+    "age12_17"
+   ],
+   "outcomes_tested": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "classes_per_group": [
+    14,
+    15
+   ]
+  },
+  "N05": {
+   "n_per_group": 38,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_people"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "judged_blind"
+   ],
+   "weeks": [
+    6,
+    18,
+    19
+   ],
+   "population": [
+    "adult"
+   ],
+   "outcomes_tested": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  "N06": {
+   "n_per_group": 12,
+   "groups": [
+    "one"
+   ],
+   "assignment": [
+    "none"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "objective"
+   ],
+   "weeks": [
+    12,
+    13
+   ],
+   "population": [
+    "adult",
+    "recovering"
+   ],
+   "dropout_percent": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "outcomes_tested": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  "N07": {
+   "groups": [
+    "one"
+   ],
+   "assignment": [
+    "none"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": [
+    5,
+    6,
+    7,
+    11,
+    12,
+    13
+   ],
+   "population": [
+    "adult",
+    "recovering"
+   ],
+   "dropout_percent": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "outcomes_tested": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "N08": {
+   "n_per_group": 19.5,
+   "groups": [
+    "one"
+   ],
+   "assignment": [
+    "none"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": [
+    4
+   ],
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "outcomes_tested": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "N09": {
+   "n_per_group": 14,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_people"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "objective",
+    "judged_blind"
+   ],
+   "weeks": [
+    4,
+    5,
+    6
+   ],
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "outcomes_tested": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  "N10": {
+   "n_per_group": 14,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_people"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "objective",
+    "judged_blind"
+   ],
+   "weeks": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "population": [
+    "age12_17"
+   ],
+   "dropout_percent": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "outcomes_tested": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "N11": {
+   "n_per_group": 1375.5,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_classes"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "objective"
+   ],
+   "weeks": [
+    12,
+    13,
+    14,
+    52
+   ],
+   "population": [
+    "age8_11"
+   ],
+   "dropout_percent": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "outcomes_tested": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "classes_per_group": [
+    36,
+    37
+   ]
+  },
+  "N12": {
+   "n_per_group": 108.5,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_classes"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "outcomes_tested": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "classes_per_group": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "N13": {
+   "n_per_group": 20,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_people",
+    "random_classes"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "objective"
+   ],
+   "weeks": [
+    4,
+    5
+   ],
+   "population": [
+    "adult"
+   ],
+   "outcomes_tested": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  "N14": {
+   "n_per_group": 72,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_people"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "weeks": [
+    12,
+    13,
+    14
+   ],
+   "population": [
+    "adult"
+   ],
+   "outcomes_tested": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  "N15": {
+   "n_per_group": 52,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_people"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "objective",
+    "judged_blind"
+   ],
+   "weeks": [
+    8,
+    12
+   ],
+   "population": [
+    "adult",
+    "recovering"
+   ],
+   "outcomes_tested": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  "N16": {
+   "n_per_group": 346,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_classes"
+   ],
+   "entry": [
+    "extreme_scores"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "objective",
+    "judged_blind"
+   ],
+   "weeks": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "population": [
+    "age5_7"
+   ],
+   "outcomes_tested": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "classes_per_group": [
+    58
+   ]
+  },
+  "N17": {
+   "n_per_group": 115,
+   "groups": [
+    "similar_people"
+   ],
+   "assignment": [
+    "random_people"
+   ],
+   "entry": [
+    "everyone"
+   ],
+   "baseline": [
+    true
+   ],
+   "outcome": [
+    "score"
+   ],
+   "marking": [
+    "judged_not_blind"
+   ],
+   "weeks": [
+    12,
+    13
+   ],
+   "population": [
+    "adult"
+   ],
+   "dropout_percent": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "outcomes_tested": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ "away": {
+  "N18": "three arms: spread-out stair climbing, all-at-once stair climbing, and usual lifestyle",
+  "N19": "a protocol: the trial is planned and no result is reported",
+  "N20": "a one-time survey comparing two existing student groups; nothing was given or done",
+  "N21": "one patient (case report)",
+  "N22": "a long monthly time series for one whole hospital, 2016 to 2025; no group of people followed",
+  "N23": "a qualitative study of focus groups and play recordings; no measured result",
+  "N24": "watching only: job stress and later insomnia over a year; nothing was given or done"
+ }
+}
