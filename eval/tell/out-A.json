@@ -1,0 +1,1422 @@
+{
+ "T04": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": true,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": true,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "confounding",
+    "say": "Remote work rose at the same time as the room change, so that may have made the meetings better, not the change itself."
+   }
+  },
+  "seconds": 8.609
+ },
+ "T03": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "objective",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": null
+  },
+  "seconds": 8.663
+ },
+ "T02": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "objective",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 2,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": true,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": null
+  },
+  "seconds": 10.01
+ },
+ "T01": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "extreme_scores",
+    "entry_percent": 25,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "objective",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": true,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "regression_to_mean",
+    "say": "You changed the pages when ranking was poor, so they may have recovered anyway."
+   }
+  },
+  "seconds": 10.362
+ },
+ "T05": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "objective",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": null
+  },
+  "seconds": 7.64
+ },
+ "T06": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "objective",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "confounding",
+    "say": "Sales may have risen for other reasons at the same time, such as seasons, ads or changes in visitor numbers."
+   }
+  },
+  "seconds": 9.263
+ },
+ "T08": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "opposite",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 26,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 3,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": true,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": true,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": true,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": null
+  },
+  "seconds": 8.996
+ },
+ "T07": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "similar_people",
+    "assignment": "random_people",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": false,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "objective",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": true,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": true,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": null
+  },
+  "seconds": 10.03
+ },
+ "T09": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "objective",
+    "weeks": 26,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": true,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "maturation",
+    "say": "Over six months the team may have simply got faster at the work, with or without the LLMs."
+   }
+  },
+  "seconds": 8.911
+ },
+ "T10": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 39,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": true,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "confounding",
+    "say": "You changed buildings at the same time as the desks, so the move may have helped the office too, not just the desks."
+   }
+  },
+  "seconds": 7.367
+ },
+ "T11": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 5,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 2,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": true,
+    "groups": true,
+    "assignment": false,
+    "entry": true,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": true,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "unblinded_marking",
+    "say": "You judged the coats by eye while knowing about the switch, so you may have seen the improvement you hoped for."
+   }
+  },
+  "seconds": 7.108
+ },
+ "T12": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "no_difference",
+   "study": {
+    "n_per_group": 30,
+    "groups": "similar_people",
+    "assignment": "chosen",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": false,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "objective",
+    "weeks": 6,
+    "population": "age12_17",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": null
+  },
+  "seconds": 8.364
+ },
+ "T13": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "opposite",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": false,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "unblinded_marking",
+    "say": "Management's view that things changed rests on feelings, so it may reflect what they hoped to see."
+   }
+  },
+  "seconds": 8.109
+ },
+ "T14": {
+  "reading": {
+   "can_run": false,
+   "turn_away": "one_person",
+   "health": true,
+   "found": "as_claimed",
+   "study": null,
+   "rival": null,
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": false,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": false
+   }
+  },
+  "seconds": 8.757
+ },
+ "T15": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 2,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": true,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "unblinded_marking",
+    "say": "You judged the change yourselves while knowing about the switch, so hope may have shaped what you saw."
+   }
+  },
+  "seconds": 8.189
+ },
+ "T16": {
+  "reading": {
+   "can_run": false,
+   "turn_away": "over_time",
+   "health": false,
+   "found": "as_claimed",
+   "study": null,
+   "rival": null,
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": false,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": false
+   }
+  },
+  "seconds": 9.755
+ },
+ "T19": {
+  "reading": {
+   "can_run": false,
+   "turn_away": "too_many_groups",
+   "health": false,
+   "found": "not_said",
+   "study": null,
+   "rival": null,
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": false,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": false
+   }
+  },
+  "seconds": 5.421
+ },
+ "T18": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": true,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "unblinded_marking",
+    "say": "People who knew about the change and hoped for it gave the opinion, so the improvement may be partly in how it was judged."
+   }
+  },
+  "seconds": 7.041
+ },
+ "T17": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 2,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": true,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": true,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "unblinded_marking",
+    "say": "Your own team judged the change by feel, and you knew who was added, so the improvement may just reflect how everyone sees it."
+   }
+  },
+  "seconds": 9.032
+ },
+ "T20": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "unblinded_marking",
+    "say": "You and your team judged it by feel, knowing the change you made, so you may have been more hopeful than the facts show."
+   }
+  },
+  "seconds": 7.424
+ },
+ "T21": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "opposite",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "objective",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "confounding",
+    "say": "Moving to soil may have changed other things too, like watering or feeding, which could explain the drop."
+   }
+  },
+  "seconds": 8.418
+ },
+ "T22": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "similar_people",
+    "assignment": "chosen",
+    "entry": "extreme_scores",
+    "entry_percent": 25,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 2,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": true,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": true,
+    "dropout_percent": false,
+    "outcomes_tested": true,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "unblinded_marking",
+    "say": "The blood plants may have looked faster because you judged growth by eye while knowing which got blood, so the result could be your impression."
+   }
+  },
+  "seconds": 10.449
+ },
+ "T23": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "as_claimed",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 52,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": true,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": true,
+    "population": true,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "unblinded_marking",
+    "say": "Productivity may have seemed to rise because you made the change yourselves and hoped it would work."
+   }
+  },
+  "seconds": 9.283
+ },
+ "T25": {
+  "reading": {
+   "can_run": false,
+   "turn_away": "no_result",
+   "health": false,
+   "found": "not_said",
+   "study": null,
+   "rival": null,
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": false,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": false
+   }
+  },
+  "seconds": 5.321
+ },
+ "T24": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "opposite",
+   "study": {
+    "n_per_group": 30,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 5,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": false,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": true,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "unblinded_marking",
+    "say": "Your judgement that it went badly comes from you, who knew what you hoped for, so it may be coloured by that."
+   }
+  },
+  "seconds": 8.628
+ },
+ "T26": {
+  "reading": {
+   "can_run": false,
+   "turn_away": "link_only",
+   "health": false,
+   "found": "not_said",
+   "study": null,
+   "rival": null,
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": false,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": false
+   }
+  },
+  "seconds": 5.109
+ },
+ "T27": {
+  "reading": {
+   "can_run": false,
+   "turn_away": "over_time",
+   "health": false,
+   "found": "as_claimed",
+   "study": null,
+   "rival": null,
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": false,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": false
+   }
+  },
+  "seconds": 6.593
+ },
+ "T29": {
+  "reading": {
+   "can_run": false,
+   "turn_away": "link_only",
+   "health": false,
+   "found": "not_said",
+   "study": null,
+   "rival": null,
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": false,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": false
+   }
+  },
+  "seconds": 4.715
+ },
+ "T28": {
+  "reading": {
+   "can_run": true,
+   "turn_away": "none",
+   "health": false,
+   "found": "opposite",
+   "study": {
+    "n_per_group": 5,
+    "groups": "one",
+    "assignment": "none",
+    "entry": "everyone",
+    "entry_percent": 100,
+    "baseline": true,
+    "outcome": "score",
+    "yes_percent": 50,
+    "marking": "judged_not_blind",
+    "weeks": 6,
+    "population": "adult",
+    "dropout_percent": 0,
+    "outcomes_tested": 1,
+    "looks": 1,
+    "classes_per_group": 0
+   },
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": true,
+    "assignment": false,
+    "entry": true,
+    "entry_percent": false,
+    "baseline": true,
+    "outcome": true,
+    "yes_percent": false,
+    "marking": true,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": true
+   },
+   "rival": {
+    "name": "unblinded_marking",
+    "say": "You judged it by feel and knew about the switch, so the feeling may come from expecting less talk, not the app."
+   }
+  },
+  "seconds": 6.982
+ },
+ "T30": {
+  "reading": {
+   "can_run": false,
+   "turn_away": "one_person",
+   "health": false,
+   "found": "no_difference",
+   "study": null,
+   "rival": null,
+   "seen": {
+    "size": "not_said",
+    "yes_percent": 0
+   },
+   "from": {
+    "n_per_group": false,
+    "groups": false,
+    "assignment": false,
+    "entry": false,
+    "entry_percent": false,
+    "baseline": false,
+    "outcome": false,
+    "yes_percent": false,
+    "marking": false,
+    "weeks": false,
+    "population": false,
+    "dropout_percent": false,
+    "outcomes_tested": false,
+    "looks": false,
+    "classes_per_group": false,
+    "seen": false,
+    "found": false
+   }
+  },
+  "seconds": 6.36
+ }
+}
