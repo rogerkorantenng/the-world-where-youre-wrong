@@ -24,7 +24,7 @@ On 22 open-access papers, checked against an answer key written beforehand by an
 
 ## Against later trials
 
-We took 23 early studies that a fair trial later tested. Our answer, "could tell" or "couldn't tell", matched what the trial found in 14 of 23. We had aimed for 70%. So don't use this to guess which results will hold up. We've made the all-clear stricter twice since then. On the same cases, which we had already seen, the app now matches 13. The cases, the marks set beforehand and the results are in [eval/trials](eval/trials).
+We took 23 early studies that a fair trial later tested. Our answer, "could tell" or "couldn't tell", matched what the trial found in 14 of 23. We had aimed for 70%. So don't use this to guess which results will hold up. We've made the all-clear stricter three times since then. On the same cases, which we had already seen, the app now matches 13. The cases, the marks set beforehand and the results are in [eval/trials](eval/trials).
 
 ## Run it
 
