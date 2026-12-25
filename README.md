@@ -14,9 +14,13 @@ It tells you whether a result could tell, not whether the treatment worked. The 
 
 - **Open a true story.** It starts with Florida, which gave its 100 weakest schools an extra hour of reading. Scores rose. In the world where the hour does nothing, 331 of 1,000 still see a rise that big. Florida is a reconstruction, built from the official report after we had read it.
 - **Read a paper.** Paste a study's title, abstract and methods. Claude fills in the form and shows the paper's own words beside each answer it finds. The stands run the study at once, and again each time you answer something the paper leaves open. Four open-access papers are one tap away, along with two that Claude turns away, with the reason.
-- **Try your own study.** Fill in a quick form, or let Claude draft it from your own words. You confirm it all before anything runs.
+- **Tell us what you tried.** One or two sentences are enough. Claude drafts the study, points to your own words and suggests what else could explain the result. It asks for anything missing, one short question at a time. You check it and correct it before anything runs. You leave with a short plan for a fairer test. Three examples open at once, and there is a form if you’d rather fill it in.
 
 `DEMO.md` has a 60-second path through the app.
+
+## How well Claude reads a sentence or two
+
+We tried it once on 30 real descriptions it had never seen, with the pass marks and the answer key written first. It read 22 of the 23 that fit and turned away all 7 that didn't. Of the facts it showed with the person's words beside them, 75 of 83 were right. Its suggested explanation was on the key's list 15 times out of 16; always answering "something else made the difference" would have been right for 19 of 23. One AI wrote the key. Everything is in `eval/tell/`.
 
 ## How well Claude reads papers
 
@@ -36,7 +40,7 @@ npm start          # http://localhost:4700
 node --test        # simulator, reader and stories
 ```
 
-Without a key you can use the true stories, the six listed papers and the form you fill in by hand. To have Claude read new text, set `ANTHROPIC_API_KEY` on the server. `READER=saved` turns the live reader off.
+Without a key you can use the true stories, the three ready examples, the six listed papers and the form you fill in by hand. To have Claude read new text, set `ANTHROPIC_API_KEY` on the server. `READER=saved` turns the live reader off.
 
 ## Who does what
 
