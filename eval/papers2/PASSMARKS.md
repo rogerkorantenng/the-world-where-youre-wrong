@@ -6,7 +6,7 @@ Written on 25 December 2026, before either wording had read any of these papers.
 
 **Papers.** 24 open-access papers, CC BY, posted from July to December 2026, from 22 journals. 17 fit the form and 7 don't. One AI wrote the key from the text and had not seen the instructions. How they were found is in `COLLECTED.md`.
 
-**How.** Both wordings read all 24, once each, through the live API and the page's own checks with their one repair. `old` is the wording from before (commit 484de1c) and `new` is the one here.
+**How.** Both wordings read all 24, once each, through the live API and the page's own checks with their one repair. `old` is the wording from before (commit 9da67ad) and `new` is the one here.
 
 **Marks**, for the new wording
 1. Form right: every fact the key settles is right, group size within 20%. At least 12 of 17.
