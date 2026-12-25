@@ -30,6 +30,9 @@ const build = (away, extra, sourced) => object({
 });
 export const RIVALS = ['none', ...SCHEMA.rival];
 // A sentence or two from a visitor: the same form, plus one other explanation for code to test.
-export const TELL_SCHEMA = build(TURN_AWAY, { found: pick(FOUND), rival: object({ name: pick(RIVALS), because: string, say: string }) }, [...SOURCED, 'found']);
+const told = build(TURN_AWAY, { found: pick(FOUND), rival: object({ name: pick(RIVALS), because: string, say: string }) }, [...SOURCED, 'found']);
+// Their words come before the values, so each value is read off the words and not the other way round.
+const TELL_ORDER = ['can_run', 'turn_away', 'from', 'found', 'study', 'seen', 'rival', 'words', 'claims', 'retelling', 'health'];
+export const TELL_SCHEMA = { ...told, required: TELL_ORDER, properties: Object.fromEntries(TELL_ORDER.map(k => [k, told.properties[k]])) };
 export const READING_SCHEMA = build(TURN_AWAY, {}, SOURCED);
 export const PAPER_SCHEMA = build(PAPER_AWAY, { found: pick(FOUND) }, [...SOURCED, 'found']);   // for a published study

@@ -24,17 +24,20 @@ Turn it away (can_run false) only for the first of these that clearly fits:
 - other: a real study the form still cannot hold.
 If it can be run: can_run true, turn_away "none".
 
-# 2. The words
+# 2. Their own words
 
-- words.runners: who ran it, a short lower-case plural that fits after "the" ("teachers", "gardeners"). Never "I" or "we".
-- words.people: who or what was measured, plural ("pupils", "tomato plants").
-- words.thing: what was tried, with "the" or "a" if it needs one ("the new warm-up").
-- words.outcome: what was measured ("sprint times").
-Each at most 40 characters.
-- retelling: told back as "you", one or two short plain sentences, about fifteen words, at most 120 characters. Only what they said. No judgement, no doubt.
-- claims: the one claim you read into the form, as a phrase of at most 90 characters. If the text makes a second separate claim, add it as a second phrase. None if there is no claim.
-- health: true if it concerns illness, injury, medicine, treatment, mental health or safety.
-- found: "as_claimed" if they say it got better or went the way they hoped, even partly. "no_difference" if nothing clear changed. "opposite" if it got worse. "not_said" if the text does not tell.
+Fill in "from" first. For each field of the form, for seen and for found, copy out the words that settle it: one unbroken stretch, exactly as written, usually two to twelve words. Never reword, join or correct. The same words may settle several fields.
+Most stories settle groups, entry, outcome, marking, baseline and found, even when they never say so outright. An empty quote there means the person has to be asked, so leave it empty only when you truly could not tell.
+Quote whenever the words say it OR plainly mean it. Before you leave a quote empty, look through the text once more for words that settle that field. For example:
+- groups: "since we started", "used to", "now" or "after" with nobody else mentioned mean one. "the other half", "last year's class", "the other bed" mean similar_people.
+- entry: "my whole class", "all the beds", "our team", "my students", "everyone" name who was in it, so they give everyone. "the weakest ones", "who kept failing", "it was getting bad so" give extreme_scores.
+- outcome: "grades went up", "less tired", "faster", "better", "more" give score. "passed", "turned up", "survived", "half of them died" give yes_no.
+- marking: "I timed them", "grades", "test", "sales", "counted" give objective. "it seemed", "I noticed", "I think", "they said", "felt", "liked", "tasted better", "worked well" give judged_not_blind.
+- n_per_group: any number or rough amount of the ones measured.
+- weeks: any length of time from start to finish: "a month", "this term", "two years".
+- baseline: "used to", "was", "went from", "improved" give true.
+When nothing in the text settles it, the quote is "" and they are asked. Never stretch words to cover something they do not show: "my students" does not say how many.
+entry_percent is "" with "everyone"; yes_percent is "" with a score; assignment is "" with one group.
 
 # 3. The form
 
@@ -58,12 +61,17 @@ Rough amounts become one whole number: "40ish" 40, "thirty-odd" 33, "a couple of
 - seen.size: only for a score, and only if figures on a familiar scale or a plain statement ("barely moved", "halved") say how big the change was against how much people ordinarily differ. Otherwise "not_said".
 - seen.yes_percent: only for yes_no, the share WITH it who got the hoped-for result. 0 if not stated or for a score.
 
-# 4. Their own words
+# 4. The words
 
-"from" holds, for each field, for seen and for found, the words that the value came from, copied exactly: one unbroken stretch, usually two to twelve words. Never reword, join or correct.
-Quote whenever the words say it OR plainly mean it. "my 7th graders" gives population. "I timed them" gives marking objective. "they said they felt better" gives marking judged_not_blind. "my whole class" or "all the beds" gives entry everyone. "since we started" or "used to" gives groups one, unless another group is mentioned. "the other half didn't" gives groups similar_people.
-But when it was not said or meant, the quote is "". An empty quote is a good answer: they are asked. Do not stretch.
-entry_percent is "" with "everyone"; yes_percent is "" with a score; assignment is "" with one group.
+- words.runners: who ran it, a short lower-case plural that fits after "the" ("teachers", "gardeners"). Never "I" or "we".
+- words.people: who or what was measured, plural ("pupils", "tomato plants").
+- words.thing: what was tried, with "the" or "a" if it needs one ("the new warm-up").
+- words.outcome: what was measured ("sprint times").
+Each at most 40 characters.
+- retelling: told back as "you", one or two short plain sentences, about fifteen words, at most 120 characters. Only what they said. No judgement, no doubt.
+- claims: the one claim you read into the form, as a phrase of at most 90 characters. If the text makes a second separate claim, add it as a second phrase. None if there is no claim.
+- health: true if it concerns illness, injury, medicine, treatment, mental health or safety.
+- found: "as_claimed" if they say it got better or went the way they hoped, even partly. "no_difference" if nothing clear changed. "opposite" if it got worse. "not_said" if the text does not tell.
 
 # 5. The likeliest other explanation
 
