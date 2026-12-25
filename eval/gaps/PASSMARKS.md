@@ -38,6 +38,8 @@ For a study with one, two or three classes on each side, the search may suggest 
 If chance picked whole classes or teams and nobody said how many, that is not known. The page no longer fills in two. In the form it is a question of its own, with nothing filled in, and the study doesn't run until it is answered. For a pasted paper the page asks, and doesn't go on until it is answered.
 
 ## A size worked out from a paper
+This part was never built. The page no longer works out a size from a paper at all; `eval/fair/RESULTS.md` says why. What follows is the rule as it was first written.
+
 Code works out a size only when it is plain what is compared. It now also refuses when:
 - the sentence is about age, or another trait people started with
 - the study has two groups and the sentence is about two times
